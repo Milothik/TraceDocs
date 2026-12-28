@@ -76,10 +76,18 @@ def main():
     setup = time.perf_counter() - start
     process = psutil.Process()
     rss = process.memory_info().rss
-    output = {}
+    # Persist non-text scores and timing incrementally, keyed by all inputs,
+    # weights and the scoring program. A new run can recover interrupted work.
+    args.output.parent.mkdir(exist_ok=True, parents=True)
+    identity = hashlib.sha256(lines + Path(__file__).read_bytes() +
+                              json.dumps(ASSETS, sort_keys=True).encode()).hexdigest()
+    checkpoint = args.output.with_suffix('.' + identity + '.partial')
+    output = json.loads(checkpoint.read_text()) if checkpoint.exists() else {}
     for i, row in enumerate(rows):
         if i % 20 == 0:
             print(f"{i}/{len(rows)} · {time.perf_counter() - start:.1f}s", flush=True)
+        if row['hash'] in output:
+            continue
         claim = row['claim']
         texts = row['texts']
         output[row['hash']] = {
@@ -87,6 +95,10 @@ def main():
             'nli': nli([(text, claim) for text in texts]),
         }
         rss = max(rss, process.memory_info().rss)
+        if (i + 1) % 10 == 0:
+            tmp = checkpoint.with_suffix('.tmp')
+            tmp.write_text(json.dumps(output, allow_nan=False))
+            tmp.replace(checkpoint)
     payload = dict(schema='tracedocs.predictions.v1', split=args.split, setupSeconds=setup,
                    hashes={k: v[2] for k, v in ASSETS.items() if not k.endswith('.gz')},
                    inputDigest=hashlib.sha256(lines).hexdigest(),
@@ -94,6 +106,7 @@ def main():
     args.output.parent.mkdir(exist_ok=True, parents=True)
     with args.output.open('x') as out:
         json.dump(payload, out, allow_nan=False)
+    checkpoint.unlink(missing_ok=True)
     print(f"Completed {len(rows)} examples in {time.perf_counter() - start:.2f} seconds.")
 
 
