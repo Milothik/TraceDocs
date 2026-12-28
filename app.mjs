@@ -1,3 +1,6 @@
+import { Readable } from 'node:stream';
+import { pipeline } from 'node:stream/promises';
+import { createNextHTTP } from './server/http.mjs';
 import { clientIp } from './client_ip.mjs';
 import { createServer } from 'node:http';
 import worker from './worker/index.js';
@@ -9,6 +12,11 @@ const env = {
   ...createUsageStore(process.env.TRACEDOCS_DATA_FILE || './data/ip-usage.json'),
 };
 
+const next = createNextHTTP({
+  token: process.env.TRACEDOCS_TOKEN,
+  apiKey: env.TYPESAFE_API_KEY,
+  jevCeiling: Number(process.env.TRACEDOCS_NEXT_JEV_MAX_CALLS || 0)
+});
 const server = createServer(async (req, res) => {
   try {
     const chunks = [];
@@ -33,20 +41,30 @@ const server = createServer(async (req, res) => {
     if (incoming.pathname === basePath) { res.writeHead(308, { location: `${basePath}/` }).end(); return; }
     if (!incoming.pathname.startsWith(`${basePath}/`)) { res.writeHead(404).end('Not found'); return; }
     incoming.pathname = incoming.pathname.slice(basePath.length) || '/';
+    const abort = new AbortController();
+    res.once('close', () => { if (!res.writableFinished) abort.abort(); });
     const request = new Request(incoming, {
+      signal: abort.signal,
       method: req.method,
       headers,
       ...(chunks.length && req.method !== 'GET' && req.method !== 'HEAD' ? { body: Buffer.concat(chunks) } : {}),
     });
-    const response = await worker.fetch(request, env);
+    const isNext = incoming.pathname === '/mcp/next' || incoming.pathname.startsWith('/api/next/');
+    const response = isNext ? await next.fetch(request, req.socket.remoteAddress) : await worker.fetch(request, env);
     const responseHeaders = Object.fromEntries(response.headers.entries());
     res.writeHead(response.status, responseHeaders);
-    res.end(Buffer.from(await response.arrayBuffer()));
+    if (response.body) await pipeline(Readable.fromWeb(response.body), res);
+    else res.end();
   } catch (error) {
-    console.error('TraceDocs request failed:', error?.message || 'unknown error');
+    if (res.destroyed) return;
+    console.error('TraceDocs request failed');
     if (!res.headersSent) res.writeHead(500, { 'content-type': 'application/json; charset=utf-8' });
     res.end(JSON.stringify({ error: 'Internal server error' }));
   }
 });
 const port = Number(process.env.PORT || 3000);
-server.listen(port, '0.0.0.0', () => console.log(`TraceDocs × Jev listening on ${port}`));
+server.requestTimeout = 30000;
+server.headersTimeout = 10000;
+server.listen(port, process.env.TRACEDOCS_HOST || '127.0.0.1',
+  () => console.log('TraceDocs Next listening on ' + server.address().port));
+server.once('close', () => { void next.close(); });

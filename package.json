@@ -16,7 +16,9 @@
     "portable": "node scripts/portable.mjs",
     "test:import": "node tests/browser-import-smoke.mjs",
     "test:portable": "npm run portable && node tests/portable-browser.mjs",
-    "acceptance": "node acceptance/run.mjs"
+    "acceptance": "node acceptance/run.mjs",
+    "mcp": "node server/stdio.mjs",
+    "preview": "node tools/preview.mjs"
   },
   "devDependencies": {
     "@modelcontextprotocol/client": "2.6.0",
