@@ -186,7 +186,7 @@ progress::-moz-progress-bar { background: var(--accent) }
 .line-number {
   user-select: none; position: absolute; left: -52px; top: calc(.8em - 7px);
   width: 38px; text-align: right; letter-spacing: 0;
-  color: #73778b; font: 11px/1.4 var(--mono);
+  color: #666b80; font: 11px/1.4 var(--mono);
 }
 .text-line.h1 { font-size: 1.78em; line-height: 1.24; font-weight: 660; letter-spacing: -.037em; min-height: 0; border-bottom: 1px solid var(--line); padding-bottom: .57em }
 .text-line.h2 { font-size: 1.15em; line-height: 1.38; letter-spacing: -.017em; font-weight: 680; margin-top: .55em }

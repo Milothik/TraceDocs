@@ -1,3 +1,4 @@
+import { makeReceipt, toAnnotations } from '../next/index.js';
 import { el, block, button, modal, flash } from './ui.js';
 import { tr, language } from './locale.js';
 
@@ -57,30 +58,53 @@ export async function copy(text) {
 }
 
 export function exportReport(view) {
-  const { report, sample } = view;
+  const { report, sample, claim } = view;
   const format = el('select', { 'aria-label': tr('export') },
     el('option', { value: 'txt' }, tr('textReport')),
-    el('option', { value: 'json' }, tr('jsonReport')));
+    el('option', { value: 'receipt' }, tr('receiptReport') + ' · ' + claim.id),
+    el('option', { value: 'json' }, tr('jsonReport')),
+    el('option', { value: 'annotations' }, tr('annotationsReport')));
   const preview = el('textarea', { readonly: true, rows: 12, spellcheck: false, 'aria-label': tr('report') });
+  const hint = el('p');
   const message = block('copy-message');
   message.setAttribute('role', 'status');
-  const draw = () => {
-    message.textContent = '';
-    preview.value = format.value === 'txt' ? textReport(report, sample) : JSON.stringify(report, null, 2);
-    preview.scrollTop = 0;
-  };
+  let generation = 0, content = '';
+  const save = button(tr('download'), download, { symbol: 'download', css: 'primary' });
+  const clip = button(tr('copy'), () => copy(content), { symbol: 'copy' });
+  async function draw() {
+    const current = ++generation, choice = format.value;
+    hint.textContent = tr(choice === 'receipt' ? 'receiptHint' : choice === 'annotations' ? 'annotationsHint' : 'exportHint');
+    save.disabled = clip.disabled = true;
+    content = preview.value = '';
+    message.textContent = tr('exportBusy');
+    try {
+      const result = choice === 'receipt' ? await makeReceipt(report, claim.id)
+        : choice === 'annotations' ? await toAnnotations(report)
+        : choice === 'txt' ? textReport(report, sample) : report;
+      if (current !== generation) return;
+      content = typeof result === 'string' ? result : JSON.stringify(result, null, 2);
+      const short = content.length > 100000;
+      preview.value = short ? content.slice(0,100000) + '…' : content;
+      preview.scrollTop = 0;
+      message.textContent = short ? tr('truncatedExport') : '';
+      save.disabled = clip.disabled = false;
+    } catch {
+      if (current === generation) message.textContent = tr('exportError');
+    }
+  }
   format.addEventListener('change', draw);
   draw();
   function download() {
-    const type = format.value === 'txt' ? 'text/plain' : 'application/json';
-    const href = URL.createObjectURL(new Blob([preview.value], { type: type + ';charset=utf-8' }));
-    const anchor = el('a', { href, download: 'tracedocs-' + (sample ? 'example-' : '') + language() + '.' + format.value });
+    const { value } = format;
+    const type = value === 'txt' ? 'text/plain' : value === 'annotations' ? 'application/ld+json' : 'application/json';
+    const suffix = value === 'receipt' ? claim.id + '.receipt.json' : value === 'annotations' ? 'jsonld' : value;
+    const href = URL.createObjectURL(new Blob([content], { type: type + ';charset=utf-8' }));
+    const anchor = el('a', { href, download: 'tracedocs-' + (sample ? 'example-' : '') + language() + '.' + suffix });
     document.body.append(anchor);
     anchor.click();
     anchor.remove();
     setTimeout(() => URL.revokeObjectURL(href), 10_000);
   }
-  modal(tr('exportTitle'), block('modal-content', format, el('p', {}, tr('exportHint')), preview, message,
-    block('modal-actions', button(tr('copy'), () => copy(preview.value), { symbol: 'copy' }),
-      button(tr('download'), download, { symbol: 'download', css: 'primary' }))), tr('close'), 'wide');
+  modal(tr('exportTitle'), block('modal-content', format, hint, preview, message,
+    block('modal-actions', clip, save)), tr('close'), 'wide', () => { generation++; content = ''; });
 }

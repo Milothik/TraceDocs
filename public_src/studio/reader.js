@@ -1,3 +1,4 @@
+import { reviewCandidates } from '../next/review.js';
 import { block, button, data, el, excerpt, icon, modal, select, txt } from './ui.js';
 import { location, records, tone, verdict } from './status.js';
 import { exactSelection, segments, validRect } from './model.js';
@@ -17,6 +18,21 @@ function details(view) {
       [tr('fileHash') + ' · ' + doc.hashScope, doc.sha256],
       [tr('rawText') + ' · SHA-256', doc.textHash], [tr('version'), doc.version],
     ])), tr('close'));
+}
+
+function review(view, actions) {
+  const candidates = reviewCandidates(view.report, view.claim.id);
+  let selected;
+  const rows = candidates.map(({fragmentId,rank}) => {
+    const f = view.fragments.get(fragmentId);
+    return el('button', { type:'button', class:'outline-line review-line',
+      onclick:() => { selected = fragmentId; dialog.close(); } },
+      el('code',{},rank+' · '+fragmentId),data(excerpt(f.text,220)),txt(view.sources.get(f.documentId).name));
+  });
+  const dialog = modal(tr('reviewTitle'), block('modal-content',
+    el('blockquote',{dir:'auto'},view.claim.text),
+    el('p',{},tr('reviewHint')), rows.length ? block('outline-items',rows) : el('p',{},tr('searchEmpty'))),
+    tr('close'),'wide',()=> { if (selected) actions.source(selected); });
 }
 
 function outline(view, actions) {
@@ -87,11 +103,19 @@ function paper(view, selection, toneName, page) {
   return doc;
 }
 
+let rendering;
 async function drawPDF(canvas, file, fragment, color) {
+  rendering?.abort();
+  const controller = new AbortController();
+  rendering = controller;
+  const observer = new MutationObserver(() => {
+    if (!canvas.isConnected) controller.abort();
+  });
+  observer.observe(document.getElementById('studio'), { childList: true, subtree: true });
   try {
     const { renderPage } = await import('../next/files.js');
     if (!canvas.isConnected) return;
-    await renderPage(file, fragment.page, canvas);
+    await renderPage(file, fragment.page, canvas, { signal: controller.signal });
     if (!canvas.isConnected) return;
     const ctx = canvas.getContext('2d');
     ctx.fillStyle = { support: '#47c99859', conflict: '#ff775c66', partial: '#ffc34c70' }[color] || '#9398ff66';
@@ -107,7 +131,11 @@ async function drawPDF(canvas, file, fragment, color) {
       area.scrollTop = Math.max(0, first.y * canvas.clientHeight - area.clientHeight / 3);
     }
   } catch {
-    canvas.parentElement?.replaceChildren(el('p', { role: 'alert' }, tr('pdfError')));
+    if (canvas.isConnected && !controller.signal.aborted)
+      canvas.parentElement?.replaceChildren(el('p', { role: 'alert' }, tr('pdfError')));
+  } finally {
+    observer.disconnect();
+    if (rendering === controller) rendering = null;
   }
 }
 
@@ -129,7 +157,7 @@ function dock(view, actions, selection) {
     rows.push(verdict(link.relation),
       txt(location(fragment), 'location'), el('code', {}, '[' + fragment.id + ']'));
   } else if (fragment) {
-    rows.push(txt(location(fragment)), el('code', {}, '[' + fragment.id + ']'));
+    rows.push(txt(tr('noLink'),'unverified'),txt(location(fragment)), el('code', {}, '[' + fragment.id + ']'));
   } else rows.push(txt(links.length ? tr('selectFragment') : tr('noEvidence'), 'bold'));
   const navigation = links.length > 1 && link && block('pagination',
     button(tr('previous'), () => actions.evidence(links[idx - 1]), { iconOnly: true, symbol: 'prev', disabled: idx < 1 }),
@@ -140,8 +168,10 @@ function dock(view, actions, selection) {
   return block('dock', block('dock-top', block('coordinates', rows),
     block('dock-tools', navigation, !link && links.length > 0 &&
       button(tr('back'), () => actions.evidence(links[0]), { symbol: 'focus', css: 'compact' }),
-    selection && button(tr('copyCitation'), () => copy(citation(view)),
-      { symbol: 'copy', css: 'compact copy', 'aria-label': tr('copyCitation') }))),
+    !links.length && claim.verifiable && button(tr('reviewButton'), () => review(view,actions),
+      { symbol:'eye', css:'compact review-pick' }),
+    selection && button(tr(link ? 'copyCitation' : 'copyPassage'), () => copy(citation(view)),
+      { symbol: 'copy', css: 'compact copy', 'aria-label': tr(link ? 'copyCitation' : 'copyPassage') }))),
   block('dock-notes',
     claim.citationChecks.map(item => citationCheck(view, item, actions)),
     (!claim.citationChecks.length || common) && el('p', {}, common ? tr('warningCopies') : tr('why_' + claim.status))));

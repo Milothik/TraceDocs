@@ -111,7 +111,7 @@ export function editAudit(base, onComplete) {
       const staged = [];
       for (const file of selection) {
         jobs.signal.throwIfAborted();
-        const doc = await readDocument(file);
+        const doc = await readDocument(file, { signal: jobs.signal });
         staged.push({ doc, file });
         if (!validSize([...sources, ...staged.map(x => x.doc)])) {
           errors.textContent = tr('tooBig');
