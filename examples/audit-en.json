@@ -1,0 +1,18 @@
+{
+  "documents": [
+    {
+      "id": "policy",
+      "name": "Retention policy.md",
+      "text": "# Data retention policy\n\nThis policy defines how long service records remain available to workspace administrators.\n\n## 1. Audit history\n\nThe service keeps audit logs for 30 days.\nOnly administrators can view the activity history.\n\n## 2. Data exports\n\nExports are encrypted at rest.\nA download link expires after 24 hours.\n\n## 3. Account closure\n\nBackups are deleted after 60 days if no legal hold applies."
+    },
+    {
+      "id": "guide",
+      "name": "Export guide.md",
+      "text": "# Workspace export guide\n\nAdministrators can request a copy of workspace records from the settings menu.\n\n## 1. Requesting an export\n\nChoose the date range before requesting an archive.\nThe export includes an index of all archived records.\n\n## 2. Data exports\n\nExports are encrypted at rest.\nThe requestor receives a link by email.\n\n## 3. Troubleshooting\n\nContact the administrator if a download fails.",
+      "derivedFrom": [
+        "policy"
+      ]
+    }
+  ],
+  "answer": "The service keeps audit logs for 90 days. [policy:4]\nExports are encrypted at rest. [guide:7]\nBackups are deleted after 60 days.\nAll data is stored in Canada.\nA download link expires after 24 hours. [guide:4]"
+}

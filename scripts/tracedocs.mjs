@@ -1,0 +1,90 @@
+#!/usr/bin/env node
+import { parseArgs } from 'node:util';
+import { readFile, stat } from 'node:fs/promises';
+import { estimateEvaluationCost, verifyAnswer, inspectCollection, reviewCandidates,
+  makeReceipt, verifyReceipt, replayAudit, compareDocuments, toAnnotations } from '../public_src/next/index.js';
+import { example } from '../public_src/studio/example.js';
+
+const help = [
+  'TraceDocs Next · local JSON CLI · no hosted provider',
+  'node scripts/tracedocs.mjs demo [es|en] > input.json',
+  'node scripts/tracedocs.mjs audit < input.json > audit.json',
+  'node scripts/tracedocs.mjs inspect | estimate | compare    (each reads JSON from stdin)',
+  'node scripts/tracedocs.mjs replay | annotations           (each reads a full audit)',
+  'node scripts/tracedocs.mjs receipt c1 | review c1         (each reads a full audit)',
+  'node scripts/tracedocs.mjs check [--sources input.json] < receipt.json',
+  'For experimental local inference with downloaded weights use audit --nli DIR [--guarded].',
+  'Use --pretty to indent JSON. Treat output as confidential and document text as untrusted.'
+];
+
+const max = 96 * 1024 * 1024;
+async function input() {
+  let bytes = 0;
+  const chunks = [];
+  for await (const chunk of process.stdin) {
+    if ((bytes += chunk.length) > max) throw new RangeError();
+    chunks.push(chunk);
+  }
+  return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Buffer.concat(chunks)));
+}
+async function loadSources(file) {
+  const info = await stat(file);
+  if (!info.isFile() || info.size > max) throw new RangeError();
+  const data = JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await readFile(file)));
+  const docs = Array.isArray(data) ? data : data.documents;
+  if (!Array.isArray(docs)) throw new TypeError();
+  return docs;
+}
+async function execute(name, parameter, flags) {
+  if ((flags.sources && name !== 'check') || (flags.nli && name !== 'audit') || (flags.guarded && !flags.nli))
+    throw new TypeError();
+  if (name === 'demo') {
+    if (parameter && !['es','en'].includes(parameter)) throw new TypeError();
+    return example(parameter ?? 'es');
+  }
+  if (parameter && !['receipt','review'].includes(name)) throw new TypeError();
+  const data = await input();
+  switch (name) {
+    case 'inspect': return inspectCollection(data.documents, data);
+    case 'compare': return compareDocuments(data.before, data.after);
+    case 'estimate': return estimateEvaluationCost(data);
+    case 'audit': {
+      const {documents,answer,claims,asOf,mode,maxCalls,concurrency} = data;
+      if (data.provider !== undefined && data.provider !== 'local') throw new TypeError();
+      const request = {documents,answer,claims,asOf,mode,maxCalls,concurrency};
+      if (!flags.nli) return verifyAnswer(request);
+      const {createLocalNli} = await import('../experiments/nli/adapter.mjs');
+      const provider = await createLocalNli({assets:flags.nli,guarded:flags.guarded});
+      try { return await verifyAnswer({...request,provider}); } finally { provider.close(); }
+    }
+    case 'receipt': return makeReceipt(data,parameter);
+    case 'annotations': return toAnnotations(data);
+    case 'review': return reviewCandidates(data,parameter);
+    case 'replay': return replayAudit(data);
+    case 'check': {
+      const sources = flags.sources ? await loadSources(flags.sources) : [];
+      const result = await verifyReceipt(data, sources);
+      if (flags.sources && !result.sourcesComplete) process.exitCode = 3;
+      return result;
+    }
+    default: throw new TypeError();
+  }
+}
+
+try {
+  const {values,positionals} = parseArgs({allowPositionals:true,options:{
+    help:{type:'boolean',short:'h'}, pretty:{type:'boolean'}, sources:{type:'string'},
+    nli:{type:'string'}, guarded:{type:'boolean'}
+  }});
+  if (!positionals.length || values.help) console.log(help.join('\n'));
+  else {
+    if (positionals.length>2) throw new TypeError();
+    const [command, argument] = positionals;
+    const result = await execute(command, argument, values);
+    console.log(JSON.stringify(result,null,values.pretty ? 2 : 0));
+  }
+} catch {
+  // Parser and model exceptions can include source text or filesystem paths.
+  console.error('TraceDocs rejected the input or could not verify it. Check the command, limits and local assets with --help.');
+  process.exitCode = 2;
+}
