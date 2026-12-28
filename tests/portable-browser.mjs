@@ -1,3 +1,4 @@
+import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 import { existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -5,7 +6,8 @@ import assert from 'node:assert/strict';
 import { syntheticPdf } from './fixtures/pdf-fixtures.mjs';
 createRequire(import.meta.url)('../public_src/vendor/jszip.min.js');
 
-const browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH || (existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined)});
+const direct = process.argv.includes('--file');
+const browser = await chromium.launch(direct ? {} : {executablePath: process.env.CHROMIUM_PATH || (existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined)});
 try {
   const page = await browser.newPage({offline: true, viewport: {width: 1360, height: 830}});
   page.setDefaultTimeout(7500);
@@ -13,8 +15,12 @@ try {
   page.on('console', m => { if (m.type() === 'error') console.error(m.text().slice(0,200)); });
   page.on('pageerror', e => { errors.push(e.message); console.error(e.message.slice(0,180)); });
   page.on('request', r => { if (r.url().startsWith('http') && !r.isNavigationRequest()) errors.push('network request'); });
-  await page.route('http://localhost/studio.html', route => route.fulfill({ contentType: 'text/html', path: 'dist/TraceDocs-Next.html' }));
-  await page.goto('http://localhost/studio.html');
+  if (direct) {
+    await page.goto(pathToFileURL('dist/TraceDocs-Next.html').href);
+  } else {
+    await page.route('http://localhost/studio.html', route => route.fulfill({ contentType: 'text/html', path: 'dist/TraceDocs-Next.html' }));
+    await page.goto('http://localhost/studio.html');
+  }
   await page.locator('.claim-button').first().waitFor();
   assert.equal(await page.locator('.claim-button').count(), 5);
   for (const tab of ['graph','compare','trace','source']) await page.locator('[data-focus='+tab+']').click();

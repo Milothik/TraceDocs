@@ -1,4 +1,10 @@
 export function evaluate(input, signal, progress) {
+  // A file: page is a secure context in Chromium, its blob: worker can
+  // have an opaque origin without SubtleCrypto. Use cooperative scheduling.
+  if (location.protocol === 'file:') {
+    return import('../next/index.js').then(({verifyAnswer}) =>
+      verifyAnswer({ ...input, signal, onProgress: progress, mode: 'audit' }));
+  }
   return new Promise((resolve, reject) => {
     signal.throwIfAborted();
     const worker = new Worker(new URL('./audit-worker.js', import.meta.url), { type: 'module' });
