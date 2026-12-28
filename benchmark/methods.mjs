@@ -109,7 +109,11 @@ export function readPredictions(file, cases) {
   assert.equal(payload.inputDigest, digest(input), 'Model inputs changed');
   const definition = readFileSync(new URL('assets.py', import.meta.url), 'utf8');
   assert.deepEqual(Object.keys(payload.hashes).sort(), ['minilm.json', 'minilm.onnx', 'nli.json', 'nli.onnx']);
-  for (const hash of Object.values(payload.hashes)) assert.ok(/^[0-9a-f]{64}$/.test(hash) && definition.includes(hash));
+  for (const [file, hash] of Object.entries(payload.hashes)) {
+    const start = definition.indexOf("'" + file + "': (");
+    assert.ok(start >= 0 && /^[0-9a-f]{64}$/.test(hash)
+      && definition.slice(start, definition.indexOf('),', start)).includes(hash), 'Wrong hash for '+file);
+  }
   for (const c of cases) {
     const result = payload.rows[caseHash(c)], length = blocksFor(c.input).length;
     for (const key of ['dense', 'nli']) {
@@ -119,6 +123,10 @@ export function readPredictions(file, cases) {
       assert.ok(Number.isFinite(row.ms) && row.ms >= 0);
       assert.ok(Number.isSafeInteger(row.tokens) && row.tokens > 0);
       assert.ok(Number.isInteger(row.truncations) && row.truncations >= 0);
+      const indices = row.truncatedIndices ?? [];
+      assert.ok(Array.isArray(indices) && indices.length === row.truncations
+        && new Set(indices).size === indices.length && indices.every(i => Number.isInteger(i) && i>=0 && i<row.inputs),
+        'Missing or invalid truncation metadata. Run benchmark/verify_tokens.py first.');
     }
     assert.ok(result.dense.values.every(n => Number.isFinite(n) && Math.abs(n) <= 1.00001));
     assert.ok(result.nli.values.every(v => v.length === 3 && v.every(n => Number.isFinite(n) && n >= 0 && n <= 1)
@@ -130,7 +138,9 @@ export function readPredictions(file, cases) {
 function nliReplay(input, blocks, prediction, guarded) {
   const index = new Map(blocks.map((b, i) => [b.id, i]));
   const cutoff = guarded ? .95 : .8;
-  return { id: 'offline-xnli-replay', version: guarded ? 'guarded-0.95' : 'direct-0.80',
+  const truncated = new Set(prediction.nli.truncatedIndices ?? []);
+  let failures = 0;
+  return { get expectedFailures() { return failures; }, id: 'offline-xnli-replay', version: guarded ? 'guarded-0.95' : 'direct-0.80',
     evaluate(args) {
       const i = index.get(args.fragment.id);
       assert.equal(args.stage, 'full');
@@ -139,6 +149,10 @@ function nliReplay(input, blocks, prediction, guarded) {
       if (guarded) {
         const deterministic = localProvider.evaluate(args);
         if (deterministic.relation !== 'UNRELATED') return deterministic;
+      }
+      if (truncated.has(i)) {
+        failures++;
+        throw Error('A truncated NLI score is not a full observation');
       }
       const [support, neutral, contradiction] = prediction.nli.values[i];
       const relation = support >= cutoff ? 'SUPPORTS' : contradiction >= cutoff ? 'CONTRADICTS' : 'UNRELATED';
@@ -149,7 +163,7 @@ function nliReplay(input, blocks, prediction, guarded) {
 async function audit(input, mode, provider) {
   const report = await verifyAnswer({ documents: input.documents, asOf: input.asOf,
     claims: [{ text: input.claim }], mode, provider });
-  assert.equal(report.metrics.failures, 0, 'Failed provider judgment');
+  assert.equal(report.metrics.failures, provider?.expectedFailures ?? 0, 'Failed provider judgment');
   assert.equal(report.claims.length, 1);
   const { status, evidence, coverage, supportingLineages, sensitivity } = report.claims[0];
   return { status, refs: [...new Set(evidence.map(e => e.fragmentId))], citations: evidence,

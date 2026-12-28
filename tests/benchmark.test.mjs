@@ -95,6 +95,11 @@ test('real Next local and simulated provider adapters preserve coverage and per-
   const guarded = await arms.find(a => a.name === 'guarded').run(input, blocks,
     { nli: { values: blocks.map(() => [0,1,0]) } });
   assert.equal(guarded.status, 'SUPPORTED');
+  const truncated = await arms.find(a => a.name === 'nli').run(input, blocks,
+    { nli: { values:blocks.map(() => [1,0,0]), truncatedIndices:[1] } });
+  assert.equal(truncated.status,'EVALUATION_INCOMPLETE');
+  assert.equal(truncated.evaluated,blocks.length-1);
+  assert(!truncated.refs.includes(blocks[1].id));
 });
 
 if (process.env.TRACEDOCS_LEGACY_BENCH === '1') {
