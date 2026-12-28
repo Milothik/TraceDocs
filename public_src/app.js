@@ -1,3 +1,4 @@
+import { docxXML } from './next/archive.js';
 import { splitBlock, sourceExts, textBlocks, projectZipBlocks } from './project_index.js?v=0.7.0';
 import * as pdfjsLib from './vendor/pdf.min.js';
 pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.js';
@@ -23,7 +24,10 @@ function makeBlocks(source, filename) {
   });
 }
 async function pdfBlocks(file) {
-  const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+  const task = pdfjsLib.getDocument({ data: new Uint8Array(await file.arrayBuffer()), useWasm: false, maxImageSize: 16000000 });
+  try {
+  const pdf = await task.promise;
+  if (pdf.numPages > 500) throw Error('PDF exceeds 500 pages');
   const blocks = [];
   for (let p = 1; p <= pdf.numPages; p++) {
     const page = await pdf.getPage(p), content = await page.getTextContent(), items = content.items.filter(x => x.str?.trim());
@@ -48,11 +52,10 @@ async function pdfBlocks(file) {
     flush();
   }
   return blocks;
+  } finally { await task.destroy(); }
 }
 async function docxBlocks(file) {
-  const zip = await window.JSZip.loadAsync(await file.arrayBuffer()), part = zip.file('word/document.xml');
-  if (!part) throw Error('DOCX has no recognizable content');
-  const xml = new DOMParser().parseFromString(await part.async('string'), 'application/xml'), blocks = [];
+  const xml = await docxXML(await file.arrayBuffer(), window.JSZip), blocks = [];
   for (const p of xml.getElementsByTagNameNS('*', 'p')) {
     const text = [...p.getElementsByTagNameNS('*', 't')].map(x => x.textContent).join('').trim();
     if (!text) continue;
@@ -99,7 +102,7 @@ async function loadDemo() {
 async function loadFile(file) {
   if (!file) return;
   const id = ++loadId;
-  if (file.size > 100 * 1024 * 1024) throw Error('File limit: 100 MB');
+  if (file.size > 25 * 1024 * 1024) throw Error('File limit: 25 MiB');
   const ext = file.name.split('.').pop().toLowerCase(), digest = await hash(await file.arrayBuffer());
   let source, files = null, bytes = file.size;
   if (ext === 'zip') { const indexed = await projectZipBlocks(file, window.JSZip); source = indexed.blocks; files = indexed.files; bytes = indexed.bytes; }
