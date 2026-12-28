@@ -77,12 +77,12 @@ def rows(root):
         return doc
 
     for r in claims:
-        for d in r['cited_doc_ids']:
+        for d in dict.fromkeys(r['cited_doc_ids']):
             a, b = find(d), find(r['cited_doc_ids'][0])
             components[max(a, b)] = min(a, b)
     for r in claims:
         submitted, evidence, rationales, labels = [], {}, [], set()
-        for d in r['cited_doc_ids']:
+        for d in dict.fromkeys(r['cited_doc_ids']):
             doc = docs[d]
             # One line per annotated sentence. Preserve original zero-based
             # sentence identity by a documented +1 index in the new text.

@@ -37,6 +37,7 @@ export function validateCases(cases) {
     assert.ok(!inputs.has(hash), 'duplicate input ' + id);
     inputs.add(hash);
     const idsInScope = new Set(blocksFor(input).map(b => b.id));
+    assert.equal(idsInScope.size, blocksFor(input).length, 'duplicate fragment identity in ' + id);
     assert.ok(input.claim.trim() && input.claim.length <= 500 && idsInScope.size);
     assert.ok(labels.includes(gold.status));
     for (const [ref, relation] of Object.entries(gold.evidence)) {
