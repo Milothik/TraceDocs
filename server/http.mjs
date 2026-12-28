@@ -1,6 +1,7 @@
 import { timingSafeEqual } from 'node:crypto';
 import { createService, ServiceError } from './service.mjs';
 import { mcpHandler } from './mcp.mjs';
+import { makeReceipt } from '../public_src/next/receipt.js';
 import { toAnnotations } from '../public_src/next/annotations.js';
 
 const json = (body, status = 200) => Response.json(body, { status, headers: { 'cache-control': 'no-store' } });
@@ -71,6 +72,7 @@ export function createNextHTTP({ token, ...options } = {}) {
         const input = await request.json();
         if (operation === 'export_audit') {
           const report = service.exportAudit(input.handle, principal);
+          if (input.format === 'receipt') return json(await makeReceipt(report, input.claimId));
           if (input.format === 'annotations') return json(await toAnnotations(report));
           if (input.format && input.format !== 'json') return json({error:'UNKNOWN_FORMAT'},400);
           return json(report);

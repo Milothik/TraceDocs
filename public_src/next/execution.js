@@ -12,7 +12,7 @@ export function createEvaluationCache(capacity = 4096) {
   check(integer(capacity, 1, limits.pairs), 'Invalid cache capacity');
   const data = new Map();
   const handle = Object.freeze({ clear: () => data.clear(), get size() { return data.size; } });
-  caches.set(handle, { data, capacity });
+  caches.set(handle, { data, capacity, providers: new WeakMap(), serial: 0 });
   return handle;
 }
 
@@ -79,7 +79,7 @@ export function estimate(collection, claims, mode = 'audit') {
 }
 
 export function executor(collection, claims, options) {
-  const { mode = 'audit', provider = localProvider, signal, onProgress,
+  const { mode = 'audit', provider = localProvider, signal: externalSignal, onProgress,
     cache, concurrency = 3, retries = 0, timeoutMs = 20000 } = options;
   check(provider && typeof provider.evaluate === 'function', 'Invalid provider');
   const identity = { id: stringField(provider.id, 100, 'provider'), version: stringField(provider.version, 100, 'version'),
@@ -89,6 +89,22 @@ export function executor(collection, claims, options) {
   check(integer(concurrency, 1, 16) && integer(retries, 0, 3) && integer(timeoutMs, 1, 120000), 'Invalid execution limits');
   const storage = cache ? caches.get(cache) : null;
   check(!cache || storage, 'Invalid cache handle');
+  // Never share observations between instances, even when two adapters
+  // accidentally publish the same name and version.
+  if (storage && !storage.providers.has(provider)) storage.providers.set(provider, ++storage.serial);
+  const controller = new AbortController();
+  const signal = externalSignal ? AbortSignal.any([controller.signal, externalSignal]) : controller.signal;
+  let links = 0, characters = 0;
+  function account(result, fragment) {
+    if (result.error || ['UNRELATED','QUARANTINED'].includes(result.relation)) return;
+    links += result.matches.length || 1;
+    characters += result.matches.length
+      ? result.matches.reduce((n, m) => n + m.end - m.start, 0) : fragment.text.length;
+    if (links > limits.evidence || characters > limits.quoteCharacters) {
+      controller.abort(new RangeError('Evidence output limit exceeded'));
+      signal.throwIfAborted();
+    }
+  }
   const plan = estimate(collection, claims, mode);
   const active = collection.fragments.filter(f => f.active);
   const groups = groupsFor(active, mode);
@@ -100,7 +116,7 @@ export function executor(collection, claims, options) {
   async function judge(claim, fragment, stage) {
     signal?.throwIfAborted();
     const key = storage && provider.cacheScope === 'text'
-      ? JSON.stringify([identity.id, identity.version, stage, claim.text, fragment.text]) : null;
+      ? JSON.stringify([storage.providers.get(provider), identity.id, identity.version, stage, claim.text, fragment.text]) : null;
     if (key && storage.data.has(key)) {
       metrics.cacheHits++;
       return { ...structuredClone(storage.data.get(key)), cached: true };
@@ -141,6 +157,7 @@ export function executor(collection, claims, options) {
         const i = next++;
         results[i] = await judge(claim, list[i], stage);
         if (stage === 'full') {
+          account(results[i], list[i]);
           completed++;
           if (completed % 256 === 0) await pause(0, signal);
           report();

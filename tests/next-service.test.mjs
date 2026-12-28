@@ -77,4 +77,10 @@ test('HTTP origin and credential gates, typed NDJSON progress, JSON and annotati
   assert.equal(report.schema,'tracedocs.audit.v1');
   const annotations=await (await h.fetch(req({},'export_audit',{handle,format:'annotations'}),peer)).json();
   assert.equal(annotations.length,1);
+  const receipt=await (await h.fetch(req({},'export_audit',{handle,format:'receipt',claimId:'c1'}),peer)).json();
+  assert.equal(receipt.schema,'tracedocs.receipt.v1');
+  assert.equal(receipt.claim.id,'c1');
+  assert.equal(receipt.auditId,report.auditId);
+  assert(!('text' in receipt.documents[0]));
+  assert.equal((await h.fetch(req({},'export_audit',{handle,format:'receipt',claimId:'bogus'}),peer)).status,400);
 });

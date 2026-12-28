@@ -34,7 +34,7 @@ function rowsOf(report, section, claimId) {
     throw new ServiceError('FILTER_NOT_APPLICABLE');
   switch (section) {
     case 'claims': return claims.map(({ evidence, ...rest }) => ({ ...rest, evidenceCount: evidence.length }));
-    case 'documents': return report.documents.map(({ text, ...metadata }) => metadata);
+    case 'documents': return report.documents.map(({ text, spans, ...metadata }) => metadata);
     case 'fragments': return report.fragments.map(({ text, ...location }) => location);
     case 'evidence': return claims.flatMap(c => c.evidence.map(e => ({ ...e, claimId: c.id })));
     case 'sensitivity': return claims.flatMap(c => c.sensitivity.map(row => ({ ...row, claimId: c.id })));

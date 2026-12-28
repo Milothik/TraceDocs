@@ -4,7 +4,7 @@ const ISO_DAY = /^\d{4}-\d\d-\d\d$/;
 const ID = /^[A-Za-z0-9_-]{1,64}$/;
 export const limits = Object.freeze({
   documents: 32, characters: 2_000_000, fragments: 20000, fragmentLength: 1200,
-  answer: 30000, claimLength: 2000, claims: 64, pairs: 100000
+  answer: 30000, claimLength: 2000, claims: 64, pairs: 100000, evidence: 32000, quoteCharacters: 8000000, rectangles: 50000
 });
 
 export function check(ok, message) {
@@ -69,7 +69,7 @@ function splitAt(text, start, end) {
   return stop;
 }
 
-function checkSpans(spans, text) {
+function checkSpans(spans, text, totals) {
   check(Array.isArray(spans) && spans.length <= limits.fragments, 'Invalid spans');
   let previous = 0;
   return spans.map(span => {
@@ -80,6 +80,8 @@ function checkSpans(spans, text) {
     for (const n of [page, paragraph]) check(n === null || (Number.isSafeInteger(n) && n > 0), 'Invalid location');
     if (section !== null) stringField(section, 500, 'section');
     check(Array.isArray(rects) && rects.length <= 256 && (page || !rects.length), 'Invalid geometry');
+    check((totals.rectangles += rects.length) <= limits.rectangles, 'Too many rectangles');
+    check(!/[\uD800-\uDFFF]/u.test(text.slice(start, end)), 'Invalid span boundary');
     return { start, end, page, paragraph, section, rects: rects.map(({ x, y, width, height }) => {
       check([x,y,width,height].every(Number.isFinite) && x >= 0 && y >= 0 && width > 0 && height > 0
         && x + width <= 1.000001 && y + height <= 1.000001, 'Invalid rectangle');
@@ -153,6 +155,7 @@ export async function inspectCollection(input, { asOf = null } = {}) {
   check(asOf === null || isDay(asOf), 'Invalid reference date');
   const ids = new Set(), fragments = [], documents = [], warnings = [];
   let size = 0;
+  const totals = { rectangles: 0 };
   // Snapshot caller-owned objects before the first asynchronous digest.
   const entries = input.map(item => {
     check(item && typeof item === 'object', 'Invalid document');
@@ -167,7 +170,7 @@ export async function inspectCollection(input, { asOf = null } = {}) {
       && !(validFrom && validTo && validFrom >= validTo), 'Invalid validity interval');
     check(Array.isArray(derivedFrom) && derivedFrom.length <= limits.documents
       && derivedFrom.every(d => typeof d === 'string' && ID.test(d) && d !== id), 'Invalid lineage');
-    const spans = checkSpans(item.spans ?? [], text);
+    const spans = checkSpans(item.spans ?? [], text, totals);
     const active = !asOf || ((!validFrom || validFrom <= asOf) && (!validTo || asOf < validTo));
     if (!asOf && (validFrom || validTo)) warnings.push(id + ': NO_REFERENCE_DATE');
     if (!active) warnings.push(id + ': OUTSIDE_VALIDITY');
@@ -177,7 +180,7 @@ export async function inspectCollection(input, { asOf = null } = {}) {
     const fileHash = item.sha256 ?? null;
     check(fileHash === null || (typeof fileHash === 'string' && /^[a-f0-9]{64}$/.test(fileHash)), 'Invalid file hash');
     return { id, name, text, extractor, validFrom, validTo, derivedFrom: [...new Set(derivedFrom)].sort(),
-      active, fileHash, spans };
+      active, fileHash, spans, extractionWarnings: [...notes] };
   });
   for (const { spans, fileHash, ...doc } of entries) {
     const [textHash, normalizedHash, layoutHash] = await Promise.all([
@@ -185,7 +188,7 @@ export async function inspectCollection(input, { asOf = null } = {}) {
     ]);
     const digest = fileHash ?? textHash;
     const version = await sha256(JSON.stringify([digest, textHash, layoutHash, doc.extractor, encoder]));
-    const document = { ...doc, version, textHash, normalizedHash, sha256: digest,
+    const document = { ...doc, spans, version, textHash, normalizedHash, sha256: digest,
       hashScope: fileHash ? 'declared_file_bytes' : 'utf8_text', offsetUnit: 'utf16', layoutHash };
     extract(document, spans, fragments);
     documents.push(document);

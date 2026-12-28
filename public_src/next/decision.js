@@ -4,7 +4,7 @@ export const POLICY = 'tracedocs.claim-policy/1';
 export const statuses = ['SUPPORTED', 'PARTIALLY_SUPPORTED', 'CONTRADICTED', 'INSUFFICIENT_EVIDENCE',
   'AMBIGUOUS', 'NOT_VERIFIABLE', 'EVALUATION_INCOMPLETE'];
 
-function decide(claim, coverage, evidence) {
+export function decide(claim, coverage, evidence) {
   if (!claim.verifiable) return 'NOT_VERIFIABLE';
   if (!coverage.complete || !coverage.total) return 'EVALUATION_INCOMPLETE';
   const types = new Set(evidence.map(e => e.relation));

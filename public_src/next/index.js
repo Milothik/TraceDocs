@@ -56,3 +56,5 @@ export async function verifyAnswer(input) {
 }
 export { checkSourceCitation } from './citations.js';
 export { toAnnotations } from './annotations.js';
+export { makeReceipt, verifyReceipt } from './receipt.js';
+export { replayAudit } from './replay.js';
