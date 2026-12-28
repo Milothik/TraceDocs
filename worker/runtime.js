@@ -182,6 +182,6 @@ export default { async fetch(request, env = {}) {
   return new Response(file.body, { headers: {
     'content-type': file.type, 'x-content-type-options': 'nosniff',
     'cache-control': 'no-cache', 'referrer-policy': 'no-referrer',
-    'content-security-policy': "default-src 'self'; connect-src 'self'; img-src 'self' data: blob:; font-src 'self' data: blob:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+    'content-security-policy': "default-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self' data: blob:; font-src 'self' data: blob:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
   } });
 } };

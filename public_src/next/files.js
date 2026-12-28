@@ -53,7 +53,7 @@ async function withPDF(buffer, signal, action) {
   check(pdfjs.version === PDF_VERSION, 'Unexpected PDF.js version');
   pdfjs.GlobalWorkerOptions.workerSrc = new URL('../vendor/pdf.worker.min.js', import.meta.url).href;
   signal?.throwIfAborted();
-  const task = pdfjs.getDocument({ data: new Uint8Array(buffer), isEvalSupported: false,
+  const task = pdfjs.getDocument({ data: new Uint8Array(buffer), enableXfa: false,
     useWasm: false, maxImageSize: 16000000, stopAtErrors: true, useWorkerFetch: false });
   const stop = () => { void task.destroy(); };
   signal?.addEventListener('abort', stop, { once: true });
@@ -119,7 +119,7 @@ function readPDF(buffer, signal) {
       if (!hasText) warnings.add('PDF_PAGE_WITHOUT_TEXT');
       p.cleanup();
     }
-    return { ...output.finish(), warnings: [...warnings], extractor: 'pdfjs-' + PDF_VERSION + '/text-runs-1' };
+    return { ...output.finish(), warnings: [...warnings], extractor: 'pdfjs-legacy-' + PDF_VERSION + '/text-runs-1' };
   });
 }
 

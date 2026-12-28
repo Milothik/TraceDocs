@@ -1,7 +1,6 @@
 import { docxXML } from './next/archive.js';
 import { splitBlock, sourceExts, textBlocks, projectZipBlocks } from './project_index.js?v=0.7.0';
-import * as pdfjsLib from './vendor/pdf.min.js';
-pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.js';
+import { pdfBlocks } from './pdf_index.js';
 const $ = id => document.getElementById(id);
 let documentState = null, demo = null, lastQuery = '', lastEvaluation = null, selectedQuestion = null;
 let revision = 0, loadId = 0;
@@ -22,37 +21,6 @@ function makeBlocks(source, filename) {
     if (b.heading) section = b.heading;
     return { id: `b${String(index + 1).padStart(5, '0')}`, title: clip(`${filename} / ${section}`, 300), section: clip(section, 300), location: clip(b.location || `block ${index + 1}`, 200), page: pageFrom(b.location), text: b.text, index };
   });
-}
-async function pdfBlocks(file) {
-  const task = pdfjsLib.getDocument({ data: new Uint8Array(await file.arrayBuffer()), useWasm: false, maxImageSize: 16000000 });
-  try {
-  const pdf = await task.promise;
-  if (pdf.numPages > 500) throw Error('PDF exceeds 500 pages');
-  const blocks = [];
-  for (let p = 1; p <= pdf.numPages; p++) {
-    const page = await pdf.getPage(p), content = await page.getTextContent(), items = content.items.filter(x => x.str?.trim());
-    const lines = [];
-    let line = '', oldY = null;
-    for (const item of items) {
-      const y = Math.round(item.transform[5]);
-      if (oldY !== null && Math.abs(oldY - y) > 3) { if (line.trim()) lines.push(line.trim()); line = ''; }
-      line += (line ? ' ' : '') + item.str; oldY = y;
-    }
-    if (line.trim()) lines.push(line.trim());
-    let chunk = [], start = 1;
-    const flush = () => {
-      if (!chunk.length) return;
-      blocks.push({ text: chunk.join(' '), location: `PDF page ${p} · lines ${start}–${start + chunk.length - 1}` });
-      start += chunk.length; chunk = [];
-    };
-    for (const text of lines) {
-      if (chunk.length && (chunk.length >= 8 || chunk.join(' ').length + text.length + 1 > 900)) flush();
-      chunk.push(text);
-    }
-    flush();
-  }
-  return blocks;
-  } finally { await task.destroy(); }
 }
 async function docxBlocks(file) {
   const xml = await docxXML(await file.arrayBuffer(), window.JSZip), blocks = [];
@@ -286,7 +254,7 @@ $('searchForm').addEventListener('submit', e => { e.preventDefault(); if (!docum
 $('closeDialog').onclick = $('dialogClose2').onclick = () => $('sourceDialog').close();
 $('evaluate').onclick = () => evaluateJev().catch(() => {});
 $('exportTrace').onclick = exportTrace;
-$('betaLimitClose').onclick = () => $('betaLimitDialog').close();
+$('betaLimitClose').onclick = $('betaLimitDone').onclick = () => $('betaLimitDialog').close();
 checkJev();
 // Browser WebMCP uses the same document and service endpoint as the visible workflow.
 if (document.modelContext?.registerTool) {
