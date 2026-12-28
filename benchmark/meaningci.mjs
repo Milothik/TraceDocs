@@ -9,7 +9,7 @@ import { digest, labels } from './cases.mjs';
 // a success, so all decreases have the same direction. Raw IDs stay offline.
 const probes = [
   ['retrieval', 'scope', 'Were all reference fragments found?', (g, a) => g.gold ? a.retrieved === g.gold : undefined],
-  ['citations', 'direct', 'Were all emitted citations correctly signed and linked, with every reference covered?',
+  ['citations', 'direct', 'Did every citation point to the right text with the right evidence relation and cover every reference?',
     (g, a) => g.gold ? a.correctCitations === g.gold && a.citations === g.gold : undefined],
   ['abstention', 'negative', 'Did the verifier abstain for the correct reason?',
     (g, a) => ['INSUFFICIENT_EVIDENCE', 'NOT_VERIFIABLE'].includes(g.status) ? a.outcome === g.status : undefined],
@@ -94,27 +94,49 @@ export function compare(before, after, source = 'audit', candidate = 'audit') {
     changes.push({ id, total, before: left, after: right, delta: (right - left) / total,
       jsdBits: jsd(from.probabilities, to.probabilities), losses, gains });
   }
+  const zeroSuccess = changes.filter(c => !c.after).map(c => c.id);
   return {
     report: { schema: 'tracedocs.regression.v1', dataset: before.dataset, source, candidate,
-      before: before.outputs, after: after.outputs, changes, omitted,
-      requiresReview: changes.some(c => c.losses.length > 0) || omitted.length > 0 },
+      before: before.outputs, after: after.outputs, changes, omitted, zeroSuccess,
+      requiresReview: zeroSuccess.length > 0 || changes.some(c => c.losses.length > 0) || omitted.length > 0 },
     payload
   };
+}
+
+// Check that a returned observation describes this specific payload. This
+// does not attest who ran the comparison or whether the inputs were truthful.
+export function checkVectorResult(payload, result) {
+  assert.equal(result.measurement_origin, 'caller_supplied_unverified');
+  assert.equal(result.probe_count, payload.probes.length);
+  assert.equal(result.probes.length, payload.probes.length);
+  const values = [];
+  for (const [i,row] of result.probes.entries()) {
+    for (const [key,value] of Object.entries(payload.probes[i])) assert.deepEqual(row.probe[key],value);
+    for (const key of ['source','candidate']) assert.deepEqual(row[key],payload[key][i]);
+    const measured = jsd(row.source.probabilities,row.candidate.probabilities);
+    assert.ok(Math.abs(measured - row.jsd) <= 1e-12, 'Per-probe divergence differs');
+    values.push(measured);
+  }
+  assert.ok(Math.abs(Math.max(...values) - result.max_jsd) <= 1e-12);
+  assert.ok(Math.abs(values.reduce((a,b)=>a+b,0)/values.length - result.mean_jsd) <= 1e-12);
+  return {probes:values.length, matched:true, authenticated:false};
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
   const { values, positionals } = parseArgs({ allowPositionals: true, options: {
     source: { type: 'string' }, candidate: { type: 'string' }, payload: { type: 'string' },
-    out: { type: 'string' }, strict: { type: 'boolean' }
+    out: { type: 'string' }, response: { type: 'string' }, strict: { type: 'boolean' }
   } });
   assert.equal(positionals.length, 2, 'Pass before.json and after.json record files');
   const [before, after] = positionals.map(p => JSON.parse(readFileSync(p, 'utf8')));
   const { report, payload } = compare(before, after, values.source, values.candidate);
+  if (values.response) console.log(checkVectorResult(payload,JSON.parse(readFileSync(values.response,'utf8'))));
   for (const [file, value] of [[values.payload, payload], [values.out, report]]) {
     if (file) writeFileSync(file, JSON.stringify(value, null, 2) + '\n', { flag: 'wx', mode: 0o600 });
   }
   console.table(report.changes.map(({ losses, gains, ...s }) => ({ ...s, losses: losses.length, gains: gains.length })));
   console.log('Unmeasured channels:', report.omitted.join(', ') || 'none');
-  console.log(report.requiresReview ? 'Review losses or unmeasured channels' : 'No measured losses');
+  console.log('Channels without a candidate success:', report.zeroSuccess.join(', ') || 'none');
+  console.log(report.requiresReview ? 'Review losses, unmeasured channels or zero successes' : 'No measured losses');
   if (report.requiresReview && values.strict) process.exitCode = 1;
 }

@@ -143,3 +143,17 @@ test('MeaningCI preserves paired losses hidden by identical aggregate proportion
   b.records[0].gold = 'CONTRADICTED';
   assert.throws(() => compare(a,b), /changed/);
 });
+
+test('archived MeaningCI response matches locally recomputed divergences and identical failures need review', async () => {
+  const {checkVectorResult} = await import('../benchmark/meaningci.mjs');
+  const {readFileSync} = await import('node:fs');
+  const archived = name => JSON.parse(readFileSync(new URL('../benchmark/results/meaningci-'+name+'.json',import.meta.url)));
+  const response = archived('response'), payload = archived('payload');
+  assert.equal(checkVectorResult(payload,response).probes,8);
+  response.probes[0].jsd += .01;
+  assert.throws(()=>checkVectorResult(payload,response),/divergence/);
+  const a=recording(['INSUFFICIENT_EVIDENCE']);
+  const {report}=compare(a,a);
+  assert.ok(report.zeroSuccess.includes('semantic'));
+  assert.ok(report.requiresReview);
+});
