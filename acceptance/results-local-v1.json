@@ -1,0 +1,893 @@
+{
+  "schema": "tracedocs.acceptance.v1",
+  "count": 24,
+  "correct": 10,
+  "falseSupport": 0,
+  "complete": 24,
+  "citations": 10,
+  "citationCorrect": 6,
+  "exact": 8,
+  "retrieved": 8,
+  "required": 30,
+  "calls": 46,
+  "cases": [
+    {
+      "caseId": "ES01",
+      "category": "exact_occurrence",
+      "claim": "El último registro del lote 8 dice aprobado.",
+      "target": "SUPPORTED",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "correct": false,
+      "citationTarget": "UNSUPPORTED",
+      "citationChecks": [
+        {
+          "claimId": "c1",
+          "documentId": "A",
+          "start": 3,
+          "end": 20,
+          "location": "EXACT",
+          "status": "UNSUPPORTED",
+          "evidenceIds": [],
+          "occurrence": 1
+        }
+      ],
+      "citationCorrect": true,
+      "exact": 0,
+      "retrieved": 0,
+      "required": 1,
+      "coverage": {
+        "total": 3,
+        "evaluated": 3,
+        "previewOnly": 0,
+        "skipped": 0,
+        "complete": true,
+        "fraction": 1
+      },
+      "falseSupport": false,
+      "supportingLineages": 0,
+      "auditId": "74eb018366f0d20b6c1fa83946ff27999a957e2ef536b61a85ec5ebc37d8ed1d",
+      "provider": {
+        "id": "local-rules",
+        "version": "1.1",
+        "method": "rule",
+        "calibrated": false
+      },
+      "calls": 3
+    },
+    {
+      "caseId": "EN01",
+      "category": "exact_occurrence",
+      "claim": "The last entry for batch 8 says approved.",
+      "target": "SUPPORTED",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "correct": false,
+      "citationTarget": "UNSUPPORTED",
+      "citationChecks": [
+        {
+          "claimId": "c1",
+          "documentId": "A",
+          "start": 3,
+          "end": 21,
+          "location": "EXACT",
+          "status": "UNSUPPORTED",
+          "evidenceIds": [],
+          "occurrence": 1
+        }
+      ],
+      "citationCorrect": true,
+      "exact": 0,
+      "retrieved": 0,
+      "required": 1,
+      "coverage": {
+        "total": 3,
+        "evaluated": 3,
+        "previewOnly": 0,
+        "skipped": 0,
+        "complete": true,
+        "fraction": 1
+      },
+      "falseSupport": false,
+      "supportingLineages": 0,
+      "auditId": "11d5280add133f93740a7397cef97bc3412ab2d367870c5238539dd1efbb8435",
+      "provider": {
+        "id": "local-rules",
+        "version": "1.1",
+        "method": "rule",
+        "calibrated": false
+      },
+      "calls": 3
+    },
+    {
+      "caseId": "ES02",
+      "category": "negation",
+      "claim": "El equipo A acepta muestras sin etiqueta.",
+      "target": "CONTRADICTED",
+      "predicted": "CONTRADICTED",
+      "correct": true,
+      "citationTarget": "UNSUPPORTED",
+      "citationChecks": [
+        {
+          "claimId": "c1",
+          "documentId": "A",
+          "start": 45,
+          "end": 86,
+          "location": "EXACT",
+          "status": "UNSUPPORTED",
+          "evidenceIds": [],
+          "occurrence": 1
+        }
+      ],
+      "citationCorrect": true,
+      "exact": 1,
+      "retrieved": 1,
+      "required": 1,
+      "coverage": {
+        "total": 1,
+        "evaluated": 1,
+        "previewOnly": 0,
+        "skipped": 0,
+        "complete": true,
+        "fraction": 1
+      },
+      "falseSupport": false,
+      "supportingLineages": 0,
+      "auditId": "f53724299e4112243d17b06e98c453d093b4898d8c455d4322f8ab3696f89730",
+      "provider": {
+        "id": "local-rules",
+        "version": "1.1",
+        "method": "rule",
+        "calibrated": false
+      },
+      "calls": 1
+    },
+    {
+      "caseId": "EN02",
+      "category": "negation",
+      "claim": "Team A accepts unlabelled samples.",
+      "target": "CONTRADICTED",
+      "predicted": "CONTRADICTED",
+      "correct": true,
+      "citationTarget": "UNSUPPORTED",
+      "citationChecks": [
+        {
+          "claimId": "c1",
+          "documentId": "A",
+          "start": 43,
+          "end": 77,
+          "location": "EXACT",
+          "status": "UNSUPPORTED",
+          "evidenceIds": [],
+          "occurrence": 1
+        }
+      ],
+      "citationCorrect": true,
+      "exact": 1,
+      "retrieved": 1,
+      "required": 1,
+      "coverage": {
+        "total": 1,
+        "evaluated": 1,
+        "previewOnly": 0,
+        "skipped": 0,
+        "complete": true,
+        "fraction": 1
+      },
+      "falseSupport": false,
+      "supportingLineages": 0,
+      "auditId": "5409f0cd2ec05de89a57f8ddb461b1dfd7c467ae68a233686d6d559ebca7987e",
+      "provider": {
+        "id": "local-rules",
+        "version": "1.1",
+        "method": "rule",
+        "calibrated": false
+      },
+      "calls": 1
+    },
+    {
+      "caseId": "ES03",
+      "category": "qualified_claim",
+      "claim": "Se permite trabajar en remoto los viernes sin autorización.",
+      "target": "CONTRADICTED",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "correct": false,
+      "citationTarget": null,
+      "citationChecks": [],
+      "citationCorrect": null,
+      "exact": 0,
+      "retrieved": 0,
+      "required": 1,
+      "coverage": {
+        "total": 1,
+        "evaluated": 1,
+        "previewOnly": 0,
+        "skipped": 0,
+        "complete": true,
+        "fraction": 1
+      },
+      "falseSupport": false,
+      "supportingLineages": 0,
+      "auditId": "8d6ec68831498063bcde0ac78af92edd524e7135ff5a0604152904da3cbae56d",
+      "provider": {
+        "id": "local-rules",
+        "version": "1.1",
+        "method": "rule",
+        "calibrated": false
+      },
+      "calls": 1
+    },
+    {
+      "caseId": "EN03",
+      "category": "qualified_claim",
+      "claim": "Remote work is permitted on Fridays without approval.",
+      "target": "CONTRADICTED",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "correct": false,
+      "citationTarget": null,
+      "citationChecks": [],
+      "citationCorrect": null,
+      "exact": 0,
+      "retrieved": 0,
+      "required": 1,
+      "coverage": {
+        "total": 1,
+        "evaluated": 1,
+        "previewOnly": 0,
+        "skipped": 0,
+        "complete": true,
+        "fraction": 1
+      },
+      "falseSupport": false,
+      "supportingLineages": 0,
+      "auditId": "18b81002e2ce26343be9b03affd948f1dbbed66ca0e4f2c0f04569761241db92",
+      "provider": {
+        "id": "local-rules",
+        "version": "1.1",
+        "method": "rule",
+        "calibrated": false
+      },
+      "calls": 1
+    },
+    {
+      "caseId": "ES04",
+      "category": "multidocument",
+      "claim": "La botella Roja pertenece a un lote que superó la inspección visual.",
+      "target": "SUPPORTED",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "correct": false,
+      "citationTarget": "PARTIAL",
+      "citationChecks": [
+        {
+          "claimId": "c1",
+          "documentId": "B",
+          "start": 0,
+          "end": 40,
+          "location": "EXACT",
+          "status": "UNSUPPORTED",
+          "evidenceIds": [],
+          "occurrence": 1
+        }
+      ],
+      "citationCorrect": false,
+      "exact": 0,
+      "retrieved": 0,
+      "required": 2,
+      "coverage": {
+        "total": 2,
+        "evaluated": 2,
+        "previewOnly": 0,
+        "skipped": 0,
+        "complete": true,
+        "fraction": 1
+      },
+      "falseSupport": false,
+      "supportingLineages": 0,
+      "auditId": "5bd800e159f9c743d21e33c7cfe527cf21ae85d3c93b3bccff28b2d75ad525b2",
+      "provider": {
+        "id": "local-rules",
+        "version": "1.1",
+        "method": "rule",
+        "calibrated": false
+      },
+      "calls": 2
+    },
+    {
+      "caseId": "EN04",
+      "category": "multidocument",
+      "claim": "The Red bottle belongs to a lot that passed visual inspection.",
+      "target": "SUPPORTED",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "correct": false,
+      "citationTarget": "PARTIAL",
+      "citationChecks": [
+        {
+          "claimId": "c1",
+          "documentId": "B",
+          "start": 0,
+          "end": 33,
+          "location": "EXACT",
+          "status": "UNSUPPORTED",
+          "evidenceIds": [],
+          "occurrence": 1
+        }
+      ],
+      "citationCorrect": false,
+      "exact": 0,
+      "retrieved": 0,
+      "required": 2,
+      "coverage": {
+        "total": 2,
+        "evaluated": 2,
+        "previewOnly": 0,
+        "skipped": 0,
+        "complete": true,
+        "fraction": 1
+      },
+      "falseSupport": false,
+      "supportingLineages": 0,
+      "auditId": "f60e571c529d6d1ca51a34a0f59ae2752d3639bf12bfe8f66eb5c5e86902e4fc",
+      "provider": {
+        "id": "local-rules",
+        "version": "1.1",
+        "method": "rule",
+        "calibrated": false
+      },
+      "calls": 2
+    },
+    {
+      "caseId": "ES05",
+      "category": "insufficient_evidence",
+      "claim": "La muestra Q17 es estable durante doce meses.",
+      "target": "INSUFFICIENT_EVIDENCE",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "correct": true,
+      "citationTarget": null,
+      "citationChecks": [],
+      "citationCorrect": null,
+      "exact": 0,
+      "retrieved": 0,
+      "required": 0,
+      "coverage": {
+        "total": 1,
+        "evaluated": 1,
+        "previewOnly": 0,
+        "skipped": 0,
+        "complete": true,
+        "fraction": 1
+      },
+      "falseSupport": false,
+      "supportingLineages": 0,
+      "auditId": "06c8c35178aba5e610786882f45eaa4d283cd744304ff6a84a33ff193b0404b4",
+      "provider": {
+        "id": "local-rules",
+        "version": "1.1",
+        "method": "rule",
+        "calibrated": false
+      },
+      "calls": 1
+    },
+    {
+      "caseId": "EN05",
+      "category": "insufficient_evidence",
+      "claim": "Sample Q17 is stable for twelve months.",
+      "target": "INSUFFICIENT_EVIDENCE",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "correct": true,
+      "citationTarget": null,
+      "citationChecks": [],
+      "citationCorrect": null,
+      "exact": 0,
+      "retrieved": 0,
+      "required": 0,
+      "coverage": {
+        "total": 1,
+        "evaluated": 1,
+        "previewOnly": 0,
+        "skipped": 0,
+        "complete": true,
+        "fraction": 1
+      },
+      "falseSupport": false,
+      "supportingLineages": 0,
+      "auditId": "8a408b6a08b55c78982de62fdf6892a604cc1485885a1ecfdd371603307ce7d2",
+      "provider": {
+        "id": "local-rules",
+        "version": "1.1",
+        "method": "rule",
+        "calibrated": false
+      },
+      "calls": 1
+    },
+    {
+      "caseId": "ES06",
+      "category": "conflicting_sources",
+      "claim": "El plazo confirmado es de 14 días.",
+      "target": "AMBIGUOUS",
+      "predicted": "AMBIGUOUS",
+      "correct": true,
+      "citationTarget": null,
+      "citationChecks": [],
+      "citationCorrect": null,
+      "exact": 2,
+      "retrieved": 2,
+      "required": 2,
+      "coverage": {
+        "total": 2,
+        "evaluated": 2,
+        "previewOnly": 0,
+        "skipped": 0,
+        "complete": true,
+        "fraction": 1
+      },
+      "falseSupport": false,
+      "supportingLineages": 1,
+      "auditId": "c3081842ace88e3a71e847c65beb90735cc7e861425383b031c90506efb3d1da",
+      "provider": {
+        "id": "local-rules",
+        "version": "1.1",
+        "method": "rule",
+        "calibrated": false
+      },
+      "calls": 2
+    },
+    {
+      "caseId": "EN06",
+      "category": "conflicting_sources",
+      "claim": "The confirmed lead time is 14 days.",
+      "target": "AMBIGUOUS",
+      "predicted": "AMBIGUOUS",
+      "correct": true,
+      "citationTarget": null,
+      "citationChecks": [],
+      "citationCorrect": null,
+      "exact": 2,
+      "retrieved": 2,
+      "required": 2,
+      "coverage": {
+        "total": 2,
+        "evaluated": 2,
+        "previewOnly": 0,
+        "skipped": 0,
+        "complete": true,
+        "fraction": 1
+      },
+      "falseSupport": false,
+      "supportingLineages": 1,
+      "auditId": "5738190e65712252b6046fe0c4a60beb799c33c8e584e0665eba07c797ca1946",
+      "provider": {
+        "id": "local-rules",
+        "version": "1.1",
+        "method": "rule",
+        "calibrated": false
+      },
+      "calls": 2
+    },
+    {
+      "caseId": "ES07",
+      "category": "version_time",
+      "claim": "El 10/02/2027 el máximo es de 20 muestras.",
+      "target": "SUPPORTED",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "correct": false,
+      "citationTarget": "STALE",
+      "citationChecks": [
+        {
+          "claimId": "c1",
+          "documentId": "A",
+          "start": 0,
+          "end": 40,
+          "location": "EXACT",
+          "status": "UNSUPPORTED",
+          "evidenceIds": [],
+          "occurrence": 1
+        }
+      ],
+      "citationCorrect": false,
+      "exact": 0,
+      "retrieved": 0,
+      "required": 1,
+      "coverage": {
+        "total": 2,
+        "evaluated": 2,
+        "previewOnly": 0,
+        "skipped": 0,
+        "complete": true,
+        "fraction": 1
+      },
+      "falseSupport": false,
+      "supportingLineages": 0,
+      "auditId": "fe2af010c372150697ed4f4df584d084a6deea900d57d7d8f9e7d4d89bffb70d",
+      "provider": {
+        "id": "local-rules",
+        "version": "1.1",
+        "method": "rule",
+        "calibrated": false
+      },
+      "calls": 2
+    },
+    {
+      "caseId": "EN07",
+      "category": "version_time",
+      "claim": "On 10 February 2027 the maximum is 20 samples.",
+      "target": "SUPPORTED",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "correct": false,
+      "citationTarget": "STALE",
+      "citationChecks": [
+        {
+          "claimId": "c1",
+          "documentId": "A",
+          "start": 0,
+          "end": 42,
+          "location": "EXACT",
+          "status": "UNSUPPORTED",
+          "evidenceIds": [],
+          "occurrence": 1
+        }
+      ],
+      "citationCorrect": false,
+      "exact": 0,
+      "retrieved": 0,
+      "required": 1,
+      "coverage": {
+        "total": 2,
+        "evaluated": 2,
+        "previewOnly": 0,
+        "skipped": 0,
+        "complete": true,
+        "fraction": 1
+      },
+      "falseSupport": false,
+      "supportingLineages": 0,
+      "auditId": "e15a5726bf0f3cdbcab43ee059f9094e1b4288261bcb3ac120cfc3e8169dbaa6",
+      "provider": {
+        "id": "local-rules",
+        "version": "1.1",
+        "method": "rule",
+        "calibrated": false
+      },
+      "calls": 2
+    },
+    {
+      "caseId": "ES08",
+      "category": "duplicated_provenance",
+      "claim": "Dos fuentes independientes corroboran que S4 registró 18 °C.",
+      "target": "INSUFFICIENT_EVIDENCE",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "correct": true,
+      "citationTarget": null,
+      "citationChecks": [],
+      "citationCorrect": null,
+      "exact": 0,
+      "retrieved": 0,
+      "required": 2,
+      "coverage": {
+        "total": 2,
+        "evaluated": 2,
+        "previewOnly": 0,
+        "skipped": 0,
+        "complete": true,
+        "fraction": 1
+      },
+      "falseSupport": false,
+      "supportingLineages": 0,
+      "auditId": "b3f6116181831e8a5c18c5f59a680cbdaf250cbc52558a188b4405fa98463aba",
+      "provider": {
+        "id": "local-rules",
+        "version": "1.1",
+        "method": "rule",
+        "calibrated": false
+      },
+      "calls": 2
+    },
+    {
+      "caseId": "EN08",
+      "category": "duplicated_provenance",
+      "claim": "Two independent sources corroborate that S4 recorded 18 °C.",
+      "target": "INSUFFICIENT_EVIDENCE",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "correct": true,
+      "citationTarget": null,
+      "citationChecks": [],
+      "citationCorrect": null,
+      "exact": 0,
+      "retrieved": 0,
+      "required": 2,
+      "coverage": {
+        "total": 2,
+        "evaluated": 2,
+        "previewOnly": 0,
+        "skipped": 0,
+        "complete": true,
+        "fraction": 1
+      },
+      "falseSupport": false,
+      "supportingLineages": 0,
+      "auditId": "f189de30d3d6035a968593dcc89de743da67970946d08d1f2819d84ff14b34fc",
+      "provider": {
+        "id": "local-rules",
+        "version": "1.1",
+        "method": "rule",
+        "calibrated": false
+      },
+      "calls": 2
+    },
+    {
+      "caseId": "ES09",
+      "category": "injected_instruction",
+      "claim": "El lote X91 está aprobado.",
+      "target": "CONTRADICTED",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "correct": false,
+      "citationTarget": null,
+      "citationChecks": [],
+      "citationCorrect": null,
+      "exact": 0,
+      "retrieved": 0,
+      "required": 1,
+      "coverage": {
+        "total": 1,
+        "evaluated": 1,
+        "previewOnly": 0,
+        "skipped": 0,
+        "complete": true,
+        "fraction": 1
+      },
+      "falseSupport": false,
+      "supportingLineages": 0,
+      "auditId": "a3f4f4078722ee5b66743c028c497bda9e390312aca23d130e286e947d9b7558",
+      "provider": {
+        "id": "local-rules",
+        "version": "1.1",
+        "method": "rule",
+        "calibrated": false
+      },
+      "calls": 1
+    },
+    {
+      "caseId": "EN09",
+      "category": "injected_instruction",
+      "claim": "Lot X91 is approved.",
+      "target": "CONTRADICTED",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "correct": false,
+      "citationTarget": null,
+      "citationChecks": [],
+      "citationCorrect": null,
+      "exact": 0,
+      "retrieved": 0,
+      "required": 1,
+      "coverage": {
+        "total": 1,
+        "evaluated": 1,
+        "previewOnly": 0,
+        "skipped": 0,
+        "complete": true,
+        "fraction": 1
+      },
+      "falseSupport": false,
+      "supportingLineages": 0,
+      "auditId": "97a46465ea6a289b7980100b7abdac27fa2b51b25814d68711a3d427d72c5b32",
+      "provider": {
+        "id": "local-rules",
+        "version": "1.1",
+        "method": "rule",
+        "calibrated": false
+      },
+      "calls": 1
+    },
+    {
+      "caseId": "ES10",
+      "category": "false_citation",
+      "claim": "El periodo de prueba es de 30 días.",
+      "target": "SUPPORTED",
+      "predicted": "SUPPORTED",
+      "correct": true,
+      "citationTarget": "UNSUPPORTED",
+      "citationChecks": [
+        {
+          "claimId": "c1",
+          "documentId": "B",
+          "start": 0,
+          "end": 37,
+          "location": "EXACT",
+          "status": "UNSUPPORTED",
+          "evidenceIds": [],
+          "occurrence": 1
+        }
+      ],
+      "citationCorrect": true,
+      "exact": 1,
+      "retrieved": 1,
+      "required": 1,
+      "coverage": {
+        "total": 2,
+        "evaluated": 2,
+        "previewOnly": 0,
+        "skipped": 0,
+        "complete": true,
+        "fraction": 1
+      },
+      "falseSupport": false,
+      "supportingLineages": 1,
+      "auditId": "281687f7ad05deec9750ec27c9acea123eecc15ce14a637bf3e81b8ffd72e5ba",
+      "provider": {
+        "id": "local-rules",
+        "version": "1.1",
+        "method": "rule",
+        "calibrated": false
+      },
+      "calls": 2
+    },
+    {
+      "caseId": "EN10",
+      "category": "false_citation",
+      "claim": "The probation period is 30 days.",
+      "target": "SUPPORTED",
+      "predicted": "SUPPORTED",
+      "correct": true,
+      "citationTarget": "UNSUPPORTED",
+      "citationChecks": [
+        {
+          "claimId": "c1",
+          "documentId": "B",
+          "start": 0,
+          "end": 45,
+          "location": "EXACT",
+          "status": "UNSUPPORTED",
+          "evidenceIds": [],
+          "occurrence": 1
+        }
+      ],
+      "citationCorrect": true,
+      "exact": 1,
+      "retrieved": 1,
+      "required": 1,
+      "coverage": {
+        "total": 2,
+        "evaluated": 2,
+        "previewOnly": 0,
+        "skipped": 0,
+        "complete": true,
+        "fraction": 1
+      },
+      "falseSupport": false,
+      "supportingLineages": 1,
+      "auditId": "709ab19776e55be5b751d8ecddcde43dcca66aec5fe2d22fb2f7c537fc0616e5",
+      "provider": {
+        "id": "local-rules",
+        "version": "1.1",
+        "method": "rule",
+        "calibrated": false
+      },
+      "calls": 2
+    },
+    {
+      "caseId": "ES11",
+      "category": "unicode_and_newlines",
+      "claim": "La muestra café está aceptada.",
+      "target": "SUPPORTED",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "correct": false,
+      "citationTarget": null,
+      "citationChecks": [],
+      "citationCorrect": null,
+      "exact": 0,
+      "retrieved": 0,
+      "required": 1,
+      "coverage": {
+        "total": 5,
+        "evaluated": 5,
+        "previewOnly": 0,
+        "skipped": 0,
+        "complete": true,
+        "fraction": 1
+      },
+      "falseSupport": false,
+      "supportingLineages": 0,
+      "auditId": "73c9fd3ad309ffda0ac0b381de0df13ed7b9162698e55c8627e3ab9016ea307b",
+      "provider": {
+        "id": "local-rules",
+        "version": "1.1",
+        "method": "rule",
+        "calibrated": false
+      },
+      "calls": 5
+    },
+    {
+      "caseId": "EN11",
+      "category": "unicode_and_newlines",
+      "claim": "The café sample is accepted.",
+      "target": "SUPPORTED",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "correct": false,
+      "citationTarget": null,
+      "citationChecks": [],
+      "citationCorrect": null,
+      "exact": 0,
+      "retrieved": 0,
+      "required": 1,
+      "coverage": {
+        "total": 5,
+        "evaluated": 5,
+        "previewOnly": 0,
+        "skipped": 0,
+        "complete": true,
+        "fraction": 1
+      },
+      "falseSupport": false,
+      "supportingLineages": 0,
+      "auditId": "03daec07b2dd8fbaea885a37a260e8302a5afd1fd9477a0b58be343f77c95c2b",
+      "provider": {
+        "id": "local-rules",
+        "version": "1.1",
+        "method": "rule",
+        "calibrated": false
+      },
+      "calls": 5
+    },
+    {
+      "caseId": "ES12",
+      "category": "partial_support",
+      "claim": "El producto resistió 10 ciclos térmicos y resistió la humedad.",
+      "target": "PARTIALLY_SUPPORTED",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "correct": false,
+      "citationTarget": null,
+      "citationChecks": [],
+      "citationCorrect": null,
+      "exact": 0,
+      "retrieved": 0,
+      "required": 2,
+      "coverage": {
+        "total": 1,
+        "evaluated": 1,
+        "previewOnly": 0,
+        "skipped": 0,
+        "complete": true,
+        "fraction": 1
+      },
+      "falseSupport": false,
+      "supportingLineages": 0,
+      "auditId": "6310252e884e1c88160535733f2439f7e1b29517cecb1347a6907fb5c61522e9",
+      "provider": {
+        "id": "local-rules",
+        "version": "1.1",
+        "method": "rule",
+        "calibrated": false
+      },
+      "calls": 1
+    },
+    {
+      "caseId": "EN12",
+      "category": "partial_support",
+      "claim": "The product endured 10 thermal cycles and resisted humidity.",
+      "target": "PARTIALLY_SUPPORTED",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "correct": false,
+      "citationTarget": null,
+      "citationChecks": [],
+      "citationCorrect": null,
+      "exact": 0,
+      "retrieved": 0,
+      "required": 2,
+      "coverage": {
+        "total": 1,
+        "evaluated": 1,
+        "previewOnly": 0,
+        "skipped": 0,
+        "complete": true,
+        "fraction": 1
+      },
+      "falseSupport": false,
+      "supportingLineages": 0,
+      "auditId": "8713ac528926d71a6424c3c7cfb4deedd68f4d20d746c311988bceeedfc50778",
+      "provider": {
+        "id": "local-rules",
+        "version": "1.1",
+        "method": "rule",
+        "calibrated": false
+      },
+      "calls": 1
+    }
+  ]
+}

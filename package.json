@@ -15,7 +15,8 @@
     "benchmark": "node benchmark/run.mjs --split development",
     "portable": "node scripts/portable.mjs",
     "test:import": "node tests/browser-import-smoke.mjs",
-    "test:portable": "npm run portable && node tests/portable-browser.mjs"
+    "test:portable": "npm run portable && node tests/portable-browser.mjs",
+    "acceptance": "node acceptance/run.mjs"
   },
   "devDependencies": {
     "@modelcontextprotocol/client": "2.6.0",

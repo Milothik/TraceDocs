@@ -54,3 +54,5 @@ export async function verifyAnswer(input) {
   metrics.latencyMs = Math.round((performance.now() - start) * 100) / 100;
   return report;
 }
+export { checkSourceCitation } from './citations.js';
+export { toAnnotations } from './annotations.js';
