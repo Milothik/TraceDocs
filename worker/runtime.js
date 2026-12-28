@@ -176,7 +176,12 @@ export default { async fetch(request, env = {}) {
     return json(result.status && typeof result.status === 'number' ? { ...result, status: undefined } : result, typeof result.status === 'number' ? result.status : 200);
   }
   if (request.method !== 'GET') return new Response('Method not allowed', { status: 405 });
-  const file = assets[path];
+  if (path === '/studio') return new Response(null, { status: 308, headers: { location: './studio/' } });
+  const file = Object.hasOwn(assets, path) && assets[path];
   if (!file) return new Response('Not found', { status: 404 });
-  return new Response(file.body, { headers: { 'content-type': file.type, 'x-content-type-options': 'nosniff' } });
+  return new Response(file.body, { headers: {
+    'content-type': file.type, 'x-content-type-options': 'nosniff',
+    'cache-control': 'no-cache', 'referrer-policy': 'no-referrer',
+    'content-security-policy': "default-src 'self'; connect-src 'self'; img-src 'self' data: blob:; font-src 'self' data: blob:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+  } });
 } };

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Audit the claims in an answer against local documents and inspect the passages behind each decision.">
+  <meta name="referrer" content="no-referrer">
+  <title>TraceDocs · Evidence studio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%234b44db' rx='8'/%3E%3Cpath d='M6 7h20v4H6zm8 7h5v12h-5z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./fonts.css">
+  <link rel="stylesheet" href="./studio.css">
+  <script type="module" src="./studio.js"></script>
+</head>
+<body>
+  <div id="studio" aria-busy="true">
+    <div class="boot"><b>TraceDocs</b><span role="status">Loading… / Cargando…</span></div>
+    <noscript>JavaScript is required for local processing. / El procesamiento local requiere JavaScript.</noscript>
+  </div>
+  <div id="announcement" class="sr" role="status" aria-atomic="true"></div>
+  <div id="feedback" role="status" hidden></div>
+  <dialog id="modal" aria-labelledby="modal-heading"></dialog>
+</body>
+</html>
