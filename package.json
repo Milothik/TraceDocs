@@ -9,12 +9,19 @@
     "start": "node app.mjs",
     "build": "node scripts/build.mjs",
     "validate": "node scripts/validate-artifact.mjs",
-    "test": "node tools/python3.mjs tools/build_worker.py && node --test tests/*.test.mjs"
+    "test": "node tools/python3.mjs tools/build_worker.py && node --test tests/*.test.mjs",
+    "test:studio": "node tests/studio-browser.mjs",
+    "test:files": "node tests/files-browser.mjs",
+    "benchmark": "node benchmark/run.mjs --split development"
   },
   "devDependencies": {
     "@modelcontextprotocol/client": "2.6.0",
     "ajv": "8.21.0",
     "axe-core": "4.14.1",
     "playwright": "1.66.1"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.6.0",
+    "zod": "4.6.7"
   }
 }
