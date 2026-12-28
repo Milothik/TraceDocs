@@ -148,8 +148,8 @@ test('Jev Choice and Noul adapter pins model, minimizes payload, and requires a 
     const body = JSON.parse(opts.body);
     bodies.push(body);
     return Response.json({ model: body.model, usage: { input_tokens: 17 }, answers: {
-      verdict: { choice: 'supports', probabilities: { supports: .88, contradicts: .05, partial: .03, qualifies: .04, unrelated: 0 } },
-      prompt_injection: { noul: .01 }
+      verdict: { type: 'choice', confidence: .93, choice: 'supports', probabilities: { supports: .88, contradicts: .05, partial: .03, qualifies: .04, unrelated: 0 } },
+      prompt_injection: { type: 'noul', noul: .01 }
     } });
   } });
   await assert.rejects(verifyAnswer({ ...args, provider }), /budget/);
@@ -175,5 +175,35 @@ test('comparison projects back to both exact line sequences, including repeated 
     const diff = compareDocuments(a, b);
     assert.equal(diff.filter(r => r.type !== 'added').map(r => r.text).join('\n'), a.text);
     assert.equal(diff.filter(r => r.type !== 'removed').map(r => r.text).join('\n'), b.text);
+  }
+});
+
+test('auxiliary negation respects subjects and complements in both directions', async () => {
+  for (const [positive, negative] of [
+    ['The archive stores receipts.', 'The archive does not store receipts.'],
+    ['The lamp flashes twice.', 'The lamp does not flash twice.'],
+    ['The rule applies to taxis.', 'The rule does not apply to taxis.'],
+    ['The offices have heating.', 'The offices do not have heating.']
+  ]) {
+    for (const [a,b] of [[positive,negative],[negative,positive]]) {
+      const report = await verifyAnswer({ documents: [doc(a + '\n' + b)], answer: a });
+      assert.equal(report.claims[0].status, 'AMBIGUOUS');
+      const control = await verifyAnswer({ documents: [doc(b.replace('The ', 'Other '))], answer: a });
+      assert.equal(control.claims[0].status, 'INSUFFICIENT_EVIDENCE');
+    }
+  }
+});
+
+test('wrong choice, impossible mass or malformed type cannot declare support', async () => {
+  const valid = { type: 'choice', confidence: .5, choice: 'supports',
+    probabilities: { supports: .8, qualifies: 0, unrelated: .1, partial: 0, contradicts: .1 } };
+  for (const change of [{ type: 'score' }, { choice: 'unrelated' }, { confidence: 1.4 },
+    { probabilities: { ...valid.probabilities, qualifies: .8 } }]) {
+    const provider = createJevProvider({ apiKey: 'fixture', request: async () => Response.json({
+      model: 'jev-1.14.0', answers: { verdict: { ...valid, ...change }, prompt_injection: { type: 'noul', noul: .01 } }
+    }) });
+    const report = await verifyAnswer({ ...args, provider, maxCalls: 2 });
+    assert.equal(report.claims[0].status, 'EVALUATION_INCOMPLETE');
+    assert.equal(report.metrics.failures, 2);
   }
 });

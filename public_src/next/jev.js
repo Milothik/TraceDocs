@@ -54,6 +54,10 @@ export function createJevProvider({ apiKey, model = 'jev-1.14.0', request = glob
       check(resolved === model, 'Unexpected Jev model');
       const tokens = usage?.input_tokens;
       check(tokens == null || (Number.isSafeInteger(tokens) && tokens >= 0), 'Invalid usage');
+      for (const key of Object.keys(isPreview ? discovery : full)) {
+        const expected = key === 'verdict' ? 'choice' : 'noul';
+        check(answers?.[key]?.type === expected, 'Unexpected Jev answer type');
+      }
       const scores = { prompt_injection: scalar(answers?.prompt_injection?.noul) };
       if (isPreview) {
         for (const key of ['relevant', 'evidence', 'conflict']) scores[key] = scalar(answers?.[key]?.noul);
@@ -61,10 +65,15 @@ export function createJevProvider({ apiKey, model = 'jev-1.14.0', request = glob
         return { relation: inspect ? 'QUALIFIES' : 'UNRELATED', scores, tokens };
       }
       const choice = answers?.verdict?.choice;
-      check(Object.hasOwn(relation, choice), 'Invalid Jev choice');
+      check(typeof choice === 'string' && Object.hasOwn(relation, choice), 'Invalid Jev choice');
       for (const key of Object.keys(criteria)) scores[key] = scalar(answers.verdict.probabilities?.[key]);
+      const mass = Object.keys(criteria).reduce((sum, key) => sum + scores[key], 0);
+      check(Object.keys(answers.verdict.probabilities).length === Object.keys(criteria).length
+        && Math.abs(1 - mass) <= .03, 'Invalid choice distribution');
+      scores.confidence = scalar(answers.verdict.confidence);
       // Preserve competing evidence. Closely matched alternatives require review.
       const competitor = Math.max(...Object.keys(criteria).filter(k => k !== choice).map(k => scores[k]));
+      check(scores[choice] >= competitor, 'Inconsistent choice');
       const uncertain = scores[choice] - competitor < .1;
       const result = scores.prompt_injection >= .4 ? 'QUARANTINED'
         : uncertain ? 'QUALIFIES' : relation[choice];

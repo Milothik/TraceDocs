@@ -8,11 +8,24 @@ const numbers = /[+-]?\d+(?:[.,]\d+)?/gu;
 const comparison = /\b(?:at least|at most|up to|less than|more than|minimum|maximum|under|over|before|after|about|approximately|al menos|hasta|menos de|más de|entre|antes de|después de|aproximadamente)\b/iu;
 const clean = text => normalize(text).replace(/[.!。！]+$/u, '').trim();
 
+
+function positiveVariant(negative) {
+  // Undo only an explicit English auxiliary in a simple clause. Preserve
+  // subject, tense and complement. Never infer the opposite from similarity.
+  return negative.replace(/\b(does|do) (?:not|never) ([a-z]+)\b/u, (_, aux, verb) => {
+    if (aux === 'do') return verb;
+    if (verb === 'have') return 'has';
+    if (/[^aeiou]y$/u.test(verb)) return verb.slice(0, -1) + 'ies';
+    return verb + (/(?:s|x|z|ch|sh|o)$/u.test(verb) ? 'es' : 's');
+  });
+}
+
 function classify(claim, source) {
   if (source === claim) return 'SUPPORTS';
   const base = source.split(condition, 1)[0];
   if (base === claim && base !== source) return 'PARTIALLY_SUPPORTS';
   if (claim.split(condition, 1)[0] === source) return 'QUALIFIES';
+  if (positiveVariant(claim) === source || positiveVariant(source) === claim) return 'CONTRADICTS';
   const c = claim.replace(negation, ''), s = source.replace(negation, '');
   if (c === s && c.length >= 4 && (c === claim || s === source)
       && !/\b(?:not only|no solo|no sólo)\b/u.test(claim + ' ' + source)) return 'CONTRADICTS';
@@ -28,7 +41,7 @@ function classify(claim, source) {
 }
 
 export const localProvider = Object.freeze({
-  id: 'local-rules', version: '1.0', method: 'rule', cacheScope: 'text',
+  id: 'local-rules', version: '1.1', method: 'rule', cacheScope: 'text',
   evaluate({ claim, fragment, stage }) {
     const text = fragment.text;
     const scores = {};
