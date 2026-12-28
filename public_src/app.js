@@ -1,8 +1,11 @@
-import { sourceExts, textBlocks, projectZipBlocks } from './project_index.js';
+import { splitBlock, sourceExts, textBlocks, projectZipBlocks } from './project_index.js?v=0.7.0';
 import * as pdfjsLib from './vendor/pdf.min.js';
 pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.js';
 const $ = id => document.getElementById(id);
 let documentState = null, demo = null, lastQuery = '', lastEvaluation = null, selectedQuestion = null;
+let revision = 0, loadId = 0;
+const clip = (value, limit) => value.length <= limit ? value :
+  value.slice(0, limit - 1).replace(/[\uD800-\uDBFF]$/, '') + '…';
 let accessState = { limit: 10, used: 0, remaining: 10 };
 const MAX_EVALUATION_BLOCKS = 1200, MAX_EVALUATION_CHARACTERS = 1500000, MAX_EVALUATION_BYTES = 1800000;
 function evaluationLimit(state) {
@@ -14,9 +17,9 @@ const hash = async data => [...new Uint8Array(await crypto.subtle.digest('SHA-25
 const pageFrom = location => { const m = location?.match(/(?:PDF page|page)\s+(\d+)/i); return m ? Number(m[1]) : null; };
 function makeBlocks(source, filename) {
   let section = filename;
-  return source.filter(b => b.text?.trim()).map((b, index) => {
+  return source.flatMap(b => splitBlock(b)).filter(b => b.text?.trim()).map((b, index) => {
     if (b.heading) section = b.heading;
-    return { id: `b${String(index + 1).padStart(5, '0')}`, title: `${filename} / ${section}`, section, location: b.location || `block ${index + 1}`, page: pageFrom(b.location), text: b.text.slice(0, 3500), index };
+    return { id: `b${String(index + 1).padStart(5, '0')}`, title: clip(`${filename} / ${section}`, 300), section: clip(section, 300), location: clip(b.location || `block ${index + 1}`, 200), page: pageFrom(b.location), text: b.text, index };
   });
 }
 async function pdfBlocks(file) {
@@ -61,6 +64,7 @@ async function docxBlocks(file) {
   return blocks;
 }
 function activateDocument(state) {
+  revision++;
   documentState = state; lastEvaluation = null; lastQuery = ''; selectedQuestion = null;
   $('query').value = ''; $('results').replaceChildren(); $('jevOutput').replaceChildren(); $('answerOutput').textContent = '';
   $('corpusCount').textContent = `${state.blocks.length} blocks · ${state.name}`;
@@ -76,21 +80,25 @@ function activateDocument(state) {
   $('query').placeholder = isResearchCase ? 'What does the paper say about information in the middle?' : 'Ask a question about your document';
   $('retrieverState').textContent = `${state.blocks.length} structural blocks · no retrieval filter`;
   const limit = evaluationLimit(state);
-  $('exportTrace').disabled = true; $('evaluate').disabled = !!limit;
+  $('exportTrace').disabled = true; $('evaluate').disabled = !!limit || lastQuery.length < 3 || lastQuery.length > 500;
   $('searchStatus').textContent = limit || 'Choose a question. Jev will evaluate the document structure when requested.';
   renderManifest();
 }
 async function loadDemo() {
+  const id = ++loadId;
   if (!demo) { const response = await fetch('./demo.json'); if (!response.ok) throw Error('Could not load the research case'); demo = await response.json(); }
   const encoded = new TextEncoder().encode(JSON.stringify(demo));
   const blocks = demo.sections.map((s, index) => ({ id: s.id, title: s.path, section: s.path, location: s.location, page: pageFrom(s.location), text: s.text, index }));
-  activateDocument({ name: demo.title, id: 'research-case', bytes: encoded.byteLength, sha256: await hash(encoded), blocks, mode: 'curated', source_url: demo.url, note: demo.note });
+  const digest = await hash(encoded);
+  if (id !== loadId) throw Error('Document selection changed');
+  activateDocument({ name: demo.title, id: 'research-case', bytes: encoded.byteLength, sha256: digest, blocks, mode: 'curated', source_url: demo.url, note: demo.note });
   $('examples').replaceChildren();
   for (const q of demo.questions) { const b = document.createElement('button'); b.type = 'button'; b.textContent = `${q.id.toUpperCase()} · ${q.question}`; b.onclick = () => { selectedQuestion = q; prepareQuestion(q.question); }; $('examples').append(b); }
   return demo;
 }
 async function loadFile(file) {
   if (!file) return;
+  const id = ++loadId;
   if (file.size > 100 * 1024 * 1024) throw Error('File limit: 100 MB');
   const ext = file.name.split('.').pop().toLowerCase(), digest = await hash(await file.arrayBuffer());
   let source, files = null, bytes = file.size;
@@ -101,6 +109,7 @@ async function loadFile(file) {
   else throw Error('Supported formats: PDF, DOCX, text/code, JSON or ZIP');
   const blocks = makeBlocks(source, file.name);
   if (!blocks.length) throw Error('No text was extracted; scanned PDFs need OCR');
+  if (id !== loadId) return;
   activateDocument({ name: file.name, id: digest, bytes, sha256: digest, blocks, mode: ext === 'zip' ? 'project' : 'user' });
   $('examples').textContent = 'Ask a question about this document or source-code project.';
   $('uploadStatus').textContent = `Structured locally: ${file.name}${files ? ` · ${files} files` : ''} · ${blocks.length} blocks · SHA-256 ${digest.slice(0, 16)}… . ${evaluationLimit(documentState) || 'Jev receives structured text only when you evaluate.'}`;
@@ -120,23 +129,58 @@ function addCard(block, label, score) {
   const location = document.createElement('div'); location.className = 'path'; location.textContent = `${block.location || block.paragraph || ''} · ${block.id || block.block_id}${score === undefined ? '' : ` · Jev support ${score.toFixed(2)}`}`;
   const excerpt = document.createElement('p'); excerpt.className = 'excerpt'; excerpt.textContent = block.text.slice(0, 580);
   const button = document.createElement('button'); button.type = 'button'; button.textContent = 'Inspect block and source ↗'; button.onclick = () => showSource(block);
-  card.append(top, heading, location, excerpt, button); $('results').append(card);
+  card.append(top, heading, location, excerpt, button);
+  if (score !== undefined) {
+    const copy = document.createElement('button');
+    copy.type = 'button';
+    copy.textContent = 'Copy citation';
+    const citation = [`[${block.id}]`, documentState.name, block.section, block.paragraph,
+      block.page ? `p. ${block.page}` : null, documentState.source_url].filter(Boolean).join(' · ');
+    copy.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(citation);
+        copy.textContent = 'Citation copied';
+      } catch {
+        const field = document.createElement('textarea');
+        field.readOnly = true;
+        field.setAttribute('aria-label', 'Citation to copy manually');
+        field.value = citation;
+        copy.replaceWith(field);
+        field.select();
+      }
+    };
+    card.append(copy);
+  }
+  $('results').append(card);
 }
 function renderManifest() {
   if (!documentState) return;
   $('results').replaceChildren();
-  for (const block of documentState.blocks.slice(0, 40)) addCard(block, `DOCUMENT BLOCK · ${block.id}`);
-  if (documentState.blocks.length > 40) {
-    const note = document.createElement('p'); note.className = 'status'; note.textContent = `${documentState.blocks.length - 40} more blocks in the document. The preview shows the first 40; the evaluation trace reports which blocks Jev inspected.`; $('results').append(note);
+  let offset = 0;
+  const more = document.createElement('button');
+  more.type = 'button';
+  function appendPage() {
+    more.remove();
+    const page = documentState.blocks.slice(offset, offset + 40);
+    for (const block of page) addCard(block, `DOCUMENT BLOCK · ${block.id}`);
+    offset += page.length;
+    const remaining = documentState.blocks.length - offset;
+    if (remaining > 0) {
+      more.textContent = `Show next ${Math.min(40, remaining)} blocks (${remaining} remaining)`;
+      $('results').append(more);
+    }
   }
+  more.onclick = appendPage;
+  appendPage();
 }
 function prepareQuestion(question) {
+  revision++;
   lastQuery = question.trim(); $('query').value = lastQuery;
   lastEvaluation = null; $('jevOutput').replaceChildren(); $('answerOutput').textContent = ''; $('exportTrace').disabled = true;
   renderManifest();
   const limit = evaluationLimit(documentState);
   $('searchStatus').textContent = limit || `${documentState.blocks.length} blocks in this document. Jev decides which blocks support the question; no lexical search excludes them.`;
-  $('evaluate').disabled = !!limit;
+  $('evaluate').disabled = !!limit || lastQuery.length < 3 || lastQuery.length > 500;
 }
 function updateAccess(value) {
   accessState = { ...accessState, ...value };
@@ -159,6 +203,11 @@ function renderEvaluation(data) {
   $('jevOutput').append(verdict);
   const metrics = document.createElement('p'); metrics.textContent = `Document blocks: ${data.metrics.document_blocks} · inspected: ${data.metrics.blocks_inspected} · full block scores: ${data.metrics.blocks_evaluated} · Jev calls: ${data.metrics.jev_calls} · selected: ${data.metrics.evidence_blocks_selected} · blocks above instruction-signal cutoff: ${data.metrics.prompt_injection_blocks_flagged || 0} · latency: ${data.metrics.latency_ms} ms · estimated cost: unavailable`;
   $('jevOutput').append(metrics);
+  if (data.metrics.preview_only_blocks) {
+    const coverage = document.createElement('p');
+    coverage.textContent = `${data.metrics.preview_only_blocks} blocks received preview-only review. Evidence outside these previews may be missing.`;
+    $('jevOutput').append(coverage);
+  }
   if (data.trace?.stage1?.length) { const note = document.createElement('small'); note.textContent = `Hierarchical Jev scan: ${data.trace.stage1.length} structural previews judged; each preview contains up to 225 characters from every member block. Full blocks in Jev-selected groups were judged next.`; $('jevOutput').append(note); }
   if (data.status === 'supported') for (const evidence of data.evidence) addCard({ ...evidence, id: evidence.block_id, title: evidence.section, location: evidence.paragraph }, 'JEV EVIDENCE · DOCUMENT → PAGE → SECTION → BLOCK', evidence.jev_score);
   else renderManifest();
@@ -170,12 +219,15 @@ async function evaluateJev() {
   if (!documentState || !lastQuery) throw Error('Choose a document and question first');
   const limit = evaluationLimit(documentState); if (limit) throw Error(limit);
   if (accessState.remaining <= 0) { showDailyLimit(); throw Error('Daily Jev limit reached. You can run 10 Jev evaluations per day. The limit resets tomorrow.'); }
+  if (lastQuery.length < 3 || lastQuery.length > 500) throw Error('Use 3–500 characters');
+  const current = ++revision;
   $('evaluate').disabled = true; $('jevOutput').textContent = 'Jev is evaluating document blocks…';
   try {
     const body = JSON.stringify({ question: lastQuery, document_id: documentState.id, document_name: documentState.name, source_url: documentState.source_url || null, blocks: documentState.blocks.map(({ id, title, section, location, page, text }) => ({ id, title, section, location, page, text })) });
     if (new TextEncoder().encode(body).byteLength > MAX_EVALUATION_BYTES) throw Error('This evaluation exceeds the 1.8 MB request limit. Try a smaller source.');
     const response = await fetch('./api/evaluate', { method: 'POST', headers: { 'content-type': 'application/json' }, body });
     const data = await response.json();
+    if (current !== revision) throw Error('Document or question changed during evaluation');
     if (response.status === 429 && data.code === 'daily_quota_exhausted') { updateAccess(data.usage || { used: 10, remaining: 0 }); showDailyLimit(); throw Error(data.error); }
     if (!response.ok) throw Error(data.error || 'Jev did not respond');
     lastEvaluation = data;
@@ -183,8 +235,8 @@ async function evaluateJev() {
     renderEvaluation(data);
     if (accessState.remaining === 0) showDailyLimit();
     return data;
-  } catch (error) { $('jevOutput').textContent = error.message; throw error; }
-  finally { $('evaluate').disabled = !!evaluationLimit(documentState); }
+  } catch (error) { if (current === revision) $('jevOutput').textContent = error.message; throw error; }
+  finally { if (current === revision) $('evaluate').disabled = !!evaluationLimit(documentState); }
 }
 let traceUrl = null;
 function exportTrace() {
@@ -195,7 +247,7 @@ function exportTrace() {
   traceUrl = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
   $('traceJson').value = json;
   $('traceDownload').href = traceUrl;
-  $('traceCopyStatus').textContent = 'The trace contains your document references and question.';
+  $('traceCopyStatus').textContent = 'This export includes your question, selected source text and any verified claims.';
   $('traceDialog').showModal();
 }
 $('traceClose').onclick = () => $('traceDialog').close();
@@ -215,6 +267,18 @@ $('traceCopy').onclick = async () => {
 };
 $('loadDemo').onclick = () => loadDemo().catch(e => $('searchStatus').textContent = e.message);
 $('documentFile').addEventListener('change', async e => { try { $('uploadStatus').textContent = 'Extracting document structure…'; await loadFile(e.target.files[0]); } catch (err) { $('uploadStatus').textContent = `Could not load file: ${err.message}`; } });
+$('query').addEventListener('input', () => {
+  if (!documentState || !lastQuery) return;
+  selectedQuestion = null;
+  revision++;
+  lastQuery = '';
+  lastEvaluation = null;
+  $('jevOutput').replaceChildren();
+  $('answerOutput').textContent = '';
+  $('exportTrace').disabled = $('evaluate').disabled = true;
+  renderManifest();
+  $('searchStatus').textContent = 'Set the edited question before evaluating.';
+});
 $('searchForm').addEventListener('submit', e => { e.preventDefault(); if (!documentState) { $('searchStatus').textContent = 'Open the case or upload a document.'; return; } selectedQuestion = null; prepareQuestion($('query').value); });
 $('closeDialog').onclick = $('dialogClose2').onclick = () => $('sourceDialog').close();
 $('evaluate').onclick = () => evaluateJev().catch(() => {});
@@ -232,10 +296,12 @@ if (document.modelContext?.registerTool) {
   register({ name: 'get_trace', title: 'Get evidence trace', description: 'Return the last evaluation trace and full Jev coverage metrics.', inputSchema: { type: 'object', properties: {}, additionalProperties: false }, annotations: { readOnlyHint: true }, async execute() { if (!lastEvaluation) throw Error('Evaluate a question first'); return lastEvaluation.trace; } });
   register({ name: 'verify_claim', title: 'Verify a cited claim with Jev', description: 'Check one proposed answer claim against a selected evidence block. Consumes a daily evaluation and adds the check to the trace.', inputSchema: { type: 'object', properties: { claim: { type: 'string', minLength: 3, maxLength: 500 }, block_id: { type: 'string' } }, required: ['claim', 'block_id'], additionalProperties: false }, annotations: { readOnlyHint: false, untrustedContentHint: true }, async execute(input) {
     if (!lastEvaluation || typeof input?.claim !== 'string' || input.claim.trim().length < 3 || input.claim.length > 500) throw Error('Evaluate a document and supply a valid claim first');
+    const original = lastEvaluation;
     const source = lastEvaluation.evidence.find(e => e.block_id === input.block_id);
     if (!source) throw Error('The block is not in the selected evidence set');
     const response = await fetch('./api/evaluate', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ question: input.claim, document_id: documentState.id, document_name: documentState.name, blocks: [{ id: source.block_id, title: source.section, location: source.paragraph || 'source block', page: source.page ?? undefined, text: source.text }] }) });
     const data = await response.json();
+    if (original !== lastEvaluation) throw Error('Evaluation changed during verification');
     if (response.status === 429) { updateAccess(data.usage || { used: 10, remaining: 0 }); showDailyLimit(); throw Error(data.error); }
     if (!response.ok) throw Error(data.error || 'Claim verification failed');
     updateAccess(data.usage);

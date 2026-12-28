@@ -1,18 +1,9 @@
+import { clientIp } from './client_ip.mjs';
 import { createServer } from 'node:http';
 import worker from './worker/index.js';
 import { createUsageStore } from './quota_store.mjs';
 
 const basePath = `/${(process.env.TRACEDOCS_BASE_PATH || 'TraceDocs').replace(/^\/+|\/+$/g, '')}`;
-function clientIp(req) {
-  const cloudflareIp = req.headers['cf-connecting-ip'];
-  if (typeof cloudflareIp === 'string' && cloudflareIp.trim()) return cloudflareIp.trim();
-  const forwarded = req.headers['x-forwarded-for'];
-  if (typeof forwarded === 'string' && forwarded.trim()) {
-    const candidate = forwarded.split(',').at(-1).trim();
-    if (candidate) return candidate;
-  }
-  return req.socket.remoteAddress || '';
-}
 const env = {
   TYPESAFE_API_KEY: process.env.TYPESAFE_API_KEY || '',
   ...createUsageStore(process.env.TRACEDOCS_DATA_FILE || './data/ip-usage.json'),
@@ -33,8 +24,9 @@ const server = createServer(async (req, res) => {
       else if (value !== undefined) headers.set(name, value);
     }
     headers.delete('cf-connecting-ip');
+    headers.delete('x-forwarded-for');
     headers.delete('x-tracedocs-client-ip');
-    headers.set('x-tracedocs-client-ip', clientIp(req));
+    headers.set('x-tracedocs-client-ip', clientIp(req, process.env.TRACEDOCS_PROXY_HEADER));
     const host = req.headers.host || 'localhost';
     const incoming = new URL(`http://${host}${req.url || '/'}`);
     if (incoming.pathname === '/') { res.writeHead(302, { location: `${basePath}/` }).end(); return; }
