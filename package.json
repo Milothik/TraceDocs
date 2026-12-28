@@ -12,12 +12,16 @@
     "test": "node tools/python3.mjs tools/build_worker.py && node --test tests/*.test.mjs",
     "test:studio": "node tests/studio-browser.mjs",
     "test:files": "node tests/files-browser.mjs",
-    "benchmark": "node benchmark/run.mjs --split development"
+    "benchmark": "node benchmark/run.mjs --split development",
+    "portable": "node scripts/portable.mjs",
+    "test:import": "node tests/browser-import-smoke.mjs",
+    "test:portable": "npm run portable && node tests/portable-browser.mjs"
   },
   "devDependencies": {
     "@modelcontextprotocol/client": "2.6.0",
     "ajv": "8.21.0",
     "axe-core": "4.14.1",
+    "esbuild": "0.28.2",
     "playwright": "1.66.1"
   },
   "dependencies": {
