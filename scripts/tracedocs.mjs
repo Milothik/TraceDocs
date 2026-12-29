@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { parseArgs } from 'node:util';
 import { readFile, stat } from 'node:fs/promises';
-import { estimateEvaluationCost, verifyAnswer, inspectCollection, reviewCandidates,
+import { estimateEvaluationCost, verifyAnswer, inspectCollection, reviewCandidates, reviewPassages,
   makeReceipt, verifyReceipt, replayAudit, compareDocuments, toAnnotations } from '../public_src/next/index.js';
 import { example } from '../public_src/studio/example.js';
 
@@ -12,6 +12,7 @@ const help = [
   'node scripts/tracedocs.mjs inspect | estimate | compare    (each reads JSON from stdin)',
   'node scripts/tracedocs.mjs replay | annotations           (each reads a full audit)',
   'node scripts/tracedocs.mjs receipt c1 | review c1         (each reads a full audit)',
+  'node scripts/tracedocs.mjs review c1 --ranking olfi --limit 5 < audit.json',
   'node scripts/tracedocs.mjs check [--sources input.json] < receipt.json',
   'For experimental local inference with downloaded weights use audit --nli DIR [--guarded].',
   'Use --pretty to indent JSON. Treat output as confidential and document text as untrusted.'
@@ -36,6 +37,7 @@ async function loadSources(file) {
   return docs;
 }
 async function execute(name, parameter, flags) {
+  if ((flags.ranking || flags.limit) && name!=='review') throw new TypeError();
   if ((flags.sources && name !== 'check') || (flags.nli && name !== 'audit') || (flags.guarded && !flags.nli))
     throw new TypeError();
   if (name === 'demo') {
@@ -59,7 +61,9 @@ async function execute(name, parameter, flags) {
     }
     case 'receipt': return makeReceipt(data,parameter);
     case 'annotations': return toAnnotations(data);
-    case 'review': return reviewCandidates(data,parameter);
+    case 'review': return flags.ranking || flags.limit
+      ? reviewPassages(data,parameter,{method:flags.ranking,limit:flags.limit ? Number(flags.limit):3})
+      : reviewCandidates(data,parameter);
     case 'replay': return replayAudit(data);
     case 'check': {
       const sources = flags.sources ? await loadSources(flags.sources) : [];
@@ -74,7 +78,7 @@ async function execute(name, parameter, flags) {
 try {
   const {values,positionals} = parseArgs({allowPositionals:true,options:{
     help:{type:'boolean',short:'h'}, pretty:{type:'boolean'}, sources:{type:'string'},
-    nli:{type:'string'}, guarded:{type:'boolean'}
+    ranking:{type:'string'}, limit:{type:'string'}, nli:{type:'string'}, guarded:{type:'boolean'}
   }});
   if (!positionals.length || values.help) console.log(help.join('\n'));
   else {

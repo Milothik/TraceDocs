@@ -1,4 +1,4 @@
-import { reviewCandidates } from '../next/review.js';
+import { reviewPassages } from '../next/review.js';
 import { block, button, data, el, excerpt, icon, modal, select, txt } from './ui.js';
 import { location, records, tone, verdict } from './status.js';
 import { exactSelection, segments, validRect } from './model.js';
@@ -21,18 +21,41 @@ function details(view) {
 }
 
 function review(view, actions) {
-  const candidates = reviewCandidates(view.report, view.claim.id);
-  let selected;
-  const rows = candidates.map(({fragmentId,rank}) => {
-    const f = view.fragments.get(fragmentId);
-    return el('button', { type:'button', class:'outline-line review-line',
-      onclick:() => { selected = fragmentId; dialog.close(); } },
-      el('code',{},rank+' · '+fragmentId),data(excerpt(f.text,220)),txt(view.sources.get(f.documentId).name));
-  });
+  let selected, generation = 0;
+  const results = block('outline-items');
+  const message = el('p',{role:'status',class:'review-count'});
+  const method = select(tr('reviewMethod'),'bm25',[['bm25','BM25'],['olfi',tr('olfiReview')]],draw,'review-method');
+  const budget = select(tr('reviewLimit'),'3',['3','5','8'].map(k=>[k,k]),draw,'review-limit');
   const dialog = modal(tr('reviewTitle'), block('modal-content',
     el('blockquote',{dir:'auto'},view.claim.text),
-    el('p',{},tr('reviewHint')), rows.length ? block('outline-items',rows) : el('p',{},tr('searchEmpty'))),
-    tr('close'),'wide',()=> { if (selected) actions.source(selected); });
+    el('p',{},tr('reviewHint')),
+    block('review-controls', el('label',{}, tr('reviewMethod'),method),el('label',{},tr('reviewLimit'),budget)),
+    message,results),tr('close'),'wide',()=> { generation++; if (selected) actions.source(selected); });
+  function draw() {
+    const current = ++generation;
+    results.replaceChildren();
+    message.textContent = tr('reviewComputing');
+    // Let the browser render the pending state before local feature extraction.
+    requestAnimationFrame(()=>setTimeout(()=>{
+      if (!dialog.open || generation!==current) return;
+      try {
+        const {candidates,selection,fallback} = reviewPassages(view.report, view.claim.id,
+          { method:method.value,limit:Number(budget.value) });
+        message.textContent = (fallback ? tr('reviewFallback')+' ' : '')+
+          format(candidates.length)+' / '+format(selection.considered)+' '+tr('reviewCount');
+        results.replaceChildren(...candidates.map(({fragmentId,rank})=>{
+          const f = view.fragments.get(fragmentId);
+          return el('button', { type:'button', class:'outline-line review-line',
+            onclick:() => { selected = fragmentId; dialog.close(); } },
+            el('code',{},rank+' · '+fragmentId),data(excerpt(f.text,220)),txt(view.sources.get(f.documentId).name));
+        }));
+        if (!candidates.length) results.append(el('p',{},tr('searchEmpty')));
+      } catch {
+        message.textContent=tr('failedSelection');
+      }
+    },0));
+  }
+  draw();
 }
 
 function outline(view, actions) {

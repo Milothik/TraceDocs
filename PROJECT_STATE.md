@@ -23,3 +23,7 @@ All four runs and token checks completed. Reproduce from [benchmark/README.md](b
 ## 00:58 UTC · packaging and compatibility
 
 The measured results and both Olfi reproductions are published through b38c7e2. Node 20.20.2 failed two PDF tests due to Promise.withResolvers. PDF.js 6.5.438 declares a minimum of 22.13.0. The package now enforces that floor and identifies the development build as 0.8.0-dev. With TRACEDOCS_LEGACY_BENCH=1, Node 22.24.0 and 24.22.3 each passed 93 tests. Historical documents still describe RC1 where marked. Studio screenshots use the synthetic fixture.
+
+## 01:02 UTC · Olfi review integration
+
+The bounded candidate method is now exposed by reviewPassages, by the CLI ranking flag, by the read_audit review section and by the Studio review dialog. See experiments/olfi/README.md for matched costs and source-group intervals. Browser checks now exercise 14 views including mobile ranking selection. The review method cannot add an evidence edge or skip any initial Jev call. The default remains BM25 at three. The larger method is optional and its work-bound fallback is visible.

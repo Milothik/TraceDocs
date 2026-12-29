@@ -71,6 +71,11 @@ try {
   }
   await claims.nth(3).click();
   await p.locator('.review-pick').click();
+  await p.locator('.review-line').first().waitFor();
+  await p.locator('.review-method').selectOption('olfi');
+  await p.locator('.review-limit').selectOption('5');
+  await p.locator('.review-line').first().waitFor();
+  assert.ok(await p.locator('.review-line').count()<=5);
   await inspect(p,'review',true);
   await p.locator('.review-line').first().click();
   await p.locator('.unverified').waitFor();
@@ -131,6 +136,14 @@ try {
   await inspect(phone,'studio-mobile-reader',true);
   await clickTab(phone,'graph');
   await inspect(phone,'mobile-graph');
+  await clickTab(phone,'mobile-claim');
+  await phone.locator('.claim-button').nth(3).click();
+  await clickTab(phone,'source');
+  await phone.locator('.review-pick').click();
+  await phone.locator('.review-method').selectOption('olfi');
+  await phone.locator('.review-line').first().waitFor();
+  await inspect(phone,'mobile-review',true);
+  await phone.keyboard.press('Escape');
   await clickTab(phone,'mobile-claim');
   await phone.setViewportSize({width:320,height:650});
   await inspect(phone,'compact');

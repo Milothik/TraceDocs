@@ -27,6 +27,10 @@ async function exercise(transport, mode = 'auto') {
     assert.equal(c.next,1);
     const r=await call('verify_answer',{documents,answer:'Approved for 14 days. [one:1]',retain:true});
     assert.equal(r.claims[0].status,'SUPPORTED');
+    const review=await call('read_audit',{handle:r.handle,claimId:'c1',section:'review',ranking:'olfi',reviewLimit:5});
+    assert.equal(review.review.adjudication,'NOT_EVALUATED');
+    assert.equal(review.review.method,'olfi');
+    assert.ok(review.items.every(i=>i.relation===null));
     const document=await call('get_source_fragment',{handle:r.handle,fragmentId:'one:1'});
     assert.equal(document.text,'Approved for 14 days.');
     const graph=await call('read_audit',{handle:r.handle,section:'edges'});

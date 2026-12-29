@@ -1,7 +1,7 @@
 import { randomBytes } from 'node:crypto';
 import { tools } from './contracts.mjs';
 import { inspectCollection, verifyAnswer, estimateEvaluationCost, sourceFragment,
-  compareDocuments, createJevProvider } from '../public_src/next/index.js';
+  compareDocuments, reviewPassages, createJevProvider } from '../public_src/next/index.js';
 
 const TTL = 15 * 60 * 1000;
 const MAX_BYTES = 16 * 1024 * 1024;
@@ -117,6 +117,13 @@ export function createService({ now = Date.now, apiKey, jevCeiling = 0, requeste
     const report = lookup(args.handle, principal);
     if (name === 'forget_audit') { forget(args.handle); return { deleted: true }; }
     if (name === 'get_source_fragment') return sourceFragment(report, args.fragmentId);
+    if (args.section==='review') {
+      if (!args.claimId) throw new ServiceError('CLAIM_REQUIRED');
+      const {candidates, ...review}=reviewPassages(report,args.claimId,
+        {method:args.ranking,limit:args.reviewLimit});
+      return {auditId:report.auditId,section:'review',review,...paginate(candidates,args),sourceTrust:report.sourceTrust};
+    }
+    if (args.ranking || args.reviewLimit) throw new ServiceError('RANKING_NOT_APPLICABLE');
     const list = rowsOf(report, args.section, args.claimId);
     return { auditId: report.auditId, section: args.section, ...paginate(list, args), sourceTrust: report.sourceTrust };
   }

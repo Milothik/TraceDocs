@@ -24,6 +24,14 @@ try {
   await page.locator('.claim-button').first().waitFor();
   assert.equal(await page.locator('.claim-button').count(), 5);
   for (const tab of ['graph','compare','trace','source']) await page.locator('[data-focus='+tab+']').click();
+  await page.locator('.claim-button').nth(3).click();
+  await page.locator('.review-pick').click();
+  await page.locator('.review-method').selectOption('olfi');
+  await page.locator('.review-limit').selectOption('5');
+  await page.locator('.review-line').first().waitFor();
+  assert.equal(await page.locator('.review-line').count(),5);
+  await page.keyboard.press('Escape');
+  await page.locator('dialog').waitFor({state:'hidden'});
   const word = new JSZip();
   word.file('word/document.xml','<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:t>The lab is open.</w:t></w:r></w:p></w:body></w:document>');
   for (const [name, buffer, claim] of [

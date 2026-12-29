@@ -560,3 +560,13 @@ textarea[readonly] { font-family: var(--mono); font-size: 12px; background: var(
   .claim-button[aria-current], mark, .button[aria-current] { outline: 2px solid Highlight; outline-offset: -3px }
   .symbol { border: 1px solid }
 }
+
+.review-controls { display: grid; grid-template-columns: minmax(0, 2fr) minmax(135px, 1fr); gap: 16px }
+.review-controls label { display: grid; min-width: 0; gap: 5px; font-size: 13px; font-weight: 600 }
+.review-controls select { width: 100%; min-width: 0 }
+.review-count { font-size: 13px; font-variant-numeric: tabular-nums }
+@media (max-width: 520px) {
+  .review-controls { grid-template-columns: 1fr; gap: 9px }
+  .review-line { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) }
+  .review-line bdi { grid-row: 2; grid-column: span 2 }
+}

@@ -84,3 +84,19 @@ test('HTTP origin and credential gates, typed NDJSON progress, JSON and annotati
   assert(!('text' in receipt.documents[0]));
   assert.equal((await h.fetch(req({},'export_audit',{handle,format:'receipt',claimId:'bogus'}),peer)).status,400);
 });
+
+test('post-audit shortlist never becomes evidence and requires an authorized claim reference',async t=>{
+  const service=createService();t.after(()=>service.close());
+  const r=await service.execute('verify_answer',{...data,answer:'The deadline has changed.'},u);
+  const request={handle:r.handle,section:'review',ranking:'olfi',reviewLimit:5,claimId:'c1'};
+  const out=await service.execute('read_audit',request,u);
+  assert.equal(out.review.adjudication,'NOT_EVALUATED');
+  assert.equal(out.review.method,'olfi');
+  assert.equal(out.items[0].fragmentId,'d:1');
+  assert.equal(out.items[0].relation,null);
+  assert(!JSON.stringify(out).includes('Private unrelated notes'));
+  assert.equal(service.exportAudit(r.handle,'one').claims[0].evidence.length,0);
+  await assert.rejects(service.execute('read_audit',{...request,claimId:undefined},u),/CLAIM_REQUIRED/);
+  await assert.rejects(service.execute('read_audit',{...request,section:'trace'},u),/NOT_APPLICABLE/);
+  await assert.rejects(service.execute('read_audit',request,{principal:'someone_else'}),/UNAVAILABLE/);
+});
