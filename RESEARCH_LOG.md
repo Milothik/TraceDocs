@@ -24,4 +24,10 @@ All 300 normalized SciFact cases matched the Olfi hybrid score and quotation ref
 
 ## 2026-12-29 · GitHub handoff
 
-The 07:37 UTC direct listing of the original shared folder and a modified-time search for TraceDocs or Olfi showed no later handoff than the second ZIP. The [Spanish presentation](docs/presentacion.md) links to the original numerical evidence. The manual retrieval figures and the claim-verification figures refer to different tasks.
+The 07:37 UTC direct listing of the original shared folder and a modified-time search for TraceDocs or Olfi showed no later handoff than the second ZIP. The [technical presentation](docs/presentation.md) links to the original numerical evidence. The manual retrieval figures and the claim-verification figures refer to different tasks.
+
+## 2026-12-29 · Language and evidence coordinates
+
+The paired English and Spanish Studio examples have the same five statuses, 100 fully evaluated pairs each and a first quote on line 7. Their respective UTF-16 ranges are [138, 179) and [174, 238). The added [regression test](tests/examples.test.mjs) verifies each receipt against its original input and requires rejection of the translated source. This checks two specific examples. It does not measure multilingual transfer.
+
+The first English mobile run exposed a 21.6-pixel claim button on the source and graph screens. A longer translation had occupied two lines. Both mobile readers now require at least 44 pixels, and the test opens each claim to check the full text. Sixteen Studio states passed automated checks in Chromium. Other browser engines and manual accessibility review remain open.

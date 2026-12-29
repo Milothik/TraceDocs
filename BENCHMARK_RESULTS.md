@@ -35,3 +35,7 @@ Fast reduced local calls on the synthetic test from 4,860 to 2,160 and lost 11 r
 ## Identical input comparison for the browser port
 
 [The second Olfi study](experiments/olfi/README.md#next-integration--29-december-2026) repeats retrieval on the same TraceDocs fragment boundaries with a paired bootstrap over 247 linked abstract groups. At equal actual candidate counts per case and a cap of 5 the bounded port returned 257/366 vs 244/366 for the existing Next BM25. The paired change was +3.55 percentage points (95% interval +0.71 to +6.34). At 3 it recovered 202 vs 198 with an interval spanning zero. Compared against the original Olfi BM25 at 5, the linked-group interval spans zero too. The latter is a different comparator and budget. Keep both choices available for manual review. No semantic-verification result is implied.
+
+## Reproduction after the language update
+
+On 29 December 2026 the unchanged [Olfi acceptance corpus](acceptance/README.md) again yielded 10/24 correct claim states, 6/10 citation checks and 8/30 exact evidence locations across 46 local judgments. The offline candidate reproduction and the benchmark table check matched the published data. The [two localized demonstrations](docs/localization.md) are interface regression examples. They add no cases to the evaluation sets. No scientific ranking, model comparison or hosted inference was rerun for this documentation change.

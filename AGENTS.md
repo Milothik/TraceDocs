@@ -2,6 +2,7 @@
 
 Read PROJECT_STATE.md, NEXT_STEPS.md, DECISIONS.md, RESEARCH_LOG.md and BENCHMARK_RESULTS.md before choosing work. Check git status and preserve existing changes. Work on topic branches. Production, main and shared model quotas require separate decisions.
 
+* Work in English. Use English for identifiers, comments, diagnostics, documentation, package instructions, commit messages and pull requests. Preserve localized UI strings, linguistic rules, original quotations, reference data and third-party material. See [language support](docs/localization.md).
 * Use Node 22.13+ (24 recommended) and Python 3. Install locked development tools with `npm ci`. Run `npm run build && npm run validate && npm test`. Never edit generated worker/index.js or dist.
 * Keep all ordinary checks offline. Use synthetic data for smoke tests. Do not commit credentials, private files, raw interaction logs or personal documents.
 * Keep source coordinates explicit. A normalized match is never permission to invent a file offset. A changed document, policy or model can invalidate prior evaluations.
@@ -12,4 +13,4 @@ Read PROJECT_STATE.md, NEXT_STEPS.md, DECISIONS.md, RESEARCH_LOG.md and BENCHMAR
 * To reproduce the Olfi handoffs run npm run acceptance, python3 experiments/olfi/reproduce.py and, for full ranking replication, the optional SciFact procedure in benchmark/README.md. Never let a shortlist perform semantic verification or prefilter the standard Jev path.
 * Keep model runtime files, Drive archives, signed URLs and user data outside Git. Generate portable HTML after the final build. For an independent check run node scripts/benchmark-tables.mjs --check, the CLI examples and the official MCP tests.
 * For the agent contracts run npm run schemas -- --check and node --test tests/contracts.test.mjs tests/examples.test.mjs after building. Read docs/recovery.md for the clean-directory drill. The Next inference key is separate from the classic key. Leave both unset for tests.
-* For the README download, run npm run portable followed by python3 scripts/package-demo.py --check. Regenerate only with the explicit two-file packager after the browser tests. Maintain English docs/en.md and Spanish README.md links together.
+* For the README download, run npm run portable followed by python3 scripts/package-demo.py --check. Regenerate only with the explicit two-file packager after the browser tests. Keep the [README](README.md), [walkthrough](docs/presentation.md), [quickstart](docs/quickstart.md) and [download instructions](demo/README.md) aligned with the English demo. Test both supported languages.

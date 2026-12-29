@@ -33,3 +33,7 @@ Generate draft 2020-12 contracts locally from Zod. Keep the tool discovery respo
 ## 008 · Separate credentials and static operation
 
 A single TypeSafe secret in a combined server could previously make classic inference available while an operator intended to enable only Next. Reserve TYPESAFE_API_KEY for classic. Development Next deployments must explicitly provision TRACEDOCS_NEXT_JEV_API_KEY and the process budget. A static demo has no reason to expose any data routes. Choose TRACEDOCS_STATIC_ONLY=1 there.
+
+## 009 · English repository, multilingual evidence
+
+Use one English README, walkthrough and developer guide for the branch. Default the web, offline and CLI examples to English, preserving explicit Spanish selection. Keep the product bilingual. Editing a source to translate a citation would change the text identity and may move the quoted range. Preserve each source version, its language, offsets, fixtures and measured outputs. Link translated handoff notes to the original revision. The [localization checks](docs/localization.md) cover the default, both languages and their distinct evidence coordinates.

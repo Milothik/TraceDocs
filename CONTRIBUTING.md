@@ -2,6 +2,10 @@
 
 Use [the installation guide](docs/deployment.md) and a topic branch from codex/tracedocs-next. Read [the current state](PROJECT_STATE.md), [decisions](DECISIONS.md), [roadmap](ROADMAP.md) and [security policy](SECURITY.md) first. Preserve existing behavior for classic consumers or provide a migration.
 
+## Working language
+
+Use English for code, comments, diagnostics, documentation, commits and pull requests. Write walkthroughs and capture screenshots with the English default. Preserve original evidence, localized text, language rules, licensed materials and multilingual fixtures. When changing the interface, check English and Spanish using the [localization guide](docs/localization.md).
+
 ## Before editing
 
 * Identify a specific failure or measurable hypothesis. Write the smallest regression example. For a citation defect retain original text, exact expected character ranges, units and document identity. Use synthetic data or redistributable fixtures with a recorded license.
