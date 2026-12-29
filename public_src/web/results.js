@@ -3,6 +3,8 @@ import { el, block, txt, data, icon, btn, link, p, label, heading, alertText, sh
 import { select } from '../studio/ui.js';
 import { decisions } from './session.js';
 import { exportMenu,decisionName } from './export.js';
+import { sha256 } from '../next/source.js';
+import { renderPage } from '../next/files.js';
 
 const earlier=()=>t('Earlier policy','Política anterior');
 const current=()=>t('Current policy','Política actual');
@@ -14,6 +16,45 @@ const order=i=>String(i+1).padStart(2,'0');
 const loc=q=>[q.page&&t('Page ','Página ')+q.page,q.line&&t('Line ','Línea ')+q.line,q.paragraph&&
   t('Para. ','Párr. ')+q.paragraph].filter(Boolean).join(' · ');
 const sign=type=>type==='added'?'+':'−';
+function pagePreview(dialog,file,snapshot,q){
+  const controller=new AbortController();
+  dialog.addEventListener('close',()=>controller.abort(),{once:true});
+  const area=block('pdf-visual');
+  const button=btn('btn quiet',async()=>{
+    button.disabled=true;
+    area.replaceChildren(txt(t('Rendering page…','Mostrando página…')));
+    try{
+      // Re-read and verify the bytes once. Render the checked copy only.
+      const bytes=await file.arrayBuffer();
+      if(await sha256(bytes)!==snapshot.sha256)throw new Error('File changed');
+      controller.signal.throwIfAborted();
+      const canvas=el('canvas',{'aria-label':t('Original PDF page ','Página original del PDF ')+q.page,role:'img'});
+      await renderPage(new Blob([bytes]),q.page,canvas,{signal:controller.signal});
+      controller.signal.throwIfAborted();
+      // Never extrapolate run geometry onto a substring or another page.
+      const run=snapshot.spans?.find(span=>span.page===q.page && span.start===q.start && span.end===q.end);
+      const rects=run?.rects??[];
+      const ctx=canvas.getContext('2d');
+      ctx.globalCompositeOperation='multiply';
+      ctx.fillStyle='#ffdb75ac';
+      for(const r of rects)ctx.fillRect(r.x*canvas.width,r.y*canvas.height,r.width*canvas.width,r.height*canvas.height);
+      ctx.globalCompositeOperation='source-over';
+      const surface=el('div',{class:'pdf-surface',tabindex:'0'},canvas);
+      area.replaceChildren(p(rects.length?t('Highlight follows the extracted text run. Check the original layout.',
+        'El resaltado sigue el texto extraído. Comprueba el diseño original.'):t('No exact bounding box. Showing the unmarked page.',
+        'Sin coordenadas exactas. Se muestra la página sin marcar.')),surface);
+      if(rects.length)surface.scrollTop=Math.max(0,rects[0].y*canvas.clientHeight-surface.clientHeight/3);
+      button.remove();
+    }catch{
+      if(!controller.signal.aborted){
+        area.replaceChildren(alertText(t('Could not verify or display the original page. Reopen the PDF.',
+          'No se pudo verificar o mostrar la página original. Abre el PDF de nuevo.')));
+        button.disabled=false;
+      }
+    }
+  },icon('source',17),t('View original page ','Ver página original ')+q.page);
+  return block('pdf-preview',button,area);
+}
 function source(s,side,q){
   const doc=s.result.report[side];
   const text=s.input[side].text;
@@ -33,6 +74,9 @@ function source(s,side,q){
     block('version',txt('SHA-256 · '+doc.hashScope),el('code',{},doc.sha256)),
     p(doc.extractor)));
   dialog.classList.add('reader');
+  if(q.page && s.pdf[side])box.after(pagePreview(dialog,s.pdf[side],s.input[side],q));
+  else if(q.page)box.after(p(t('Only extracted text is included in a saved workspace.',
+    'Una sesión guardada solo incluye el texto extraído.')));
   box.scrollTop=mark.offsetTop-box.clientHeight/3;
 }
 function emphasis(text,other,side){

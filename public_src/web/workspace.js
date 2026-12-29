@@ -6,7 +6,7 @@ import { emptyDraft, draftFrom, inputFrom, linesOf, freshNotes, maxSessionBytes 
 import { resultView } from './results.js';
 
 const sessions=new Map();
-const create=sample=>({sample,locale:lang(),dirty:false,view:'edit',draft:sample?draftFrom(example(lang())):emptyDraft(),
+const create=sample=>({sample,locale:lang(),dirty:false,view:'edit',pdf:{},draft:sample?draftFrom(example(lang())):emptyDraft(),
   result:null,notes:[],row:0,tab:'answers',filter:'all',error:null,progress:null,controller:null,worker:null});
 export const hasUnsavedChanges=()=>[...sessions.values()].some(s=>s.dirty);
 const hasNotes=s=>s.notes.some(n=>n.decision!=='pending'||n.note);
@@ -84,6 +84,7 @@ function start(s,session=null){
       s.notes=restored?.notes??(same?s.notes:result.report.items.map(freshNotes));
       if(restored){
         s.draft=draftFrom(s.input);
+        s.pdf={};
         s.dirty=false;
       }
       s.row=0;
@@ -137,6 +138,7 @@ async function ingest(s,key,file){
     if(controller.signal.aborted)return;
     if(claims && (source.text.length>205000 || linesOf(source.text).length>100))return fail(s,'limit');
     s.draft[key]=claims?source.text:source;
+    if(!claims)s.pdf[key]=/\.pdf$/iu.test(file.name)?file:null;
     s.dirty=true;
     s.error=null;
     stop(s);
@@ -179,7 +181,7 @@ function documentPanel(s,key,number,title){
     'aria-describedby':key+'-info',placeholder:t('Paste text or drop a document here…','Pega texto o arrastra un documento aquí…'),
     oninput:e=>{
       // Any edit invalidates all file-byte and layout metadata.
-      d[key]={text:e.target.value};s.dirty=true;meta();
+      s.pdf[key]=null;d[key]={text:e.target.value};s.dirty=true;meta();
     }});
   editor.value=source.text;
   description.id=key+'-info';

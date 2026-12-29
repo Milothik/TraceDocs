@@ -241,6 +241,17 @@ async function run(){
   await local.locator('.run-bar .primary').click();
   await local.locator('.detail').waitFor();
   assert.match(await local.locator('.after .quote-link').innerText(),/Page 2/);
+  await local.locator('.after .quote-link').click();
+  await local.locator('.pdf-preview .btn').click();
+  await local.locator('.pdf-surface canvas').waitFor();
+  assert.match(await local.locator('.pdf-visual').innerText(),/Highlight follows/);
+  assert(await local.locator('.pdf-surface canvas').evaluate(canvas=>{
+    const data=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
+    for(let i=0;i<data.length;i+=4)if(data[i]>240&&data[i+2]<205)return true;
+    return false;
+  }));
+  await inspect(local,'marked-pdf-en');
+  await local.keyboard.press('Escape');
   const src=JSON.parse(await download(local,3));
   const report=JSON.parse(await download(local,2));
   assert.equal((await replayImpact(src,report)).status,'MATCH');
