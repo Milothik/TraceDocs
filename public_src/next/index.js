@@ -58,4 +58,4 @@ export { checkSourceCitation } from './citations.js';
 export { toAnnotations } from './annotations.js';
 export { makeReceipt, verifyReceipt } from './receipt.js';
 export { replayAudit } from './replay.js';
-export { reviewCandidates } from './review.js';
+export { reviewCandidates, reviewPassages } from './review.js';

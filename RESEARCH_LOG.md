@@ -17,3 +17,7 @@ The Drive handoff from Olfi was verified against its 13-file SHA-256 manifest. T
 The December 28 22:40 UTC archive appeared in the direct folder listing. Name searches alone missed both binary archives. Rechecked the first archive against its Drive hash and verified the second before safe extraction. All 18 content hashes passed. Reproduced 14 tests, 24 development examples, 809 training claims and 300 development claims in a separate directory. The candidate-count-matched interval includes zero. See BENCHMARK_RESULTS.md. Further gains must be tested on identical units and costs.
 
 The research register contains 152 response digests and nine full-paper digests. The evidence review covers competing designs and transfer limits. The official MeaningCI comparison matched all eight local divergences. A stable zero-success category passed its drift check, so the local regression adapter independently flags such cases. Recounting model inputs detected two truncated NLI pairs and one dense input on SciFact. The affected judgments are incomplete.
+
+## 2026-12-29 · Candidate ablation
+
+All 300 normalized SciFact cases matched the Olfi hybrid score and quotation reference at a cap of five under identical segmentation. The observed matched gain against Next BM25 depends on the comparator and cap. The port explicitly handles oversize text by rescoring the entire eligible set with BM25. A 4,011-line regression test checks recovery of a tail-only match. A separate case prevents neighbor features crossing either a flagged gap or a document boundary.
