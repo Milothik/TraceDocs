@@ -31,3 +31,7 @@ The bounded candidate method is now exposed by reviewPassages, by the CLI rankin
 ## 01:09 UTC · contracts
 
 Remote branch verified at 9b4f6eba8bdb63b563cd6e7b52cb342ed59417bd. Direct Drive folder listing at 01:06 UTC showed no TraceDocs upload after the second handoff. The published draft 2020-12 contracts cover reports, receipts, Web Annotations, HTTP export and seven tools with ten paged variants. Typed checks run before CLI projection and page delivery. Eight invalid HTTP export shapes now fail closed. Previously an empty format could select the entire document. Fourteen focused tests passed including both official SDK transports. Run npm run schemas -- --check and node --test tests/contracts.test.mjs tests/cli.test.mjs tests/next-mcp.test.mjs tests/next-service.test.mjs.
+
+## 01:11 UTC · private operation
+
+d3c4bdd was verified on the remote. SECURITY.md maps data flows, retention, access and provider boundaries. The Node preview now disables all API and MCP paths, a public binding requires an explicit Next token even on loopback, and Next uses TRACEDOCS_NEXT_JEV_API_KEY with its own call ceiling. Enabling one provider path cannot enable the other using a shared environment variable. Eleven focused configuration, retention and official MCP checks passed. No live inference used.

@@ -9,12 +9,12 @@ const json = (body, status = 200) => Response.json(body, { status, headers: { 'c
 const loopback = new Set(['127.0.0.1', '::1', '::ffff:127.0.0.1']);
 const localHost = new Set(['localhost', '127.0.0.1', '[::1]']);
 
-function authorize(request, peer, token) {
+function authorize(request, peer, token, allowLoopback) {
   const url = new URL(request.url);
   // No browser needs the Next data API. Studio uses the engine directly.
   const origin = request.headers.get('origin');
   if (origin && (!localHost.has(url.hostname) || origin !== url.origin)) throw new ServiceError('ORIGIN_DENIED', 403);
-  if (!token && loopback.has(peer) && localHost.has(url.hostname)) return 'loopback';
+  if (allowLoopback && !token && loopback.has(peer) && localHost.has(url.hostname)) return 'loopback';
   if (!token || token.length < 32) throw new ServiceError('REMOTE_ACCESS_DISABLED', 403);
   const supplied = Buffer.from(request.headers.get('authorization') || '');
   const expected = Buffer.from('Bearer ' + token);
@@ -52,13 +52,13 @@ function streamAudit(service, input, context) {
   return new Response(stream, { headers: { 'content-type': 'application/x-ndjson', 'cache-control': 'no-store' } });
 }
 
-export function createNextHTTP({ token, ...options } = {}) {
+export function createNextHTTP({ token, allowLoopback = true, ...options } = {}) {
   const service = createService(options);
   const mcp = mcpHandler(service);
   return {
     async fetch(request, peer) {
       try {
-        const principal = authorize(request, peer, token);
+        const principal = authorize(request, peer, token, allowLoopback);
         const path = new URL(request.url).pathname;
         if (path === '/mcp/next') {
           const response = await mcp.fetch(request, { authInfo: { token: '', clientId: principal, scopes: [] } });

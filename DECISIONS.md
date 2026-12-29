@@ -29,3 +29,7 @@ Use group-resampled intervals for correlated synthetic variants and linked abstr
 ## 007 · Contract size and disclosure
 
 Generate draft 2020-12 contracts locally from Zod. Keep the tool discovery response compact by expanding variant-specific rows in the offline schema catalog and validating each page at the service boundary. Accept an omitted format only for an unambiguous full export. Unexpected keys, invalid formats or a claim ID without a receipt request must fail before reading a retained report.
+
+## 008 · Separate credentials and static operation
+
+A single TypeSafe secret in a combined server could previously make classic inference available while an operator intended to enable only Next. Reserve TYPESAFE_API_KEY for classic. Development Next deployments must explicitly provision TRACEDOCS_NEXT_JEV_API_KEY and the process budget. A static demo has no reason to expose any data routes. Choose TRACEDOCS_STATIC_ONLY=1 there.

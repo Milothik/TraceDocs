@@ -1,5 +1,6 @@
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
+import { nextConfig } from './server/config.mjs';
 import { createNextHTTP } from './server/http.mjs';
 import { clientIp } from './client_ip.mjs';
 import { createServer } from 'node:http';
@@ -7,15 +8,17 @@ import worker from './worker/index.js';
 import { createUsageStore } from './quota_store.mjs';
 
 const basePath = `/${(process.env.TRACEDOCS_BASE_PATH || 'TraceDocs').replace(/^\/+|\/+$/g, '')}`;
+const listenHost = process.env.TRACEDOCS_HOST || '127.0.0.1';
+const staticOnly = process.env.TRACEDOCS_STATIC_ONLY === '1';
 const env = {
-  TYPESAFE_API_KEY: process.env.TYPESAFE_API_KEY || '',
+  TYPESAFE_API_KEY: staticOnly ? '' : process.env.TYPESAFE_API_KEY || '',
   ...createUsageStore(process.env.TRACEDOCS_DATA_FILE || './data/ip-usage.json'),
 };
 
 const next = createNextHTTP({
   token: process.env.TRACEDOCS_TOKEN,
-  apiKey: env.TYPESAFE_API_KEY,
-  jevCeiling: Number(process.env.TRACEDOCS_NEXT_JEV_MAX_CALLS || 0)
+  allowLoopback: ['127.0.0.1','::1','localhost'].includes(listenHost),
+  ...nextConfig(staticOnly ? {} : process.env)
 });
 const server = createServer(async (req, res) => {
   try {
@@ -41,6 +44,10 @@ const server = createServer(async (req, res) => {
     if (incoming.pathname === basePath) { res.writeHead(308, { location: `${basePath}/` }).end(); return; }
     if (!incoming.pathname.startsWith(`${basePath}/`)) { res.writeHead(404).end('Not found'); return; }
     incoming.pathname = incoming.pathname.slice(basePath.length) || '/';
+    if (staticOnly && /^\/(?:mcp|api)(?:\/|$)/.test(incoming.pathname)) {
+      res.writeHead(404).end('Not found');
+      return;
+    }
     const abort = new AbortController();
     res.once('close', () => { if (!res.writableFinished) abort.abort(); });
     const request = new Request(incoming, {
@@ -65,6 +72,6 @@ const server = createServer(async (req, res) => {
 const port = Number(process.env.PORT || 3000);
 server.requestTimeout = 30000;
 server.headersTimeout = 10000;
-server.listen(port, process.env.TRACEDOCS_HOST || '127.0.0.1',
+server.listen(port, listenHost,
   () => console.log('TraceDocs Next listening on ' + server.address().port));
 server.once('close', () => { void next.close(); });
