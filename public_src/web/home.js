@@ -1,6 +1,7 @@
 import { el, block, txt, svg, icon, p, heading, label, btn, link, arrow, outside, localNotice,
   studioURL, repo, t, lang, badge, explanation, flash } from './common.js';
 import { example } from './example.js';
+import { providerRoadmap } from './providers.js';
 import { reviewPolicyChange } from '../next/impact.js';
 
 function contours(){
@@ -43,7 +44,7 @@ function hero(){
         'Compara dos versiones de una política. Detecta respuestas obsoletas, excepciones omitidas y citas rotas antes de que responda tu agente.')),
       block('actions',link('#demo','btn primary',t('Try the demo','Probar la demo'),arrow()),
         link('#review','btn quiet',icon('upload',17),t('Use my documents','Usar mis documentos'))),
-      localNotice()),illustration());
+      localNotice(),link('#providers','roadmap-hero-link',t('Preview: choose your model and usage plan','Avance: elige tu modelo y plan de uso'),arrow()),outside('/TraceDocs/classic.html','roadmap-hero-link',t('Classic Jev demo (legacy)','Demo clásica de Jev (versión anterior)'),arrow())),illustration());
 }
 function demoPreview(){
   const place=el('div',{class:'live-preview','aria-busy':'true'},p(t('Checking the sample…','Revisando el ejemplo…')));
@@ -118,8 +119,8 @@ function questions(){
     block('',entries.map(([question,answer])=>el('details',{},el('summary',{},question,icon('plus',18)),p(answer)))));
 }
 export function home(){
-  return el('main',{id:'content',tabindex:'-1'},hero(),demoPreview(),agents(),questions(),
+  return el('main',{id:'content',tabindex:'-1'},hero(),demoPreview(),providerRoadmap(),agents(),questions(),
     el('footer',{class:'wrap footer'},txt('TraceDocs'),link('#review','',t('Workspace','Espacio de trabajo')),
       outside(studioURL(),'',t('Evidence Studio','Estudio de evidencias')),
-      outside(repo+'/SECURITY.md','',t('Security','Seguridad')),outside(repo,'','GitHub'),link('#home','',t('Back to top ↑','Volver arriba ↑'))));
+      link('#providers','',t('Product roadmap','Hoja de ruta')),outside('/TraceDocs/classic.html','',t('Classic Jev demo','Demo clásica de Jev')),outside(repo+'/SECURITY.md','',t('Security','Seguridad')),outside(repo,'','GitHub'),link('#home','',t('Back to top ↑','Volver arriba ↑'))));
 }
