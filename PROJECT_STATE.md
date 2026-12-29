@@ -1,11 +1,17 @@
-# TraceDocs Next · 2026-12-28
+# TraceDocs Next · state at 2026-12-29 00:52 UTC
 
-Development branch codex/tracedocs-next based on RC1 32f5837. Independent recovery refs recovery/0.6.9 and recovery/0.7.0-rc1 plus a verified Git bundle. No release or production change.
+Development, no release candidate. GitHub branch [codex/tracedocs-next](https://github.com/Milothik/TraceDocs/tree/codex/tracedocs-next) was published at 95a985514101cfe0ec210de2651ecb93a604df89 and verified using remote refs. The canonical starting point is RC1 32f5837b4464cfc49443e3c5d14f82db1de09387. Main remains ca600a5dd4a0dbb961def9960a15fc5a24ad5636. No merge, production deployment, scheduled automation or additional charge. Use the latest commit on the topic branch when resuming.
 
-Initial audit complete. See [measurements](docs/baseline.md). Public deployment reports a revision absent from the GitHub heads. Two synthetic connected-MCP calls consumed the entire chosen validation budget. Continue offline.
+## Running software
 
-## 20:57 UTC recovery and Olfi handoff
+* The classic engine and six legacy tools remain in place. The [baseline](docs/baseline.md) documents both heads, historical experiments and the observed public 0.6.10 discrepancy. Two synthetic private MCP model calls consumed the chosen validation budget. Continue offline.
+* Next shares portable source extraction, claim parsing, evaluation, lineage, temporal scope, coverage, graph and annotations across the browser and Node. Entry point is public_src/next/index.js. Jev is an explicit budgeted adapter with no lexical prefilter. The browser runs local rules. A separate [local ONNX experiment](experiments/nli/README.md) is available.
+* Studio runs at /TraceDocs/studio/?lang=es or ?lang=en after npm ci, npm run build and npm start. npm run portable writes a single offline HTML file. The generated dist directory is replaced on each build. [CLI](docs/cli.md) checks an exported receipt against independent sources, replays a full report or exports Web Annotations.
+* Node exposes /TraceDocs/api/next/ and /TraceDocs/mcp/next as well as npm run mcp over stdio. Stdio and HTTP were exercised using the official JS SDK 2.6.0 with 2026-07-28 negotiation and legacy HTTP 2025-11-25. Retention is opt-in. Studio and the classic APIs can run without this Node service.
+* Automated browser checks covered 13 desktop/mobile states in Chromium, WCAG rule scans, keyboard focus, a 6,000-line file, invalid imports, report downloads and zero external requests. Portable uploads were checked offline both over an intercepted localhost page and a file URL using a Playwright browser. This is not a full accessibility certification or a cross-browser study.
 
-The Spanish and English Studio is live only on the private Cloud preview at /TraceDocs/studio/?lang=es. The portable single-file build also passed headless Chromium directly from disk, including real TXT, PDF and DOCX uploads in offline mode. Test with npm run portable and node tests/portable-browser.mjs --file after installing Playwright's browser.
+## Olfi and handoffs
 
-The pre-handoff snapshot is 58800c9 (recovery/next-before-olfi). Olfi's separately verified Drive archive was reproduced against RC1 in a detached worktree. Chromium and all 28 baseline tests passed there. The matching legacy PDF.js tarball assets, first-line safeguards, CSP and acceptance suite were integrated selectively in 6819f6d and d6f1ac0. See acceptance/README.md. No live Jev calls were added. Local 1.1 correctly classified only 10 of 24 acceptance cases. Development is ongoing and the connected public service remains unchanged.
+* The original Drive handoff passed all 13 manifest entries. The standalone patch was applied against RC1 in a detached worktree and passed 28 tests plus a Chromium smoke test. Next adopted selected fixes, PDF.js 6.5.438 compatibility assets and bilingual fixtures in 6819f6d and d6f1ac0. Pre-handoff recovery is 58800c9.
+* A direct listing of the same Drive folder on 29 December found the **second handoff**, timestamped 28 December 22:40:35 UTC. Its SHA-256 and 18 entries matched. The 14 retrieval tests, all 24 acceptance cases and the SciFact train and dev comparisons have been independently reproduced in scratch. See [measurements](BENCHMARK_RESULTS.md). The original archive is preserved outside Git. Integrate candidate selection separately from evidence adjudication.
+* The source register, provider review, [literature review](docs/research/landscape.md), [MeaningCI adapter](docs/meaningci.md), paired regressions and closed-scope benchmarks live in the repository. Remaining tasks are tracked in [NEXT_STEPS.md](NEXT_STEPS.md). Results and limitations matter more than the version number.

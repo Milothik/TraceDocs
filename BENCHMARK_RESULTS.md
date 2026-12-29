@@ -1,0 +1,25 @@
+# Measurement ledger · 2026-12-29 UTC
+
+Development evidence only. Distinguish extraction, proposed candidates, accepted evidence, correct source locations and correct documentary decisions. No claim of superiority or calibrated truth probabilities. No hosted inference was used for the experiments below. [Earlier integration observations](docs/baseline.md) used two one-block evaluations from the private MCP.
+
+## Independent handoffs
+
+[Olfi acceptance](acceptance/README.md) uses 24 bilingual development cases from 12 phenomena. Rules 1.1 correctly classified 10/24 with 8/30 exact evidence locations. [Direct local NLI](experiments/nli/README.md) classified 13/24 with 9/30 exact locations. The guarded model scored 12/24 with 10/30. Each needed 46 pair judgments. These two methods use real offline weights. The live Jev comparison is unmeasured.
+
+The second archive has SHA-256 112f687549c44f48c1e44e208cdcb1d2e33735a2328892c759a04ec1d552baaf. Its 18 manifest entries passed and its acceptance fixture is byte-identical to the first. The handoff's 14 tests passed on Node 24.22.3. Repeating the three scoring scripts on the verified SciFact archive and the acceptance cases produced the same per-case ranks, scores, ranges, summaries and matched-budget tables after discarding elapsed time. The 809 training and 300 development claims use only the already cited abstracts. SciFact dev has 188 claims with annotated evidence, 366 distinct claim–sentence targets and 112 without annotated evidence. The hybrid combines local word and character features with context. No hosted provider or model weights are required.
+
+| Second handoff · SciFact dev | Hits / 366 | Complete rationale / 188 | Candidates on 112 cases with no annotated rationale |
+| --- | ---: | ---: | ---: |
+| BM25, up to 3 | 202 | 151 | 258 |
+| Hybrid, up to 3 | 203 | 152 | 336 |
+| BM25, up to 5 | 243 | 162 | 357 |
+| Hybrid, up to 5 | 259 | 171 | 543 |
+
+Under equal actual candidate counts per case at a cap of 5 the gain shrinks to 246 vs 243 hits. The claim-resampled 95% interval for the difference in recall is −0.86 to +2.62 percentage points. At 3 it is 201 vs 202, interval −1.27 to +0.56. The higher unconstrained recovery requires extra reading. On the 24-case fixture the hybrid finds 26/30 exact candidate ranges at 5 and covers 30/30 by their union excluding whitespace. These are candidates. They cannot be counted as verified citations.
+
+## TraceDocs controls
+
+* [Source definitions](benchmark/DATASETS.md) describe 1,200 synthetic perturbations of 50 facts split by origin. Development has 720 cases. Local audit 1.1 classified 502/720 correctly with 32 false supports in 270 non-supported cases. [MeaningCI](docs/meaningci.md) found an inconclusive aggregate comparison between audit and balanced and warnings on coverage and abstention. Paired checks found 164 lost correct decisions and an unchanged zero-success semantic channel.
+* On the same 300 SciFact dev claims, Next's BM25 at 3 recovered 198/366, dense 197/366 and reciprocal rank fusion 201/366. Tokenization and selection differ from the second handoff. Rules recovered zero annotated sentences. Direct NLI recovered 42/366 and the guarded control 18/366. Counting two truncated model inputs as incomplete reduces exact statuses to 132/300 and 124/300. The initial result that counted these as fully read has been superseded.
+* [Paired XQuAD study](docs/research/preview-study.md) tested excerpt exposure with 1,190 bilingual pairs. The balanced preview cannot be assumed to preserve whole spans more often than a leading excerpt.
+* The release gate stays closed. Model decisions, retrieval accuracy, locators, and agent performance require separate evaluation. No independently annotated blind final set has been run.

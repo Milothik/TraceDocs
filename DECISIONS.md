@@ -9,3 +9,19 @@ Build from 32f5837. Preserve the classic question flow. Add claim auditing as a 
 The 6.5.438 modern PDF.js build worked in Chromium but failed two independent text fixtures on Node 24.22.3 because Uint8Array.toHex is absent. Adopt the legacy distribution from the same verified release in both interfaces. Use the loading task for cleanup. Never evaluate document actions. Clip observed rectangles to the visible page. Withhold untrusted geometry and keep exact text references.
 
 An offline file URL can yield a worker with an opaque origin unable to run SubtleCrypto. In that case run the same engine cooperatively in the secure page. The hosted Studio keeps a disposable dedicated worker.
+
+## 003 · Claim receipts and replay
+
+A compact receipt carries one claim, competing quotes, source identities and coverage. Its digest is unsigned. Checking supplied text can detect a shifted range. A complete audit is needed for replay of all decisions. A recorded model observation may be replayed offline without issuing a new provider call. Do not equate replay with proving authenticity or repeating stochastic inference.
+
+## 004 · Retrieval and semantic evaluation
+
+Keep Jev-directed evidence discovery independent from post-audit reading suggestions. The Olfi retrieval experiment recovers more proposed passages at a larger reading budget. At matched counts it has no demonstrated advantage over its own BM25 comparator. Preserve the comparison and never promote a ranking score to support.
+
+## 005 · Transport and privacy
+
+Separate the Next Node tools from the classic endpoint. Retention requires an explicit request and is bounded in time and memory. WebMCP is opt-in and read-only. Remote Jev needs explicit configuration and budget. Keep model assets and source documents out of the repository.
+
+## 006 · Evaluation contracts
+
+Use group-resampled intervals for correlated synthetic variants and linked abstracts. Count truncation as incomplete judgment. Protect against stable failure with paired changes and zero-success flags alongside MeaningCI divergence.
