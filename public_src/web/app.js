@@ -24,7 +24,8 @@ function header(work){
   const nav=el('nav',{class:'links',id:'nav','aria-label':t('Main navigation','Navegación principal')},
     work?link('#home','',t('Home','Inicio')):link('#how','',t('How it works','Cómo funciona')),
     work?outside(studioURL(),'',t('Evidence Studio','Estudio de evidencias')):link('#agents','',t('For agents','Para agentes')),
-    !work&&link('#providers','',t('Models & plans','Modelos y planes')),outside(repo,'','GitHub'),!work&&link('#review','small-link',t('Open workspace','Abrir espacio de trabajo')));
+    !work&&link('#providers','',t('Models & plans','Modelos y planes')),
+    outside(repo,'','GitHub'),!work&&link('#review','small-link',t('Open workspace','Abrir espacio de trabajo')));
   const menu=el('button',{type:'button',class:'menu','aria-label':t('Menu','Menú'),'aria-expanded':'false',
     'aria-controls':'nav',onclick:()=>toggle(!nav.classList.contains('open'))},icon('menu',22));
   function toggle(open){

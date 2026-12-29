@@ -73,6 +73,7 @@ const bundled=webSource.replace(/<\/script/gi,'<\\/script');
 const styles=await read('studio/fonts.css')+'\n'+await read('web/site.css')+'\n'+await read('web/workspace.css');
 const localPolicy=policy.replace(digest(js),digest(bundled)).replace(digest(css),digest(styles));
 const reviewHTML=(await read('index.html'))
+  .replace('<html lang="en">','<html lang="en" data-static>')
   .replace(/<meta http-equiv="Content-Security-Policy"[^>]+>/,()=>'<meta http-equiv="Content-Security-Policy" content="'+localPolicy+'">')
   .replace(/  <link rel="stylesheet"[\s\S]*?<\/script>/,()=>'<style>'+styles+'</style><script type="module">'+bundled+'</script>')
   .replace('</body>',()=>'<template id="licenses">'+licenses.join('\n').replaceAll('&','&amp;').replaceAll('<','&lt;')+'</template></body>');

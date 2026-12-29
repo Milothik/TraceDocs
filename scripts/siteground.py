@@ -56,6 +56,9 @@ def package():
                 data = data.replace(b'<head>', b'<head>\n  ' + security)
             raw[path] = data
     entry = read(PUBLIC / 'index.html')
+    if entry.count(b'<html lang="en">') != 1:
+        raise ValueError('Check Classic link handling for the standalone site')
+    entry = entry.replace(b'<html lang="en">', b'<html lang="en" data-static>')
     prefix = 'td-' + digest(manifest(raw) + entry)[:16]
     for folder in (b'web', b'studio'):
         entry = entry.replace(b'"./'+folder+b'/', b'"./'+prefix.encode()+b'/'+folder+b'/')

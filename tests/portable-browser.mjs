@@ -69,7 +69,13 @@ try {
   if(!direct)await policy.route(entry,r=>r.fulfill({contentType:'text/html',path:'dist/TraceDocs.html'}));
   await policy.goto(entry);
   await policy.locator('.preview-result').waitFor();
+  assert.deepEqual(await policy.locator('.sample-readout dd').allTextContents(),['6','120 / 120','78','42']);
+  assert.equal(await policy.locator('.hero .classic-link').getAttribute('href'),'https://noirway.nite.black/TraceDocs/classic.html');
+  await policy.locator('#roadmap-provider').selectOption('open');
+  await policy.locator('#roadmap-count').press('ArrowRight');
   await policy.locator('.languages [lang=es]').click();
+  assert.equal(await policy.locator('#roadmap-provider').inputValue(),'open');
+  assert.equal(await policy.locator('.roadmap-total').textContent(),'63');
   await policy.locator('.hero .primary').click();
   await policy.locator('.detail').waitFor();
   assert.equal(await policy.locator('.answer-row').count(),6);

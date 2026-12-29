@@ -4,6 +4,16 @@ import { example } from './example.js';
 import { providerRoadmap } from './providers.js';
 import { reviewPolicyChange } from '../next/impact.js';
 
+// The standalone site and the portable ZIP do not include Classic's server.
+// Only an explicit click opens the separate Jev installation.
+const classicURL=location.protocol==='file:' || document.documentElement.hasAttribute('data-static')
+  ? 'https://noirway.nite.black/TraceDocs/classic.html' : './classic.html';
+function classicLink(){
+  return outside(classicURL,'classic-link',classicURL.startsWith('https:')
+    ?t('Classic Jev online','Jev clásico en línea'):t('Classic Jev','Jev clásico'));
+}
+let topic=0;
+
 function contours(){
   const wave=svg('svg',{viewBox:'0 0 740 600',class:'contours',fill:'none','aria-hidden':'true'},
     svg('defs',{},svg('linearGradient',{id:'line-ink',x1:'0%',x2:'100%',y1:'0%',y2:'0%'},
@@ -44,18 +54,20 @@ function hero(){
         'Compara dos versiones de una política. Detecta respuestas obsoletas, excepciones omitidas y citas rotas antes de que responda tu agente.')),
       block('actions',link('#demo','btn primary',t('Try the demo','Probar la demo'),arrow()),
         link('#review','btn quiet',icon('upload',17),t('Use my documents','Usar mis documentos'))),
-      localNotice(),link('#providers','roadmap-hero-link',t('Preview: choose your model and usage plan','Avance: elige tu modelo y plan de uso'),arrow()),outside('/TraceDocs/classic.html','roadmap-hero-link',t('Classic Jev demo (legacy)','Demo clásica de Jev (versión anterior)'),arrow())),illustration());
+      localNotice(),block('hero-links',
+        link('#providers','',t('Explore models & plans','Explorar modelos y planes'),arrow()),
+        classicLink())),illustration());
 }
-function demoPreview(){
+function demoPreview(sample){
   const place=el('div',{class:'live-preview','aria-busy':'true'},p(t('Checking the sample…','Revisando el ejemplo…')));
-  const input=example(lang());
   const topics=[t('Retention period','Plazo de conservación'),t('Refund eligibility','Condiciones de reembolso'),
     t('Download links','Enlaces de descarga')];
-  reviewPolicyChange(input).then(report=>{
+  sample.then(report=>{
     if(!place.isConnected)return;
     const shelf=block('switches');
     const finding=el('div',{class:'preview-result','aria-live':'polite'});
     function draw(index){
+      topic=index;
       const row=report.items[index];
       Array.from(shelf.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
       const e=row.after.context[0]??row.after.evidence[0];
@@ -67,7 +79,7 @@ function demoPreview(){
     }
     topics.forEach((topic,i)=>shelf.append(btn('switch',()=>draw(i),txt('0'+(i+1),'num'),txt(topic),arrow('next'))));
     place.replaceChildren(shelf,finding);
-    draw(0);
+    draw(topic);
     place.setAttribute('aria-busy','false');
   }).catch(()=>{
     place.removeAttribute('aria-busy');
@@ -119,8 +131,10 @@ function questions(){
     block('',entries.map(([question,answer])=>el('details',{},el('summary',{},question,icon('plus',18)),p(answer)))));
 }
 export function home(){
-  return el('main',{id:'content',tabindex:'-1'},hero(),demoPreview(),providerRoadmap(),agents(),questions(),
+  const sample=reviewPolicyChange(example(lang()));
+  return el('main',{id:'content',tabindex:'-1'},hero(),demoPreview(sample),providerRoadmap(sample),agents(),questions(),
     el('footer',{class:'wrap footer'},txt('TraceDocs'),link('#review','',t('Workspace','Espacio de trabajo')),
       outside(studioURL(),'',t('Evidence Studio','Estudio de evidencias')),
-      link('#providers','',t('Product roadmap','Hoja de ruta')),outside('/TraceDocs/classic.html','',t('Classic Jev demo','Demo clásica de Jev')),outside(repo+'/SECURITY.md','',t('Security','Seguridad')),outside(repo,'','GitHub'),link('#home','',t('Back to top ↑','Volver arriba ↑'))));
+      link('#providers','',t('Models & plans','Modelos y planes')),classicLink(),
+      outside(repo+'/SECURITY.md','',t('Security','Seguridad')),outside(repo,'','GitHub'),link('#home','',t('Back to top ↑','Volver arriba ↑'))));
 }

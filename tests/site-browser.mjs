@@ -82,6 +82,59 @@ async function download(page,index){
   assert.equal(await d.failure(),null);
   return readFile(await d.path(),'utf8');
 }
+async function checkModels(width,lang){
+  const page=await tab(width,width===320?720:920);
+  try{
+    await load(page,'?lang='+lang+'#providers');
+    await page.locator('.sample-readout dd').first().waitFor();
+    assert.equal(await page.evaluate(()=>document.activeElement.id),'providers');
+    assert.equal(await page.locator('html').getAttribute('lang'),lang);
+    assert.equal(await page.locator('form,input:not([type=range])').count(),0);
+    assert.equal(await page.locator('a.classic-link').count(),2);
+    for(const a of await page.locator('a.classic-link').all()){
+      assert.equal(await a.getAttribute('href'),'https://noirway.nite.black/TraceDocs/classic.html');
+      assert.equal(await a.getAttribute('rel'),'noreferrer noopener');
+      assert.equal(await a.locator('svg').count(),1);
+    }
+    const measurements=['6','120 / 120','78','42'];
+    assert.deepEqual(await page.locator('.sample-readout dd').allTextContents(),measurements);
+    const model=page.locator('#roadmap-provider'),description=page.locator('#roadmap-description');
+    const total=page.locator('.roadmap-total');
+    assert.equal(await total.innerText(),'60');
+    assert.match(await description.innerText(),/Jev/);
+    await inspect(page,'providers-'+lang+'-'+width);
+    await model.selectOption('open');
+    assert.match(await description.innerText(),/infrastruct|infraestruct/);
+    await model.selectOption('openai');
+    assert.match(await description.innerText(),/API/);
+    await model.focus();
+    await page.keyboard.press('Tab');
+    assert.equal(await page.evaluate(()=>document.activeElement.id),'roadmap-count');
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await total.innerText(),'63');
+    await inspect(page,'simulator-'+lang+'-'+width);
+    const other=lang==='en'?'es':'en';
+    await page.locator('.languages [lang="'+other+'"]').click();
+    assert.equal(await page.locator('html').getAttribute('lang'),other);
+    assert.equal(await model.inputValue(),'openai');
+    assert.equal(await total.innerText(),'63');
+    for(const [key,value] of [['Home','1'],['End','1000']]){
+      for(const field of ['count','units'])await page.locator('#roadmap-'+field).press(key);
+      assert.equal(await total.innerText(),value);
+    }
+    await press(page,'.roadmap-agent a','Enter');
+    await page.waitForFunction(()=>document.activeElement.id==='agents');
+    await press(page,'.footer a[href="#providers"]','Enter');
+    await page.waitForFunction(()=>document.activeElement.id==='providers');
+    assert.equal(await model.inputValue(),'openai');
+    assert.equal(await total.innerText(),'1000');
+    await page.locator('.sample-readout dd').first().waitFor();
+    assert.deepEqual(await page.locator('.sample-readout dd').allTextContents(),measurements);
+    await page.reload();
+    assert.equal(await model.inputValue(),'jev');
+    assert.equal(await total.innerText(),'60');
+  }finally{await page.context().close();}
+}
 async function run(){
   if(output)await mkdir(output,{recursive:true});
   if(process.env.TRACEDOCS_SITE_URL){
@@ -107,6 +160,7 @@ async function run(){
   browser=await {chromium,firefox,webkit}[engine].launch(engine==='chromium'?
     {executablePath:process.env.CHROMIUM_PATH||(existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)}:{});
   console.log('Engine',engine,browser.version());
+  for(const width of [1440,768,320])for(const lang of ['en','es'])await checkModels(width,lang);
   const page=await load(await tab());
   await page.locator('.preview-result').waitFor();
   assert.equal(await page.locator('html').getAttribute('lang'),'en');
