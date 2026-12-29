@@ -1,10 +1,19 @@
-# TraceDocs Next · state at 2026-12-29 08:02 UTC
+# TraceDocs Next · state at 2026-12-29 13:45 UTC
 
 **0.8.0-dev · [Draft PR #1](https://github.com/Milothik/TraceDocs/pull/1)** · [Working branch](https://github.com/Milothik/TraceDocs/tree/codex/tracedocs-next) · [README](README.md) · [Portable demo](demo/README.md) · [Technical walkthrough](docs/presentation.md) · [Quickstart](docs/quickstart.md)
 
 The default GitHub branch is main at ca600a5dd4a0dbb961def9960a15fc5a24ad5636. Next started from RC1 at 32f5837b4464cfc49443e3c5d14f82db1de09387. Before the language update, the remote topic branch and draft PR head both resolved to 2c2ec2583ace438c13ddef51ce8a6f81e812ac5e. Preserve this [recovery point](docs/recovery.md). Use the latest remote topic commit to resume. No merge, production deployment, release, automation or extra provider spend.
 
-## Latest handoff
+## Policy review and the third handoff
+
+The last verified starting ref for this iteration was eeddc5c8c9edd20d40095bb6ce5acc00bef0a261 on the topic branch and draft PR. Preserve it for recovery. No main, production or quota changes. The current milestone is a local candidate for isolated SiteGround staging.
+
+* d83c85f introduced two-snapshot review and deterministic CLI replay. 9b94ab7 integrated Olfi’s 38 policy scenarios directly, including annexes and effective dates. fe715a6 added limited context cues. Read [evaluation notes](acceptance/policy/README.md) and [negative results](BENCHMARK_RESULTS.md).
+* a283b7c and 767c5ed added the bilingual homepage, interactive examples and browser review desk. Classic moved to /classic.html on this branch. Existing Evidence Studio remains available. Local reviews separate extracted quotes, context signals and human notes.
+* ac157fc added review_policy_change to the Node API and MCP. The official SDK negotiated 2026-07-28 and 2025-11-25 over HTTP and 2026-07-28 on stdio. The static package runs without Node.
+* ec1a0b6 added the allowlisted SiteGround ZIP. The initial local Apache exercise used the existing .htaccess. The first accessibility pass identified mismatched language names and the first restore test waited for the wrong view. Both were corrected. The corrected ZIP passed Chromium and 13 axe scans on an extracted copy.
+
+## Earlier language handoff
 
 The owner selected English as the project language. Read the [working language policy](docs/localization.md) before editing. The repository documentation, presentation, example clients, primary screenshots and offline download now use English. Spanish remains a product option. Olfi’s source fixtures, generator, manifests and measured results are unchanged. No private Drive archives, signed URLs or model weights are included. Pause after this GitHub handoff until the owner requests further work.
 

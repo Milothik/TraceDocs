@@ -37,3 +37,11 @@ A single TypeSafe secret in a combined server could previously make classic infe
 ## 009 · English repository, multilingual evidence
 
 Use one English README, walkthrough and developer guide for the branch. Default the web, offline and CLI examples to English, preserving explicit Spanish selection. Keep the product bilingual. Editing a source to translate a citation would change the text identity and may move the quoted range. Preserve each source version, its language, offsets, fixtures and measured outputs. Link translated handoff notes to the original revision. The [localization checks](docs/localization.md) cover the default, both languages and their distinct evidence coordinates.
+
+## 010 · Compare dated snapshots and preserve the original decisions
+
+Compute both audits in full using the existing local provider. A session cache reuses text judgments while rebuilding every version, position and citation. Treat related restrictions as unadjudicated context. Distinguish stale references from unique same-document relocations. Keep the underlying status even when a review warning takes priority. Show the complete line diff because unrelated-looking clauses can still change practical applicability.
+
+## 011 · Publish static web assets independently of the server
+
+Use a versioned asset directory plus a replaceable HTML entry. Isolate SiteGround from API changes, old PHP, stored secrets and quotas. The static build removes the remote provider export. Retain the original Jev path on the Node and Classic surfaces. Use relative URLs, local fonts and strict policy headers. Hosting a custom MCP endpoint is a separate operator decision.

@@ -39,3 +39,19 @@ Fast reduced local calls on the synthetic test from 4,860 to 2,160 and lost 11 r
 ## Reproduction after the language update
 
 On 29 December 2026 the unchanged [Olfi acceptance corpus](acceptance/README.md) again yielded 10/24 correct claim states, 6/10 citation checks and 8/30 exact evidence locations across 46 local judgments. The offline candidate reproduction and the benchmark table check matched the published data. The [two localized demonstrations](docs/localization.md) are interface regression examples. They add no cases to the evaluation sets. No scientific ranking, model comparison or hosted inference was rerun for this documentation change.
+
+## Policy changes · 29 December 2026
+
+[Reproduce and interpret the cases](acceptance/policy/README.md). Local rules, synthetic development scenarios, no hosted provider calls. Evaluation labels describe the intended review action. EN and ES pairs are correlated. No confidence interval or general accuracy claim is justified by these samples.
+
+| Set and method | Correct actions | Missed mandatory reviews | False alarms | Missed citation moves |
+| --- | ---: | ---: | ---: | ---: |
+| Olfi 03 · previous audit proxy at eeddc5c | 30/38 | 6/26 | 2/8 | 0/4 |
+| Olfi 03 · Olfi warning experiment | 34/38 | 0/26 | 4/8 | 0/4 |
+| Olfi 03 · native impact | 34/38 | 0/26 | 4/8 | 0/4 |
+| Additional probes · original proxy | 8/16 | 8/10 | 0/4 | 0/2 |
+| Additional probes · native at 9b94ab7 | 13/16 | 3/10 | 0/4 | 0/2 |
+| Additional probes · after rule development | 16/16 | 0/10 | 0/4 | 0/2 |
+| Further contrasts · native | 5/8 | 2/4 | 1/3 | 0/1 |
+
+The historical implementation passed 496/496 receipt, citation, extraction, cache, source and diff checks despite six action misses. The current rule overflags equivalent paraphrases and unrelated analytics restrictions. On the final eight contrasts it missed an application block and an indirect authorization requirement, and overflagged a transport priority clause. The strict release check remains red. No evidence of general superiority over Olfi’s warning rule or of safety for automatic reuse.
