@@ -1,5 +1,11 @@
 # Changelog
 
+## Industrial change-impact experiment · 29 December 2026 UTC
+
+* Added a fictional 20-group acceptance suite, frozen literal/native/guard action metrics and matched-count candidate retrieval.
+* Added an isolated conservative related-source scope guard and browser review desk with local PDF evidence, human notes and queue export.
+* Added discovery and pilot criteria. No shipping runtime, billing or public deployment changes.
+
 ## 0.8.0-dev · 28–29 December 2026 · development only
 
 ### Bounded agent evaluation

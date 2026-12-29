@@ -1,5 +1,9 @@
 # Decision record
 
+## 015 · Start with industrial change review
+
+Validate controlled procedures and affected decisions, not a generic assistant connector. Keep provider/metering infrastructure as a means, not a product claim. Route unresolved related-document scope to explicit human triage; do not convert it into semantic contradiction. Experimental guard stays outside production.
+
 ## 014 · Keep financial and identity experiments out of the web runtime
 
 Use injected in-memory transports and reserved domains for identity and delegated-agent tests. Use SQLite only in the isolated local accounting experiment. Persist a reservation before dispatch. A crash or uncertain outcome keeps the full reservation until checked. Local signed fixtures and sample units do not authorize a commercial trial. Keep existing private single-principal operation independent.

@@ -1,5 +1,9 @@
 # Measurement ledger · 2026-12-29 UTC
 
+## Industrial quality pilot · development only
+
+[20 groups / 100 statements](acceptance/industrial/README.md): literal 94 correct, 4 mandatory misses; native 93 correct, 3 misses; experimental scope guard 86 correct, 0 misses and 14 false alarms (vs 4 native). Five citation moves verified, 172 exact returned evidence/context ranges and 20 replays checked. Current gold target retrieval 93/94 at cap 3 for both BM25 and Olfi; not verified evidence. No hosted inference or general accuracy claim. Strict native gate remains red.
+
 Development evidence only. Distinguish extraction, proposed candidates, accepted evidence, correct source locations and correct documentary decisions. No claim of superiority or calibrated truth probabilities. No hosted inference was used for the experiments below. [Earlier integration observations](docs/baseline.md) used two one-block evaluations from the private MCP.
 
 ## Workload engineering · 29 December 2026

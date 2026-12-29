@@ -1,0 +1,37 @@
+import { createServer } from 'node:http';
+import { readFile,mkdir } from 'node:fs/promises';
+import { resolve,extname,sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright';
+const root=resolve(fileURLToPath(new URL('../..',import.meta.url)));
+const types={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.pdf':'application/pdf'};
+const server=createServer(async(req,res)=>{try{const path=resolve(root,'.'+new URL(req.url,'http://localhost').pathname);if(!path.startsWith(root+sep)||!['experiments/industrial/','public_src/next/','public_src/vendor/'].some(p=>path.startsWith(resolve(root,p)+sep)))throw Error('Denied');const bytes=await readFile(path);res.writeHead(200,{'Content-Type':types[extname(path)]||'application/octet-stream'});res.end(bytes);}catch{res.writeHead(404);res.end();}});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',headless:true,args:['--no-sandbox']});
+let external=0;
+try{for(const viewport of [{width:1280,height:900},{width:375,height:812}]){
+  const context=await browser.newContext({viewport,acceptDownloads:true});await context.route('**/*',r=>{if(!r.request().url().startsWith(origin)){external++;return r.abort();}return r.continue();});
+  const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+  await page.goto(origin+'/experiments/industrial/web/index.html'+(viewport.width<400?'?lang=es':''));
+  await page.waitForFunction(()=>document.querySelector('#beforeMeta').textContent.includes('SOP-017-rev-A'));
+  await page.locator('#run').click();await page.locator('#output').waitFor({state:'visible',timeout:30000});
+  assert.equal(await page.locator('#rows .row').count(),5);
+  await page.locator('#rows .row').nth(2).click();assert.match(await page.locator('#detail').innerText(),/UNCHANGED/);
+  assert.match(await page.locator('#detail .notice').innerText(),/not a proven contradiction|No es una contradicción demostrada/i);
+  await page.locator('#detail .passage').first().getByRole('button').first().click();await page.locator('#canvasWrap canvas').waitFor({timeout:30000});
+  assert.match(await page.locator('#sourceText mark').innerText(),/Minor deviations may be closed by production/);
+  assert.match(await page.locator('#geometry').innerText(),/highlighted|resaltado/i);
+  await mkdir('/tmp/tracedocs-industrial-screens',{recursive:true});await page.screenshot({path:'/tmp/tracedocs-industrial-screens/'+viewport.width+'-pdf.png'});
+  await page.locator('#close').click();
+  await page.locator('#detail .notice button').first().click();await page.locator('#canvasWrap canvas').waitFor({timeout:30000});
+  assert.match(await page.locator('#sourceText').innerText(),/Quality approval is required/);assert.equal(await page.locator('#sourceText mark').count(),0);
+  assert.match(await page.locator('#geometry').innerText(),/no specific evidence|no se ha establecido evidencia concreta/i);
+  await page.locator('#close').click();
+  await page.locator('#detail .notes select').selectOption('uncertain');await page.locator('#detail .notes textarea').fill('Review scope before reusing');
+  const download=page.waitForEvent('download');await page.locator('#export').click();const d=await download;const exportData=JSON.parse(await readFile(await d.path(),'utf8'));assert.equal(exportData.automaticApproval,false);assert.equal(exportData.decisions[2].decision,'uncertain');assert.equal(exportData.decisions[2].note,'Review scope before reusing');assert(!JSON.stringify(exportData).includes('Minor deviations may be closed by production'));
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Horizontal overflow');
+  assert.deepEqual(errors,[]);await mkdir('/tmp/tracedocs-industrial-screens',{recursive:true});await page.screenshot({path:'/tmp/tracedocs-industrial-screens/'+viewport.width+'.png',fullPage:true});
+  await page.locator('#removeAnnex').click();await page.locator('#run').click();await page.locator('#output').waitFor({state:'visible',timeout:30000});await page.locator('#rows .row').nth(2).click();assert.equal(await page.locator('#detail .notice').count(),0);
+  await context.close();console.log('PASS',viewport.width,'PDF page + exact highlight, guarded statement, export, no overflow');
+}assert.equal(external,0);console.log('External network requests:',external);}finally{await browser.close();await new Promise(r=>server.close(r));}

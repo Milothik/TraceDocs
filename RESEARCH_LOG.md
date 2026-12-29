@@ -1,5 +1,9 @@
 # Research log
 
+## Industrial scenario pilot · 2026-12-29
+
+[Author-generated 100-case fixture](acceptance/industrial/README.md) reveals cross-document missed reviews, paraphrase failures and table-like unrelated warnings. Frozen results reveal no superiority over a literal control; conservative routing reduces observed critical misses with additional human work. No live evaluation, independently annotated corpus or buyer feedback.
+
 ## 2026-12-29 · From roadmap to executable controls
 
 The [OpenAI Structured Outputs guide](https://developers.openai.com/api/docs/guides/structured-outputs?api-mode=responses) and [Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create/index.md) distinguish completed structured responses from refusal and incomplete output. [Fixture tests](experiments/providers/README.md) bound one literal quote to a unique occurrence and rejected ambiguous coordinates. The scripted 30-day example also shows why an exact location cannot establish entailment. The [pilot harness](experiments/pilot/README.md) separates authorization, accounting and inference. Remaining unknowns include real identity flows, invoice reconciliation and whether reviewers make better decisions per minute.

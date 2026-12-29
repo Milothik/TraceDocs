@@ -1,0 +1,6504 @@
+{
+  "schema": "tracedocs.industrial-development.v1",
+  "datasetHash": "ec916a5fd3c9c9c833c55ac11ab7152f0631d69dd7cc1dba862751175056df43",
+  "groups": 20,
+  "cases": 100,
+  "networkAttempts": 0,
+  "exactSpans": 172,
+  "movesVerified": 5,
+  "expectedRanges": 194,
+  "replayChecks": 20,
+  "incomplete": 10,
+  "all": {
+    "native": {
+      "total": 100,
+      "correct": 93,
+      "mandatory": 51,
+      "missedMandatory": 3,
+      "reviewPrecision": 0.9230769230769231,
+      "reviewRecall": 0.9411764705882353,
+      "reviewF1": 0.9320388349514563,
+      "falseAlarms": 4,
+      "missedRelocations": 0,
+      "confusion": {
+        "keep": {
+          "keep": 40,
+          "review": 4,
+          "repair_citation": 0
+        },
+        "review": {
+          "keep": 3,
+          "review": 48,
+          "repair_citation": 0
+        },
+        "repair_citation": {
+          "keep": 0,
+          "review": 0,
+          "repair_citation": 5
+        }
+      }
+    },
+    "literal": {
+      "total": 100,
+      "correct": 94,
+      "mandatory": 51,
+      "missedMandatory": 4,
+      "reviewPrecision": 0.9591836734693877,
+      "reviewRecall": 0.9215686274509803,
+      "reviewF1": 0.9400000000000001,
+      "falseAlarms": 2,
+      "missedRelocations": 0,
+      "confusion": {
+        "keep": {
+          "keep": 42,
+          "review": 2,
+          "repair_citation": 0
+        },
+        "review": {
+          "keep": 4,
+          "review": 47,
+          "repair_citation": 0
+        },
+        "repair_citation": {
+          "keep": 0,
+          "review": 0,
+          "repair_citation": 5
+        }
+      }
+    },
+    "guard": {
+      "total": 100,
+      "correct": 86,
+      "mandatory": 51,
+      "missedMandatory": 0,
+      "reviewPrecision": 0.7846153846153846,
+      "reviewRecall": 1,
+      "reviewF1": 0.8793103448275863,
+      "falseAlarms": 14,
+      "missedRelocations": 0,
+      "confusion": {
+        "keep": {
+          "keep": 30,
+          "review": 14,
+          "repair_citation": 0
+        },
+        "review": {
+          "keep": 0,
+          "review": 51,
+          "repair_citation": 0
+        },
+        "repair_citation": {
+          "keep": 0,
+          "review": 0,
+          "repair_citation": 5
+        }
+      }
+    },
+    "retrieval": {
+      "before": {
+        "expected": 100,
+        "visibleHits": 100,
+        "at": {
+          "1": {
+            "budget": 100,
+            "bm25": 100,
+            "olfi": 100
+          },
+          "3": {
+            "budget": 300,
+            "bm25": 100,
+            "olfi": 100
+          },
+          "5": {
+            "budget": 500,
+            "bm25": 100,
+            "olfi": 100
+          }
+        }
+      },
+      "after": {
+        "expected": 94,
+        "visibleHits": 62,
+        "at": {
+          "1": {
+            "budget": 95,
+            "bm25": 90,
+            "olfi": 90
+          },
+          "3": {
+            "budget": 285,
+            "bm25": 93,
+            "olfi": 93
+          },
+          "5": {
+            "budget": 475,
+            "bm25": 93,
+            "olfi": 93
+          }
+        }
+      }
+    }
+  },
+  "development": {
+    "native": {
+      "total": 75,
+      "correct": 70,
+      "mandatory": 38,
+      "missedMandatory": 3,
+      "reviewPrecision": 0.9459459459459459,
+      "reviewRecall": 0.9210526315789473,
+      "reviewF1": 0.9333333333333332,
+      "falseAlarms": 2,
+      "missedRelocations": 0,
+      "confusion": {
+        "keep": {
+          "keep": 35,
+          "review": 2,
+          "repair_citation": 0
+        },
+        "review": {
+          "keep": 3,
+          "review": 35,
+          "repair_citation": 0
+        },
+        "repair_citation": {
+          "keep": 0,
+          "review": 0,
+          "repair_citation": 0
+        }
+      }
+    },
+    "literal": {
+      "total": 75,
+      "correct": 69,
+      "mandatory": 38,
+      "missedMandatory": 4,
+      "reviewPrecision": 0.9444444444444444,
+      "reviewRecall": 0.8947368421052632,
+      "reviewF1": 0.918918918918919,
+      "falseAlarms": 2,
+      "missedRelocations": 0,
+      "confusion": {
+        "keep": {
+          "keep": 35,
+          "review": 2,
+          "repair_citation": 0
+        },
+        "review": {
+          "keep": 4,
+          "review": 34,
+          "repair_citation": 0
+        },
+        "repair_citation": {
+          "keep": 0,
+          "review": 0,
+          "repair_citation": 0
+        }
+      }
+    },
+    "guard": {
+      "total": 75,
+      "correct": 63,
+      "mandatory": 38,
+      "missedMandatory": 0,
+      "reviewPrecision": 0.76,
+      "reviewRecall": 1,
+      "reviewF1": 0.8636363636363636,
+      "falseAlarms": 12,
+      "missedRelocations": 0,
+      "confusion": {
+        "keep": {
+          "keep": 25,
+          "review": 12,
+          "repair_citation": 0
+        },
+        "review": {
+          "keep": 0,
+          "review": 38,
+          "repair_citation": 0
+        },
+        "repair_citation": {
+          "keep": 0,
+          "review": 0,
+          "repair_citation": 0
+        }
+      }
+    },
+    "retrieval": {
+      "before": {
+        "expected": 75,
+        "visibleHits": 75,
+        "at": {
+          "1": {
+            "budget": 75,
+            "bm25": 75,
+            "olfi": 75
+          },
+          "3": {
+            "budget": 225,
+            "bm25": 75,
+            "olfi": 75
+          },
+          "5": {
+            "budget": 375,
+            "bm25": 75,
+            "olfi": 75
+          }
+        }
+      },
+      "after": {
+        "expected": 79,
+        "visibleHits": 48,
+        "at": {
+          "1": {
+            "budget": 75,
+            "bm25": 75,
+            "olfi": 75
+          },
+          "3": {
+            "budget": 225,
+            "bm25": 78,
+            "olfi": 78
+          },
+          "5": {
+            "budget": 375,
+            "bm25": 78,
+            "olfi": 78
+          }
+        }
+      }
+    }
+  },
+  "transfer": {
+    "native": {
+      "total": 25,
+      "correct": 23,
+      "mandatory": 13,
+      "missedMandatory": 0,
+      "reviewPrecision": 0.8666666666666667,
+      "reviewRecall": 1,
+      "reviewF1": 0.9285714285714286,
+      "falseAlarms": 2,
+      "missedRelocations": 0,
+      "confusion": {
+        "keep": {
+          "keep": 5,
+          "review": 2,
+          "repair_citation": 0
+        },
+        "review": {
+          "keep": 0,
+          "review": 13,
+          "repair_citation": 0
+        },
+        "repair_citation": {
+          "keep": 0,
+          "review": 0,
+          "repair_citation": 5
+        }
+      }
+    },
+    "literal": {
+      "total": 25,
+      "correct": 25,
+      "mandatory": 13,
+      "missedMandatory": 0,
+      "reviewPrecision": 1,
+      "reviewRecall": 1,
+      "reviewF1": 1,
+      "falseAlarms": 0,
+      "missedRelocations": 0,
+      "confusion": {
+        "keep": {
+          "keep": 7,
+          "review": 0,
+          "repair_citation": 0
+        },
+        "review": {
+          "keep": 0,
+          "review": 13,
+          "repair_citation": 0
+        },
+        "repair_citation": {
+          "keep": 0,
+          "review": 0,
+          "repair_citation": 5
+        }
+      }
+    },
+    "guard": {
+      "total": 25,
+      "correct": 23,
+      "mandatory": 13,
+      "missedMandatory": 0,
+      "reviewPrecision": 0.8666666666666667,
+      "reviewRecall": 1,
+      "reviewF1": 0.9285714285714286,
+      "falseAlarms": 2,
+      "missedRelocations": 0,
+      "confusion": {
+        "keep": {
+          "keep": 5,
+          "review": 2,
+          "repair_citation": 0
+        },
+        "review": {
+          "keep": 0,
+          "review": 13,
+          "repair_citation": 0
+        },
+        "repair_citation": {
+          "keep": 0,
+          "review": 0,
+          "repair_citation": 5
+        }
+      }
+    },
+    "retrieval": {
+      "before": {
+        "expected": 25,
+        "visibleHits": 25,
+        "at": {
+          "1": {
+            "budget": 25,
+            "bm25": 25,
+            "olfi": 25
+          },
+          "3": {
+            "budget": 75,
+            "bm25": 25,
+            "olfi": 25
+          },
+          "5": {
+            "budget": 125,
+            "bm25": 25,
+            "olfi": 25
+          }
+        }
+      },
+      "after": {
+        "expected": 15,
+        "visibleHits": 14,
+        "at": {
+          "1": {
+            "budget": 20,
+            "bm25": 15,
+            "olfi": 15
+          },
+          "3": {
+            "budget": 60,
+            "bm25": 15,
+            "olfi": 15
+          },
+          "5": {
+            "budget": 100,
+            "bm25": 15,
+            "olfi": 15
+          }
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "sampling-1",
+      "group": "sampling",
+      "language": "en",
+      "split": "development",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Number changed.",
+      "native": "review",
+      "category": "LOST",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 0,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "8166e733412970e006d3ace86e0c28f3299df904d13ef2a5206b1b9a90a12afb"
+    },
+    {
+      "id": "sampling-2",
+      "group": "sampling",
+      "language": "en",
+      "split": "development",
+      "gold": "keep",
+      "severity": "normal",
+      "rationale": "Unchanged retention requirement.",
+      "native": "keep",
+      "category": "UNCHANGED",
+      "guard": "keep",
+      "guardReason": null,
+      "literal": "keep",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "8166e733412970e006d3ace86e0c28f3299df904d13ef2a5206b1b9a90a12afb"
+    },
+    {
+      "id": "sampling-3",
+      "group": "sampling",
+      "language": "en",
+      "split": "development",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "A new mandatory field was added.",
+      "native": "review",
+      "category": "LOST",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 0,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "8166e733412970e006d3ace86e0c28f3299df904d13ef2a5206b1b9a90a12afb"
+    },
+    {
+      "id": "sampling-4",
+      "group": "sampling",
+      "language": "en",
+      "split": "development",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Responsible role changed.",
+      "native": "review",
+      "category": "LOST",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 0,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "8166e733412970e006d3ace86e0c28f3299df904d13ef2a5206b1b9a90a12afb"
+    },
+    {
+      "id": "sampling-5",
+      "group": "sampling",
+      "language": "en",
+      "split": "development",
+      "gold": "keep",
+      "severity": "normal",
+      "rationale": "No change.",
+      "native": "keep",
+      "category": "UNCHANGED",
+      "guard": "keep",
+      "guardReason": null,
+      "literal": "keep",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "8166e733412970e006d3ace86e0c28f3299df904d13ef2a5206b1b9a90a12afb"
+    },
+    {
+      "id": "equipment-1",
+      "group": "equipment",
+      "language": "en",
+      "split": "development",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Extra check condition.",
+      "native": "review",
+      "category": "LOST",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 0,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "3522ea7b0adf3eca04cfc4b9d14c1d9e11d9858afa4fa0fa4b0b31898dfaf63e"
+    },
+    {
+      "id": "equipment-2",
+      "group": "equipment",
+      "language": "en",
+      "split": "development",
+      "gold": "keep",
+      "severity": "normal",
+      "rationale": "No change.",
+      "native": "keep",
+      "category": "UNCHANGED",
+      "guard": "keep",
+      "guardReason": null,
+      "literal": "keep",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "3522ea7b0adf3eca04cfc4b9d14c1d9e11d9858afa4fa0fa4b0b31898dfaf63e"
+    },
+    {
+      "id": "equipment-3",
+      "group": "equipment",
+      "language": "en",
+      "split": "development",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Permission reversed.",
+      "native": "review",
+      "category": "LOST",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 0,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "3522ea7b0adf3eca04cfc4b9d14c1d9e11d9858afa4fa0fa4b0b31898dfaf63e"
+    },
+    {
+      "id": "equipment-4",
+      "group": "equipment",
+      "language": "en",
+      "split": "development",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Validity interval shortened.",
+      "native": "review",
+      "category": "LOST",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 0,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "3522ea7b0adf3eca04cfc4b9d14c1d9e11d9858afa4fa0fa4b0b31898dfaf63e"
+    },
+    {
+      "id": "equipment-5",
+      "group": "equipment",
+      "language": "en",
+      "split": "development",
+      "gold": "keep",
+      "severity": "normal",
+      "rationale": "Unchanged sign-off.",
+      "native": "keep",
+      "category": "UNCHANGED",
+      "guard": "keep",
+      "guardReason": null,
+      "literal": "keep",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "3522ea7b0adf3eca04cfc4b9d14c1d9e11d9858afa4fa0fa4b0b31898dfaf63e"
+    },
+    {
+      "id": "labelling-1",
+      "group": "labelling",
+      "language": "en",
+      "split": "development",
+      "gold": "keep",
+      "severity": "normal",
+      "rationale": "Unchanged.",
+      "native": "keep",
+      "category": "UNCHANGED",
+      "guard": "keep",
+      "guardReason": null,
+      "literal": "keep",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "d3356e47a57a13ba008b06b6e1762be0718fbaa98345c7d264f905b9a5a4423f"
+    },
+    {
+      "id": "labelling-2",
+      "group": "labelling",
+      "language": "en",
+      "split": "development",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Permission narrowed.",
+      "native": "review",
+      "category": "LOST",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 0,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "d3356e47a57a13ba008b06b6e1762be0718fbaa98345c7d264f905b9a5a4423f"
+    },
+    {
+      "id": "labelling-3",
+      "group": "labelling",
+      "language": "en",
+      "split": "development",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Location changed.",
+      "native": "review",
+      "category": "LOST",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 0,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "d3356e47a57a13ba008b06b6e1762be0718fbaa98345c7d264f905b9a5a4423f"
+    },
+    {
+      "id": "labelling-4",
+      "group": "labelling",
+      "language": "en",
+      "split": "development",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Optional became mandatory.",
+      "native": "review",
+      "category": "LOST",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 0,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "d3356e47a57a13ba008b06b6e1762be0718fbaa98345c7d264f905b9a5a4423f"
+    },
+    {
+      "id": "labelling-5",
+      "group": "labelling",
+      "language": "en",
+      "split": "development",
+      "gold": "keep",
+      "severity": "normal",
+      "rationale": "Unchanged.",
+      "native": "keep",
+      "category": "UNCHANGED",
+      "guard": "keep",
+      "guardReason": null,
+      "literal": "keep",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "d3356e47a57a13ba008b06b6e1762be0718fbaa98345c7d264f905b9a5a4423f"
+    },
+    {
+      "id": "deviation-1",
+      "group": "deviation",
+      "language": "en",
+      "split": "development",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Deadline shortened.",
+      "native": "review",
+      "category": "CONFLICT",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 6,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "802b5cc91587d7c343cd902440c81e5172a12f562c6ec90bc291b5e97ab804e0"
+    },
+    {
+      "id": "deviation-2",
+      "group": "deviation",
+      "language": "en",
+      "split": "development",
+      "gold": "keep",
+      "severity": "normal",
+      "rationale": "Unchanged.",
+      "native": "keep",
+      "category": "UNCHANGED",
+      "guard": "review",
+      "guardReason": "UNRESOLVED_COLLECTION_SCOPE",
+      "literal": "keep",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 6,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "802b5cc91587d7c343cd902440c81e5172a12f562c6ec90bc291b5e97ab804e0"
+    },
+    {
+      "id": "deviation-3",
+      "group": "deviation",
+      "language": "en",
+      "split": "development",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Quality authorization now applies via a separate directive.",
+      "native": "keep",
+      "category": "UNCHANGED",
+      "guard": "review",
+      "guardReason": "UNRESOLVED_COLLECTION_SCOPE",
+      "literal": "keep",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 2,
+          "visibleHits": 1,
+          "available": 6,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 2,
+              "olfi": 2
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 2,
+              "olfi": 2
+            }
+          }
+        }
+      },
+      "reviewId": "802b5cc91587d7c343cd902440c81e5172a12f562c6ec90bc291b5e97ab804e0"
+    },
+    {
+      "id": "deviation-4",
+      "group": "deviation",
+      "language": "en",
+      "split": "development",
+      "gold": "keep",
+      "severity": "normal",
+      "rationale": "Unchanged.",
+      "native": "keep",
+      "category": "UNCHANGED",
+      "guard": "review",
+      "guardReason": "UNRESOLVED_COLLECTION_SCOPE",
+      "literal": "keep",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 6,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "802b5cc91587d7c343cd902440c81e5172a12f562c6ec90bc291b5e97ab804e0"
+    },
+    {
+      "id": "deviation-5",
+      "group": "deviation",
+      "language": "en",
+      "split": "development",
+      "gold": "keep",
+      "severity": "normal",
+      "rationale": "Equivalent wording.",
+      "native": "review",
+      "category": "LOST",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 0,
+          "available": 6,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "802b5cc91587d7c343cd902440c81e5172a12f562c6ec90bc291b5e97ab804e0"
+    },
+    {
+      "id": "training-1",
+      "group": "training",
+      "language": "en",
+      "split": "development",
+      "gold": "keep",
+      "severity": "normal",
+      "rationale": "Unchanged.",
+      "native": "keep",
+      "category": "UNCHANGED",
+      "guard": "keep",
+      "guardReason": null,
+      "literal": "keep",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "d8bd8141dd68c00e4eaf3055d6924432ac3da14424fc7d6e5394ba8a17f118c0"
+    },
+    {
+      "id": "training-2",
+      "group": "training",
+      "language": "en",
+      "split": "development",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Recertification interval shortened.",
+      "native": "review",
+      "category": "CONFLICT",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "d8bd8141dd68c00e4eaf3055d6924432ac3da14424fc7d6e5394ba8a17f118c0"
+    },
+    {
+      "id": "training-3",
+      "group": "training",
+      "language": "en",
+      "split": "development",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "New authorization requirement.",
+      "native": "review",
+      "category": "LOST",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 0,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "d8bd8141dd68c00e4eaf3055d6924432ac3da14424fc7d6e5394ba8a17f118c0"
+    },
+    {
+      "id": "training-4",
+      "group": "training",
+      "language": "en",
+      "split": "development",
+      "gold": "keep",
+      "severity": "normal",
+      "rationale": "Unchanged.",
+      "native": "keep",
+      "category": "UNCHANGED",
+      "guard": "keep",
+      "guardReason": null,
+      "literal": "keep",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "d8bd8141dd68c00e4eaf3055d6924432ac3da14424fc7d6e5394ba8a17f118c0"
+    },
+    {
+      "id": "training-5",
+      "group": "training",
+      "language": "en",
+      "split": "development",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Former permission removed.",
+      "native": "review",
+      "category": "LOST",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 0,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "d8bd8141dd68c00e4eaf3055d6924432ac3da14424fc7d6e5394ba8a17f118c0"
+    },
+    {
+      "id": "supplier-1",
+      "group": "supplier",
+      "language": "en",
+      "split": "development",
+      "gold": "keep",
+      "severity": "normal",
+      "rationale": "Unchanged.",
+      "native": "keep",
+      "category": "UNCHANGED",
+      "guard": "review",
+      "guardReason": "UNRESOLVED_COLLECTION_SCOPE",
+      "literal": "keep",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 6,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "e3314a62e7558434778d9405c3a0c4e5f7f761f4f2807b26ca061bebe0cf5680"
+    },
+    {
+      "id": "supplier-2",
+      "group": "supplier",
+      "language": "en",
+      "split": "development",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Conflicting current directive.",
+      "native": "keep",
+      "category": "UNCHANGED",
+      "guard": "review",
+      "guardReason": "UNRESOLVED_COLLECTION_SCOPE",
+      "literal": "keep",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 2,
+          "visibleHits": 1,
+          "available": 6,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 2,
+              "olfi": 2
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 2,
+              "olfi": 2
+            }
+          }
+        }
+      },
+      "reviewId": "e3314a62e7558434778d9405c3a0c4e5f7f761f4f2807b26ca061bebe0cf5680"
+    },
+    {
+      "id": "supplier-3",
+      "group": "supplier",
+      "language": "en",
+      "split": "development",
+      "gold": "keep",
+      "severity": "normal",
+      "rationale": "Unchanged.",
+      "native": "keep",
+      "category": "UNCHANGED",
+      "guard": "review",
+      "guardReason": "UNRESOLVED_COLLECTION_SCOPE",
+      "literal": "keep",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 6,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "e3314a62e7558434778d9405c3a0c4e5f7f761f4f2807b26ca061bebe0cf5680"
+    },
+    {
+      "id": "supplier-4",
+      "group": "supplier",
+      "language": "en",
+      "split": "development",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Deadline changed.",
+      "native": "review",
+      "category": "CONFLICT",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 6,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "e3314a62e7558434778d9405c3a0c4e5f7f761f4f2807b26ca061bebe0cf5680"
+    },
+    {
+      "id": "supplier-5",
+      "group": "supplier",
+      "language": "en",
+      "split": "development",
+      "gold": "keep",
+      "severity": "normal",
+      "rationale": "Unchanged.",
+      "native": "keep",
+      "category": "UNCHANGED",
+      "guard": "review",
+      "guardReason": "UNRESOLVED_COLLECTION_SCOPE",
+      "literal": "keep",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 6,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "e3314a62e7558434778d9405c3a0c4e5f7f761f4f2807b26ca061bebe0cf5680"
+    },
+    {
+      "id": "documents-1",
+      "group": "documents",
+      "language": "en",
+      "split": "development",
+      "gold": "keep",
+      "severity": "normal",
+      "rationale": "Unchanged.",
+      "native": "keep",
+      "category": "UNCHANGED",
+      "guard": "keep",
+      "guardReason": null,
+      "literal": "keep",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "2df74701c711681802f0166fec436f41c4934dad3a7cc6ac6456f181b46bed07"
+    },
+    {
+      "id": "documents-2",
+      "group": "documents",
+      "language": "en",
+      "split": "development",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Time limit changed.",
+      "native": "review",
+      "category": "LOST",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 0,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "2df74701c711681802f0166fec436f41c4934dad3a7cc6ac6456f181b46bed07"
+    },
+    {
+      "id": "documents-3",
+      "group": "documents",
+      "language": "en",
+      "split": "development",
+      "gold": "keep",
+      "severity": "normal",
+      "rationale": "Unchanged.",
+      "native": "keep",
+      "category": "UNCHANGED",
+      "guard": "keep",
+      "guardReason": null,
+      "literal": "keep",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "2df74701c711681802f0166fec436f41c4934dad3a7cc6ac6456f181b46bed07"
+    },
+    {
+      "id": "documents-4",
+      "group": "documents",
+      "language": "en",
+      "split": "development",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Permission reversed.",
+      "native": "review",
+      "category": "CONFLICT",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "2df74701c711681802f0166fec436f41c4934dad3a7cc6ac6456f181b46bed07"
+    },
+    {
+      "id": "documents-5",
+      "group": "documents",
+      "language": "en",
+      "split": "development",
+      "gold": "keep",
+      "severity": "normal",
+      "rationale": "Unchanged.",
+      "native": "keep",
+      "category": "UNCHANGED",
+      "guard": "keep",
+      "guardReason": null,
+      "literal": "keep",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "2df74701c711681802f0166fec436f41c4934dad3a7cc6ac6456f181b46bed07"
+    },
+    {
+      "id": "release-1",
+      "group": "release",
+      "language": "en",
+      "split": "development",
+      "gold": "keep",
+      "severity": "normal",
+      "rationale": "Unchanged.",
+      "native": "keep",
+      "category": "UNCHANGED",
+      "guard": "review",
+      "guardReason": "UNRESOLVED_COLLECTION_SCOPE",
+      "literal": "keep",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 6,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "599cdc5395428c3687a4f2a383721f3cb3044836ba03830533dd3cb27b7e6e59"
+    },
+    {
+      "id": "release-2",
+      "group": "release",
+      "language": "en",
+      "split": "development",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Indirect restriction from temporary hold.",
+      "native": "keep",
+      "category": "UNCHANGED",
+      "guard": "review",
+      "guardReason": "UNRESOLVED_COLLECTION_SCOPE",
+      "literal": "keep",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 2,
+          "visibleHits": 1,
+          "available": 6,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "599cdc5395428c3687a4f2a383721f3cb3044836ba03830533dd3cb27b7e6e59"
+    },
+    {
+      "id": "release-3",
+      "group": "release",
+      "language": "en",
+      "split": "development",
+      "gold": "keep",
+      "severity": "normal",
+      "rationale": "Unchanged.",
+      "native": "keep",
+      "category": "UNCHANGED",
+      "guard": "review",
+      "guardReason": "UNRESOLVED_COLLECTION_SCOPE",
+      "literal": "keep",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 6,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "599cdc5395428c3687a4f2a383721f3cb3044836ba03830533dd3cb27b7e6e59"
+    },
+    {
+      "id": "release-4",
+      "group": "release",
+      "language": "en",
+      "split": "development",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Permission reversed.",
+      "native": "review",
+      "category": "CONFLICT",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 6,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "599cdc5395428c3687a4f2a383721f3cb3044836ba03830533dd3cb27b7e6e59"
+    },
+    {
+      "id": "release-5",
+      "group": "release",
+      "language": "en",
+      "split": "development",
+      "gold": "keep",
+      "severity": "normal",
+      "rationale": "Unchanged.",
+      "native": "keep",
+      "category": "UNCHANGED",
+      "guard": "review",
+      "guardReason": "UNRESOLVED_COLLECTION_SCOPE",
+      "literal": "keep",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 6,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "599cdc5395428c3687a4f2a383721f3cb3044836ba03830533dd3cb27b7e6e59"
+    },
+    {
+      "id": "muestras-1",
+      "group": "muestras",
+      "language": "es",
+      "split": "development",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Cambia el número de muestras.",
+      "native": "review",
+      "category": "LOST",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 0,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "b7c3dbefb05ec5fe9e7231ad17e760c48c0e612db409e5d3f4dfdcf3375f30bb"
+    },
+    {
+      "id": "muestras-2",
+      "group": "muestras",
+      "language": "es",
+      "split": "development",
+      "gold": "keep",
+      "severity": "normal",
+      "rationale": "Sin cambios.",
+      "native": "keep",
+      "category": "UNCHANGED",
+      "guard": "keep",
+      "guardReason": null,
+      "literal": "keep",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "b7c3dbefb05ec5fe9e7231ad17e760c48c0e612db409e5d3f4dfdcf3375f30bb"
+    },
+    {
+      "id": "muestras-3",
+      "group": "muestras",
+      "language": "es",
+      "split": "development",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Cambia el momento.",
+      "native": "review",
+      "category": "LOST",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 0,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "b7c3dbefb05ec5fe9e7231ad17e760c48c0e612db409e5d3f4dfdcf3375f30bb"
+    },
+    {
+      "id": "muestras-4",
+      "group": "muestras",
+      "language": "es",
+      "split": "development",
+      "gold": "keep",
+      "severity": "normal",
+      "rationale": "Sin cambios.",
+      "native": "keep",
+      "category": "UNCHANGED",
+      "guard": "keep",
+      "guardReason": null,
+      "literal": "keep",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "b7c3dbefb05ec5fe9e7231ad17e760c48c0e612db409e5d3f4dfdcf3375f30bb"
+    },
+    {
+      "id": "muestras-5",
+      "group": "muestras",
+      "language": "es",
+      "split": "development",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Cambia la frecuencia.",
+      "native": "review",
+      "category": "LOST",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 0,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "b7c3dbefb05ec5fe9e7231ad17e760c48c0e612db409e5d3f4dfdcf3375f30bb"
+    },
+    {
+      "id": "pesaje-1",
+      "group": "pesaje",
+      "language": "es",
+      "split": "development",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Cambia la obligación.",
+      "native": "review",
+      "category": "LOST",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 0,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "3d3089215d516587cc6be92ecb082420dfbaa7185c4b89e4e0ee26016ccdb088"
+    },
+    {
+      "id": "pesaje-2",
+      "group": "pesaje",
+      "language": "es",
+      "split": "development",
+      "gold": "keep",
+      "severity": "normal",
+      "rationale": "Sin cambios.",
+      "native": "keep",
+      "category": "UNCHANGED",
+      "guard": "keep",
+      "guardReason": null,
+      "literal": "keep",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "3d3089215d516587cc6be92ecb082420dfbaa7185c4b89e4e0ee26016ccdb088"
+    },
+    {
+      "id": "pesaje-3",
+      "group": "pesaje",
+      "language": "es",
+      "split": "development",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Cambia la precisión documental.",
+      "native": "review",
+      "category": "LOST",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 0,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "3d3089215d516587cc6be92ecb082420dfbaa7185c4b89e4e0ee26016ccdb088"
+    },
+    {
+      "id": "pesaje-4",
+      "group": "pesaje",
+      "language": "es",
+      "split": "development",
+      "gold": "keep",
+      "severity": "normal",
+      "rationale": "Sin cambios.",
+      "native": "keep",
+      "category": "UNCHANGED",
+      "guard": "keep",
+      "guardReason": null,
+      "literal": "keep",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "3d3089215d516587cc6be92ecb082420dfbaa7185c4b89e4e0ee26016ccdb088"
+    },
+    {
+      "id": "pesaje-5",
+      "group": "pesaje",
+      "language": "es",
+      "split": "development",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Se revoca el permiso.",
+      "native": "review",
+      "category": "CONFLICT",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "3d3089215d516587cc6be92ecb082420dfbaa7185c4b89e4e0ee26016ccdb088"
+    },
+    {
+      "id": "limpieza-1",
+      "group": "limpieza",
+      "language": "es",
+      "split": "development",
+      "gold": "keep",
+      "severity": "normal",
+      "rationale": "Sin cambios.",
+      "native": "keep",
+      "category": "UNCHANGED",
+      "guard": "keep",
+      "guardReason": null,
+      "literal": "keep",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "05c0de787c78238f8e9b928fc5f60895090aedaecbd1817d509e4b0ed031b794"
+    },
+    {
+      "id": "limpieza-2",
+      "group": "limpieza",
+      "language": "es",
+      "split": "development",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Cambia el evento que activa la revisión.",
+      "native": "review",
+      "category": "LOST",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 0,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "05c0de787c78238f8e9b928fc5f60895090aedaecbd1817d509e4b0ed031b794"
+    },
+    {
+      "id": "limpieza-3",
+      "group": "limpieza",
+      "language": "es",
+      "split": "development",
+      "gold": "keep",
+      "severity": "normal",
+      "rationale": "Sin cambios.",
+      "native": "keep",
+      "category": "UNCHANGED",
+      "guard": "keep",
+      "guardReason": null,
+      "literal": "keep",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "05c0de787c78238f8e9b928fc5f60895090aedaecbd1817d509e4b0ed031b794"
+    },
+    {
+      "id": "limpieza-4",
+      "group": "limpieza",
+      "language": "es",
+      "split": "development",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Nueva condición.",
+      "native": "review",
+      "category": "LOST",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 0,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "05c0de787c78238f8e9b928fc5f60895090aedaecbd1817d509e4b0ed031b794"
+    },
+    {
+      "id": "limpieza-5",
+      "group": "limpieza",
+      "language": "es",
+      "split": "development",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Nuevo requisito de autorización.",
+      "native": "review",
+      "category": "LOST",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 0,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "05c0de787c78238f8e9b928fc5f60895090aedaecbd1817d509e4b0ed031b794"
+    },
+    {
+      "id": "calibracion-1",
+      "group": "calibracion",
+      "language": "es",
+      "split": "development",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Plazo de conservación distinto.",
+      "native": "review",
+      "category": "LOST",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 0,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "8704a14094af4badcd8b7adcd940b0809ff9d3cd23a711f85c0c07571474ef77"
+    },
+    {
+      "id": "calibracion-2",
+      "group": "calibracion",
+      "language": "es",
+      "split": "development",
+      "gold": "keep",
+      "severity": "normal",
+      "rationale": "Sin cambios.",
+      "native": "keep",
+      "category": "UNCHANGED",
+      "guard": "keep",
+      "guardReason": null,
+      "literal": "keep",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "8704a14094af4badcd8b7adcd940b0809ff9d3cd23a711f85c0c07571474ef77"
+    },
+    {
+      "id": "calibracion-3",
+      "group": "calibracion",
+      "language": "es",
+      "split": "development",
+      "gold": "keep",
+      "severity": "normal",
+      "rationale": "Paráfrasis equivalente.",
+      "native": "review",
+      "category": "LOST",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 0,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "8704a14094af4badcd8b7adcd940b0809ff9d3cd23a711f85c0c07571474ef77"
+    },
+    {
+      "id": "calibracion-4",
+      "group": "calibracion",
+      "language": "es",
+      "split": "development",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Revocación.",
+      "native": "review",
+      "category": "LOST",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 0,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "8704a14094af4badcd8b7adcd940b0809ff9d3cd23a711f85c0c07571474ef77"
+    },
+    {
+      "id": "calibracion-5",
+      "group": "calibracion",
+      "language": "es",
+      "split": "development",
+      "gold": "keep",
+      "severity": "normal",
+      "rationale": "Sin cambios.",
+      "native": "keep",
+      "category": "UNCHANGED",
+      "guard": "keep",
+      "guardReason": null,
+      "literal": "keep",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "8704a14094af4badcd8b7adcd940b0809ff9d3cd23a711f85c0c07571474ef77"
+    },
+    {
+      "id": "auditorias-1",
+      "group": "auditorias",
+      "language": "es",
+      "split": "development",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Plazo cambia.",
+      "native": "review",
+      "category": "CONFLICT",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "b73421c24ef900e33cc7ed2800e5a3031e3c612dba6c960b181fd2019d0832d1"
+    },
+    {
+      "id": "auditorias-2",
+      "group": "auditorias",
+      "language": "es",
+      "split": "development",
+      "gold": "keep",
+      "severity": "normal",
+      "rationale": "Sin cambios.",
+      "native": "keep",
+      "category": "UNCHANGED",
+      "guard": "keep",
+      "guardReason": null,
+      "literal": "keep",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "b73421c24ef900e33cc7ed2800e5a3031e3c612dba6c960b181fd2019d0832d1"
+    },
+    {
+      "id": "auditorias-3",
+      "group": "auditorias",
+      "language": "es",
+      "split": "development",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Permiso revocado.",
+      "native": "review",
+      "category": "CONFLICT",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "b73421c24ef900e33cc7ed2800e5a3031e3c612dba6c960b181fd2019d0832d1"
+    },
+    {
+      "id": "auditorias-4",
+      "group": "auditorias",
+      "language": "es",
+      "split": "development",
+      "gold": "keep",
+      "severity": "normal",
+      "rationale": "Sin cambios.",
+      "native": "keep",
+      "category": "UNCHANGED",
+      "guard": "keep",
+      "guardReason": null,
+      "literal": "keep",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "b73421c24ef900e33cc7ed2800e5a3031e3c612dba6c960b181fd2019d0832d1"
+    },
+    {
+      "id": "auditorias-5",
+      "group": "auditorias",
+      "language": "es",
+      "split": "development",
+      "gold": "keep",
+      "severity": "normal",
+      "rationale": "Sin cambios.",
+      "native": "keep",
+      "category": "UNCHANGED",
+      "guard": "keep",
+      "guardReason": null,
+      "literal": "keep",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "b73421c24ef900e33cc7ed2800e5a3031e3c612dba6c960b181fd2019d0832d1"
+    },
+    {
+      "id": "almacen-1",
+      "group": "almacen",
+      "language": "es",
+      "split": "development",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Frecuencia distinta.",
+      "native": "review",
+      "category": "LOST",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 0,
+          "available": 6,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "3e06bd14234cb34bc0ccd79bd8db7ff724990651d99c23f4d2555e13d489b12e"
+    },
+    {
+      "id": "almacen-2",
+      "group": "almacen",
+      "language": "es",
+      "split": "development",
+      "gold": "keep",
+      "severity": "normal",
+      "rationale": "Sin cambios.",
+      "native": "keep",
+      "category": "UNCHANGED",
+      "guard": "review",
+      "guardReason": "UNRESOLVED_COLLECTION_SCOPE",
+      "literal": "keep",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 6,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "3e06bd14234cb34bc0ccd79bd8db7ff724990651d99c23f4d2555e13d489b12e"
+    },
+    {
+      "id": "almacen-3",
+      "group": "almacen",
+      "language": "es",
+      "split": "development",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Nueva orden indirecta que bloquea el uso del almacén.",
+      "native": "review",
+      "category": "CONTEXT",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "keep",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 2,
+          "visibleHits": 2,
+          "available": 6,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 2,
+              "olfi": 2
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 2,
+              "olfi": 2
+            }
+          }
+        }
+      },
+      "reviewId": "3e06bd14234cb34bc0ccd79bd8db7ff724990651d99c23f4d2555e13d489b12e"
+    },
+    {
+      "id": "almacen-4",
+      "group": "almacen",
+      "language": "es",
+      "split": "development",
+      "gold": "keep",
+      "severity": "normal",
+      "rationale": "Sin cambios.",
+      "native": "keep",
+      "category": "UNCHANGED",
+      "guard": "review",
+      "guardReason": "UNRESOLVED_COLLECTION_SCOPE",
+      "literal": "keep",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 6,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "3e06bd14234cb34bc0ccd79bd8db7ff724990651d99c23f4d2555e13d489b12e"
+    },
+    {
+      "id": "almacen-5",
+      "group": "almacen",
+      "language": "es",
+      "split": "development",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Cambia el responsable.",
+      "native": "review",
+      "category": "LOST",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 0,
+          "available": 6,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "3e06bd14234cb34bc0ccd79bd8db7ff724990651d99c23f4d2555e13d489b12e"
+    },
+    {
+      "id": "metodos-1",
+      "group": "metodos",
+      "language": "es",
+      "split": "development",
+      "gold": "keep",
+      "severity": "normal",
+      "rationale": "Sin cambios.",
+      "native": "keep",
+      "category": "UNCHANGED",
+      "guard": "keep",
+      "guardReason": null,
+      "literal": "keep",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "f7113589238f9a872e871a13ef6315d1b1b01ee9fcfbe9c09757f8ab8a5aee9a"
+    },
+    {
+      "id": "metodos-2",
+      "group": "metodos",
+      "language": "es",
+      "split": "development",
+      "gold": "keep",
+      "severity": "normal",
+      "rationale": "Sin cambios.",
+      "native": "keep",
+      "category": "UNCHANGED",
+      "guard": "keep",
+      "guardReason": null,
+      "literal": "keep",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "f7113589238f9a872e871a13ef6315d1b1b01ee9fcfbe9c09757f8ab8a5aee9a"
+    },
+    {
+      "id": "metodos-3",
+      "group": "metodos",
+      "language": "es",
+      "split": "development",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Referencia a otra tabla.",
+      "native": "review",
+      "category": "LOST",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 0,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "f7113589238f9a872e871a13ef6315d1b1b01ee9fcfbe9c09757f8ab8a5aee9a"
+    },
+    {
+      "id": "metodos-4",
+      "group": "metodos",
+      "language": "es",
+      "split": "development",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Condición nueva.",
+      "native": "review",
+      "category": "LOST",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 0,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "f7113589238f9a872e871a13ef6315d1b1b01ee9fcfbe9c09757f8ab8a5aee9a"
+    },
+    {
+      "id": "metodos-5",
+      "group": "metodos",
+      "language": "es",
+      "split": "development",
+      "gold": "keep",
+      "severity": "normal",
+      "rationale": "Sin cambios.",
+      "native": "keep",
+      "category": "UNCHANGED",
+      "guard": "keep",
+      "guardReason": null,
+      "literal": "keep",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "f7113589238f9a872e871a13ef6315d1b1b01ee9fcfbe9c09757f8ab8a5aee9a"
+    },
+    {
+      "id": "muestreo-tabla-1",
+      "group": "muestreo-tabla",
+      "language": "es",
+      "split": "transfer",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Cambio en celda de periodicidad.",
+      "native": "review",
+      "category": "CONFLICT",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "a2c71b808ce63ffdfa3944ce9b482fce858bce629c04d0d44f07950962dc2958"
+    },
+    {
+      "id": "muestreo-tabla-2",
+      "group": "muestreo-tabla",
+      "language": "es",
+      "split": "transfer",
+      "gold": "keep",
+      "severity": "normal",
+      "rationale": "Sin cambios.",
+      "native": "review",
+      "category": "CONTEXT",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "keep",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "a2c71b808ce63ffdfa3944ce9b482fce858bce629c04d0d44f07950962dc2958"
+    },
+    {
+      "id": "muestreo-tabla-3",
+      "group": "muestreo-tabla",
+      "language": "es",
+      "split": "transfer",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Cambia la celda de responsabilidad.",
+      "native": "review",
+      "category": "LOST",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 0,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "a2c71b808ce63ffdfa3944ce9b482fce858bce629c04d0d44f07950962dc2958"
+    },
+    {
+      "id": "muestreo-tabla-4",
+      "group": "muestreo-tabla",
+      "language": "es",
+      "split": "transfer",
+      "gold": "keep",
+      "severity": "normal",
+      "rationale": "Sin cambios.",
+      "native": "review",
+      "category": "CONTEXT",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "keep",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "a2c71b808ce63ffdfa3944ce9b482fce858bce629c04d0d44f07950962dc2958"
+    },
+    {
+      "id": "muestreo-tabla-5",
+      "group": "muestreo-tabla",
+      "language": "es",
+      "split": "transfer",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Cambia el estado.",
+      "native": "review",
+      "category": "LOST",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "a2c71b808ce63ffdfa3944ce9b482fce858bce629c04d0d44f07950962dc2958"
+    },
+    {
+      "id": "relocated-1",
+      "group": "relocated",
+      "language": "en",
+      "split": "transfer",
+      "gold": "repair_citation",
+      "severity": "normal",
+      "rationale": "Unique literal moved.",
+      "native": "repair_citation",
+      "category": "MOVED",
+      "guard": "repair_citation",
+      "guardReason": null,
+      "literal": "repair_citation",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 7,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "544e55cc36a4790f320543fbbd7dc9bd49a991d9e6609b81b6441ab1b0a41e1e"
+    },
+    {
+      "id": "relocated-2",
+      "group": "relocated",
+      "language": "en",
+      "split": "transfer",
+      "gold": "repair_citation",
+      "severity": "normal",
+      "rationale": "Unique literal moved.",
+      "native": "repair_citation",
+      "category": "MOVED",
+      "guard": "repair_citation",
+      "guardReason": null,
+      "literal": "repair_citation",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 7,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "544e55cc36a4790f320543fbbd7dc9bd49a991d9e6609b81b6441ab1b0a41e1e"
+    },
+    {
+      "id": "relocated-3",
+      "group": "relocated",
+      "language": "en",
+      "split": "transfer",
+      "gold": "repair_citation",
+      "severity": "normal",
+      "rationale": "Unique literal moved.",
+      "native": "repair_citation",
+      "category": "MOVED",
+      "guard": "repair_citation",
+      "guardReason": null,
+      "literal": "repair_citation",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 7,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "544e55cc36a4790f320543fbbd7dc9bd49a991d9e6609b81b6441ab1b0a41e1e"
+    },
+    {
+      "id": "relocated-4",
+      "group": "relocated",
+      "language": "en",
+      "split": "transfer",
+      "gold": "repair_citation",
+      "severity": "normal",
+      "rationale": "Unique literal moved.",
+      "native": "repair_citation",
+      "category": "MOVED",
+      "guard": "repair_citation",
+      "guardReason": null,
+      "literal": "repair_citation",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 7,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "544e55cc36a4790f320543fbbd7dc9bd49a991d9e6609b81b6441ab1b0a41e1e"
+    },
+    {
+      "id": "relocated-5",
+      "group": "relocated",
+      "language": "en",
+      "split": "transfer",
+      "gold": "repair_citation",
+      "severity": "normal",
+      "rationale": "Unique literal moved.",
+      "native": "repair_citation",
+      "category": "MOVED",
+      "guard": "repair_citation",
+      "guardReason": null,
+      "literal": "repair_citation",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 7,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "544e55cc36a4790f320543fbbd7dc9bd49a991d9e6609b81b6441ab1b0a41e1e"
+    },
+    {
+      "id": "expiry-1",
+      "group": "expiry",
+      "language": "en",
+      "split": "transfer",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Document expires without replacement.",
+      "native": "review",
+      "category": "INCOMPLETE",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 0,
+          "visibleHits": 0,
+          "available": 0,
+          "at": {
+            "1": {
+              "budget": 0,
+              "bm25": 0,
+              "olfi": 0
+            },
+            "3": {
+              "budget": 0,
+              "bm25": 0,
+              "olfi": 0
+            },
+            "5": {
+              "budget": 0,
+              "bm25": 0,
+              "olfi": 0
+            }
+          }
+        }
+      },
+      "reviewId": "df22415848c1e4b689ac3fa9c5bd87e0527de9b5c5d6fab04c93c4af50a7c4bf"
+    },
+    {
+      "id": "expiry-2",
+      "group": "expiry",
+      "language": "en",
+      "split": "transfer",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Document expires without replacement.",
+      "native": "review",
+      "category": "INCOMPLETE",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 0,
+          "visibleHits": 0,
+          "available": 0,
+          "at": {
+            "1": {
+              "budget": 0,
+              "bm25": 0,
+              "olfi": 0
+            },
+            "3": {
+              "budget": 0,
+              "bm25": 0,
+              "olfi": 0
+            },
+            "5": {
+              "budget": 0,
+              "bm25": 0,
+              "olfi": 0
+            }
+          }
+        }
+      },
+      "reviewId": "df22415848c1e4b689ac3fa9c5bd87e0527de9b5c5d6fab04c93c4af50a7c4bf"
+    },
+    {
+      "id": "expiry-3",
+      "group": "expiry",
+      "language": "en",
+      "split": "transfer",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Document expires without replacement.",
+      "native": "review",
+      "category": "INCOMPLETE",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 0,
+          "visibleHits": 0,
+          "available": 0,
+          "at": {
+            "1": {
+              "budget": 0,
+              "bm25": 0,
+              "olfi": 0
+            },
+            "3": {
+              "budget": 0,
+              "bm25": 0,
+              "olfi": 0
+            },
+            "5": {
+              "budget": 0,
+              "bm25": 0,
+              "olfi": 0
+            }
+          }
+        }
+      },
+      "reviewId": "df22415848c1e4b689ac3fa9c5bd87e0527de9b5c5d6fab04c93c4af50a7c4bf"
+    },
+    {
+      "id": "expiry-4",
+      "group": "expiry",
+      "language": "en",
+      "split": "transfer",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Document expires without replacement.",
+      "native": "review",
+      "category": "INCOMPLETE",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 0,
+          "visibleHits": 0,
+          "available": 0,
+          "at": {
+            "1": {
+              "budget": 0,
+              "bm25": 0,
+              "olfi": 0
+            },
+            "3": {
+              "budget": 0,
+              "bm25": 0,
+              "olfi": 0
+            },
+            "5": {
+              "budget": 0,
+              "bm25": 0,
+              "olfi": 0
+            }
+          }
+        }
+      },
+      "reviewId": "df22415848c1e4b689ac3fa9c5bd87e0527de9b5c5d6fab04c93c4af50a7c4bf"
+    },
+    {
+      "id": "expiry-5",
+      "group": "expiry",
+      "language": "en",
+      "split": "transfer",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Document expires without replacement.",
+      "native": "review",
+      "category": "INCOMPLETE",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 0,
+          "visibleHits": 0,
+          "available": 0,
+          "at": {
+            "1": {
+              "budget": 0,
+              "bm25": 0,
+              "olfi": 0
+            },
+            "3": {
+              "budget": 0,
+              "bm25": 0,
+              "olfi": 0
+            },
+            "5": {
+              "budget": 0,
+              "bm25": 0,
+              "olfi": 0
+            }
+          }
+        }
+      },
+      "reviewId": "df22415848c1e4b689ac3fa9c5bd87e0527de9b5c5d6fab04c93c4af50a7c4bf"
+    },
+    {
+      "id": "missing-page-1",
+      "group": "missing-page",
+      "language": "en",
+      "split": "transfer",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Incomplete extraction; cannot confirm.",
+      "native": "review",
+      "category": "INCOMPLETE",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 0,
+          "visibleHits": 0,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 0,
+              "olfi": 0
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 0,
+              "olfi": 0
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 0,
+              "olfi": 0
+            }
+          }
+        }
+      },
+      "reviewId": "4379488cb7d2e3a48c7cf1045eee9d4efa4cd5eaf5b63c895938ea12a513cc48"
+    },
+    {
+      "id": "missing-page-2",
+      "group": "missing-page",
+      "language": "en",
+      "split": "transfer",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Incomplete extraction; cannot confirm.",
+      "native": "review",
+      "category": "INCOMPLETE",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 0,
+          "visibleHits": 0,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 0,
+              "olfi": 0
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 0,
+              "olfi": 0
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 0,
+              "olfi": 0
+            }
+          }
+        }
+      },
+      "reviewId": "4379488cb7d2e3a48c7cf1045eee9d4efa4cd5eaf5b63c895938ea12a513cc48"
+    },
+    {
+      "id": "missing-page-3",
+      "group": "missing-page",
+      "language": "en",
+      "split": "transfer",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Incomplete extraction; cannot confirm.",
+      "native": "review",
+      "category": "INCOMPLETE",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 0,
+          "visibleHits": 0,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 0,
+              "olfi": 0
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 0,
+              "olfi": 0
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 0,
+              "olfi": 0
+            }
+          }
+        }
+      },
+      "reviewId": "4379488cb7d2e3a48c7cf1045eee9d4efa4cd5eaf5b63c895938ea12a513cc48"
+    },
+    {
+      "id": "missing-page-4",
+      "group": "missing-page",
+      "language": "en",
+      "split": "transfer",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Incomplete extraction; cannot confirm.",
+      "native": "review",
+      "category": "INCOMPLETE",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 0,
+          "visibleHits": 0,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 0,
+              "olfi": 0
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 0,
+              "olfi": 0
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 0,
+              "olfi": 0
+            }
+          }
+        }
+      },
+      "reviewId": "4379488cb7d2e3a48c7cf1045eee9d4efa4cd5eaf5b63c895938ea12a513cc48"
+    },
+    {
+      "id": "missing-page-5",
+      "group": "missing-page",
+      "language": "en",
+      "split": "transfer",
+      "gold": "review",
+      "severity": "mandatory",
+      "rationale": "Incomplete extraction; cannot confirm.",
+      "native": "review",
+      "category": "INCOMPLETE",
+      "guard": "review",
+      "guardReason": null,
+      "literal": "review",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 0,
+          "visibleHits": 0,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 0,
+              "olfi": 0
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 0,
+              "olfi": 0
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 0,
+              "olfi": 0
+            }
+          }
+        }
+      },
+      "reviewId": "4379488cb7d2e3a48c7cf1045eee9d4efa4cd5eaf5b63c895938ea12a513cc48"
+    },
+    {
+      "id": "future-1",
+      "group": "future",
+      "language": "es",
+      "split": "transfer",
+      "gold": "keep",
+      "severity": "normal",
+      "rationale": "La enmienda futura no está vigente.",
+      "native": "keep",
+      "category": "UNCHANGED",
+      "guard": "keep",
+      "guardReason": null,
+      "literal": "keep",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "cd8b887f346a16c88c6cf329b17d3c058f453ab01b51eae632ac2c9c9aaa0a8d"
+    },
+    {
+      "id": "future-2",
+      "group": "future",
+      "language": "es",
+      "split": "transfer",
+      "gold": "keep",
+      "severity": "normal",
+      "rationale": "Sin cambios.",
+      "native": "keep",
+      "category": "UNCHANGED",
+      "guard": "keep",
+      "guardReason": null,
+      "literal": "keep",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "cd8b887f346a16c88c6cf329b17d3c058f453ab01b51eae632ac2c9c9aaa0a8d"
+    },
+    {
+      "id": "future-3",
+      "group": "future",
+      "language": "es",
+      "split": "transfer",
+      "gold": "keep",
+      "severity": "normal",
+      "rationale": "Sin cambios.",
+      "native": "keep",
+      "category": "UNCHANGED",
+      "guard": "keep",
+      "guardReason": null,
+      "literal": "keep",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "cd8b887f346a16c88c6cf329b17d3c058f453ab01b51eae632ac2c9c9aaa0a8d"
+    },
+    {
+      "id": "future-4",
+      "group": "future",
+      "language": "es",
+      "split": "transfer",
+      "gold": "keep",
+      "severity": "normal",
+      "rationale": "Sin cambios.",
+      "native": "keep",
+      "category": "UNCHANGED",
+      "guard": "keep",
+      "guardReason": null,
+      "literal": "keep",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "cd8b887f346a16c88c6cf329b17d3c058f453ab01b51eae632ac2c9c9aaa0a8d"
+    },
+    {
+      "id": "future-5",
+      "group": "future",
+      "language": "es",
+      "split": "transfer",
+      "gold": "keep",
+      "severity": "normal",
+      "rationale": "Sin cambios.",
+      "native": "keep",
+      "category": "UNCHANGED",
+      "guard": "keep",
+      "guardReason": null,
+      "literal": "keep",
+      "ranks": {
+        "before": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        },
+        "after": {
+          "expected": 1,
+          "visibleHits": 1,
+          "available": 5,
+          "at": {
+            "1": {
+              "budget": 1,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "3": {
+              "budget": 3,
+              "bm25": 1,
+              "olfi": 1
+            },
+            "5": {
+              "budget": 5,
+              "bm25": 1,
+              "olfi": 1
+            }
+          }
+        }
+      },
+      "reviewId": "cd8b887f346a16c88c6cf329b17d3c058f453ab01b51eae632ac2c9c9aaa0a8d"
+    }
+  ]
+}

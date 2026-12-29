@@ -1,5 +1,9 @@
 # TraceDocs Next · state at 2026-12-29 21:22 UTC
 
+## Industrial milestone · Olfi branch
+
+Starting commit `0e339dc64392bccb6b91c69d0fae53b73742d9db` verified against Astra’s remote draft branch. New independent work covers [industrial acceptance](acceptance/industrial/README.md), [guard and review desk](experiments/industrial/README.md), and [five-user discovery](experiments/industrial/CUSTOMER_DISCOVERY.md). No shipping engine or deployed web edits. The frozen native gate remains red (3 of 51 mandatory misses). Scope guard routes those three to human review at the cost of ten extra false alarms. Locked install, build, artifact validation, 166 Node tests, frozen industrial reproduction and historical policy regression passed. Playwright Chromium 158 (separate local test executable) passed 1280px EN and 375px ES, exact PDF text-run highlight, related PDF unmarked inspection, guarded scope, human note export and removal of the annex; zero external requests. Do not merge or publish.
+
 **0.8.0-dev · [Draft PR #1](https://github.com/Milothik/TraceDocs/pull/1)** · [Working branch](https://github.com/Milothik/TraceDocs/tree/codex/tracedocs-next) · [README](README.md) · [Portable demo](demo/README.md) · [Technical walkthrough](docs/presentation.md) · [Quickstart](docs/quickstart.md)
 
 The default GitHub branch is main at ca600a5dd4a0dbb961def9960a15fc5a24ad5636. Next started from RC1 at 32f5837b4464cfc49443e3c5d14f82db1de09387. Before the language update, the remote topic branch and draft PR head both resolved to 2c2ec2583ace438c13ddef51ce8a6f81e812ac5e. Preserve this [recovery point](docs/recovery.md). Use the latest remote topic commit to resume. No merge, production deployment, release, automation or extra provider spend.

@@ -1,5 +1,7 @@
 # Resume from the last published commit
 
+**New product direction: industrial quality change impact.** Start with [industrial benchmark](acceptance/industrial/README.md) and [isolated review desk](experiments/industrial/README.md). Run `node acceptance/industrial/run.mjs`, `node --test tests/industrial-guard.test.mjs`, and the local browser test. Keep native strict red; evaluate with independently annotated industrial sources, dependency mapping, PDF tables/OCR and matched RAG/full-context baselines before hosted or paid work. Use [the discovery guide](experiments/industrial/CUSTOMER_DISCOVERY.md) after owner authorizes contact.
+
 **Resume from agent preflight and pilot simulation.** Read [the current state](PROJECT_STATE.md), run `npm run pilot:demo` and `npm run test:pilot`. Rebuild and test browser downloads, preserve both published revisions, and prepare operator handoff. The simulator and actual measured sample stay distinct. Any hosted service requires the [promotion checks](experiments/pilot/README.md#promotion-requirements).
 
 **Previous milestone.** Read the [deployed-site comparison](docs/releases/2026-12-29-web.md) and distinguish Olfi's published static build from branch changes. Confirm the latest remote commit. Repeat the offline scaling experiment, then validate provider selection, resource limits and isolation against synthetic fixtures. Use a fresh static package with a new content-derived prefix for the next private handoff. Preserve the active installation.

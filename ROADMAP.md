@@ -1,5 +1,7 @@
 # Roadmap
 
+**First commercial hypothesis:** controlled industrial procedures/change impact. Do not start hosted commercialization until [industrial benchmark](acceptance/industrial/README.md), [review desk](experiments/industrial/README.md) and [five-user discovery](experiments/industrial/CUSTOMER_DISCOVERY.md) demonstrate usefulness and safety. Preserve all earlier work.
+
 | Stage | Status | Exit criterion |
 | --- | --- | --- |
 | Recover classic behavior | Measured | Both Git heads, their tests and the deployed discrepancy recorded in [baseline](docs/baseline.md). |
