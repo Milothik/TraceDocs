@@ -9,6 +9,8 @@
 
 Keep the two HTML files beside each other. Each contains the code, fonts, libraries and licenses needed to run it. [README.txt](README.txt) includes both tours. Local reviews run without an account, server or API key. The GitHub documentation links require a network connection. The downloadable ZIP is for desktop use. Build the [static website](../docs/siteground.md) separately for hosting.
 
+The **Models & plans** section separates measured local work from hypothetical usage. The optional **Classic Jev online** link opens a separate website with its own data flow and quota.
+
 Treat all source text as untrusted. Keep the downloads private, particularly saved workspaces and replay inputs. A saved workspace includes both extracted texts and reviewer notes. It omits original binary files. See [policy review](../docs/policy-review.md), [known misses](../BENCHMARK_RESULTS.md) and [data flows](../SECURITY.md).
 
 ## Verify a download

@@ -2,6 +2,8 @@
 
 Use this route for the new TraceDocs homepage, policy review and Evidence Studio. The previous installation can keep serving its PHP endpoints and Classic assets. Publishing under a new subdirectory lets an operator test the new product without changing the existing entry.
 
+On 29 December 2026 the [public homepage](https://noirway.nite.black/TraceDocs/) was already running Olfi’s preview. Read the [reconciliation report](releases/2026-12-29-web.md) before preparing an update. Preserve Classic, both lowercase alias files, the previous preview and the existing hashed directory. The static and portable builds deliberately link to the public Classic installation. A local Node checkout links to its own sibling Classic page.
+
 ## Build from a trusted checkout
 
 Use Node.js 24, Python 3 and the lockfile. The order matters because `npm run build` recreates `dist`. Keep API keys unset.
@@ -42,6 +44,7 @@ The asset directory derives from the content. The packager permits specific file
 ## Acceptance checks
 
 * Verify the initially displayed English page, Spanish switch, mobile navigation, visible keyboard focus and the desktop layout.
+* Open `?lang=es#providers`. Confirm the local 78 evaluations and 42 reused pairs, select OpenAI and change the first slider by one step. The example total should be 63. Change language and check that the selection persists. Reload to reset the simulator. No credential fields, account creation, payment, or provider traffic should appear. Verify the two Classic links point to the existing public service without initiating inference.
 * Run the fictional example. Expect six answers, five flags and 120/120 extracted pairs. Confirm the 90-to-30 conflict, annual subscription exception, and a suggested move from `policy:6` to `policy:7`. Open the incorrect citation and the actual source separately. Check the diff and audit trail.
 * With synthetic data, try text files, a two-page selectable PDF and a DOCX. Open a source, record a decision and save a workspace. Reopen it and verify that modifying a saved file triggers rejection. Cancel a long review. Check an invalid file and reversed dates.
 * The app must make no provider, API or MCP requests while reviewing a document. Inspect the network log for third-party injections, console errors, policy violations, stale modules and incorrect MIME types. Do not use customer data in a staging smoke test.

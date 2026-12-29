@@ -2,11 +2,11 @@
 
 **Your policy changed. Which AI answers need a second look?** Compare two versions against the answers your agent already gives. Follow each alert to its exact source, inspect exceptions and hand a review list back to your team.
 
-**[Download the new website to try offline · 1.49 MB](https://raw.githubusercontent.com/Milothik/TraceDocs/refs/heads/codex/tracedocs-next/demo/TraceDocs-Next-portable.zip)** · [See the review workflow](docs/policy-review.md) · [Build for SiteGround](docs/siteground.md) · [Draft PR #1](https://github.com/Milothik/TraceDocs/pull/1)
+**[Try the public demo](https://noirway.nite.black/TraceDocs/#demo)** · [Español](https://noirway.nite.black/TraceDocs/?lang=es#demo) · **[Download the branch offline](https://raw.githubusercontent.com/Milothik/TraceDocs/refs/heads/codex/tracedocs-next/demo/TraceDocs-Next-portable.zip)** · [See the review workflow](docs/policy-review.md) · [Build for SiteGround](docs/siteground.md) · [Draft PR #1](https://github.com/Milothik/TraceDocs/pull/1)
 
 > **0.8.0-dev · Development build**
 >
-> This page belongs to **codex/tracedocs-next**. GitHub opens `main` by default. [Bookmark the new version](https://github.com/Milothik/TraceDocs/tree/codex/tracedocs-next) or select **Code → main → codex/tracedocs-next**. Production and `main` are unchanged.
+> This page belongs to **codex/tracedocs-next**. GitHub opens `main` by default. [Bookmark the new version](https://github.com/Milothik/TraceDocs/tree/codex/tracedocs-next) or select **Code → main → codex/tracedocs-next**. The public website runs [Olfi's static preview](docs/releases/2026-12-29-web.md). The latest changes here are available in the offline download and source. [Classic Jev](https://noirway.nite.black/TraceDocs/classic.html) remains a separate service.
 
 ![The new homepage with a comparison of the earlier and current retention periods](media/home-en.png)
 
@@ -41,10 +41,20 @@ Choose **New audit** to try your own documents and paste an answer. Full reports
 
 [Download instructions and checksums](demo/README.md) · [Evidence graph](media/graph.png) · [Olfi review](media/olfi-review.png) · [Mobile reader](media/studio-mobile-reader.png) · [Language support](docs/localization.md)
 
+## Models and plans
+
+The [public preview](https://noirway.nite.black/TraceDocs/#providers) explores optional evaluators and plans. The local review is usable today. Hosted trials, customer API keys, paid credits and account sign-in are proposals. There is no checkout or automatic use of a hosted provider on this page.
+
+The **branch build** shows the actual work behind its example. Six statements against two ten-fragment versions yield 120 pairs. The browser evaluates 78 and reuses 42. The [timing experiment](benchmark/policy-scaling.md) measures when reuse costs more time than it saves. The separate simulator illustrates hypothetical monthly units. Its controls never change a review.
+
+![Measured work in one fictional review, followed by the proposed access options](media/models-en.png)
+
 ## What changed in Next
 
 | Capability | Where to inspect it |
 | --- | --- |
+| Connect an MCP client and independently check each suggested source before handing off a queue. | [Bilingual agent](examples/policy-agent.mjs) · [Run the example](docs/policy-review.md#run-the-mcp-example) |
+| Reproduce the static site without replacing Classic or its server endpoints. | [SiteGround build and rollback](docs/siteground.md) · [Published preview audit](docs/releases/2026-12-29-web.md) |
 | Compare dated policy versions, inspect moved citations and replay a decision queue. | [Website](public_src/web) · [Policy review](docs/policy-review.md) · [38 paired examples](acceptance/policy/README.md) |
 | Check a whole answer, review each citation and compare documents in English or Spanish. | [Studio](public_src/studio) · [Developer quickstart](docs/quickstart.md) |
 | Track source versions, dates, shared provenance, exact quotes and the scope of each judgment. | [Evidence engine](public_src/next) · [Decision rules](docs/architecture.md) |

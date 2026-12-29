@@ -5,6 +5,10 @@ Extract all files into the same folder and open TraceDocs.html in a
 recent desktop Chrome or Chromium browser. The examples run locally.
 No account, server or API key is required. Choose ES for Spanish.
 
+Models & plans shows measured local work and a separate illustrative
+simulator. It does not configure a model or sell credits. Classic Jev
+online opens a separate website with its own data handling and quota.
+
 Policy review in one minute
 
 Select Try the demo. These two service policies are fictional.
