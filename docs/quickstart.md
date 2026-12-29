@@ -1,6 +1,6 @@
 # Developer quickstart
 
-[Try Studio without installing anything](../demo/README.md) · [Follow the five claims](../README.md#try-it-in-one-minute) · [Review the data boundaries](../SECURITY.md)
+[Try Studio without installing anything](../demo/README.md) · [Try policy review](../README.md#try-it-in-one-minute) · [Review the data boundaries](../SECURITY.md)
 
 These examples run with local rules. Leave provider credentials unset. Use Node.js 24 (minimum 22.13) and Python 3.
 
@@ -15,7 +15,7 @@ npm run validate
 npm run schemas -- --check
 ```
 
-Run `npm start` to open [Studio](http://127.0.0.1:3000/TraceDocs/studio/) or the [classic interface](http://127.0.0.1:3000/TraceDocs/). Keep the server running for the HTTP example. Use a second terminal at the repository root for the following commands. The CLI, JavaScript and stdio examples can also run with the server stopped.
+Run `npm start` to open [the homepage](http://127.0.0.1:3000/TraceDocs/), [the bilingual review desk](http://127.0.0.1:3000/TraceDocs/?lang=es#demo), [Studio](http://127.0.0.1:3000/TraceDocs/studio/) or the [classic interface](http://127.0.0.1:3000/TraceDocs/classic.html). Keep the server running for the HTTP example. Use a second terminal at the repository root for the following commands. The CLI, JavaScript and stdio examples can also run with the server stopped.
 
 ## 2. Verify an exported claim
 
@@ -65,10 +65,11 @@ The [official MCP SDK client](../examples/agent.mjs) starts a child process. It 
 
 | Interface | Entry point | Data boundary |
 | --- | --- | --- |
+| [Policy review](policy-review.md) | `/TraceDocs/`, `#demo`, `#review` or `TraceDocs.html` | Browser-local review, separate decision notes, report and workspace export. |
 | Studio and standalone HTML | `/TraceDocs/studio/` or `TraceDocs-Next.html` | Local extraction and evaluation. Read-only browser agent access starts disabled. |
 | JavaScript | `public_src/next/index.js` | In process. The caller chooses the evaluation provider. |
 | Node JSON and progress | `POST /TraceDocs/api/next/verify_answer` | Loopback by default. Local rules unless Jev is explicitly requested and enabled. |
-| MCP Streamable HTTP | `/TraceDocs/mcp/next` | Seven tools with paged results. Retention is opt-in. |
+| MCP Streamable HTTP | `/TraceDocs/mcp/next` | Eight tools with paged results. Retention is opt-in. |
 | MCP stdio | `node server/stdio.mjs` | The same tools in a local child process. |
 | Classic APIs | `/TraceDocs/mcp` and classic routes | Historical question flow and quota. A configured Jev server can send content externally. |
 

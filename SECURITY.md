@@ -2,6 +2,14 @@
 
 This development branch has no production approval. For sensitive material use a trusted checkout on an isolated device and the local Studio or CLI. Do not send unapproved documents to hosted inference, shared agents, issue trackers, public sites or third-party PDF viewers.
 
+## New website and policy reviews
+
+The static SiteGround ZIP loads same-origin code, CSS, local fonts and document readers. The host can see ordinary asset requests, network details and requested paths. The review itself issues no document upload, analytics request or provider call. The entry points set `connect-src 'none'`. External documentation opens only on user action. A hosting provider can alter served code, so use a verified offline download or trusted local build for sensitive work.
+
+The editor holds extracted texts, active PDF files, progress, judgments and human notes in tab memory. No app persistence or cookies are required. The demo and personal review are separate. Clear the personal review or close the tab to release it. Browser restoration, downloads, clipboard history, screen captures and file backups remain under device control. The original PDF is necessary for page rendering. Editing the text removes file coordinates. Saved workspaces exclude binary originals but include full extracted texts and notes.
+
+A decision queue omits literal document text, filenames and personal notes. Its identifiers and decisions can still be sensitive. All digests are unsigned. The Node review operation sends input to the chosen Node process, is stateless, performs local evaluation only and returns selected excerpts. Verify the destination before sending any text.
+
 ## Reporting a concern
 
 Use the repository's [private vulnerability reporting page](https://github.com/Milothik/TraceDocs/security/advisories/new) if enabled. Otherwise contact the repository owner privately through a verified channel. Provide the affected commit, runtime, route, impact, whether other people can access the data and the smallest synthetic reproduction. Omit keys, handles, personal data and actual documents. Revoke exposed credentials immediately. Do not attach confidential reports to a public issue.

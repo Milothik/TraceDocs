@@ -17,18 +17,19 @@ npm test
 npm start
 ```
 
-Open [Studio in English](http://127.0.0.1:3000/TraceDocs/studio/) or [select Spanish](http://127.0.0.1:3000/TraceDocs/studio/?lang=es). In another terminal run `node examples/http.mjs` to check the default JSON service with synthetic data. Stop Node with Ctrl+C. For an isolated stdio process, `node examples/agent.mjs` does not require the HTTP server. The examples never need paid credentials.
+Open [the new homepage](http://127.0.0.1:3000/TraceDocs/), [Studio in English](http://127.0.0.1:3000/TraceDocs/studio/) or [select Spanish](http://127.0.0.1:3000/TraceDocs/studio/?lang=es). In another terminal run `node examples/http.mjs` to check the default JSON service with synthetic data. Stop Node with Ctrl+C. For an isolated stdio process, `node examples/agent.mjs` does not require the HTTP server. The examples never need paid credentials.
 
 ## Pick the smallest runtime
 
 | Goal | Artifact and command | Boundary |
 | --- | --- | --- |
-| Offline reader | After the final build run `npm run portable`. Copy only dist/TraceDocs-Next.html and its trusted checksum to the intended device. | Local browser, bundled readers and local rules. No provider or Node service. Allow sufficient memory. |
+| Static SiteGround | [Build, stage and roll back](siteground.md) with `npm run build:site`. | Homepage, policy review and Studio. No server API or hosted provider. |
+| Offline reader | After the final build run `npm run portable`. Copy dist/TraceDocs.html and dist/TraceDocs-Next.html together with their trusted checksums to the intended device. | Local browser, bundled readers and local rules. No provider or Node service. Allow sufficient memory. |
 | Studio demo | `TRACEDOCS_STATIC_ONLY=1 npm start` | Serves the local UI and static assets. Node API and MCP paths return 404. Classic evaluation controls are unavailable. |
 | Personal agent | `node server/stdio.mjs` | One child per trust boundary. See [MCP configuration](mcp.md). |
 | Private service | `npm start` from the built checkout | Node with generated Worker, source modules and production dependencies. Supports HTTP and MCP Next plus classic routes. |
-| Worker compatibility | dist/server/index.js is an ES module with a default fetch handler. | Classic routes and Studio assets only. Provide a quota store and external access controls before hosted inference. |
-| PHP compatibility | Serve public_src contents under the base path with the reviewed siteground/backend.php, siteground/.htaccess and the curated case asset. | Legacy paths only. Confirm PHP version, cURL, mbstring, rewrite, MIME, headers, private quota paths and static demo files in an isolated staging copy. Rehearse recovery. See [classic notes](classic.md). |
+| Worker compatibility | dist/server/index.js is an ES module with a default fetch handler. | Homepage, policy review, Classic routes and Studio assets. Provide a quota store and external access controls before hosted inference. |
+| PHP compatibility | For an isolated legacy test only, serve public_src contents under the base path with the reviewed siteground/backend.php, siteground/.htaccess and the curated case asset. | Legacy paths only. Confirm PHP version, cURL, mbstring, rewrite, MIME, headers, private quota paths and static demo files in an isolated staging copy. Rehearse recovery. See [classic notes](classic.md). |
 
 The portable file contains code, fonts, licenses and a synthetic example. Newly selected material stays in the working instance. Distribute audited artifacts over a trusted channel. Never serve a repository root, an environment file, the private quota directory, a Git bundle or saved reports as static content.
 

@@ -2,6 +2,12 @@
 
 ## 0.8.0-dev · 28–29 December 2026 · development only
 
+### Website and policy review
+
+* Added the bilingual homepage, interactive six-answer demo, private browser review desk, source highlighting, manual decisions, portable workspace and a separate SiteGround archive builder.
+* Added two-snapshot review, reference relocation, typed agent summaries, decision queues and CLI replay. Integrated Olfi’s third acceptance handoff and published missed restrictions.
+* Moved the old browser question flow to `/TraceDocs/classic.html` in this branch. Existing API paths remain. The static deployment archive does not include that legacy runtime. The portable ZIP now includes both `TraceDocs.html` and the original `TraceDocs-Next.html`.
+
 ### Added
 
 * [Illustrated walkthrough](docs/presentation.md), [developer quickstart](docs/quickstart.md), [localization guide](docs/localization.md) and a [downloadable offline demo](demo/README.md) with reproducible checksums.

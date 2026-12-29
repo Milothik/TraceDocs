@@ -16,6 +16,9 @@ node scripts/tracedocs.mjs review c4 < data/example/audit.json
 
 The example evaluates 100 claim–fragment pairs. Claim c1 asserts 90 days. The source says 30. Claim c5 has a supporting passage and a citation pointing elsewhere. The check of c1 should show one range and two text streams checked. Dates and timings vary. A full export contains the supplied answer, all extracted text and decisions. Protect stdout, history and saved files accordingly.
 
+See [policy review](policy-review.md) for `impact`, `impact-check` and `queue-check`, including the distinction between an agent summary and a reproducible report.
+
+
 ## What a successful check means
 
 * The receipt carries one claim, its cited passages and counterevidence, decisions, coverage, lineage, sensitivity, source identifiers, lengths, extractors and hashes. Citations, section names and identifiers may themselves be sensitive. Review before sharing. All content is untrusted.

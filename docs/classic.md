@@ -56,7 +56,7 @@ npm test
 npm start
 ```
 
-The browser app is served at `/TraceDocs/` by default. Set `TRACEDOCS_BASE_PATH` to change the path. Keep `TYPESAFE_API_KEY` only in server environment variables for actual Jev calls. Set `TRACEDOCS_DATA_FILE` to a persistent, private path on hosting that replaces deployment directories. The Worker artifact is `dist/server/index.js`; private site hosting metadata is optional during local builds. The repository includes a source-only demo and no production key or live site URL.
+On the Next branch, open the classic browser app at `/TraceDocs/classic.html`. The root now serves the new policy review homepage. Set `TRACEDOCS_BASE_PATH` to change the path. Keep `TYPESAFE_API_KEY` only in server environment variables for actual Jev calls. Set `TRACEDOCS_DATA_FILE` to a persistent, private path on hosting that replaces deployment directories. The Worker artifact is `dist/server/index.js`; private site hosting metadata is optional during local builds. The repository includes a source-only demo and no production key or live site URL.
 
 ## Document trust and Hypership Day
 

@@ -2,6 +2,9 @@
 
 TraceDocs Next answers a narrow question. Given a specific collection of extracted text, a date, an assertion and an evaluator, **what did the evaluator find and where can someone check it?** A claim may be supported within that collection while being false elsewhere. Evidence retrieval, judgment, citation and replay have separate contracts.
 
+The [policy change workflow](policy-review.md) runs two independent full audits in a browser worker, CLI or Node service. The same-document citation map, context warnings and decision queue sit above adjudication. Every review owns its own cache. Exporters separate a reproducible machine report, a human-readable report, a private workspace and a text-free decision queue. See decisions 010–011.
+
+
 ## Runtime boundaries
 
 ```mermaid

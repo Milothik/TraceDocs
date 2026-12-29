@@ -4,6 +4,16 @@
 
 Development build 0.8.0-dev · 29 December 2026
 
+## Start with the changed policy
+
+Open **TraceDocs.html** in the [desktop package](../demo/README.md). Select **Try the demo**, then answer **02**. The rule about refunds still appears verbatim and the citation is valid. Annual subscriptions are now excluded in the next sentence. The review desk separates this possible exception from the evidence that supports the original statement.
+
+![Reviewing a separate exception](../media/policy-context.png)
+
+Select **Policy edits** to find unlinked changes. Reviewers can send a text-free decision queue to an agent and keep both documents private. Two indirect restrictions were missed on eight additional contrast examples. [Read the evidence and limits](policy-review.md).
+
+The ten questions below use the separate Evidence Studio example. Open **TraceDocs-Next.html** to follow along.
+
 ## 1. Where does the source say that?
 
 An agent says the service keeps audit logs for **90 days**. The policy says **30 days**. Select claim 01 to inspect the sentence on line 7, the document version and the method that found the disagreement.
@@ -40,7 +50,7 @@ With independent copies of both texts, a reviewer can check their SHA-256 digest
 
 The [MCP example](../examples/agent.mjs) estimates 100 pairs, verifies five claims, requests just one evidence item and fetches the original fragment. It checks the source version and quote before deleting the temporary report. Retention requires an explicit request and lasts up to 15 minutes. A client may keep its own copies.
 
-[Seven MCP tools](mcp.md) · [HTTP client with progress](../examples/http.mjs) · [Agent guide](agents.md)
+[Eight MCP tools](mcp.md) · [HTTP client with progress](../examples/http.mjs) · [Agent guide](agents.md)
 
 ## 6. What do fewer evaluations cost?
 

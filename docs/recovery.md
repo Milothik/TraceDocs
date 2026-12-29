@@ -2,6 +2,9 @@
 
 The default recovery method builds a **new directory** at a known commit. Keep the active tree, uncommitted changes, current instance and private files intact until verification succeeds. This guide performs no merge, force push, release, deletion or production change.
 
+For the website, start from the pre-change topic head `eeddc5c8c9edd20d40095bb6ce5acc00bef0a261` in a clean worktree for comparison. [The SiteGround procedure](siteground.md#roll-back) restores the actual previous entry file. Git history alone cannot reconstruct a live host with different bytes, settings or private state.
+
+
 ## Recovery points
 
 | State | Commit |

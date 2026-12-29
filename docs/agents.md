@@ -2,6 +2,10 @@
 
 Use [MCP](mcp.md), the [Node API](api.md) or an [offline receipt](cli.md). An audit answers a question about a specific source set. Never infer that a statement is true merely because the system produces a relationship or score.
 
+## When the source changes
+
+Supply both dated snapshots to `review_policy_change`. Treat new clauses as possible constraints and read the complete diff even if a citation survived. Resolve a row ID only within its review ID. Ask a reviewer to decide and use `queue-check` with the original input to catch accidental mismatches. Verify reviewer identity externally. A matching checksum must never trigger automatic reuse. See [policy review](policy-review.md).
+
 ## Minimal review loop
 
 1. Establish the document versions, reference date, known ancestry and permitted data transfers. Prefer a local run. Reject documents outside the approved scope.

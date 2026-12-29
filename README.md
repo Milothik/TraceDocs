@@ -1,18 +1,33 @@
 # TraceDocs Next
 
-**Where does the document say that?** TraceDocs checks an answer against its sources, one claim at a time. Follow a finding to the exact passage, see which documents share an origin and export a record another person can check offline.
+**Your policy changed. Which AI answers need a second look?** Compare two versions against the answers your agent already gives. Follow each alert to its exact source, inspect exceptions and hand a review list back to your team.
 
-**[Download the offline demo · ZIP, 746 KB](https://raw.githubusercontent.com/Milothik/TraceDocs/refs/heads/codex/tracedocs-next/demo/TraceDocs-Next-portable.zip)** · [Read the illustrated walkthrough](docs/presentation.md) · [Review draft PR #1](https://github.com/Milothik/TraceDocs/pull/1)
+**[Download the new website to try offline · 1.49 MB](https://raw.githubusercontent.com/Milothik/TraceDocs/refs/heads/codex/tracedocs-next/demo/TraceDocs-Next-portable.zip)** · [See the review workflow](docs/policy-review.md) · [Build for SiteGround](docs/siteground.md) · [Draft PR #1](https://github.com/Milothik/TraceDocs/pull/1)
 
-> **0.8.0-dev · Research branch**
+> **0.8.0-dev · Development build**
 >
-> GitHub opens `main` by default. To find this work again, select **Code → main → codex/tracedocs-next** or bookmark the [Next README](https://github.com/Milothik/TraceDocs/blob/codex/tracedocs-next/README.md). The public installation and `main` remain unchanged.
+> This page belongs to **codex/tracedocs-next**. GitHub opens `main` by default. [Bookmark the new version](https://github.com/Milothik/TraceDocs/tree/codex/tracedocs-next) or select **Code → main → codex/tracedocs-next**. Production and `main` are unchanged.
 
-![Studio compares the answer’s 90-day claim with the 30 days highlighted on line 7 of the retention policy.](media/studio-en.png)
+![The new homepage with a comparison of the earlier and current retention periods](media/home-en.png)
 
 ## Try it in one minute
 
-Extract the [ZIP](https://raw.githubusercontent.com/Milothik/TraceDocs/refs/heads/codex/tracedocs-next/demo/TraceDocs-Next-portable.zip) and open **TraceDocs-Next.html** in a recent desktop version of Chrome or Chromium. The browser runs the [synthetic example](examples/audit-en.json) locally. No account, server or API key is required. Select **EN** to switch to Spanish.
+Extract the [desktop ZIP](https://raw.githubusercontent.com/Milothik/TraceDocs/refs/heads/codex/tracedocs-next/demo/TraceDocs-Next-portable.zip) into one folder. Open **TraceDocs.html** in a recent desktop Chrome or Chromium browser. Select **Try the demo** or choose **ES** for Spanish. Both policy versions are fictional. The browser computes the review locally without an account, API key or installation.
+
+1. **01 · Conflict** shows the earlier promise of 90 days beside the new 30-day rule. Select a passage to see its source.
+2. **02 · Check context** shows a valid quotation about refunds. The next sentence excludes annual subscriptions. A reviewer decides whether it matters.
+3. **03 · Citation moved** shows why `[policy:6]` now points to a heading and proposes `[policy:7]`. It never rewrites an answer for you.
+4. **Policy edits** reveals changes the rules may have missed. **Export** saves a report, a workspace or a queue of decisions without excerpts or notes.
+
+![Two versions of a retention policy beside the answer under review](media/policy-review.png)
+
+Choose **Use my documents** to check your own material. Paste text or use TXT, Markdown, DOCX body text or a PDF with selectable text. Enter one claim per line. Local rules can miss indirect conditions and raise false alarms. Check the original before reusing an answer.
+
+## Check a single answer across sources
+
+Open **TraceDocs-Next.html** from the same download, or choose **Evidence Studio**. Its [five-claim example](examples/audit-en.json) covers a different task. It shows which statements have support, how sources are related and which citations actually support the answer.
+
+![Evidence Studio compares the 90-day claim with 30 days highlighted on line 7 of the policy.](media/studio-en.png)
 
 | Select | What to check |
 | --- | --- |
@@ -30,16 +45,19 @@ Choose **New audit** to try your own documents and paste an answer. Full reports
 
 | Capability | Where to inspect it |
 | --- | --- |
+| Compare dated policy versions, inspect moved citations and replay a decision queue. | [Website](public_src/web) · [Policy review](docs/policy-review.md) · [38 paired examples](acceptance/policy/README.md) |
 | Check a whole answer, review each citation and compare documents in English or Spanish. | [Studio](public_src/studio) · [Developer quickstart](docs/quickstart.md) |
 | Track source versions, dates, shared provenance, exact quotes and the scope of each judgment. | [Evidence engine](public_src/next) · [Decision rules](docs/architecture.md) |
 | Replay an audit, check an individual claim against the original text or export Web Annotations. | [CLI](docs/cli.md) · [JSON Schemas](schemas/README.md) |
-| Retrieve just the evidence an agent needs through seven MCP tools, stream progress over HTTP and delete a retained report. | [MCP client](examples/agent.mjs) · [HTTP client](examples/http.mjs) · [WebMCP](docs/mcp.md) |
+| Retrieve just the evidence an agent needs through eight MCP tools, stream progress over HTTP and delete a retained report. | [MCP client](examples/agent.mjs) · [HTTP client](examples/http.mjs) · [WebMCP](docs/mcp.md) |
 | Reproduce Olfi’s 24 bilingual acceptance cases and compare candidate passages at a fixed reading budget. | [Acceptance checks](acceptance/README.md) · [Ranking experiment](experiments/olfi/README.md) |
 | Compare versions and detect changes in retrieval, abstention and citation quality. | [Baseline](docs/baseline.md) · [Published tables](benchmark/results/v1/README.md) · [MeaningCI](docs/meaningci.md) |
 
 [Compare with main](https://github.com/Milothik/TraceDocs/compare/main...codex/tracedocs-next) · [Compare with 0.7.0 RC1](https://github.com/Milothik/TraceDocs/compare/codex/tracedocs-0.7.0-rc1...codex/tracedocs-next) · [Branch history](https://github.com/Milothik/TraceDocs/commits/codex/tracedocs-next/) · [Changelog](CHANGELOG.md)
 
 ## What the measurements show
+
+On Olfi’s 38 bilingual development examples, the new policy workflow matched **34 of 38** expected actions. It flagged all 26 changes requiring review and located all four moved citations. It also raised four unnecessary alerts. On eight further contrast cases it missed **two of four** required reviews. [See the failures and repeat the tests](acceptance/policy/README.md).
 
 We evaluated 1,200 synthetic cases and 300 SciFact development claims. Local rules got **154 of 240** decisions right on the synthetic test split. On SciFact they evaluated all 3,106 claim–fragment pairs and recovered **0 of 366** annotated sentences. Coverage tells you how much the evaluator checked. It cannot tell you how much evidence it missed.
 
@@ -61,10 +79,12 @@ npm run build
 npm start
 ```
 
-Open [Studio](http://127.0.0.1:3000/TraceDocs/studio/), [Studio in Spanish](http://127.0.0.1:3000/TraceDocs/studio/?lang=es) or the [classic interface](http://127.0.0.1:3000/TraceDocs/). In another terminal, run the following from the repository root.
+Open [the new homepage](http://127.0.0.1:3000/TraceDocs/), [the policy demo](http://127.0.0.1:3000/TraceDocs/#demo), [Studio](http://127.0.0.1:3000/TraceDocs/studio/), [Studio in Spanish](http://127.0.0.1:3000/TraceDocs/studio/?lang=es) or the [classic interface](http://127.0.0.1:3000/TraceDocs/classic.html). In another terminal, run the following from the repository root.
 
 ```sh
 mkdir -p data
+node scripts/tracedocs.mjs impact < examples/policy-change-en.json > data/review.json
+node scripts/tracedocs.mjs impact-check --sources examples/policy-change-en.json < data/review.json
 node scripts/tracedocs.mjs audit < examples/audit-en.json > data/report.json
 node scripts/tracedocs.mjs replay < data/report.json
 node scripts/tracedocs.mjs receipt c1 < data/report.json > data/c1.json
@@ -78,6 +98,7 @@ Expect `MATCH` from replay, two source texts and one quote range checked, and `C
 
 | Goal | Start here |
 | --- | --- |
+| Host just the website | [Static SiteGround package](docs/siteground.md) · [Deployment and rollback](docs/recovery.md) |
 | Integrate an agent | [API](docs/api.md) · [MCP and WebMCP](docs/mcp.md) · [Agent guide](docs/agents.md) · [Examples](examples) |
 | Run a private installation | [Deployment](docs/deployment.md) · [Data flows and security](SECURITY.md) · [Recovery](docs/recovery.md) |
 | Review the work | [Project state](PROJECT_STATE.md) · [Research log](RESEARCH_LOG.md) · [Decisions](DECISIONS.md) · [Roadmap](ROADMAP.md) |

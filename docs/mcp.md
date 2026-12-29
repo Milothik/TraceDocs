@@ -37,6 +37,10 @@ The official JavaScript SDK client and server are pinned in the lockfile. Tests 
 
 Tool inputs and outputs are in [the schema catalog](../schemas/README.md). Success has structuredContent plus JSON text for clients that require a text fallback. Read only one representation. Check isError before consuming a result. The SDK can reject malformed messages before tool dispatch. Set a progress token for notifications when supported. Cancellation is request-scoped. Avoid blindly retrying paid work.
 
+### Policy changes
+
+The eighth tool, **review_policy_change**, accepts one to 20 explicit claims and two snapshots or dated collections. Use the [sample arguments](../examples/policy-change-en.json). It is stateless and local. The output is a compact summary with one evidence excerpt and one separate context excerpt per side. Inspect omission counts, original offsets and `automaticApproval`. Use [the CLI](policy-review.md) to reproduce the full report. This Node tool is independent of the static website, Classic and the Studio-only WebMCP controls.
+
 ### Reading a retained audit
 
 Supply handle, section and optional offset and limit. Offset starts at zero, limit defaults to 20 and is capped at 50. The 128,000-byte row budget can produce shorter pages. Keep the same filters and follow next until null. The handle expires after 15 minutes without extension and does not survive process restart.

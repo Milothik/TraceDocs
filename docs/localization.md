@@ -6,6 +6,7 @@ English is the working language of TraceDocs. Use English for source comments, i
 
 | Surface | English | Spanish |
 | --- | --- | --- |
+| [Policy review](policy-review.md) | [Default](http://127.0.0.1:3000/TraceDocs/#demo) or `TraceDocs.html` | [Spanish example](http://127.0.0.1:3000/TraceDocs/?lang=es#demo) or choose **ES** |
 | Studio on the local server | [Default](http://127.0.0.1:3000/TraceDocs/studio/) or [explicit English](http://127.0.0.1:3000/TraceDocs/studio/?lang=en) | [Explicit Spanish](http://127.0.0.1:3000/TraceDocs/studio/?lang=es) |
 | [Offline demo](../demo/README.md) | Open `TraceDocs-Next.html` | Open the **EN** menu and select **ES** |
 | CLI sample | `node scripts/tracedocs.mjs demo` or `demo en` | `node scripts/tracedocs.mjs demo es` |

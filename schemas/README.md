@@ -4,6 +4,8 @@ These JSON Schemas target draft 2020-12. Generate them with `npm run schemas` an
 
 | File | Payload | Information exposed |
 | --- | --- | --- |
+| [impact.schema.json](impact.schema.json) | Reproducible browser or CLI change report | Claims, excerpts, context alerts, review ID, source hashes and citation suggestions |
+| [review-queue.schema.json](review-queue.schema.json) | Decision queue | Review ID, row IDs, categories, decisions and checksum. Excludes claims, document text, names and notes. |
 | [audit.schema.json](audit.schema.json) | One complete export from the local engine, Studio or HTTP | Source texts, answer, trace, score vectors, geometry, decisions and graph |
 | [receipt.schema.json](receipt.schema.json) | One claim and its references | Quoted passages including counterevidence, source IDs, headings, lineage, hashes, scores and dates |
 | [annotations.schema.json](annotations.schema.json) | Array of TraceDocs Web Annotation projections | Claim text and evidence quotes, optional surrounding text, text selectors, hashes and provenance |

@@ -24,9 +24,12 @@ All Next JSON routes take POST under `/TraceDocs/api/next/`. Send a JSON object 
 | verify_answer | Estimate fields plus optional provider, maxCalls and retain | Compact summary with provider, claim statuses, citation checks, warnings, coverage, metrics and optional handle. No complete source bodies in this response. |
 | read_audit | handle, section and optional filters or page | A validated page of rows, total and next offset. See [section types](mcp.md). |
 | get_source_fragment | handle and fragmentId | Literal extracted text and version, text and file hashes, UTF-16 offsets, extractor, structure and trust label. |
+| review_policy_change | Earlier and current source, 1–20 claims and optional reference dates | [Compact report](policy-review.md) with scoped changes, versioned passages, citation suggestions and explicit review priorities. Stateless, local rules. |
 | compare_documents | before and after documents, optional changesOnly and page | Lines tagged added, removed or unchanged. The two line numbers refer to the appropriate versions. |
 | forget_audit | handle | deleted true. Requests with unknown or expired handles fail. |
 | export_audit | handle and optional format, claimId required only for a receipt | Full audit for json or omitted format, one receipt for receipt, or JSON-LD array for annotations. HTTP only. |
+
+Use [the policy change example](../examples/policy-change-en.json) for `POST /TraceDocs/api/next/review_policy_change`. This operation accepts either a single text snapshot with optional name or a collection under each side. Its text inputs and 20-claim ceiling differ from the answer verification operation. It never accepts a provider key, uploaded archive or read handle.
 
 ### Input
 
