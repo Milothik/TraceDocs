@@ -4,11 +4,14 @@ import { readFile, stat } from 'node:fs/promises';
 import { estimateEvaluationCost, verifyAnswer, inspectCollection, reviewCandidates, reviewPassages,
   makeReceipt, verifyReceipt, replayAudit, compareDocuments, toAnnotations } from '../public_src/next/index.js';
 import { example } from '../public_src/studio/example.js';
+import { reviewPolicyChange, replayImpact } from '../public_src/next/impact.js';
 
 const help = [
   'TraceDocs Next · local JSON CLI · no hosted provider',
   'node scripts/tracedocs.mjs demo [en|es] > input.json   (default: en)',
   'node scripts/tracedocs.mjs audit < input.json > audit.json',
+  'node scripts/tracedocs.mjs impact < policy-change.json > review.json',
+  'node scripts/tracedocs.mjs impact-check --sources policy-change.json < review.json',
   'node scripts/tracedocs.mjs inspect | estimate | compare    (each reads JSON from stdin)',
   'node scripts/tracedocs.mjs replay | annotations           (each reads a full audit)',
   'node scripts/tracedocs.mjs receipt c1 | review c1         (each reads a full audit)',
@@ -28,17 +31,20 @@ async function input() {
   }
   return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Buffer.concat(chunks)));
 }
-async function loadSources(file) {
+async function loadJSON(file) {
   const info = await stat(file);
   if (!info.isFile() || info.size > max) throw new RangeError();
-  const data = JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await readFile(file)));
+  return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await readFile(file)));
+}
+async function loadSources(file) {
+  const data=await loadJSON(file);
   const docs = Array.isArray(data) ? data : data.documents;
   if (!Array.isArray(docs)) throw new TypeError();
   return docs;
 }
 async function execute(name, parameter, flags) {
   if ((flags.ranking || flags.limit) && name!=='review') throw new TypeError();
-  if ((flags.sources && name !== 'check') || (flags.nli && name !== 'audit') || (flags.guarded && !flags.nli))
+  if ((flags.sources && !['check','impact-check'].includes(name)) || (flags.nli && name !== 'audit') || (flags.guarded && !flags.nli))
     throw new TypeError();
   if (name === 'demo') {
     if (parameter && !['es','en'].includes(parameter)) throw new TypeError();
@@ -52,6 +58,8 @@ async function execute(name, parameter, flags) {
     (name === 'check' ? receipt : audit).parse(data);
   }
   switch (name) {
+    case 'impact': return reviewPolicyChange(data);
+    case 'impact-check': return replayImpact(await loadJSON(flags.sources),data);
     case 'inspect': return inspectCollection(data.documents, data);
     case 'compare': return compareDocuments(data.before, data.after);
     case 'estimate': return estimateEvaluationCost(data);
