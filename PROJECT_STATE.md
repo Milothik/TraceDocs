@@ -1,4 +1,4 @@
-# TraceDocs Next · state at 2026-12-29 00:52 UTC
+# TraceDocs Next · state at 2026-12-29 00:56 UTC
 
 Development, no release candidate. GitHub branch [codex/tracedocs-next](https://github.com/Milothik/TraceDocs/tree/codex/tracedocs-next) was published at 95a985514101cfe0ec210de2651ecb93a604df89 and verified using remote refs. The canonical starting point is RC1 32f5837b4464cfc49443e3c5d14f82db1de09387. Main remains ca600a5dd4a0dbb961def9960a15fc5a24ad5636. No merge, production deployment, scheduled automation or additional charge. Use the latest commit on the topic branch when resuming.
 
@@ -13,5 +13,9 @@ Development, no release candidate. GitHub branch [codex/tracedocs-next](https://
 ## Olfi and handoffs
 
 * The original Drive handoff passed all 13 manifest entries. The standalone patch was applied against RC1 in a detached worktree and passed 28 tests plus a Chromium smoke test. Next adopted selected fixes, PDF.js 6.5.438 compatibility assets and bilingual fixtures in 6819f6d and d6f1ac0. Pre-handoff recovery is 58800c9.
-* A direct listing of the same Drive folder on 29 December found the **second handoff**, timestamped 28 December 22:40:35 UTC. Its SHA-256 and 18 entries matched. The 14 retrieval tests, all 24 acceptance cases and the SciFact train and dev comparisons have been independently reproduced in scratch. See [measurements](BENCHMARK_RESULTS.md). The original archive is preserved outside Git. Integrate candidate selection separately from evidence adjudication.
+* A direct listing of the same Drive folder on 29 December found the **second handoff**, timestamped 28 December 22:40:35 UTC. Its SHA-256 and 18 entries matched. The 14 retrieval tests, all 24 acceptance cases and the SciFact train and dev comparisons have been independently reproduced in scratch. See [measurements](BENCHMARK_RESULTS.md). The original archive is preserved outside Git. The original five source files, corpus fingerprints, rerun script and matched summaries are in experiments/olfi. Keep candidate selection separate from evidence adjudication.
 * The source register, provider review, [literature review](docs/research/landscape.md), [MeaningCI adapter](docs/meaningci.md), paired regressions and closed-scope benchmarks live in the repository. Remaining tasks are tracked in [NEXT_STEPS.md](NEXT_STEPS.md). Results and limitations matter more than the version number.
+
+## Benchmark checkpoint
+
+All four runs and token checks completed. Reproduce from [benchmark/README.md](benchmark/README.md). The [aggregate tables](benchmark/results/v1/README.md) include all 1,500 cases. Synthetic controls transferred poorly to SciFact. The provisional guarded arm must not become the default based on synthetic results.

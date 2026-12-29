@@ -1,0 +1,80 @@
+{
+  "schema": "tracedocs.acceptance-retrieval.v1",
+  "fixture_sha256": "9b585f66847e711aa5dfb4dedcbb2c8ab5b4412c44938d91a1f0ba0b00c4cbeb",
+  "cases": 24,
+  "scope": "development acceptance only, no adjudication; spans exactly matched vs covered by candidate union; whitespace exempt",
+  "metrics": {
+    "lexical:3": {
+      "goldN": 30,
+      "exactN": 26,
+      "spanN": 27,
+      "casesWithGold": 22,
+      "completeN": 19,
+      "flagged": 2
+    },
+    "lexical:5": {
+      "goldN": 30,
+      "exactN": 26,
+      "spanN": 27,
+      "casesWithGold": 22,
+      "completeN": 19,
+      "flagged": 2
+    },
+    "lexical:8": {
+      "goldN": 30,
+      "exactN": 26,
+      "spanN": 27,
+      "casesWithGold": 22,
+      "completeN": 19,
+      "flagged": 2
+    },
+    "bm25:3": {
+      "goldN": 30,
+      "exactN": 26,
+      "spanN": 27,
+      "casesWithGold": 22,
+      "completeN": 19,
+      "flagged": 2
+    },
+    "bm25:5": {
+      "goldN": 30,
+      "exactN": 26,
+      "spanN": 27,
+      "casesWithGold": 22,
+      "completeN": 19,
+      "flagged": 2
+    },
+    "bm25:8": {
+      "goldN": 30,
+      "exactN": 26,
+      "spanN": 27,
+      "casesWithGold": 22,
+      "completeN": 19,
+      "flagged": 2
+    },
+    "hybrid:3": {
+      "goldN": 30,
+      "exactN": 26,
+      "spanN": 29,
+      "casesWithGold": 22,
+      "completeN": 21,
+      "flagged": 2
+    },
+    "hybrid:5": {
+      "goldN": 30,
+      "exactN": 26,
+      "spanN": 30,
+      "casesWithGold": 22,
+      "completeN": 22,
+      "flagged": 2
+    },
+    "hybrid:8": {
+      "goldN": 30,
+      "exactN": 26,
+      "spanN": 30,
+      "casesWithGold": 22,
+      "completeN": 22,
+      "flagged": 2
+    }
+  }
+}
