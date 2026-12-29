@@ -2,6 +2,8 @@
 
 Use the [CLI](cli.md) for a one-off check. Use the JS engine for a full local report or the private Node API for paged access and progress. See [policy and limits](architecture.md), [MCP tools](mcp.md), [JSON Schemas](../schemas/README.md) and [security](../SECURITY.md). These are development contracts.
 
+For optional model selection and matching plans to completed audits, read [evaluator profiles](evaluator-profiles.md). A preflight stays offline relative to the provider. Sending a preflight to a remote TraceDocs service still shares the input with that service.
+
 ## HTTP quickstart
 
 Run `npm ci && npm run build && npm start`. Leave provider keys unset. In a second terminal at the same checkout run the authenticated-capable [streaming sample](../examples/http.mjs) with `node examples/http.mjs`. It submits the [synthetic English example](../examples/audit-en.json), verifies a receipt using independent input text, and deletes the retained record. Both processes must have the same PORT and TRACEDOCS_TOKEN if set. The example uses the default base path.
@@ -20,8 +22,8 @@ All Next JSON routes take POST under `/TraceDocs/api/next/`. Send a JSON object 
 | Route suffix | Request | Response |
 | --- | --- | --- |
 | inspect_collection | documents, optional asOf and page | Document metadata, warnings and paged fragment locations. Headings and names can contain private text. |
-| estimate_evaluation_cost | documents and answer or claims, optional asOf and mode | Eligible fragments, verifiable claims, pairs, preview calls, upper bound without retries. Both price and token count are unknown. |
-| verify_answer | Estimate fields plus optional provider, maxCalls and retain | Compact summary with provider, claim statuses, citation checks, warnings, coverage, metrics and optional handle. No complete source bodies in this response. |
+| estimate_evaluation_cost | documents and answer or claims, optional asOf, mode, provider, model, maxCalls and retain | Eligible fragments, verifiable claims, pairs, preview calls, upper bound without retries. Both price and token count are unknown. |
+| verify_answer | Estimate fields plus acceptedPlan and idempotencyKey for pinned models | Compact summary with optional runReceipt, provider, claim statuses, citation checks, warnings, coverage, metrics and optional handle. No complete source bodies in this response. |
 | read_audit | handle, section and optional filters or page | A validated page of rows, total and next offset. See [section types](mcp.md). |
 | get_source_fragment | handle and fragmentId | Literal extracted text and version, text and file hashes, UTF-16 offsets, extractor, structure and trust label. |
 | review_policy_change | Earlier and current source, 1–20 claims and optional reference dates | [Compact report](policy-review.md) with scoped changes, versioned passages, citation suggestions and explicit review priorities. Stateless, local rules. |

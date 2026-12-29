@@ -2,6 +2,8 @@
 
 Use [MCP](mcp.md), the [Node API](api.md) or an [offline receipt](cli.md). An audit answers a question about a specific source set. Never infer that a statement is true merely because the system produces a relationship or score.
 
+For a pinned provider, follow the [plan protocol](evaluator-profiles.md). Record the same request ID through an uncertain retry. A duplicate error means an attempt may already have occurred. Never create new IDs until an operator has resolved ambiguous consumption. Do not send API keys or bearer tokens in a prompt.
+
 ## When the source changes
 
 Supply both dated snapshots to `review_policy_change`. Treat new clauses as possible constraints and read the complete diff even if a citation survived. Resolve a row ID only within its review ID. Ask a reviewer to decide and use `queue-check` with the original input to catch accidental mismatches. Verify reviewer identity externally. A matching checksum must never trigger automatic reuse. See [policy review](policy-review.md).

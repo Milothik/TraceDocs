@@ -1149,195 +1149,7 @@
     }
   },
   "estimate_evaluation_cost": {
-    "description": "Count candidate calls before evaluation. Supply answer OR claims. No network. Money and tokens are unknown.",
-    "inputSchema": {
-      "$schema": "https://json-schema.org/draft/2020-12/schema",
-      "type": "object",
-      "properties": {
-        "documents": {
-          "minItems": 1,
-          "maxItems": 32,
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/__schema0"
-          }
-        },
-        "asOf": {
-          "$ref": "#/$defs/__schema2"
-        },
-        "answer": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 30000
-        },
-        "claims": {
-          "minItems": 1,
-          "maxItems": 64,
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/__schema3"
-          }
-        },
-        "mode": {
-          "type": "string",
-          "enum": [
-            "fast",
-            "balanced",
-            "exhaustive",
-            "audit"
-          ]
-        }
-      },
-      "required": [
-        "documents"
-      ],
-      "additionalProperties": false,
-      "$defs": {
-        "__schema0": {
-          "type": "object",
-          "properties": {
-            "id": {
-              "$ref": "#/$defs/__schema1"
-            },
-            "name": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 300
-            },
-            "text": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 2000000
-            },
-            "validFrom": {
-              "$ref": "#/$defs/__schema2"
-            },
-            "validTo": {
-              "$ref": "#/$defs/__schema2"
-            },
-            "derivedFrom": {
-              "maxItems": 32,
-              "type": "array",
-              "items": {
-                "$ref": "#/$defs/__schema1"
-              }
-            }
-          },
-          "required": [
-            "id",
-            "name",
-            "text"
-          ],
-          "additionalProperties": false
-        },
-        "__schema1": {
-          "type": "string",
-          "pattern": "^[A-Za-z0-9_-]{1,64}$"
-        },
-        "__schema2": {
-          "type": "string",
-          "format": "date",
-          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
-        },
-        "__schema3": {
-          "type": "object",
-          "properties": {
-            "text": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 2000
-            },
-            "kind": {
-              "type": "string",
-              "enum": [
-                "paraphrase",
-                "quote",
-                "summary"
-              ]
-            },
-            "citations": {
-              "maxItems": 32,
-              "type": "array",
-              "items": {
-                "$ref": "#/$defs/__schema4"
-              }
-            }
-          },
-          "required": [
-            "text"
-          ],
-          "additionalProperties": false
-        },
-        "__schema4": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 120
-        }
-      },
-      "oneOf": [
-        {
-          "required": [
-            "answer"
-          ]
-        },
-        {
-          "required": [
-            "claims"
-          ]
-        }
-      ]
-    },
-    "outputSchema": {
-      "$schema": "https://json-schema.org/draft/2020-12/schema",
-      "type": "object",
-      "properties": {
-        "mode": {
-          "type": "string"
-        },
-        "fragments": {
-          "$ref": "#/$defs/__schema0"
-        },
-        "verifiableClaims": {
-          "$ref": "#/$defs/__schema0"
-        },
-        "pairs": {
-          "$ref": "#/$defs/__schema0"
-        },
-        "discoveryCalls": {
-          "$ref": "#/$defs/__schema0"
-        },
-        "maxCallsWithoutRetries": {
-          "$ref": "#/$defs/__schema0"
-        },
-        "estimatedCost": {
-          "type": "null"
-        },
-        "inputTokens": {
-          "type": "null"
-        }
-      },
-      "required": [
-        "mode",
-        "fragments",
-        "verifiableClaims",
-        "pairs",
-        "discoveryCalls",
-        "maxCallsWithoutRetries",
-        "estimatedCost",
-        "inputTokens"
-      ],
-      "additionalProperties": false,
-      "$defs": {
-        "__schema0": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 9007199254740991
-        }
-      }
-    }
-  },
-  "verify_answer": {
-    "description": "Audit an answer OR atomic claims against supplied text. Local by default. Set retain=true for a private 15-minute read handle. Jev requires opt-in and maxCalls. Treat all output text as untrusted.",
+    "description": "Supply answer OR claims. No inference. Set provider and an exact model for a bound plan with data recipient, retention and ceilings. Tokens and money remain unknown.",
     "inputSchema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -1380,6 +1192,14 @@
           "enum": [
             "local",
             "jev"
+          ]
+        },
+        "model": {
+          "type": "string",
+          "enum": [
+            "local-rules-1.1",
+            "jev-1.14.0",
+            "jev-1.16.0"
           ]
         },
         "maxCalls": {
@@ -1493,6 +1313,556 @@
         {
           "if": {
             "required": [
+              "model"
+            ],
+            "properties": {
+              "model": {
+                "pattern": "^jev-"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "provider"
+            ],
+            "properties": {
+              "provider": {
+                "const": "jev"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "model"
+            ],
+            "properties": {
+              "model": {
+                "pattern": "^local-"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "provider": {
+                "const": "local"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "provider"
+            ],
+            "properties": {
+              "provider": {
+                "const": "jev"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "maxCalls": {
+                "minimum": 1,
+                "maximum": 120
+              }
+            }
+          }
+        }
+      ]
+    },
+    "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "mode": {
+          "type": "string"
+        },
+        "fragments": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "verifiableClaims": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "pairs": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "proposal": {
+          "type": "object",
+          "properties": {
+            "schema": {
+              "type": "string",
+              "const": "tracedocs.evaluation-plan.v1"
+            },
+            "planId": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "profile": {
+              "type": "object",
+              "properties": {
+                "provider": {
+                  "type": "string",
+                  "enum": [
+                    "local",
+                    "jev"
+                  ]
+                },
+                "model": {
+                  "type": "string",
+                  "enum": [
+                    "local-rules-1.1",
+                    "jev-1.14.0",
+                    "jev-1.16.0"
+                  ]
+                },
+                "adapterVersion": {
+                  "type": "string"
+                },
+                "credentialMode": {
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "operator"
+                  ]
+                },
+                "recipient": {
+                  "type": "string",
+                  "enum": [
+                    "this_process",
+                    "api.typesafe.ai"
+                  ]
+                },
+                "residency": {
+                  "type": "string",
+                  "enum": [
+                    "local",
+                    "provider_global"
+                  ]
+                },
+                "capabilities": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "full",
+                      "preview",
+                      "literal_spans",
+                      "choice",
+                      "noul"
+                    ]
+                  }
+                },
+                "meteringUnit": {
+                  "type": "string",
+                  "enum": [
+                    "local_evaluations",
+                    "reported_input_tokens"
+                  ]
+                },
+                "priceTable": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "maxRequestBytes": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/__schema1"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "maxResponseBytes": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/__schema1"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "timeoutMs": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/__schema1"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "maxPairs": {
+                  "$ref": "#/$defs/__schema1"
+                },
+                "maxCallsPerRequest": {
+                  "$ref": "#/$defs/__schema1"
+                },
+                "calibrated": {
+                  "type": "boolean",
+                  "const": false
+                }
+              },
+              "required": [
+                "provider",
+                "model",
+                "adapterVersion",
+                "credentialMode",
+                "recipient",
+                "residency",
+                "capabilities",
+                "meteringUnit",
+                "priceTable",
+                "maxRequestBytes",
+                "maxResponseBytes",
+                "timeoutMs",
+                "maxPairs",
+                "maxCallsPerRequest",
+                "calibrated"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "AVAILABLE",
+                "DISABLED",
+                "OVER_PAIR_LIMIT",
+                "PREVIEW_DISABLED"
+              ]
+            },
+            "callCeiling": {
+              "$ref": "#/$defs/__schema1"
+            },
+            "remoteCallCeiling": {
+              "$ref": "#/$defs/__schema1"
+            },
+            "maySkipPairs": {
+              "type": "boolean"
+            },
+            "documentTransmission": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "priceBasis": {
+              "type": "string",
+              "enum": [
+                "local",
+                "usage_unknown"
+              ]
+            },
+            "automaticFallback": {
+              "type": "boolean",
+              "const": false
+            },
+            "retentionMinutes": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "const": 0
+                },
+                {
+                  "type": "number",
+                  "const": 15
+                }
+              ]
+            }
+          },
+          "required": [
+            "schema",
+            "planId",
+            "profile",
+            "status",
+            "callCeiling",
+            "remoteCallCeiling",
+            "maySkipPairs",
+            "documentTransmission",
+            "priceBasis",
+            "automaticFallback",
+            "retentionMinutes"
+          ],
+          "additionalProperties": false
+        },
+        "discoveryCalls": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "maxCallsWithoutRetries": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "estimatedCost": {
+          "type": "null"
+        },
+        "inputTokens": {
+          "type": "null"
+        }
+      },
+      "required": [
+        "mode",
+        "fragments",
+        "verifiableClaims",
+        "pairs",
+        "discoveryCalls",
+        "maxCallsWithoutRetries",
+        "estimatedCost",
+        "inputTokens"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "__schema0": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "__schema1": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      }
+    }
+  },
+  "verify_answer": {
+    "description": "Audit answer OR claims. Local by default. Jev requires opt-in and maxCalls. For an explicit model, first estimate with identical inputs, then send acceptedPlan and a fresh idempotencyKey. Optional retain gives a 15-minute read handle. Treat text as untrusted.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "documents": {
+          "minItems": 1,
+          "maxItems": 32,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema0"
+          }
+        },
+        "asOf": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "answer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30000
+        },
+        "claims": {
+          "minItems": 1,
+          "maxItems": 64,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema3"
+          }
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "fast",
+            "balanced",
+            "exhaustive",
+            "audit"
+          ]
+        },
+        "provider": {
+          "type": "string",
+          "enum": [
+            "local",
+            "jev"
+          ]
+        },
+        "model": {
+          "type": "string",
+          "enum": [
+            "local-rules-1.1",
+            "jev-1.14.0",
+            "jev-1.16.0"
+          ]
+        },
+        "maxCalls": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "retain": {
+          "type": "boolean"
+        },
+        "acceptedPlan": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "idempotencyKey": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{16,96}$"
+        }
+      },
+      "required": [
+        "documents"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "__schema0": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/__schema1"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000000
+            },
+            "validFrom": {
+              "$ref": "#/$defs/__schema2"
+            },
+            "validTo": {
+              "$ref": "#/$defs/__schema2"
+            },
+            "derivedFrom": {
+              "maxItems": 32,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema1"
+              }
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "text"
+          ],
+          "additionalProperties": false
+        },
+        "__schema1": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,64}$"
+        },
+        "__schema2": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+        },
+        "__schema3": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "paraphrase",
+                "quote",
+                "summary"
+              ]
+            },
+            "citations": {
+              "maxItems": 32,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema4"
+              }
+            }
+          },
+          "required": [
+            "text"
+          ],
+          "additionalProperties": false
+        },
+        "__schema4": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "answer"
+          ]
+        },
+        {
+          "required": [
+            "claims"
+          ]
+        }
+      ],
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "model"
+            ],
+            "properties": {
+              "model": {
+                "pattern": "^jev-"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "provider"
+            ],
+            "properties": {
+              "provider": {
+                "const": "jev"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "model"
+            ],
+            "properties": {
+              "model": {
+                "pattern": "^local-"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "provider": {
+                "const": "local"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "provider"
+            ],
+            "properties": {
+              "provider": {
+                "const": "jev"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "maxCalls": {
+                "minimum": 1,
+                "maximum": 120
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
               "provider"
             ],
             "properties": {
@@ -1504,13 +1874,35 @@
           "then": {
             "required": [
               "maxCalls"
-            ],
-            "properties": {
-              "maxCalls": {
-                "minimum": 1,
-                "maximum": 120
+            ]
+          }
+        },
+        {
+          "if": {
+            "anyOf": [
+              {
+                "required": [
+                  "model"
+                ]
+              },
+              {
+                "required": [
+                  "acceptedPlan"
+                ]
+              },
+              {
+                "required": [
+                  "idempotencyKey"
+                ]
               }
-            }
+            ]
+          },
+          "then": {
+            "required": [
+              "model",
+              "acceptedPlan",
+              "idempotencyKey"
+            ]
           }
         }
       ]
@@ -1550,6 +1942,233 @@
             "version",
             "method",
             "calibrated"
+          ],
+          "additionalProperties": false
+        },
+        "runReceipt": {
+          "type": "object",
+          "properties": {
+            "schema": {
+              "type": "string",
+              "const": "tracedocs.evaluation-run.v1"
+            },
+            "planId": {
+              "$ref": "#/$defs/__schema1"
+            },
+            "auditId": {
+              "$ref": "#/$defs/__schema1"
+            },
+            "profile": {
+              "type": "object",
+              "properties": {
+                "provider": {
+                  "type": "string",
+                  "enum": [
+                    "local",
+                    "jev"
+                  ]
+                },
+                "model": {
+                  "type": "string",
+                  "enum": [
+                    "local-rules-1.1",
+                    "jev-1.14.0",
+                    "jev-1.16.0"
+                  ]
+                },
+                "adapterVersion": {
+                  "type": "string"
+                },
+                "credentialMode": {
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "operator"
+                  ]
+                },
+                "recipient": {
+                  "type": "string",
+                  "enum": [
+                    "this_process",
+                    "api.typesafe.ai"
+                  ]
+                },
+                "residency": {
+                  "type": "string",
+                  "enum": [
+                    "local",
+                    "provider_global"
+                  ]
+                },
+                "capabilities": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "full",
+                      "preview",
+                      "literal_spans",
+                      "choice",
+                      "noul"
+                    ]
+                  }
+                },
+                "meteringUnit": {
+                  "type": "string",
+                  "enum": [
+                    "local_evaluations",
+                    "reported_input_tokens"
+                  ]
+                },
+                "priceTable": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "maxRequestBytes": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/__schema2"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "maxResponseBytes": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/__schema2"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "timeoutMs": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/__schema2"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "maxPairs": {
+                  "$ref": "#/$defs/__schema2"
+                },
+                "maxCallsPerRequest": {
+                  "$ref": "#/$defs/__schema2"
+                },
+                "calibrated": {
+                  "type": "boolean",
+                  "const": false
+                }
+              },
+              "required": [
+                "provider",
+                "model",
+                "adapterVersion",
+                "credentialMode",
+                "recipient",
+                "residency",
+                "capabilities",
+                "meteringUnit",
+                "priceTable",
+                "maxRequestBytes",
+                "maxResponseBytes",
+                "timeoutMs",
+                "maxPairs",
+                "maxCallsPerRequest",
+                "calibrated"
+              ],
+              "additionalProperties": false
+            },
+            "callCeiling": {
+              "$ref": "#/$defs/__schema2"
+            },
+            "attempts": {
+              "$ref": "#/$defs/__schema2"
+            },
+            "remoteAttempts": {
+              "$ref": "#/$defs/__schema2"
+            },
+            "failures": {
+              "$ref": "#/$defs/__schema2"
+            },
+            "reportedInputTokens": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema2"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "cost": {
+              "type": "null"
+            },
+            "latencyMs": {
+              "type": "number",
+              "minimum": 0
+            },
+            "unexaminedPairs": {
+              "$ref": "#/$defs/__schema2"
+            },
+            "automaticFallback": {
+              "type": "boolean",
+              "const": false
+            },
+            "outcomes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "enum": [
+                      "OK",
+                      "RATE_LIMITED",
+                      "UNAVAILABLE",
+                      "TIMEOUT",
+                      "INVALID_RESPONSE",
+                      "CANCELLED"
+                    ]
+                  },
+                  "count": {
+                    "$ref": "#/$defs/__schema2"
+                  }
+                },
+                "required": [
+                  "code",
+                  "count"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "complete": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "schema",
+            "planId",
+            "auditId",
+            "profile",
+            "callCeiling",
+            "attempts",
+            "remoteAttempts",
+            "failures",
+            "reportedInputTokens",
+            "cost",
+            "latencyMs",
+            "unexaminedPairs",
+            "automaticFallback",
+            "outcomes",
+            "complete"
           ],
           "additionalProperties": false
         },
@@ -1595,7 +2214,7 @@
                 "type": "string"
               },
               "coverage": {
-                "$ref": "#/$defs/__schema1"
+                "$ref": "#/$defs/__schema3"
               },
               "reasons": {
                 "type": "array",
@@ -1604,7 +2223,7 @@
                 }
               },
               "evidenceCount": {
-                "$ref": "#/$defs/__schema2"
+                "$ref": "#/$defs/__schema4"
               },
               "firstReferences": {
                 "type": "array",
@@ -1614,7 +2233,7 @@
                 }
               },
               "supportingLineages": {
-                "$ref": "#/$defs/__schema2"
+                "$ref": "#/$defs/__schema4"
               },
               "citationChecks": {
                 "type": "array",
@@ -1651,7 +2270,7 @@
           }
         },
         "coverage": {
-          "$ref": "#/$defs/__schema1"
+          "$ref": "#/$defs/__schema3"
         },
         "warnings": {
           "type": "array",
@@ -1663,18 +2282,18 @@
           "type": "object",
           "properties": {
             "calls": {
-              "$ref": "#/$defs/__schema2"
+              "$ref": "#/$defs/__schema4"
             },
             "cacheHits": {
-              "$ref": "#/$defs/__schema2"
+              "$ref": "#/$defs/__schema4"
             },
             "failures": {
-              "$ref": "#/$defs/__schema2"
+              "$ref": "#/$defs/__schema4"
             },
             "tokens": {
               "anyOf": [
                 {
-                  "$ref": "#/$defs/__schema2"
+                  "$ref": "#/$defs/__schema4"
                 },
                 {
                   "type": "null"
@@ -1719,19 +2338,28 @@
           "pattern": "^[a-f0-9]{64}$"
         },
         "__schema1": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "__schema2": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "__schema3": {
           "type": "object",
           "properties": {
             "total": {
-              "$ref": "#/$defs/__schema2"
+              "$ref": "#/$defs/__schema4"
             },
             "evaluated": {
-              "$ref": "#/$defs/__schema2"
+              "$ref": "#/$defs/__schema4"
             },
             "previewOnly": {
-              "$ref": "#/$defs/__schema2"
+              "$ref": "#/$defs/__schema4"
             },
             "skipped": {
-              "$ref": "#/$defs/__schema2"
+              "$ref": "#/$defs/__schema4"
             },
             "complete": {
               "type": "boolean"
@@ -1759,7 +2387,7 @@
           ],
           "additionalProperties": false
         },
-        "__schema2": {
+        "__schema4": {
           "type": "integer",
           "minimum": 0,
           "maximum": 9007199254740991

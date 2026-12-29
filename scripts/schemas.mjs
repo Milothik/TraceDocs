@@ -27,10 +27,20 @@ for (const [name,t] of Object.entries(tools)) {
   const inputSchema = schema(t.input,'input');
   if (['estimate_evaluation_cost','verify_answer'].includes(name)) {
     inputSchema.oneOf = [{required:['answer']},{required:['claims']}];
+    inputSchema.allOf = [
+      {if:{required:['model'],properties:{model:{pattern:'^jev-'}}},
+        then:{required:['provider'],properties:{provider:{const:'jev'}}}},
+      {if:{required:['model'],properties:{model:{pattern:'^local-'}}},
+        then:{properties:{provider:{const:'local'}}}},
+      {if:{required:['provider'],properties:{provider:{const:'jev'}}},
+        then:{properties:{maxCalls:{minimum:1,maximum:120}}}}
+    ];
   }
   if (name==='verify_answer') {
-    inputSchema.allOf = [{if:{required:['provider'],properties:{provider:{const:'jev'}}},
-      then:{required:['maxCalls'],properties:{maxCalls:{minimum:1,maximum:120}}}}];
+    inputSchema.allOf.push({if:{required:['provider'],properties:{provider:{const:'jev'}}},
+      then:{required:['maxCalls']}});
+    const fields=['model','acceptedPlan','idempotencyKey'];
+    inputSchema.allOf.push({if:{anyOf:fields.map(key=>({required:[key]}))},then:{required:fields}});
   }
   if (name==='read_audit') {
     inputSchema.allOf = [

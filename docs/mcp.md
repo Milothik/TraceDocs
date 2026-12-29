@@ -26,6 +26,10 @@ After `npm run build && npm start`, connect an MCP client to `http://127.0.0.1:3
 
 The official JavaScript SDK client and server are pinned in the lockfile. Tests used 2.6.0 with 2026-07-28 for auto negotiation over HTTP and stdio and 2025-11-25 for legacy HTTP. The MCP transport has no durable job session. A retained audit is a separate application capability. Run `node --test tests/next-mcp.test.mjs tests/examples.test.mjs` after building. These tests use separate Node processes and loopback HTTP. They do not prove compatibility with every client. See [the dated protocol study](research/protocols.md).
 
+## Pin the evaluator
+
+The [SDK example](../examples/agent.mjs) exercises [plan acceptance](evaluator-profiles.md) over stdio. Request `estimate_evaluation_cost` with a pinned provider, model and cap. Check recipient, scope, retention and ceilings. Call `verify_answer` with the same input, `acceptedPlan` and a fresh `idempotencyKey`. Compare the returned run receipt to the plan and inspect coverage. This example uses only local rules. The original unpinned request stays compatible.
+
 ## Tool sequence
 
 1. **inspect_collection** confirms versioned fragment IDs and active scope. It receives documents as supplied text. The Next server cannot read local paths or fetch links.

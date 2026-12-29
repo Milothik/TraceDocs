@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { Client } from '@modelcontextprotocol/client';
 import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';
@@ -20,10 +21,18 @@ async function call(name,args) {
 let handle;
 try {
   await client.connect(transport);
-  const plan = await call('estimate_evaluation_cost',input);
+  const task = {...input,provider:'local',model:'local-rules-1.1',mode:'audit',retain:true};
+  const plan = await call('estimate_evaluation_cost',task);
   assert.equal(plan.pairs,100);
-  const audit = await call('verify_answer',{...input,provider:'local',mode:'audit',retain:true});
+  assert.equal(plan.proposal.status,'AVAILABLE');
+  assert.equal(plan.proposal.profile.recipient,'this_process');
+  assert.equal(plan.proposal.remoteCallCeiling,0);
+  assert.equal(plan.proposal.retentionMinutes,15);
+  const audit = await call('verify_answer',{...task,acceptedPlan:plan.proposal.planId,idempotencyKey:randomUUID()});
   handle = audit.handle;
+  assert.equal(audit.runReceipt.planId,plan.proposal.planId);
+  assert.equal(audit.runReceipt.auditId,audit.auditId);
+  assert.equal(audit.runReceipt.remoteAttempts,0);
   assert(handle && audit.coverage.complete);
   const [first,,,,last] = audit.claims;
   assert.equal(first.status,'CONTRADICTED');

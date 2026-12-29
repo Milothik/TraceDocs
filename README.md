@@ -53,6 +53,7 @@ The **branch build** shows the actual work behind its example. Six statements ag
 
 | Capability | Where to inspect it |
 | --- | --- |
+| Pin an evaluator, preview the recipient and call ceiling, and match the run receipt to the plan. | [Protocol and limitations](docs/evaluator-profiles.md) · [Local SDK example](examples/agent.mjs) |
 | Connect an MCP client and independently check each suggested source before handing off a queue. | [Bilingual agent](examples/policy-agent.mjs) · [Run the example](docs/policy-review.md#run-the-mcp-example) |
 | Reproduce the static site without replacing Classic or its server endpoints. | [SiteGround build and rollback](docs/siteground.md) · [Published preview audit](docs/releases/2026-12-29-web.md) |
 | Compare dated policy versions, inspect moved citations and replay a decision queue. | [Website](public_src/web) · [Policy review](docs/policy-review.md) · [38 paired examples](acceptance/policy/README.md) |

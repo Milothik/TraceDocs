@@ -2,13 +2,13 @@ import { randomBytes } from 'node:crypto';
 import { tools, sectionPage } from './contracts.mjs';
 import { compactImpact } from './impact.mjs';
 import { reviewPolicyChange } from '../public_src/next/impact.js';
-import { inspectCollection, verifyAnswer, estimateEvaluationCost, sourceFragment,
-  compareDocuments, reviewPassages, createJevProvider } from '../public_src/next/index.js';
+import { createEvaluatorPool } from './evaluators/pool.mjs';
+import { ProfileError } from './evaluators/catalog.mjs';
+import { inspectCollection, sourceFragment, compareDocuments, reviewPassages } from '../public_src/next/index.js';
 
 const TTL = 15 * 60 * 1000;
 const MAX_BYTES = 16 * 1024 * 1024;
 const MAX_RETAINED = 48 * 1024 * 1024;
-const MAX_PAIRS = 20000;
 
 export class ServiceError extends Error {
   constructor(code, status = 400) { super(code); this.status = status; }
@@ -50,10 +50,10 @@ function rowsOf(report, section, claimId) {
 
 // A per-process deployment has one principal per configured credential. A
 // random handle is an additional capability and never appears in logs or URLs.
-export function createService({ now = Date.now, apiKey, jevCeiling = 0, requester } = {}) {
+export function createService({ now = Date.now, ...options } = {}) {
+  const evaluators=createEvaluatorPool(options);
   const records = new Map();
   let retainedBytes = 0, busy = 0;
-  let remaining = Number.isSafeInteger(jevCeiling) && jevCeiling > 0 ? Math.min(jevCeiling, 5000) : 0;
   function forget(handle) {
     const entry = records.get(handle);
     if (entry) {
@@ -95,31 +95,11 @@ export function createService({ now = Date.now, apiKey, jevCeiling = 0, requeste
       const lines = compareDocuments(args.before, args.after);
       return paginate(args.changesOnly ? lines.filter(l => l.type !== 'unchanged') : lines, args, 'lines');
     }
-    if (name === 'estimate_evaluation_cost') return estimateEvaluationCost(args);
+    if (name === 'estimate_evaluation_cost') return evaluators.estimate(args);
     if (name === 'verify_answer') {
-      const plan = await estimateEvaluationCost(args);
-      if (plan.pairs > MAX_PAIRS) throw new ServiceError('SERVER_PAIR_LIMIT', 413);
-      let provider, reserved = 0;
-      if (args.provider === 'jev') {
-        if (!apiKey || !remaining) throw new ServiceError('JEV_DISABLED_OR_EXHAUSTED', 403);
-        if (!args.maxCalls || args.maxCalls > 120 || args.maxCalls > remaining)
-          throw new ServiceError('INVALID_JEV_BUDGET', 400);
-        const jev = createJevProvider({ apiKey, request: requester });
-        reserved = args.maxCalls;
-        remaining -= reserved;
-        provider = { ...jev, evaluate(input) {
-          if (reserved <= 0) throw new ServiceError('BUDGET_EXHAUSTED');
-          reserved--;
-          return jev.evaluate(input);
-        } };
-      }
-      let report;
-      try {
-        report = await verifyAnswer({ ...args, provider, signal, onProgress });
-        signal?.throwIfAborted();
-      } finally { remaining += reserved; }
+      const {report,receipt}=await evaluators.run(args,{principal,signal,onProgress});
       const { handle, expiresAt, warning } = args.retain ? retain(report, principal) : { handle:null, expiresAt:null };
-      return { ...report, handle, expiresAt, warnings: warning ? [...report.warnings, warning] : report.warnings,
+      return { ...report, ...(receipt?{runReceipt:receipt}:{}), handle, expiresAt, warnings: warning ? [...report.warnings, warning] : report.warnings,
         claims: report.claims.map(c => ({ ...c, firstReferences: c.evidence.slice(0, 3).map(e => e.fragmentId),
           evidenceCount: c.evidence.length })) };
     }
@@ -153,6 +133,7 @@ export function createService({ now = Date.now, apiKey, jevCeiling = 0, requeste
         return schema.parse(result);
       } catch (error) {
         if (error instanceof ServiceError) throw error;
+        if (error instanceof ProfileError) throw new ServiceError(error.message,error.status);
         if (context.signal?.aborted) throw new ServiceError('CANCELLED', 408);
         throw new ServiceError('INVALID_INPUT_OR_EVALUATION');
       } finally { busy--; }

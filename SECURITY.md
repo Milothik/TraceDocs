@@ -2,6 +2,10 @@
 
 This development branch has no production approval. For sensitive material use a trusted checkout on an isolated device and the local Studio or CLI. Do not send unapproved documents to hosted inference, shared agents, issue trackers, public sites or third-party PDF viewers.
 
+## Planned agent requests
+
+[Bound plans](docs/evaluator-profiles.md) retain a digest of principal and request ID in process memory until shutdown to reject duplicates. A proposal does not authorize spending. For a remote server even the estimate shares the supplied input with that server. A server-side Jev request uses the fixed global endpoint and rejects redirects. Do not use the single-operator service to pool customer credentials or to sell access.
+
 ## New website and policy reviews
 
 The models preview keeps a provider choice and two example numbers in tab memory until reload. It has no sign-in, secrets, inference, analytics or credit API. Its sample work counts come from the same local execution that renders the example. **Classic Jev online** opens a separate website in a new tab without referrer or opener. It does not carry over any documents. Read Classic's terms before submitting its separate form. Static and portable builds link to the public Classic installation. Local Node links to the local Classic entry.

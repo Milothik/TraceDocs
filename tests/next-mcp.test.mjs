@@ -1,4 +1,5 @@
 import { test } from 'node:test';
+import { randomUUID } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
@@ -33,7 +34,18 @@ async function exercise(transport, mode = 'auto') {
     assert(!('handle' in impact));
     const c=await call('inspect_collection',{documents,limit:1});
     assert.equal(c.next,1);
+    const task={documents,answer:'Approved for 14 days. [one:1]',provider:'local',model:'local-rules-1.1'};
+    const preflight=await call('estimate_evaluation_cost',task);
+    assert.equal(preflight.proposal.remoteCallCeiling,0);
+    const run={...task,acceptedPlan:preflight.proposal.planId,idempotencyKey:randomUUID()};
+    const planned=await call('verify_answer',run);
+    assert.equal(planned.runReceipt.planId,preflight.proposal.planId);
+    assert.equal(planned.runReceipt.attempts,2);
+    const duplicate=await client.callTool({name:'verify_answer',arguments:run});
+    assert.equal(duplicate.isError,true);
+    assert.equal(duplicate.content[0].text,'DUPLICATE_REQUEST');
     const r=await call('verify_answer',{documents,answer:'Approved for 14 days. [one:1]',retain:true});
+    assert.equal(planned.auditId,r.auditId);
     assert.equal(r.claims[0].status,'SUPPORTED');
     const review=await call('read_audit',{handle:r.handle,claimId:'c1',section:'review',ranking:'olfi',reviewLimit:5});
     assert.equal(review.review.adjudication,'NOT_EVALUATED');
