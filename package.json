@@ -20,7 +20,10 @@
     "mcp": "node server/stdio.mjs",
     "preview": "node tools/preview.mjs",
     "schemas": "node scripts/schemas.mjs",
-    "test:php": "node --test tests/php-smoke.mjs"
+    "test:php": "node --test tests/php-smoke.mjs",
+    "build:site": "node tools/python3.mjs scripts/siteground.py",
+    "test:site": "node tests/site-browser.mjs",
+    "acceptance:policy": "node acceptance/policy/run.mjs"
   },
   "devDependencies": {
     "@modelcontextprotocol/client": "2.6.0",

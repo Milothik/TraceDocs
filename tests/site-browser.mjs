@@ -1,0 +1,265 @@
+// Run npm run build:site first. Optional TRACEDOCS_SITE_URL must point
+// to an extracted copy on the loopback interface. Never test a public host.
+import { strict as assert } from 'node:assert';
+import { createServer } from 'node:http';
+import { existsSync } from 'node:fs';
+import { readFile,mkdtemp,rm,mkdir } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join,resolve,sep } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { chromium } from 'playwright';
+import { replayImpact } from '../public_src/next/impact.js';
+import { makeSession } from '../public_src/web/session.js';
+import { example } from '../public_src/web/example.js';
+import { createRequire } from 'node:module';
+createRequire(import.meta.url)('../public_src/vendor/jszip.min.js');
+
+const dir=await mkdtemp(join(tmpdir(),'tracedocs-site-'));
+const extract=join(dir,'TraceDocs');
+let server,browser,base;
+const errors=[],requests=[],violations=[];
+const output=process.env.TRACEDOCS_SCREENSHOTS;
+const inspect=async(page,name)=>{
+  await page.evaluate(()=>document.fonts.ready);
+  const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
+  assert(overflow<=1,name+' width exceeded by '+overflow);
+  const result=await page.evaluate(async()=>{
+    const {violations}=await window.axe.run(document,{runOnly:{type:'tag',
+      values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}});
+    return violations.map(v=>[v.id,v.impact,v.nodes.slice(0,3).map(n=>n.target),v.nodes[0].failureSummary?.slice(0,160)]);
+  });
+  if(result.length){violations.push([name,result]);console.error(name,JSON.stringify(result));}
+  if(output)await page.screenshot({path:join(output,name+'.png')});
+  console.log('Checked',name);
+};
+async function tab(width=1440,height=960){
+  const ctx=await browser.newContext({viewport:{width,height},reducedMotion:'reduce',serviceWorkers:'block'});
+  await ctx.addInitScript({path:'node_modules/axe-core/axe.min.js'});
+  await ctx.addInitScript(()=>{
+    window.addEventListener('securitypolicyviolation',e=>console.error('CSP violation '+e.violatedDirective));
+  });
+  ctx.on('page',page=>{
+    page.on('pageerror',err=>errors.push(err.message));
+    page.on('console',e=>{if(e.type()==='error')errors.push(e.text().slice(0,130));});
+    page.setDefaultTimeout(12000);
+  });
+  await ctx.route('**/*',route=>{
+    const req=route.request(), u=new URL(req.url());
+    if(!u.protocol.startsWith('http'))return route.continue();
+    if(u.origin!==base.origin||!u.pathname.startsWith(base.pathname)||req.method()!=='GET'||
+       u.pathname.includes('/api/')||u.pathname.endsWith('/mcp')||!['','?lang=es','?lang=en'].includes(u.search)){
+      errors.push('Unexpected request '+req.method()+' '+u.pathname);
+      return route.abort();
+    }
+    requests.push(u.pathname);
+    return route.continue();
+  });
+  return ctx.newPage();
+}
+const pick=async(p,i)=>p.locator('.answer-row').nth(i).click();
+const view=async(p,name)=>p.locator('[data-view="'+name+'"]').click();
+const press=async(p,selector,key)=>{await p.locator(selector).focus();await p.keyboard.press(key);};
+const file=async(p,i,name,buffer)=>{
+  await p.locator('input[type=file]').nth(i).setInputFiles({name,buffer,mimeType:'application/octet-stream'});
+  await p.locator('.editor,.results').waitFor();
+};
+const load=async(p,hash='')=>{
+  const r=await p.goto(base.href+hash);
+  assert.equal(r.status(),200);
+  assert.equal(await p.locator('meta[http-equiv="Content-Security-Policy"]').count(),1);
+  return p;
+};
+async function download(page,index){
+  await page.locator('.results .work-title .primary').click();
+  const wait=page.waitForEvent('download');
+  await page.locator('.export-item').nth(index).click();
+  const d=await wait;
+  assert.equal(await d.failure(),null);
+  return readFile(await d.path(),'utf8');
+}
+async function run(){
+  if(output)await mkdir(output,{recursive:true});
+  if(process.env.TRACEDOCS_SITE_URL){
+    base=new URL(process.env.TRACEDOCS_SITE_URL);
+    assert(['localhost','127.0.0.1'].includes(base.hostname)&&base.pathname.endsWith('/')&&base.protocol==='http:');
+  }else{
+    execFileSync(process.execPath,['tools/python3.mjs','scripts/siteground.py','--check','--extract',extract]);
+    server=createServer(async(req,res)=>{
+      const url=new URL(req.url,'http://localhost');
+      const path=resolve(dir,'.'+url.pathname+(url.pathname.endsWith('/')?'index.html':''));
+      if(!path.startsWith(extract+sep)){res.writeHead(404).end();return;}
+      try{
+        const data=await readFile(path);
+        const mime=path.endsWith('.html')?'text/html':path.endsWith('.js')?'text/javascript':'text/css';
+        res.writeHead(200,{'Content-Type':mime+'; charset=utf-8','X-Content-Type-Options':'nosniff'});
+        res.end(data);
+      }catch{res.writeHead(404).end();}
+    });
+    await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+    base=new URL('http://127.0.0.1:'+server.address().port+'/TraceDocs/');
+  }
+  browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||(existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)});
+  const page=await load(await tab());
+  await page.locator('.preview-result').waitFor();
+  assert.equal(await page.locator('html').getAttribute('lang'),'en');
+  await inspect(page,'home-en');
+  await page.locator('.switch').nth(1).click();
+  assert.match(await page.locator('.preview-reason').innerText(),/Check context/);
+  await page.locator('.switch').nth(2).click();
+  assert.match(await page.locator('.preview-reason').innerText(),/Citation moved/);
+  await press(page,'.hero .primary','Enter');
+  await page.locator('.detail').waitFor();
+  assert.equal(await page.locator('.answer-row').count(),6);
+  assert.deepEqual(await page.locator('.compare mark').allTextContents(),['90','30']);
+  await inspect(page,'demo-en');
+  await press(page,'.after .quote-link','Enter');
+  assert.equal(await page.locator('dialog mark').textContent(),'We keep audit logs for 30 days.');
+  await inspect(page,'source-en');
+  await page.keyboard.press('Escape');
+  await pick(page,1);
+  assert.match(await page.locator('.condition').innerText(),/Annual subscriptions/);
+  await inspect(page,'context-en');
+  await pick(page,2);
+  assert.match(await page.locator('.move').innerText(),/policy:6.+policy:7/);
+  await page.locator('.after .reference').click();
+  assert.equal(await page.locator('dialog mark').textContent(),'# Data exports');
+  await page.keyboard.press('Escape');
+  await view(page,'edits');
+  assert.equal(await page.locator('.diff-line').count(),6);
+  await inspect(page,'edits-en');
+  await view(page,'trail');
+  assert.match(await page.locator('.audit-columns').innerText(),/42/);
+  await inspect(page,'trail-en');
+  await view(page,'answers');
+  await page.locator('.decision select').selectOption('revise');
+  await page.locator('.decision textarea').fill('Review the shifted clause.');
+  const reportText=await download(page,0);
+  assert.match(reportText,/Review the shifted clause/);
+  const session=await download(page,1);
+  const machine=JSON.parse(await download(page,2)),input=JSON.parse(await download(page,3));
+  assert.deepEqual(input,example());
+  assert.equal((await replayImpact(input,machine)).status,'MATCH');
+  assert(!JSON.stringify(machine).includes('Review the shifted clause'));
+  await page.locator('.results .work-title .quiet').click();
+  await page.locator('.editor').waitFor();
+  await inspect(page,'editor-en');
+  await page.locator('.run-bar .primary').click();
+  await page.locator('.error').waitFor();
+  await inspect(page,'error-en');
+  await file(page,0,'broken.json',Buffer.from('{}'));
+  await page.locator('.error').waitFor();
+  const forged=await makeSession({...input,afterDate:'2027-01-03'},machine.reviewId,JSON.parse(session).notes);
+  await file(page,0,'mismatch.json',Buffer.from(JSON.stringify(forged)));
+  assert.match(await page.locator('.error').innerText(),/could not be verified/);
+  await file(page,0,'workspace.json',Buffer.from(session));
+  await page.locator('.detail').waitFor();
+  await pick(page,2);
+  assert.equal(await page.locator('.decision textarea').inputValue(),'Review the shifted clause.');
+  assert.equal(await page.locator('.decision select').inputValue(),'revise');
+  await page.locator('.results .work-title .primary').click();
+  await inspect(page,'export-en');
+  await page.keyboard.press('Escape');
+  await page.locator('.results .work-title .quiet').click();
+  await page.locator('dialog .dark').click();
+  await page.locator('#before').waitFor();
+  assert.equal(await page.locator('#before').inputValue(),'');
+  assert.deepEqual(await page.evaluate(()=>[localStorage.length,sessionStorage.length,document.cookie]),[0,0,'']);
+  await page.context().close();
+
+  const mobile=await load(await tab(390,844),'?lang=es');
+  await mobile.locator('.preview-result').waitFor();
+  await inspect(mobile,'home-es-mobile');
+  await press(mobile,'.menu','Enter');
+  await mobile.locator('.links.open').waitFor();
+  await mobile.keyboard.press('Escape');
+  await mobile.locator('.hero .primary').click();
+  await mobile.locator('.detail').waitFor();
+  await inspect(mobile,'demo-es-mobile');
+  await mobile.locator('.jump').click();
+  await pick(mobile,1);
+  assert.match(await mobile.locator('.condition').innerText(),/suscripciones anuales/);
+  await mobile.locator('.condition .quote-link').click();
+  await inspect(mobile,'source-es-mobile');
+  await mobile.keyboard.press('Escape');
+  await mobile.locator('.languages button[lang="en"]').click();
+  await mobile.getByText('Customers can request a refund within 14 days.',{exact:true}).first().waitFor({state:'attached'});
+  await mobile.locator('.languages button[lang="es"]').click();
+  await mobile.locator('.results .work-title .quiet').click();
+  await mobile.locator('.editor').waitFor();
+  await inspect(mobile,'editor-es-mobile');
+  for(const w of [320,360,600,768,1024]){
+    await mobile.setViewportSize({width:w,height:820});
+    assert.equal(await mobile.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0,'Viewport '+w);
+  }
+  await mobile.context().close();
+
+  const local=await load(await tab(1280,920),'#review');
+  await local.locator('.editor').waitFor();
+  await file(local,1,'bad.pdf',Buffer.from('bad file'));
+  await local.locator('.error').waitFor();
+  await file(local,1,'policy.txt',Buffer.from('One line.\r\nThe period is 30 days.'));
+  assert.match(await local.locator('.file-label').first().innerText(),/policy.txt/);
+  await local.locator('#before').fill('The period is 30 days.');
+  assert.doesNotMatch(await local.locator('.file-label').first().innerText(),/policy.txt/);
+  const untrusted='<img src=x onerror=alert(1)> local-sensitive-canary';
+  await file(local,2,'policy.md',Buffer.from('The period is 60 days.\n'+untrusted));
+  await file(local,3,'list.txt',Buffer.from('The period is 30 days. [policy:1]'));
+  await local.locator('.date-field input').first().fill('2026-03-15');
+  await local.locator('.date-field input').last().fill('2026-01-01');
+  await local.locator('.run-bar .primary').click();
+  assert.match(await local.locator('.error').innerText(),/earlier date/);
+  await local.locator('.date-field input').last().fill('2026-12-01');
+  await local.locator('.run-bar .primary').click();
+  await local.locator('.detail').waitFor();
+  const uploaded=JSON.parse(await download(local,2));
+  assert.equal(uploaded.before.hashScope,'utf8_text');
+  assert.equal(uploaded.after.hashScope,'declared_file_bytes');
+  await view(local,'edits');
+  assert.equal(await local.locator('.diff-line img').count(),0);
+  assert((await local.locator('.diff').innerText()).includes(untrusted));
+  await local.locator('.panel select').selectOption('unlinked');
+  assert.equal(await local.locator('.unlinked').count(),1);
+  await local.locator('.tools button').last().click();
+  await local.locator('#before').fill(Array(201).fill('The period is 30 days.').join('\n'));
+  await local.locator('#statements').fill(Array(100).fill('The period is 30 days.').join('\n'));
+  await local.locator('.run-bar .primary').click();
+  assert.match(await local.locator('.error').innerText(),/too large/);
+  await local.locator('#before').fill(Array(160).fill('Text to check.').join('\n'));
+  await local.locator('.run-bar .primary').click();
+  await local.locator('.progress-state button').click();
+  await local.locator('.editor').waitFor();
+  const doc='The new request is routed to support.';
+  const writer=await local.context().newPage();
+  await writer.setContent('<p>Header</p><p style="break-before:page">'+doc+'</p>');
+  const pdf=await writer.pdf();
+  await writer.close();
+  const zip=new globalThis.JSZip();
+  zip.file('word/document.xml','<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:t>'+doc+'</w:t></w:r></w:p></w:body></w:document>');
+  await file(local,1,'old.docx',await zip.generateAsync({type:'nodebuffer',compression:'DEFLATE'}));
+  await file(local,2,'new.pdf',pdf);
+  await local.locator('#statements').fill(doc);
+  await local.locator('.run-bar .primary').click();
+  await local.locator('.detail').waitFor();
+  assert.match(await local.locator('.after .quote-link').innerText(),/Page 2/);
+  const src=JSON.parse(await download(local,3));
+  const report=JSON.parse(await download(local,2));
+  assert.equal((await replayImpact(src,report)).status,'MATCH');
+  const studio=await local.locator('.links a').nth(1).getAttribute('href');
+  assert(studio.startsWith(base.href));
+  const single=await local.context().newPage();
+  await single.goto(studio);
+  await single.locator('.claim-button').first().waitFor();
+  assert.equal(await single.locator('.claim-button').count(),5);
+  await local.context().close();
+  assert.deepEqual(violations,[]);
+  assert.deepEqual(errors,[]);
+  assert(!requests.some(r=>r.includes('canary')||r.includes('jev.js')));
+  console.log('Chromium passed the packaged bilingual website, replay, imports, cancellation, security and Studio. Static GETs:',requests.length);
+}
+try{await run();}
+finally{
+  await browser?.close();
+  if(server)server.close();
+  await rm(dir,{recursive:true,force:true});
+  if(errors.length)console.error(errors);
+}
