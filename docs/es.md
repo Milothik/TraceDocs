@@ -4,7 +4,9 @@ TraceDocs contrasta una respuesta con una colección de documentos. Permite dist
 
 ![Afirmación de 90 días confrontada con los 30 de la fuente](../media/studio-es.png)
 
-## Puesta en marcha
+**[Descargar el ZIP de la demo](https://raw.githubusercontent.com/Milothik/TraceDocs/refs/heads/codex/tracedocs-next/demo/TraceDocs-Next-portatil.zip)**. Extráelo y abre TraceDocs-Next.html en Chrome o Chromium reciente. [Ver la presentación ilustrada](presentacion.md).
+
+## Puesta en marcha para desarrolladores
 
 Con Node.js 24 y Python 3, ejecuta desde la raíz del proyecto lo siguiente.
 

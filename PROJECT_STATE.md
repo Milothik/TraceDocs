@@ -1,6 +1,12 @@
-# TraceDocs Next · state at 2026-12-29 00:56 UTC
+# TraceDocs Next · state at 2026-12-29 07:41 UTC
 
 Development, no release candidate. GitHub branch [codex/tracedocs-next](https://github.com/Milothik/TraceDocs/tree/codex/tracedocs-next) was published at 95a985514101cfe0ec210de2651ecb93a604df89 and verified using remote refs. The canonical starting point is RC1 32f5837b4464cfc49443e3c5d14f82db1de09387. Main remains ca600a5dd4a0dbb961def9960a15fc5a24ad5636. No merge, production deployment, scheduled automation or additional charge. Use the latest commit on the topic branch when resuming.
+
+## Latest publication
+
+[Portada en español](README.md) · [Descarga portátil](demo/README.md) · [Presentación](docs/presentacion.md) · [English guide](docs/en.md)
+
+The GitHub default branch still points to the original main. The active development branch is codex/tracedocs-next. The latest verified implementation before this documentation change is 2594c77244f8122ef3172c3d87bd151fb63fb728. All code, test fixtures, research and public handoff materials are in the topic history. No private Drive archives, signed URLs or model weights are included. Stop after the GitHub handoff until the owner requests continuation.
 
 ## Running software
 
@@ -8,7 +14,7 @@ Development, no release candidate. GitHub branch [codex/tracedocs-next](https://
 * Next shares portable source extraction, claim parsing, evaluation, lineage, temporal scope, coverage, graph and annotations across the browser and Node. Entry point is public_src/next/index.js. Jev is an explicit budgeted adapter with no lexical prefilter. The browser runs local rules. A separate [local ONNX experiment](experiments/nli/README.md) is available.
 * Studio runs at /TraceDocs/studio/?lang=es or ?lang=en after npm ci, npm run build and npm start. npm run portable writes a single offline HTML file. The generated dist directory is replaced on each build. [CLI](docs/cli.md) checks an exported receipt against independent sources, replays a full report or exports Web Annotations.
 * Node exposes /TraceDocs/api/next/ and /TraceDocs/mcp/next as well as npm run mcp over stdio. Stdio and HTTP were exercised using the official JS SDK 2.6.0 with 2026-07-28 negotiation and legacy HTTP 2025-11-25. Retention is opt-in. Studio and the classic APIs can run without this Node service.
-* Automated browser checks covered 13 desktop/mobile states in Chromium, WCAG rule scans, keyboard focus, a 6,000-line file, invalid imports, report downloads and zero external requests. Portable uploads were checked offline both over an intercepted localhost page and a file URL using a Playwright browser. This is not a full accessibility certification or a cross-browser study.
+* Automated browser checks covered 14 desktop/mobile states in Chromium, WCAG rule scans, keyboard focus, a 6,000-line file, invalid imports, report downloads and zero external requests. Portable uploads were checked offline both over an intercepted localhost page and a file URL using a Playwright browser. This is not a full accessibility certification or a cross-browser study.
 
 ## Olfi and handoffs
 
@@ -43,3 +49,9 @@ d3c4bdd was verified on the remote. SECURITY.md maps data flows, retention, acce
 ## 07:37 UTC · pre-publication review
 
 The remote branch was read back at 123195f1193d0e4b6c623091cf332bb69843b5f0. GitHub reports main as the default. A direct Drive folder listing and a cross-folder search at 07:37 UTC found no later TraceDocs handoff. The local PHP 8.4.27 test initially found that classic inspect_document accepted unknown fields and empty argument arrays despite its declared schema. The PHP adapter now checks allowed argument keys and distinguishes an empty object from an array. All three isolated checks passed after the fix, including simulated provider errors, quota and preview coverage. The Node suite passed 109 tests with historical controls. No hosted provider calls.
+
+## 07:41 UTC · publication checks
+
+The [technical presentation](docs/presentacion.md) covers ten questions with real Studio captures, the two distinct SciFact tasks and explicit limitations. The Spanish README links directly to the offline ZIP and comparisons with both starting versions. Run npm run portable and python3 scripts/package-demo.py --check for the committed download. It contains only the HTML and LEEME.txt. The HTML has SHA-256 c17b29b73fa2470722ce79682dbb5fbb3a6bb1545e6346a1ea3d119d6d43531f.
+
+Validated build, schemas, 109 Node tests with legacy controls, 3 PHP checks, Studio in 14 states, file ingestion, portable HTML over intercepted HTTP and direct file mode, Olfi acceptance and benchmark table regeneration. The classic import smoke test initially timed out at the default case. Both a diagnostic retry and the unmodified test on a fresh local port passed in Chromium 156.0.8078.79. No cause was established. The portable bundler emits a CommonJS compatibility warning for JSZip. The actual offline DOCX import passed. Neither condition is being silently counted as an accuracy result.

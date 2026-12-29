@@ -21,3 +21,7 @@ The research register contains 152 response digests and nine full-paper digests.
 ## 2026-12-29 · Candidate ablation
 
 All 300 normalized SciFact cases matched the Olfi hybrid score and quotation reference at a cap of five under identical segmentation. The observed matched gain against Next BM25 depends on the comparator and cap. The port explicitly handles oversize text by rescoring the entire eligible set with BM25. A 4,011-line regression test checks recovery of a tail-only match. A separate case prevents neighbor features crossing either a flagged gap or a document boundary.
+
+## 2026-12-29 · GitHub handoff
+
+The 07:37 UTC direct listing of the original shared folder and a modified-time search for TraceDocs or Olfi showed no later handoff than the second ZIP. The [Spanish presentation](docs/presentacion.md) links to the original numerical evidence. The manual retrieval figures and the claim-verification figures refer to different tasks.

@@ -4,6 +4,9 @@
 
 ### Added
 
+* [Spanish illustrated overview](docs/presentacion.md), [English developer guide](docs/en.md) and a [downloadable offline demo](demo/README.md) with reproducible checksums.
+* Local PHP 8 compatibility checks and stricter classic MCP validation for unexpected arguments.
+
 * Bilingual Studio, local extraction, complete-answer auditing, exact extracted text references, explicit coverage, a source comparison view and inspectable graph.
 * Time-bounded source scope, known-dependence grouping and removal sensitivity. Optional Jev adapter with a pinned model, request budgets and explicit uncalibrated signals.
 * Local receipts, offline replay, W3C-style JSON-LD selectors and draft 2020-12 contracts for agent tools and exports.

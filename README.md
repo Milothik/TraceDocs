@@ -1,18 +1,51 @@
 # TraceDocs Next
 
-**Take an answer apart, check each assertion against the original text, and keep the evidence with the decision.**
+**¿Dónde dice eso el documento?** TraceDocs separa una respuesta en afirmaciones y muestra el pasaje que respalda, matiza o contradice cada una. Si falta evidencia, lo indica. Puedes comprobar la cita en la fuente y llevarte el resultado para revisarlo después.
 
-TraceDocs is an English and Spanish document workbench and an agent interface. An answer can contain a true statement with a bad citation, an overstatement that ignores an exception, or a contradiction between two versions. TraceDocs keeps those problems separate. Follow a claim to the exact source passage, see what was evaluated and export a portable record for independent review.
+**[Descargar la demo en español e inglés (ZIP, 746 KB)](https://raw.githubusercontent.com/Milothik/TraceDocs/refs/heads/codex/tracedocs-next/demo/TraceDocs-Next-portatil.zip)** · [Ver la presentación](docs/presentacion.md) · [English guide](docs/en.md)
 
-**0.8.0-dev · research branch.** The current browser uses conservative local rules. A versioned TypeSafe Jev adapter is available with explicit server configuration and a finite budget. No model signal is calibrated as a probability of truth. This branch is separate from main and from the public installation.
+> **Estás viendo TraceDocs Next 0.8.0-dev, del 29 de diciembre de 2026.** La portada de GitHub abre `main`, que conserva la versión anterior. Para volver aquí, entra en **Code**, pulsa el selector **main** y elige **codex/tracedocs-next**. También puedes guardar [este enlace directo al README](https://github.com/Milothik/TraceDocs/blob/codex/tracedocs-next/README.md).
 
-![TraceDocs Studio showing a 90-day claim against a source that says 30 days](media/studio-en.png)
+![Captura real de la demo. La afirmación promete 90 días y la línea 7 del documento dice 30.](media/studio-es.png)
 
-[Versión en español](docs/es.md) · [Measured results](BENCHMARK_RESULTS.md) · [Reproduce the benchmark](benchmark/README.md) · [Research](docs/research/landscape.md) · [State and recovery](PROJECT_STATE.md)
+## Pruébalo en un minuto
 
-## Try it in a minute
+1. **Descarga el ZIP**, extráelo y abre **TraceDocs-Next.html** con Chrome o Chromium reciente en un ordenador. Funciona sin conexión, sin cuenta y sin instalar herramientas. [Instrucciones y huellas de los archivos](demo/README.md).
+2. **Pulsa 01**. La respuesta dice 90 días. La política dice 30. TraceDocs señala en rojo la frase exacta de la línea 7.
+3. **Pulsa 02 y abre Grafo**. Dos documentos repiten una afirmación. Uno deriva del otro, así que ambos comparten un origen conocido.
+4. **Pulsa 04 y elige Buscar pasajes similares**. Cambia a **Olfi** para explorar coincidencias. Puedes abrirlas sin alterar el dictamen.
+5. **Pulsa 05 y revisa la cita**. El enlace sí caduca a las 24 horas, pero la respuesta cita el pasaje equivocado. Usa **Exportar** para guardar el recibo de una sola afirmación.
 
-Use Node.js 24 (minimum 22.13) and Python 3. No account or model weights are needed for Studio.
+El [ejemplo es sintético](examples/audit-es.json) y la aplicación calcula sus resultados al abrirse. Con **Nueva auditoría** puedes añadir tus fuentes y pegar una respuesta. Los textos se procesan en el navegador. El informe completo contiene los documentos, así que guárdalo de forma privada.
+
+[Ver el grafo](media/graph.png) · [Ver el buscador de Olfi](media/olfi-review.png) · [Ver la versión móvil](media/studio-mobile-reader.png) · [Abrir la guía en español](docs/es.md)
+
+## Qué ha cambiado en GitHub
+
+| Área | Qué puedes hacer ahora | Dónde comprobarlo |
+| --- | --- | --- |
+| Studio | Revisar respuestas en español e inglés, comparar documentos y seguir una cita hasta el original. | [Interfaz](public_src/studio) y [demo descargable](demo) |
+| Evidencia | Distinguir una contradicción, una excepción omitida, una mala cita y una revisión incompleta. Consultar versiones, fechas y fuentes comunes. | [Motor](public_src/next) y [reglas de decisión](docs/architecture.md) |
+| Auditoría independiente | Exportar un recibo, contrastarlo con el texto original y repetir el análisis local. | [Guía de verificación](docs/cli.md) y [esquemas JSON](schemas) |
+| Agentes | Usar siete herramientas MCP y una API con progreso. Consultar solo los fragmentos necesarios y eliminar el informe temporal. | [Cliente MCP](examples/agent.mjs), [cliente HTTP](examples/http.mjs) y [WebMCP](docs/mcp.md) |
+| Trabajo de Olfi | Repetir 24 casos bilingües y comparar el buscador de palabras y contexto con BM25. | [Primer relevo](acceptance) y [segundo relevo](experiments/olfi) |
+| Investigación | Comparar versiones y métodos, estudiar errores y detectar regresiones con MeaningCI. | [Resultados completos](benchmark/results/v1) y [MeaningCI](docs/meaningci.md) |
+
+[Comparar Next con main](https://github.com/Milothik/TraceDocs/compare/main...codex/tracedocs-next) · [Comparar con 0.7.0 RC1](https://github.com/Milothik/TraceDocs/compare/codex/tracedocs-0.7.0-rc1...codex/tracedocs-next) · [Historial de cambios](https://github.com/Milothik/TraceDocs/commits/codex/tracedocs-next/) · [Resumen por versión](CHANGELOG.md)
+
+## Qué sabemos de los resultados
+
+Se han medido **1.200 casos sintéticos y 300 afirmaciones científicas de SciFact**. Las reglas locales acertaron 154 de 240 dictámenes de la prueba sintética. En SciFact examinaron los 3.106 pares de afirmación y fragmento, pero **no recuperaron ninguna de las 366 frases de referencia**. Hay que revisar las paráfrasis y las conclusiones complejas.
+
+En una tarea distinta, la de proponer pasajes para lectura manual, **Olfi recuperó 257 de las 366 frases frente a 244 con BM25 de Next**. Cada método propuso 1.410 candidatos, con un máximo de cinco por afirmación. La ventaja fue incierta con tres pasajes. Una sugerencia no demuestra que la afirmación tenga respaldo.
+
+La versión portátil usa reglas locales. TypeSafe Jev sigue disponible con configuración explícita, sin filtro léxico previo y con presupuesto limitado. Sus señales no están calibradas como probabilidades de verdad. Esta rama sigue en desarrollo. La instalación pública y `main` conservan su versión anterior.
+
+[Resultados y limitaciones](BENCHMARK_RESULTS.md) · [Cómo reproducirlos](benchmark/README.md) · [Estudio de Olfi](experiments/olfi/README.md) · [Evaluación de Jev](docs/research/jev.md) · [Investigación documental](docs/research/landscape.md)
+
+## Para desarrolladores
+
+Usa Node.js 24 (mínimo 22.13) y Python 3. Si solo quieres probar Studio, basta con la descarga del principio.
 
 ```sh
 git clone --branch codex/tracedocs-next https://github.com/Milothik/TraceDocs.git
@@ -22,79 +55,24 @@ npm run build
 npm start
 ```
 
-Open [Studio in English](http://127.0.0.1:3000/TraceDocs/studio/?lang=en) or [en español](http://127.0.0.1:3000/TraceDocs/studio/?lang=es). The example is synthetic and computed on load.
-
-1. Select **01**. The answer says 90 days. The source says 30. Open the location details and inspect its offsets.
-2. Select **02** and **Graph**. Two documents include the same assertion. Review their provenance before treating them as independent.
-3. Select **03**. A condition changes the scope. For **04**, inspect related passages without converting a suggestion into support.
-4. Select **05**. The claim has support elsewhere, but its supplied citation points to the wrong passage. Export the selected claim or the full audit.
-
-[Inspect the graph](media/graph.png) · [Mobile view](media/studio-mobile-reader.png) · [Spanish view](media/studio-es.png)
-
-Choose **New audit** to load local documents or paste text. The original source stays untrusted. A PDF needs a usable text layer. Unsupported scans, tables and complex layouts require separate review. For a self-contained offline copy run `npm run portable` after the build and open `dist/TraceDocs-Next.html`. Rebuilding clears dist. The [classic interface](http://127.0.0.1:3000/TraceDocs/) remains available under its original route. See [the historical RC1 README](docs/classic.md) for the original deployment model.
-
-## Audit from a terminal
+Abre [Studio en español](http://127.0.0.1:3000/TraceDocs/studio/?lang=es) o [Studio en inglés](http://127.0.0.1:3000/TraceDocs/studio/?lang=en). La [interfaz clásica](http://127.0.0.1:3000/TraceDocs/) conserva su ruta. En otra terminal, desde la raíz del proyecto, puedes verificar el ejemplo sin conexión a un proveedor.
 
 ```sh
 mkdir -p data
-node scripts/tracedocs.mjs audit < examples/audit-en.json > data/report.json
-node scripts/tracedocs.mjs replay < data/report.json
-node scripts/tracedocs.mjs receipt c1 < data/report.json > data/c1.json
-node scripts/tracedocs.mjs check --sources examples/audit-en.json < data/c1.json
+node scripts/tracedocs.mjs audit < examples/audit-es.json > data/informe.json
+node scripts/tracedocs.mjs replay < data/informe.json
+node scripts/tracedocs.mjs receipt c1 < data/informe.json > data/recibo.json
+node scripts/tracedocs.mjs check --sources examples/audit-es.json < data/recibo.json
+node examples/agent.mjs
 ```
 
-The check compares source text hashes and quote ranges. A receipt is unsigned. Replaying a model audit uses its recorded observations. Full exports can contain entire source documents. Read the [CLI guide](docs/cli.md) before sharing.
+El recibo comprueba el texto y sus posiciones. No acredita autoría ni garantiza la verdad del documento. Los PDF escaneados requieren revisión y el lector solo utiliza la capa de texto. Consulta [qué datos salen del dispositivo](SECURITY.md) antes de usar documentos sensibles.
 
-## Use it in an agent
+| Quiero… | Documentación |
+| --- | --- |
+| Integrar TraceDocs | [API](docs/api.md) · [MCP](docs/mcp.md) · [Guía para agentes](docs/agents.md) · [Ejemplos](examples) |
+| Instalar o recuperar una versión | [Despliegue](docs/deployment.md) · [Recuperación verificada](docs/recovery.md) · [Comparación inicial](docs/baseline.md) |
+| Revisar la entrega | [Estado del proyecto](PROJECT_STATE.md) · [Pruebas reproducibles](CONTRIBUTING.md) · [Historial de investigación](RESEARCH_LOG.md) |
+| Seguir desarrollando | [Instrucciones](AGENTS.md) · [Decisiones](DECISIONS.md) · [Hoja de ruta](ROADMAP.md) · [Próximos pasos](NEXT_STEPS.md) |
 
-```js
-import { verifyAnswer, makeReceipt } from './public_src/next/index.js';
-
-const audit = await verifyAnswer({
-  documents: [{ id: 'terms', name: 'Terms.txt', text: 'Returns are accepted for 30 days.' }],
-  answer: 'Returns are accepted for 90 days. [terms:1]',
-  mode: 'audit'
-});
-const claim = audit.claims[0];
-console.log(claim.status, claim.evidence[0]?.quote, claim.coverage);
-const receipt = await makeReceipt(audit, claim.id);
-```
-
-The caller supplies the answer. The engine splits explicit claims, reads the active fragments, checks source links, applies the decision policy and projects a graph. It can mark a claim supported, partially supported, contradicted, ambiguous, insufficiently evidenced, non-verifiable or incompletely evaluated. An incomplete review must remain visible to the agent.
-
-| Interface | Entry point | Data boundary |
-| --- | --- | --- |
-| Studio and standalone HTML | /TraceDocs/studio/ | Local extraction and local evaluation. Optional read-only WebMCP access is off initially. |
-| JavaScript | public_src/next/index.js | In-process. The caller chooses the evaluation provider. |
-| Node JSON and progress | POST /TraceDocs/api/next/verify_answer | Loopback by default. Local rules unless Jev is explicitly requested and enabled. |
-| MCP Streamable HTTP | /TraceDocs/mcp/next | Seven tools with paged results. Retention is opt-in. |
-| MCP stdio | node server/stdio.mjs | Same seven tools in a local child process. |
-| Original APIs | /TraceDocs/mcp and classic routes | Historical question flow and quota. A configured Jev server can send content externally. |
-
-## Reference
-
-[Architecture and decision rules](docs/architecture.md) · [API](docs/api.md) · [MCP and WebMCP](docs/mcp.md) · [Agent guide](docs/agents.md) · [JSON Schemas](schemas/README.md)
-
-[Private deployment](docs/deployment.md) · [Recovery](docs/recovery.md) · [Security and data flows](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
-
-Try the official SDK client with `node examples/agent.mjs`. With the local service running, `node examples/http.mjs` reads streaming progress and validates a single claim from a synthetic audit. Both examples remove the retained record.
-
-## Current evidence
-
-The [results ledger](BENCHMARK_RESULTS.md) includes unfavorable findings. Local audit got 154/240 synthetic test decisions correct but recovered **zero of 366** annotated SciFact dev sentences. The optional [NLI experiment](experiments/nli/README.md) improves some controlled examples and also makes errors. A high scan coverage cannot establish adequate retrieval. Never use an automated verdict alone for a consequential decision.
-
-[Olfi acceptance fixtures](acceptance/README.md) · [Olfi candidate ranking](experiments/olfi/README.md) · [MeaningCI regression checks](docs/meaningci.md) · [Jev review](docs/research/jev.md) · [MCP research](docs/research/protocols.md) · [Base revisions](docs/baseline.md)
-
-## Test and contribute
-
-```sh
-npm run build
-npm run validate
-npm test
-npm run acceptance
-npm run benchmark
-```
-
-Use a local Chromium executable via CHROMIUM_PATH or install the pinned Playwright browser with `npx playwright install chromium`. Then run `npm run test:studio`, `npm run test:files`, `npm run test:import` and `npm run test:portable`. Run `node tests/portable-browser.mjs --file` for direct-file mode with the Playwright browser.
-
-Read [AGENTS.md](AGENTS.md), [decisions](DECISIONS.md), [roadmap](ROADMAP.md) and [next steps](NEXT_STEPS.md). TraceDocs code is under the [project license](LICENSE). Third-party software, datasets, model weights and fonts retain their [own terms](THIRD_PARTY_NOTICES.md).
+[Licencia MIT](LICENSE) · [Licencias de terceros](THIRD_PARTY_NOTICES.md) · [Documentación anterior](docs/classic.md)
