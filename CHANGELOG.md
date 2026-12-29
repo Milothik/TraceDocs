@@ -4,9 +4,8 @@
 
 ### Added
 
-* [Spanish illustrated overview](docs/presentacion.md), [English developer guide](docs/en.md) and a [downloadable offline demo](demo/README.md) with reproducible checksums.
+* [Illustrated walkthrough](docs/presentation.md), [developer quickstart](docs/quickstart.md), [localization guide](docs/localization.md) and a [downloadable offline demo](demo/README.md) with reproducible checksums.
 * Local PHP 8 compatibility checks and stricter classic MCP validation for unexpected arguments.
-
 * Bilingual Studio, local extraction, complete-answer auditing, exact extracted text references, explicit coverage, a source comparison view and inspectable graph.
 * Time-bounded source scope, known-dependence grouping and removal sensitivity. Optional Jev adapter with a pinned model, request budgets and explicit uncalibrated signals.
 * Local receipts, offline replay, W3C-style JSON-LD selectors and draft 2020-12 contracts for agent tools and exports.
@@ -15,6 +14,8 @@
 
 ### Changed
 
+* English is now the repository language and the default for Studio, the portable ZIP, the CLI demo and HTTP example. Use `?lang=es`, the language selector or `demo es` for Spanish. Both source fixtures retain their own quote coordinates. The [previous handoff](docs/recovery.md#recovery-points) remains available by commit.
+* The mobile claim button now keeps a 44-pixel minimum height for short, single-line translations.
 * Node 22.13+ is required for the revised PDF reader. Bundled PDF.js and JSZip were updated with integrity checks. Unsupported geometry is withheld.
 * Classic question routes remain available at their former paths. Next tools are separate. A classic Jev key cannot activate Next. A Next key cannot activate classic. See [deployment and migration](docs/deployment.md).
 * Next retention is opt-in and time-limited. Export validation rejects invalid formats before dereferencing a handle. The static demo disables all data routes.

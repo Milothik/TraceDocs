@@ -1,22 +1,40 @@
-# Prueba TraceDocs Next sin instalar
+# Run TraceDocs Next offline
 
-[Descargar el ZIP portátil para ordenador](https://raw.githubusercontent.com/Milothik/TraceDocs/refs/heads/codex/tracedocs-next/demo/TraceDocs-Next-portatil.zip)
+**[Download the desktop ZIP](https://raw.githubusercontent.com/Milothik/TraceDocs/refs/heads/codex/tracedocs-next/demo/TraceDocs-Next-portable.zip)** · [SHA-256 checksums](SHA256SUMS) · [One-minute tour](../README.md#try-it-in-one-minute)
 
-Extrae el ZIP y abre **TraceDocs-Next.html** con Chrome o Chromium reciente. La aplicación arranca en español. Puedes cambiar de idioma con **ES**. Si GitHub muestra una vista del archivo, pulsa **Download raw file**.
+1. Extract the ZIP. If GitHub opens a file preview, choose **Download raw file** first.
+2. Open **TraceDocs-Next.html** in a recent desktop version of Chrome or Chromium. Studio opens in English. Use **EN** in the toolbar to select Spanish.
+3. Select claim **01** and compare the highlighted sentence with the answer. Select **05** to see a supported statement with a bad citation.
 
-El ZIP contiene únicamente el HTML con sus licencias y las [instrucciones](LEEME.txt). El ejemplo sintético se calcula en tu navegador. No hace falta configurar un servidor ni disponer de una clave. La versión portátil usa reglas locales. Para entender su alcance, consulta la [presentación](../docs/presentacion.md) y las [mediciones](../BENCHMARK_RESULTS.md).
+The download contains the HTML with its licenses and [README.txt](README.txt). The browser computes the synthetic example with local rules, without a server or API key. Full reports include the submitted texts. Keep those downloads private. See the [walkthrough](../docs/presentation.md), [measured limits](../BENCHMARK_RESULTS.md) and [data flows](../SECURITY.md).
 
-[Huellas SHA-256 del ZIP y su contenido](SHA256SUMS). Contrástalas con una copia de confianza. La huella comprueba igualdad de bytes. Por sí sola no certifica el origen de los archivos.
+## Verify a download
 
-## Cómo regenerar y verificar la copia
+On a system with `sha256sum` and `unzip`, place the ZIP and a trusted copy of [SHA256SUMS](SHA256SUMS) in an empty directory. Run these commands there.
 
-Desde la raíz del proyecto con Node 24, Python 3 y las dependencias de npm ci, ejecuta lo siguiente.
+```sh
+unzip TraceDocs-Next-portable.zip
+sha256sum -c SHA256SUMS
+```
+
+All three entries should match. A matching digest confirms byte equality with the reference. It cannot authenticate the reference itself.
+
+## Reproduce the package
+
+From the repository root with Node 24, Python 3 and the locked dependencies installed through `npm ci`, run the following after your last build.
 
 ```sh
 npm run portable
 python3 scripts/package-demo.py --check
 ```
 
-Para actualizar intencionadamente el ZIP tras un cambio de Studio, ejecuta `npm run test:portable` y `node tests/portable-browser.mjs --file` con el navegador de Playwright instalado. Después ejecuta `python3 scripts/package-demo.py` y repite la verificación. El empaquetador solo incluye los dos archivos declarados. La comprobación compara los bytes descomprimidos con la compilación local y cada huella con el manifiesto.
+The check compares each archived file with the local build and all three hashes with the manifest. To publish an intentional Studio change, first install the pinned Playwright browser with `npx playwright install chromium` if needed. Then test both ways of opening the HTML and rebuild the two-file archive.
 
-[Volver al README](../README.md) · [Ver la guía técnica en inglés](../docs/en.md)
+```sh
+npm run test:portable
+node tests/portable-browser.mjs --file
+python3 scripts/package-demo.py
+python3 scripts/package-demo.py --check
+```
+
+[Project overview](../README.md) · [Developer quickstart](../docs/quickstart.md) · [Language support](../docs/localization.md)

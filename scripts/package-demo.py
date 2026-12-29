@@ -6,9 +6,9 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 root = Path(__file__).resolve().parents[1]
 folder = root / "demo"
-zip_path = folder / "TraceDocs-Next-portatil.zip"
+zip_path = folder / "TraceDocs-Next-portable.zip"
 manifest = folder / "SHA256SUMS"
-files = [root / "dist/TraceDocs-Next.html", folder / "LEEME.txt"]
+files = [root / "dist/TraceDocs-Next.html", folder / "README.txt"]
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--check", action="store_true")

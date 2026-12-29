@@ -10,6 +10,7 @@ The default recovery method builds a **new directory** at a known commit. Keep t
 | Original 0.7.0 RC1 | `32f5837b4464cfc49443e3c5d14f82db1de09387` |
 | Next before first Olfi integration | `58800c9e4eceb443fcdaba3aea71d370bf754e83` |
 | Verified private operation and typed exports | `6ff62ffe03e48ef944ef9b7456002b8244fefae7` |
+| [Last handoff before the English default](https://github.com/Milothik/TraceDocs/tree/2c2ec2583ace438c13ddef51ce8a6f81e812ac5e) | `2c2ec2583ace438c13ddef51ce8a6f81e812ac5e` · [Archived demo and checksums](https://github.com/Milothik/TraceDocs/tree/2c2ec2583ace438c13ddef51ce8a6f81e812ac5e/demo) |
 | Current work | Latest verified commit on codex/tracedocs-next. Consult [the state log](../PROJECT_STATE.md) and current remote refs. |
 
 The recovery refs in the accompanying bundle are local. They need no extra remote branches. The main and RC1 objects are also ancestors of the topic branch. Fetch full history for historical benchmark controls.
