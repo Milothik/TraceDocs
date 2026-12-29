@@ -19,3 +19,7 @@ Development, no release candidate. GitHub branch [codex/tracedocs-next](https://
 ## Benchmark checkpoint
 
 All four runs and token checks completed. Reproduce from [benchmark/README.md](benchmark/README.md). The [aggregate tables](benchmark/results/v1/README.md) include all 1,500 cases. Synthetic controls transferred poorly to SciFact. The provisional guarded arm must not become the default based on synthetic results.
+
+## 00:58 UTC · packaging and compatibility
+
+The measured results and both Olfi reproductions are published through b38c7e2. Node 20.20.2 failed two PDF tests due to Promise.withResolvers. PDF.js 6.5.438 declares a minimum of 22.13.0. The package now enforces that floor and identifies the development build as 0.8.0-dev. With TRACEDOCS_LEGACY_BENCH=1, Node 22.24.0 and 24.22.3 each passed 93 tests. Historical documents still describe RC1 where marked. Studio screenshots use the synthetic fixture.

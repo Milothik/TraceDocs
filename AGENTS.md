@@ -2,8 +2,12 @@
 
 Read PROJECT_STATE.md, NEXT_STEPS.md, DECISIONS.md, RESEARCH_LOG.md and BENCHMARK_RESULTS.md before choosing work. Check git status and preserve existing changes. Work on topic branches. Production, main and shared model quotas require separate decisions.
 
-* Use Node 22+ and Python 3. Install locked development tools with `npm ci`. Run `npm run build && npm run validate && npm test`. Never edit generated worker/index.js or dist.
+* Use Node 22.13+ (24 recommended) and Python 3. Install locked development tools with `npm ci`. Run `npm run build && npm run validate && npm test`. Never edit generated worker/index.js or dist.
 * Keep all ordinary checks offline. Use synthetic data for smoke tests. Do not commit credentials, private files, raw interaction logs or personal documents.
 * Keep source coordinates explicit. A normalized match is never permission to invent a file offset. A changed document, policy or model can invalidate prior evaluations.
 * Keep incomplete coverage and negative results visible. Preserve the Jev-led path without keyword filtering. Add tests for disagreements, error paths, schema compatibility and data minimization.
 * Keep legacy clients working where possible. Record migrations and update state, evidence and recovery instructions as work changes.
+
+* Treat the seven root continuity files as part of the deliverable. At every substantive milestone persist test results, open failures, the last verified remote reference and exact next commands. Push only the topic branch when authorized. Preserve existing published commits.
+* To reproduce the Olfi handoffs run npm run acceptance, python3 experiments/olfi/reproduce.py and, for full ranking replication, the optional SciFact procedure in benchmark/README.md. Never let a shortlist perform semantic verification or prefilter the standard Jev path.
+* Keep model runtime files, Drive archives, signed URLs and user data outside Git. Generate portable HTML after the final build. For an independent check run node scripts/benchmark-tables.mjs --check, the CLI examples and the official MCP tests.

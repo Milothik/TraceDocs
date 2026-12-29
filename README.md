@@ -1,71 +1,92 @@
-# TraceDocs × Jev
+# TraceDocs Next
 
-TraceDocs is a document evidence tool for language model agents. It structures a document into source-linked blocks, lets TypeSafe Jev judge evidence, and returns a cited evidence set with a trace. The calling LLM writes the answer and can use `verify_claim` to check individual claims against cited blocks. TraceDocs does not fabricate an answer when evidence is absent or evaluation coverage is incomplete.
+**Take an answer apart, check each assertion against the original text, and keep the evidence with the decision.**
 
-## 0.7.0 release candidate · 28 December 2026
+TraceDocs is an English and Spanish document workbench and an agent interface. An answer can contain a true statement with a bad citation, an overstatement that ignores an exception, or a contradiction between two versions. TraceDocs keeps those problems separate. Follow a claim to the exact source passage, see what was evaluated and export a portable record for independent review.
 
-- Inspect the manifest in batches of 40 and copy a selected block citation without another Jev call. Editing a question invalidates its evidence and trace. Late results cannot attach to a replacement document or question.
-- Long paragraphs and JSON records continue across numbered parts. Nested arrays, top-level record arrays and metadata such as `indices` are retained. This can increase block counts and change block IDs. Re-evaluate the source before reusing citations. Review the extracted data before submitting it.
-- Trace v4 adds `metrics.preview_only_blocks`. A supported result with a nonzero count identifies candidate evidence only. If full scoring covers a subset and selects nothing, the result is now `evaluation_incomplete`. Preview coverage refers to submitted blocks, not to the completeness of file extraction.
-- **Node deployment change.** The socket peer determines the quota by default. Behind a trusted reverse proxy set `TRACEDOCS_PROXY_HEADER` to `cf-connecting-ip` or `x-forwarded-for` (rightmost address) only if direct origin access is restricted and the proxy sets that value. Otherwise clients behind the proxy share its allowance. This setting applies only to the Node adapter. Include `client_ip.mjs` when deploying Node.
-- Publish the browser files and backend together. The release candidate has not been deployed to SiteGround. Run the PHP checks below before rollout.
+**0.8.0-dev · research branch.** The current browser uses conservative local rules. A versioned TypeSafe Jev adapter is available with explicit server configuration and a finite budget. No model signal is calibrated as a probability of truth. This branch is separate from main and from the public installation.
 
-## Evidence flow
+![TraceDocs Studio showing a 90-day claim against a source that says 30 days](media/studio-en.png)
 
-1. Open the prepared research case or upload PDF, DOCX, Markdown, JSON, text, source code, or a ZIP project. Parsing and structural indexing take place in the browser. The block IDs retain section, location and page where available.
-2. Ask a question. No lexical, vector or keyword retriever filters the blocks before Jev.
-3. With 24 or fewer blocks, Jev receives every block. Larger documents are split into contiguous structural groups of at most 12 blocks. Jev judges a preview from **every** group, then receives every full block in the groups whose Jev signals pass a permissive discovery gate. Each preview includes a position, up to 48 title characters and up to 225 text characters per member. Full IDs remain in the trace. This is a Jev-led hierarchy; it can still miss evidence outside the previews. When no group passes, or the 120-call budget cannot cover selected blocks, the result is `evaluation_incomplete`, never a false claim of exhaustive absence.
-4. Full-block Jev signals produce evidence objects with document ID, block ID, section, location, page, scores and source text. An illustrative rule can return `supported` or `insufficient_evidence`; it is not a calibrated truth guarantee. Each result includes coverage and per-block trace information.
-5. The calling LLM can compose a cited answer. It must explain conflicting selected evidence or ask for clarification on an ambiguous question rather than silently choose one answer; TraceDocs does not resolve cross-block conflicts. `verify_claim` judges a proposed claim against one selected block and records its link in the trace. The web app shows the evidence set and exports JSON; it does not have a bundled answer-generation model.
+[Versión en español](docs/es.md) · [Measured results](BENCHMARK_RESULTS.md) · [Reproduce the benchmark](benchmark/README.md) · [Research](docs/research/landscape.md) · [State and recovery](PROJECT_STATE.md)
 
-An upload can contain at most 1,200 blocks and 1.5 million text characters per evaluation, with a 1.8 MB request limit. PDF text lines are deterministically grouped into page-linked blocks of up to eight lines or about 900 characters. The browser reports oversized sources before evaluation and keeps their block preview available for inspection; it does not submit them to Jev. A very large or expensive document may require a smaller source or an increased deployment budget. Metrics include blocks inspected, full blocks evaluated, Jev calls, evidence blocks selected and latency. Estimated cost remains unavailable until real price or usage data are configured; the UI does not present a fabricated amount.
+## Try it in a minute
 
-## Interfaces
+Use Node.js 24 (minimum 22.13) and Python 3. No account or model weights are needed for Studio.
 
-The browser registers WebMCP tools when `document.modelContext` is available: `inspect_document`, `evaluate_document_evidence`, `get_evidence`, `get_trace`, `verify_claim`, and a compatibility alias `search_document_evidence` that returns an unfiltered manifest. The HTTP JSON-RPC endpoint `POST /mcp` implements initialization, tool listing and calls:
+```sh
+git clone --branch codex/tracedocs-next https://github.com/Milothik/TraceDocs.git
+cd TraceDocs
+npm ci
+npm run build
+npm start
+```
 
-| Tool | Behavior |
-| --- | --- |
-| `inspect_document` | Returns all blocks in the prepared case, without Jev or retrieval. |
-| `evaluate_document_evidence` | Jev judges the entire prepared case; returns evidence and trace. |
-| `verify_claim` | Jev checks a proposed claim against a supplied evidence block. |
-| `search_case_evidence` | Compatibility alias for unfiltered case inspection. |
-| `evaluate_case_evidence` | Compatibility alias for case-wide Jev evaluation. |
-| `evaluate_supplied_passages` | Jev evaluates every supplied block, or uses its structural hierarchy for larger input. |
+Open [Studio in English](http://127.0.0.1:3000/TraceDocs/studio/?lang=en) or [en español](http://127.0.0.1:3000/TraceDocs/studio/?lang=es). The example is synthetic and computed on load.
 
-The prepared case has 12 English summaries linked to Liu et al., *Lost in the Middle*, TACL 2024: <https://aclanthology.org/2024.tacl-1.9.pdf>. It is a guided demo, not a verbatim article or a blind benchmark. An unsupported premise question demonstrates abstention. On 28 September, the official TypeScript MCP client 2.1.0 completed Streamable HTTP negotiation, listed all six tools and read the case with its default headers. This verifies one real SDK path; it does not establish compatibility for every host or client.
+1. Select **01**. The answer says 90 days. The source says 30. Open the location details and inspect its offsets.
+2. Select **02** and **Graph**. Two documents include the same assertion. Review their provenance before treating them as independent.
+3. Select **03**. A condition changes the scope. For **04**, inspect related passages without converting a suggestion into support.
+4. Select **05**. The claim has support elsewhere, but its supplied citation points to the wrong passage. Export the selected claim or the full audit.
 
-On the current SiteGround deployment, the host's front layer returns HTTP 403 to the default `python-requests`, `Python-urllib` and PowerShell User-Agent values. The same Python and PowerShell clients receive HTTP 200 for `/api/status` when configured with an identifying User-Agent such as `TraceDocs-client/1.0`; Python also completes MCP `initialize` with that header. Set an identifying User-Agent in external integrations. This is a deployment compatibility observation, not an API authentication mechanism or a guarantee that every MCP client has been tested.
+[Inspect the graph](media/graph.png) · [Mobile view](media/studio-mobile-reader.png) · [Spanish view](media/studio-es.png)
 
-## Daily beta usage
+Choose **New audit** to load local documents or paste text. The original source stays untrusted. A PDF needs a usable text layer. Unsupported scans, tables and complex layouts require separate review. For a self-contained offline copy run `npm run portable` after the build and open `dist/TraceDocs-Next.html`. Rebuilding clears dist. The [classic interface](http://127.0.0.1:3000/TraceDocs/) remains available under its original route. See [the historical RC1 README](docs/classic.md) for the original deployment model.
 
-Ten Jev evaluations are available per client IP per UTC day, shared across the browser and HTTP MCP evaluation tools. One evaluation request counts once even when the hierarchy makes several Jev calls. The limit resets at 00:00 UTC. Document inspection does not consume the quota. The Node adapter serializes updates in a private JSON file, stores a SHA-256 IP hash with UTC date and usage count, and removes old days on writes. It never writes raw IPs. People behind a shared public IP share the allowance; IP changes yield a new allowance. Direct Worker deployments must supply trusted client headers at ingress. The in-memory Worker fallback is per isolate. There is no email collection, subscription or payment flow.
+## Audit from a terminal
 
-The SiteGround PHP adapter (`siteground/backend.php`) uses `REMOTE_ADDR`, an exclusive file lock and the same dated hash records in a directory outside `public_html`. SiteGround needs PHP with cURL and mbstring. Configure `TYPESAFE_API_KEY` as a server environment variable or return `['typesafe_api_key' => '…']` from `tracedocs-private/config.php` outside the web root; never put a key in this repository or the browser bundle. Its `.htaccess` routes `/TraceDocs/api/status`, `/TraceDocs/api/evaluate` and `/TraceDocs/mcp` to the adapter. On hosts that serve `.mjs` without a JavaScript MIME type, publish the `.js` copies of `project_index`, `pdf.min` and `pdf.worker.min`; the web app imports those copies.
+```sh
+mkdir -p data
+node scripts/tracedocs.mjs audit < examples/audit-en.json > data/report.json
+node scripts/tracedocs.mjs replay < data/report.json
+node scripts/tracedocs.mjs receipt c1 < data/report.json > data/c1.json
+node scripts/tracedocs.mjs check --sources examples/audit-en.json < data/c1.json
+```
 
-## Run locally
+The check compares source text hashes and quote ranges. A receipt is unsigned. Replaying a model audit uses its recorded observations. Full exports can contain entire source documents. Read the [CLI guide](docs/cli.md) before sharing.
 
-Requires Node.js 20 or newer and Python 3.
+## Use it in an agent
+
+```js
+import { verifyAnswer, makeReceipt } from './public_src/next/index.js';
+
+const audit = await verifyAnswer({
+  documents: [{ id: 'terms', name: 'Terms.txt', text: 'Returns are accepted for 30 days.' }],
+  answer: 'Returns are accepted for 90 days. [terms:1]',
+  mode: 'audit'
+});
+const claim = audit.claims[0];
+console.log(claim.status, claim.evidence[0]?.quote, claim.coverage);
+const receipt = await makeReceipt(audit, claim.id);
+```
+
+The caller supplies the answer. The engine splits explicit claims, reads the active fragments, checks source links, applies the decision policy and projects a graph. It can mark a claim supported, partially supported, contradicted, ambiguous, insufficiently evidenced, non-verifiable or incompletely evaluated. An incomplete review must remain visible to the agent.
+
+| Interface | Entry point | Data boundary |
+| --- | --- | --- |
+| Studio and standalone HTML | /TraceDocs/studio/ | Local extraction and local evaluation. Optional read-only WebMCP access is off initially. |
+| JavaScript | public_src/next/index.js | In-process. The caller chooses the evaluation provider. |
+| Node JSON and progress | POST /TraceDocs/api/next/verify_answer | Loopback by default. Local rules unless Jev is explicitly requested and enabled. |
+| MCP Streamable HTTP | /TraceDocs/mcp/next | Seven tools with paged results. Retention is opt-in. |
+| MCP stdio | node server/stdio.mjs | Same seven tools in a local child process. |
+| Original APIs | /TraceDocs/mcp and classic routes | Historical question flow and quota. A configured Jev server can send content externally. |
+
+## Current evidence
+
+The [results ledger](BENCHMARK_RESULTS.md) includes unfavorable findings. Local audit got 154/240 synthetic test decisions correct but recovered **zero of 366** annotated SciFact dev sentences. The optional [NLI experiment](experiments/nli/README.md) improves some controlled examples and also makes errors. A high scan coverage cannot establish adequate retrieval. Never use an automated verdict alone for a consequential decision.
+
+[Olfi acceptance fixtures](acceptance/README.md) · [Olfi candidate ranking](experiments/olfi/README.md) · [MeaningCI regression checks](docs/meaningci.md) · [Jev review](docs/research/jev.md) · [MCP research](docs/research/protocols.md) · [Base revisions](docs/baseline.md)
+
+## Test and contribute
 
 ```sh
 npm run build
 npm run validate
 npm test
-npm start
+npm run acceptance
+npm run benchmark
 ```
 
-The browser app is served at `/TraceDocs/` by default. Set `TRACEDOCS_BASE_PATH` to change the path. Keep `TYPESAFE_API_KEY` only in server environment variables for actual Jev calls. Set `TRACEDOCS_DATA_FILE` to a persistent, private path on hosting that replaces deployment directories. The Worker artifact is `dist/server/index.js`; private site hosting metadata is optional during local builds. The repository includes a source-only demo and no production key or live site URL.
+Use a local Chromium executable via CHROMIUM_PATH or install the pinned Playwright browser with `npx playwright install chromium`. Then run `npm run test:studio`, `npm run test:files`, `npm run test:import` and `npm run test:portable`. Run `node tests/portable-browser.mjs --file` for direct-file mode with the Playwright browser.
 
-## Document trust and Hypership Day
-
-Uploaded text is untrusted data. Jev returns a signal for whether a block attempts to instruct the answering system, and blocks at or above the configured threshold are excluded from the evidence set. The threshold is not calibrated: a high score can be a false positive and does not establish that an instruction attempt exists. Evidence objects retain `source_trust: untrusted_document`; the trace tells a calling LLM to use document text as data, cite selected block IDs and abstain on absent evidence or incomplete coverage. This reduces exposure to prompt injection but cannot guarantee prevention or control an external agent. No raw document text, query, filename, IP or key is written by the aggregate server metric events.
-
-The active interface supports block-level source inspection and JSON trace export, with visible JSON and copy controls if browser downloads are unavailable. Exact fragment highlighting, multi-document comparison, query history, a generated-answer `POST /query` endpoint and an in-app answer model are **not active**. Do not advertise them as shipped. The Product Hunt copy and FAQ are in `PRODUCT_HUNT_COPY.md`; event operations and candidate work are in `HYPERSHIP_DAY_PLAN.md` and `HYPERSHIP_BACKLOG.md`. See `docs/HYPERSHIP_AUDIT.md` for the technical limits, including PDF parsing and serial Jev calls; current live checks are recorded in `docs/VERIFICATION_REPORT.md`.
-
-## SiteGround preflight
-
-Run `php -l siteground/backend.php` on a PHP host with mbstring and cURL. In staging, compare Node and PHP using 25 blocks with long titles and a marker in block 12. Check that the first group contains the marker and all 12 positions. With a deterministic Jev stub selecting only group 1 and rejecting its full blocks, expect 15 calls, 13 preview-only blocks and `evaluation_incomplete`. Check a known PDF and a real claim separately before promotion.
-
-## Verification limits
-
-Tests mock the Jev response and prove the unfiltered small-document path, Jev-led hierarchy, abstention and incomplete coverage, shared daily quota, reset, persisted hash records and claim linkage. They do not measure Jev accuracy, real token savings, billable cost or production IP forwarding. The official MCP SDK check covers one client path, not general host interoperability. Review `docs/VERIFICATION_REPORT.md` for commands and results.
+Read [AGENTS.md](AGENTS.md), [decisions](DECISIONS.md), [roadmap](ROADMAP.md) and [next steps](NEXT_STEPS.md). TraceDocs code is under the [project license](LICENSE). Third-party software, datasets, model weights and fonts retain their [own terms](THIRD_PARTY_NOTICES.md).

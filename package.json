@@ -1,9 +1,9 @@
 {
   "name": "tracedocs-jev",
-  "version": "0.7.0",
+  "version": "0.8.0-dev",
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=22.13.0"
   },
   "scripts": {
     "start": "node app.mjs",
