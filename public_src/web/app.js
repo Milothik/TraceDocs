@@ -19,7 +19,7 @@ function header(work){
     focus(document.getElementById('content'));
   }},t('Skip to content','Saltar al contenido'));
   const langs=el('div',{class:'languages',role:'group','aria-label':t('Language','Idioma')},
-    ...['en','es'].map(code=>el('button',{type:'button',lang:code,'aria-label':code==='es'?'Español':'English',
+    ...['en','es'].map(code=>el('button',{type:'button',lang:code,'aria-label':code==='es'?'ES · Español':'EN · English',
       'aria-pressed':String(code===lang()),onclick:()=>selectLanguage(code)},code.toUpperCase())));
   const nav=el('nav',{class:'links',id:'nav','aria-label':t('Main navigation','Navegación principal')},
     work?link('#home','',t('Home','Inicio')):link('#how','',t('How it works','Cómo funciona')),
@@ -57,7 +57,7 @@ async function render(keep=false){
     try{
       space??=await import('./workspace.js');
       if(navID!==action)return;
-      loading.replaceWith(space.workspace(page,keep));
+      loading.replaceWith(space.workspace(page));
     }catch(error){
       if(navID!==action)return;
       loading.replaceChildren(alertText(t('The workspace could not load. Check the connection and reload.',
