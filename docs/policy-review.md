@@ -17,6 +17,17 @@ A support team publishes an answer promising a 14-day refund. The new policy sti
 
 English and Spanish are selected by **EN** and **ES**. The language switch preserves personal input and notes. Switching an untouched demo also changes its sources. Local examples and browser state do not call a model. See [security and data flow](../SECURITY.md).
 
+## Run the MCP example
+
+With Node 24 and `npm ci`, start in the repository root. Replace `en` with `es` in both places for Spanish.
+
+```sh
+node examples/policy-agent.mjs en > decision-queue.json
+node scripts/tracedocs.mjs queue-check --sources examples/policy-change-en.json < decision-queue.json
+```
+
+The official SDK sends the two fictional snapshots to a local stdio service. The example checks the compact tool result against a fresh review with the same engine, then verifies each returned passage and version directly against the source. It emits only a queue. Expect `MATCH` with six pending decisions. Replay detects a changed input or inconsistent queue and cannot authenticate the reviewer. Protect the file because even categories and digests can correlate documents. This example does not validate semantic accuracy.
+
 ## What the two passes establish
 
 Each snapshot runs the same explicit statements in audit mode against all active fragments. A cache exists inside that review only. The local rules can reuse an identical claim and fragment judgment. Every pass reconstructs locations, versions, citation checks and coverage. The deterministic review ID excludes elapsed time. The ordinary Jev path remains independent and has no lexical prefilter.
