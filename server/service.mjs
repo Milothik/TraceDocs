@@ -142,6 +142,10 @@ export function createService({ now = Date.now, ...options } = {}) {
       if (!principal) throw new ServiceError('MISSING_PRINCIPAL', 401);
       return structuredClone(lookup(handle, principal));
     },
+    forgetPrincipal(principal) {
+      if (!principal) throw new ServiceError('MISSING_PRINCIPAL', 401);
+      for (const [handle,record] of records) if (record.principal===principal) forget(handle);
+    },
     close() { for (const key of records.keys()) forget(key); }
   };
 }
