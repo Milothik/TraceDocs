@@ -6,6 +6,8 @@ Development evidence only. Distinguish extraction, proposed candidates, accepted
 
 [Six controlled policy workloads](benchmark/policy-scaling.md) showed equal audit IDs and 230/230 known source locations across the four large synthetic cases. The original reuse implementation was slower at the median than an equivalent no-reuse review on five of six workloads. On the middle edit it performed 20,005 rather than 40,000 local evaluations but took 744.70 ms compared with 547.75 ms. These are elapsed times on the development host. See [raw samples](benchmark/results/policy-scaling-a20ae6c.json) for p95 and process memory.
 
+A [12-repetition confirmation](benchmark/results/policy-scaling-v2.json) reduced middle-edit p50 from 668.63 to 409.83 ms with identical reports. Repeated text improved from 411.14 to 241.56 ms. The English demo p50 and the 100-statement p95 worsened. Review [the paired table](benchmark/policy-scaling.md) before generalizing.
+
 ## Independent handoffs
 
 [Olfi acceptance](acceptance/README.md) uses 24 bilingual development cases from 12 phenomena. Rules 1.1 correctly classified 10/24 with 8/30 exact evidence locations. [Direct local NLI](experiments/nli/README.md) classified 13/24 with 9/30 exact locations. The guarded model scored 12/24 with 10/30. Each needed 46 pair judgments. These two methods use real offline weights. The live Jev comparison is unmeasured.

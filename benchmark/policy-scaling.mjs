@@ -33,10 +33,17 @@ async function variant(root,name){
   }
   if(name==='off')change('const cache=createEvaluationCache(impactLimits.pairsPerVersion);','const cache=undefined;');
   else{
-    const fn='function copyJudgment(x){return {...x,scores:{...x.scores},matches:x.matches.map(m=>({...m}))};}\n';
-    change('structuredClone(result)','copyJudgment(result)');
-    change('structuredClone(storage.data.get(key))','copyJudgment(storage.data.get(key))');
-    code=fn+code;
+    // Reconstruct the original key encoding and clone operations. Retain all
+    // other behavior so both implementations see the same inputs and policy.
+    change('copyJudgment(result));','structuredClone(result));');
+    change('copyJudgment(storage.data.get(key))','structuredClone(storage.data.get(key))');
+    change("    const scope = storage && provider.cacheScope === 'text'\n"+
+      "      ? JSON.stringify([storage.providers.get(provider), identity.id, identity.version, stage, claim.text]) : null;",'');
+    change('stage, scope) {','stage) {');
+    change('list[i], stage, scope);','list[i], stage);');
+    change('const key = scope && scope + fragment.text;',
+      "const key = storage && provider.cacheScope === 'text'\n"+
+      "      ? JSON.stringify([storage.providers.get(provider), identity.id, identity.version, stage, claim.text, fragment.text]) : null;");
   }
   await writeFile(path,code);
   return (await import(pathToFileURL(join(dir,'impact.js')))).reviewPolicyChange;
@@ -92,15 +99,15 @@ async function measure(name,root){
   let networkAttempts=0;
   globalThis.fetch=async()=>{networkAttempts++;throw new Error('Offline');};
   const {input,gold}=fixture(name);
-  const off=await variant(root,'off'),copy=await variant(root,'copy');
+  const off=await variant(root,'off'),original=await variant(root,'original');
   const control=[],native=[],noReuse=[],fieldCopy=[];
   let row;
   for(let i=0;i<repetitions;i++){
     let cold,warm,plain,fast;
     const runCold=async()=>{const [r,ms]=await elapsed(()=>independent(input));cold=r;control.push(ms);};
-    const runWarm=async()=>{const [r,ms]=await elapsed(()=>reviewPolicyChange(input));warm=r;native.push(ms);};
+    const runWarm=async()=>{const [r,ms]=await elapsed(()=>original(input));warm=r;native.push(ms);};
     const a=async()=>{const [r,ms]=await elapsed(()=>off(input));plain=r;noReuse.push(ms);};
-    const b=async()=>{const [r,ms]=await elapsed(()=>copy(input));fast=r;fieldCopy.push(ms);};
+    const b=async()=>{const [r,ms]=await elapsed(()=>reviewPolicyChange(input));fast=r;fieldCopy.push(ms);};
     const jobs=[runCold,runWarm,a,b];
     for(let j=0;j<jobs.length;j++)await jobs[(j+i)%jobs.length]();
     assert.deepEqual(findings(warm),findings(plain));
@@ -146,7 +153,7 @@ if(values.child){
       r.before.reused+r.after.reused,'reused, p50',r.fullReviewMs.p50,'ms, no cache',r.noReuseReviewMs.p50,
       'ms, field copy',r.fieldCopyReviewMs.p50,'ms');
   }
-  const bytes=JSON.stringify({schema:'tracedocs.policy-scaling.v1',node:process.version,platform:process.platform,
+  const bytes=JSON.stringify({schema:'tracedocs.policy-scaling.v2',node:process.version,platform:process.platform,
     arch:process.arch,repetitions,results},null,2)+'\n';
   if(values.output)await writeFile(values.output,bytes);
   else process.stdout.write(bytes);

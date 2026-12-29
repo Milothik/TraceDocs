@@ -95,6 +95,44 @@ test('cache reuse and selective invalidation rebind evidence to the current sour
   assert.equal(cache.size, 0);
 });
 
+test('neither a caller nor an adapter owns the cached scores and spans', async () => {
+  const raw={relation:'SUPPORTS',scores:{signal:.82},tokens:7,choice:'accept',
+    matches:[{start:0,end:statement.length,relation:'SUPPORTS'}]};
+  const provider={...fixture(()=>raw),cacheScope:'text'};
+  const input={documents:[doc(statement)],answer:statement,provider,cache:createEvaluationCache()};
+  const original=await verifyAnswer(input);
+  raw.scores.signal=0;
+  raw.matches[0].end=1;
+  for (const report of [original,await verifyAnswer(input)]) {
+    report.trace[0].matches[0].end=2;
+    report.trace[0].scores.signal=0;
+    report.trace[0].matches.push({relation:'CONTRADICTS'});
+    const replay=await verifyAnswer(input);
+    assert.equal(replay.metrics.cacheHits,1);
+    assert.equal(replay.metrics.calls,0);
+    assert.equal(replay.auditId,original.auditId);
+    assert.equal(replay.trace[0].scores.signal,.82);
+    assert.equal(replay.trace[0].matches.length,1);
+    assert.equal(replay.claims[0].evidence[0].quote,statement);
+  }
+});
+
+test('exact cache keys separate JSON delimiters, Unicode and provider identity',async()=>{
+  const cache=createEvaluationCache(), provider={...fixture(()=>supported),cacheScope:'text'};
+  const run=(text,passage,p=provider)=>verifyAnswer({documents:[doc(passage)],claims:[{text}],provider:p,cache});
+  for(const [text,passage] of [
+    ['The rule applies.','"]The archive opens.'],
+    ['The rule applies."]','The archive opens.'],
+    ['The rule applies.','The archive opens.'],
+    ['The rule applies.','The archive opéns.'],
+    ['The rule applies.','The archive ope\u0301ns.']
+  ]) {
+    assert.equal((await run(text,passage)).metrics.cacheHits,0);
+    assert.equal((await run(text,passage)).metrics.cacheHits,1);
+    assert.equal((await run(text,passage,{...provider})).metrics.cacheHits,0);
+  }
+});
+
 test('preview coverage cannot silently establish an exhaustive conclusion', async () => {
   const documents = [doc([statement, ...Array(24).fill('Other')].join('\n'))];
   const input = { ...args, documents, mode: 'fast' };

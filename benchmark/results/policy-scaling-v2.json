@@ -1,0 +1,663 @@
+{
+  "schema": "tracedocs.policy-scaling.v2",
+  "node": "v24.22.3",
+  "platform": "linux",
+  "arch": "x64",
+  "repetitions": 12,
+  "results": [
+    {
+      "name": "demo-en",
+      "reviewId": "34945b6838c2a0b111532ddf2976fc3004289a7b5b6a0b4aa69cea57f8b10c8c",
+      "claims": 6,
+      "changes": {
+        "added": 3,
+        "removed": 3
+      },
+      "before": {
+        "fragments": 10,
+        "characters": 257,
+        "checked": 60,
+        "independentCalls": 60,
+        "reviewCalls": 60,
+        "reused": 0,
+        "knownLocations": null,
+        "knownLocationsFound": null,
+        "identicalAuditIds": true
+      },
+      "after": {
+        "fragments": 10,
+        "characters": 314,
+        "checked": 60,
+        "independentCalls": 60,
+        "reviewCalls": 18,
+        "reused": 42,
+        "knownLocations": null,
+        "knownLocationsFound": null,
+        "identicalAuditIds": true
+      },
+      "independentAuditsMs": {
+        "samples": [
+          50.17,
+          17.26,
+          12.55,
+          5.25,
+          5.52,
+          5.5,
+          8.46,
+          2.05,
+          4.71,
+          1.35,
+          1.63,
+          4.78
+        ],
+        "p50": 5.25,
+        "p95": 50.17
+      },
+      "fullReviewMs": {
+        "samples": [
+          31.51,
+          13.07,
+          12.82,
+          10.58,
+          10.26,
+          9.75,
+          11.03,
+          5.87,
+          7.48,
+          5.93,
+          7.29,
+          6.58
+        ],
+        "p50": 9.75,
+        "p95": 31.51
+      },
+      "noReuseReviewMs": {
+        "samples": [
+          37.48,
+          19.18,
+          19.37,
+          13.35,
+          4.76,
+          9.41,
+          16.97,
+          4.34,
+          6.87,
+          4.57,
+          5.91,
+          5.61
+        ],
+        "p50": 6.87,
+        "p95": 37.48
+      },
+      "fieldCopyReviewMs": {
+        "samples": [
+          23.34,
+          27.87,
+          14.87,
+          15.83,
+          13.04,
+          12.46,
+          14.49,
+          8.42,
+          4.5,
+          3.78,
+          4.01,
+          3.36
+        ],
+        "p50": 12.46,
+        "p95": 27.87
+      },
+      "identicalWithoutCache": true,
+      "identicalWithFieldCopy": true,
+      "processPeakKiB": 54080,
+      "networkAttempts": 0,
+      "tokens": null,
+      "money": null
+    },
+    {
+      "name": "demo-es",
+      "reviewId": "7662a3dd7387458534d655cfca36a6d8d4dd943dd65e907af7c9185be7dd18a7",
+      "claims": 6,
+      "changes": {
+        "added": 3,
+        "removed": 3
+      },
+      "before": {
+        "fragments": 10,
+        "characters": 378,
+        "checked": 60,
+        "independentCalls": 60,
+        "reviewCalls": 60,
+        "reused": 0,
+        "knownLocations": null,
+        "knownLocationsFound": null,
+        "identicalAuditIds": true
+      },
+      "after": {
+        "fragments": 10,
+        "characters": 437,
+        "checked": 60,
+        "independentCalls": 60,
+        "reviewCalls": 18,
+        "reused": 42,
+        "knownLocations": null,
+        "knownLocationsFound": null,
+        "identicalAuditIds": true
+      },
+      "independentAuditsMs": {
+        "samples": [
+          67.76,
+          14.78,
+          16.18,
+          8.46,
+          8.05,
+          5.98,
+          3.06,
+          3.23,
+          9.77,
+          5.37,
+          7.75,
+          6.97
+        ],
+        "p50": 7.75,
+        "p95": 67.76
+      },
+      "fullReviewMs": {
+        "samples": [
+          53.21,
+          18.79,
+          12.26,
+          132.34,
+          26.32,
+          9.17,
+          15.82,
+          7.35,
+          18.46,
+          8.65,
+          5.89,
+          5.43
+        ],
+        "p50": 12.26,
+        "p95": 132.34
+      },
+      "noReuseReviewMs": {
+        "samples": [
+          36.18,
+          14.27,
+          24.47,
+          34.51,
+          11.27,
+          10.13,
+          8.11,
+          7.68,
+          10.52,
+          10.34,
+          8.9,
+          5.82
+        ],
+        "p50": 10.34,
+        "p95": 36.18
+      },
+      "fieldCopyReviewMs": {
+        "samples": [
+          30.89,
+          11.62,
+          22.68,
+          18.97,
+          8.92,
+          11.86,
+          5.26,
+          8.54,
+          13.08,
+          5.92,
+          9.96,
+          5.92
+        ],
+        "p50": 9.96,
+        "p95": 30.89
+      },
+      "identicalWithoutCache": true,
+      "identicalWithFieldCopy": true,
+      "processPeakKiB": 54644,
+      "networkAttempts": 0,
+      "tokens": null,
+      "money": null
+    },
+    {
+      "name": "middle",
+      "reviewId": "992c93307de3474d83df4a0da12d17651687fdb8bfaffff56da6b10032f93b5b",
+      "claims": 5,
+      "changes": {
+        "added": 1,
+        "removed": 1
+      },
+      "before": {
+        "fragments": 4000,
+        "characters": 118901,
+        "checked": 20000,
+        "independentCalls": 20000,
+        "reviewCalls": 20000,
+        "reused": 0,
+        "knownLocations": 5,
+        "knownLocationsFound": 5,
+        "identicalAuditIds": true
+      },
+      "after": {
+        "fragments": 4000,
+        "characters": 118901,
+        "checked": 20000,
+        "independentCalls": 20000,
+        "reviewCalls": 5,
+        "reused": 19995,
+        "knownLocations": 5,
+        "knownLocationsFound": 5,
+        "identicalAuditIds": true
+      },
+      "independentAuditsMs": {
+        "samples": [
+          1043.78,
+          462.59,
+          370,
+          495.03,
+          541.1,
+          454.82,
+          291.33,
+          368.56,
+          512.78,
+          537.8,
+          521.94,
+          556.38
+        ],
+        "p50": 495.03,
+        "p95": 1043.78
+      },
+      "fullReviewMs": {
+        "samples": [
+          1345.38,
+          728.71,
+          677.46,
+          760.64,
+          451.18,
+          540.73,
+          547.93,
+          668.63,
+          545.93,
+          1349.67,
+          828.44,
+          610.45
+        ],
+        "p50": 668.63,
+        "p95": 1349.67
+      },
+      "noReuseReviewMs": {
+        "samples": [
+          1121.99,
+          625.36,
+          392.07,
+          554.8,
+          342.68,
+          452.58,
+          442.77,
+          403.81,
+          578.43,
+          620.72,
+          596.71,
+          442.22
+        ],
+        "p50": 452.58,
+        "p95": 1121.99
+      },
+      "fieldCopyReviewMs": {
+        "samples": [
+          593.92,
+          423.51,
+          418.69,
+          396.87,
+          353.57,
+          409.83,
+          358.75,
+          348.97,
+          545.3,
+          507.77,
+          404.34,
+          479.41
+        ],
+        "p50": 409.83,
+        "p95": 593.92
+      },
+      "identicalWithoutCache": true,
+      "identicalWithFieldCopy": true,
+      "processPeakKiB": 317372,
+      "networkAttempts": 0,
+      "tokens": null,
+      "money": null
+    },
+    {
+      "name": "revision",
+      "reviewId": "8e536ae329ecf39aa8db679f93155cae52e70bbccb366b14a09cf7b19f03984b",
+      "claims": 5,
+      "changes": {
+        "added": 3997,
+        "removed": 3997
+      },
+      "before": {
+        "fragments": 4000,
+        "characters": 118901,
+        "checked": 20000,
+        "independentCalls": 20000,
+        "reviewCalls": 20000,
+        "reused": 0,
+        "knownLocations": 5,
+        "knownLocationsFound": 5,
+        "identicalAuditIds": true
+      },
+      "after": {
+        "fragments": 4000,
+        "characters": 116903,
+        "checked": 20000,
+        "independentCalls": 20000,
+        "reviewCalls": 5000,
+        "reused": 15000,
+        "knownLocations": 5,
+        "knownLocationsFound": 5,
+        "identicalAuditIds": true
+      },
+      "independentAuditsMs": {
+        "samples": [
+          714.6,
+          465.55,
+          351.78,
+          409.38,
+          366.82,
+          325.5,
+          360.99,
+          504.51,
+          386.23,
+          268.74,
+          488.8,
+          437.98
+        ],
+        "p50": 386.23,
+        "p95": 714.6
+      },
+      "fullReviewMs": {
+        "samples": [
+          992.46,
+          638.44,
+          627.84,
+          791.53,
+          580.73,
+          680.77,
+          622.42,
+          790.26,
+          637.32,
+          1009.86,
+          529.54,
+          752.95
+        ],
+        "p50": 638.44,
+        "p95": 1009.86
+      },
+      "noReuseReviewMs": {
+        "samples": [
+          822.86,
+          413.53,
+          542.97,
+          420.22,
+          482.34,
+          504.69,
+          370.49,
+          339.67,
+          400.15,
+          389.86,
+          437.03,
+          406.48
+        ],
+        "p50": 413.53,
+        "p95": 822.86
+      },
+      "fieldCopyReviewMs": {
+        "samples": [
+          610.26,
+          419.12,
+          444.13,
+          459.75,
+          526.91,
+          423.44,
+          429.1,
+          456.05,
+          520.8,
+          364.66,
+          480,
+          363.17
+        ],
+        "p50": 444.13,
+        "p95": 610.26
+      },
+      "identicalWithoutCache": true,
+      "identicalWithFieldCopy": true,
+      "processPeakKiB": 329668,
+      "networkAttempts": 0,
+      "tokens": null,
+      "money": null
+    },
+    {
+      "name": "batch",
+      "reviewId": "e3066206e5883100fb3b3231b0ef4a08c872aa044991dadc9ca2b0a478d96844",
+      "claims": 100,
+      "changes": {
+        "added": 1,
+        "removed": 1
+      },
+      "before": {
+        "fragments": 200,
+        "characters": 5439,
+        "checked": 20000,
+        "independentCalls": 20000,
+        "reviewCalls": 20000,
+        "reused": 0,
+        "knownLocations": 100,
+        "knownLocationsFound": 100,
+        "identicalAuditIds": true
+      },
+      "after": {
+        "fragments": 200,
+        "characters": 5439,
+        "checked": 20000,
+        "independentCalls": 20000,
+        "reviewCalls": 100,
+        "reused": 19900,
+        "knownLocations": 100,
+        "knownLocationsFound": 100,
+        "identicalAuditIds": true
+      },
+      "independentAuditsMs": {
+        "samples": [
+          645.65,
+          593.41,
+          534.02,
+          616.73,
+          808.71,
+          439.23,
+          510.89,
+          550.34,
+          515.74,
+          528.62,
+          575.86,
+          547.61
+        ],
+        "p50": 547.61,
+        "p95": 808.71
+      },
+      "fullReviewMs": {
+        "samples": [
+          650.19,
+          713.99,
+          690.88,
+          625.03,
+          557.34,
+          870.36,
+          743.28,
+          639.19,
+          719.51,
+          782.62,
+          851.72,
+          702.98
+        ],
+        "p50": 702.98,
+        "p95": 870.36
+      },
+      "noReuseReviewMs": {
+        "samples": [
+          762.13,
+          714.32,
+          594.11,
+          589.17,
+          516.85,
+          541.52,
+          385.83,
+          502.88,
+          548.39,
+          494.22,
+          540.31,
+          647.07
+        ],
+        "p50": 541.52,
+        "p95": 762.13
+      },
+      "fieldCopyReviewMs": {
+        "samples": [
+          1155.82,
+          549.81,
+          714.15,
+          583.03,
+          644.51,
+          482.72,
+          450.56,
+          484.04,
+          888.66,
+          509.8,
+          509.92,
+          675.03
+        ],
+        "p50": 549.81,
+        "p95": 1155.82
+      },
+      "identicalWithoutCache": true,
+      "identicalWithFieldCopy": true,
+      "processPeakKiB": 278028,
+      "networkAttempts": 0,
+      "tokens": null,
+      "money": null
+    },
+    {
+      "name": "repeated",
+      "reviewId": "462a7d11a7e896afbe457b6cd4bb3fb98298fc4b025bd4574f28ed4b747add2b",
+      "claims": 5,
+      "changes": {
+        "added": 1,
+        "removed": 1
+      },
+      "before": {
+        "fragments": 4000,
+        "characters": 92046,
+        "checked": 20000,
+        "independentCalls": 20000,
+        "reviewCalls": 30,
+        "reused": 19970,
+        "knownLocations": 5,
+        "knownLocationsFound": 5,
+        "identicalAuditIds": true
+      },
+      "after": {
+        "fragments": 4000,
+        "characters": 92046,
+        "checked": 20000,
+        "independentCalls": 20000,
+        "reviewCalls": 5,
+        "reused": 19995,
+        "knownLocations": 5,
+        "knownLocationsFound": 5,
+        "identicalAuditIds": true
+      },
+      "independentAuditsMs": {
+        "samples": [
+          836.45,
+          388.17,
+          354.43,
+          396.55,
+          344.34,
+          368.89,
+          521.7,
+          328.48,
+          350.28,
+          341.98,
+          375.22,
+          364.7
+        ],
+        "p50": 364.7,
+        "p95": 836.45
+      },
+      "fullReviewMs": {
+        "samples": [
+          490.75,
+          422.54,
+          359.75,
+          540.1,
+          472.34,
+          411.14,
+          386.83,
+          434.41,
+          261.54,
+          408.1,
+          445.93,
+          393.61
+        ],
+        "p50": 411.14,
+        "p95": 540.1
+      },
+      "noReuseReviewMs": {
+        "samples": [
+          686.26,
+          415.43,
+          417.5,
+          544.43,
+          397.62,
+          473.98,
+          422.21,
+          391.74,
+          301.7,
+          475.39,
+          493.13,
+          480.68
+        ],
+        "p50": 422.21,
+        "p95": 686.26
+      },
+      "fieldCopyReviewMs": {
+        "samples": [
+          264.7,
+          261.49,
+          214.04,
+          321.41,
+          291.12,
+          221.48,
+          266.35,
+          177.68,
+          211.11,
+          229.67,
+          241.56,
+          298.21
+        ],
+        "p50": 241.56,
+        "p95": 321.41
+      },
+      "identicalWithoutCache": true,
+      "identicalWithFieldCopy": true,
+      "processPeakKiB": 321184,
+      "networkAttempts": 0,
+      "tokens": null,
+      "money": null
+    }
+  ]
+}

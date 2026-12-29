@@ -39,6 +39,13 @@ function sanitize(result, fragment) {
     choice: result.choice ? stringField(result.choice, 64, 'choice') : null };
 }
 
+// Only sanitize() output enters this cache. Each score and span property is a
+// primitive. Copy both mutable levels on insertion and on every read so that a
+// caller editing its report cannot change another audit's evidence.
+function copyJudgment(result) {
+  return { ...result, scores: { ...result.scores }, matches: result.matches.map(span => ({ ...span })) };
+}
+
 function pause(ms, signal) {
   return new Promise((resolve, reject) => {
     signal?.throwIfAborted();
@@ -113,13 +120,12 @@ export function executor(collection, claims, options) {
   let completed = 0;
   const report = () => onProgress?.({ completed, total: plan.pairs, calls: metrics.calls });
   const errors = [];
-  async function judge(claim, fragment, stage) {
+  async function judge(claim, fragment, stage, scope) {
     signal?.throwIfAborted();
-    const key = storage && provider.cacheScope === 'text'
-      ? JSON.stringify([storage.providers.get(provider), identity.id, identity.version, stage, claim.text, fragment.text]) : null;
+    const key = scope && scope + fragment.text;
     if (key && storage.data.has(key)) {
       metrics.cacheHits++;
-      return { ...structuredClone(storage.data.get(key)), cached: true };
+      return { ...copyJudgment(storage.data.get(key)), cached: true };
     }
     for (let attempt = 0; ; attempt++) {
       if (metrics.calls >= maxCalls) return { error: 'BUDGET_EXHAUSTED' };
@@ -135,7 +141,7 @@ export function executor(collection, claims, options) {
         }
         if (key) {
           if (storage.data.size >= storage.capacity) storage.data.delete(storage.data.keys().next().value);
-          storage.data.set(key, structuredClone(result));
+          storage.data.set(key, copyJudgment(result));
         }
         return { ...result, cached: false };
       } catch (error) {
@@ -150,12 +156,16 @@ export function executor(collection, claims, options) {
   }
   async function batch(claim, list, stage) {
     const results = new Array(list.length);
+    // The complete JSON tuple is self-delimiting. Its suffix is the exact
+    // passage. Do not normalize whitespace, punctuation, case or Unicode.
+    const scope = storage && provider.cacheScope === 'text'
+      ? JSON.stringify([storage.providers.get(provider), identity.id, identity.version, stage, claim.text]) : null;
     let next = 0;
     async function worker() {
       while (next < list.length) {
         signal?.throwIfAborted();
         const i = next++;
-        results[i] = await judge(claim, list[i], stage);
+        results[i] = await judge(claim, list[i], stage, scope);
         if (stage === 'full') {
           account(results[i], list[i]);
           completed++;

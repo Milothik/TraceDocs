@@ -4,7 +4,7 @@ The claim under test was that cutting local evaluations also cuts elapsed time f
 
 ## Reproduce the baseline
 
-At the revision that introduced [the script](policy-scaling.mjs), run the following from the repository root with Node 24. The engine is unchanged from a20ae6c. The benchmark was added later. [Raw samples](results/policy-scaling-a20ae6c.json) are committed separately from the website.
+At [9464ec0](https://github.com/Milothik/TraceDocs/tree/9464ec0), the revision that introduced [the script](policy-scaling.mjs), run the following from the repository root with Node 24. The engine is unchanged from a20ae6c. The benchmark was added later. [Raw samples](results/policy-scaling-a20ae6c.json) are committed separately from the website.
 
 ```sh
 node benchmark/policy-scaling.mjs --repetitions 8 --output /tmp/tracedocs-scaling.json
@@ -20,6 +20,27 @@ The run used Node 24.22.3 on Linux x64 with a two-CPU quota. These are elapsed m
 | Roughly one quarter revised | 25,000 | 15,000 | 742.18 / 995.19 | 496.58 / 763.19 | 622.16 / 793.27 | 315 |
 | 100 statements | 20,100 | 19,900 | 598.47 / 1,206.36 | 513.38 / 681.85 | 435.21 / 687.49 | 263 |
 | Repeated text | 35 | 39,965 | 431.35 / 665.32 | 505.58 / 627.94 | 274.13 / 421.77 | 306 |
+
+## Second experiment and verification of the optimized implementation
+
+The second experiment encodes the provider instance, identity, version, stage and exact claim in one complete JSON array per batch. A passage is the exact suffix, including punctuation and Unicode. Validated scores and span records have only primitive leaves. Explicit copies isolate the cache on both reads and writes. The public data format, scores and source bindings stay the same.
+
+Two new runs used 12 repetitions each. The [prototype](results/policy-scaling-prototype.json) applied this change in a temporary module. The [confirmation](results/policy-scaling-v2.json) used the actual optimized review and reconstructed the old clone and key encoding in a temporary replica. In both v2 files `fullReviewMs` is the original, `fieldCopyReviewMs` is the optimized path and `noReuseReviewMs` disables reuse. Compare paired runs within a workload. Variation across runs includes machine load. No inferential significance is claimed.
+
+```sh
+node benchmark/policy-scaling.mjs --repetitions 12 --output /tmp/tracedocs-scaling-v2.json
+```
+
+| Confirmation, ms | Original p50 / p95 | No reuse p50 / p95 | Optimized p50 / p95 | Faster than original | Peak MiB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Six statements, EN | 9.75 / 31.51 | 6.87 / 37.48 | 12.46 / 27.87 | 5/12 | 53 |
+| Six statements, ES | 12.26 / 132.34 | 10.34 / 36.18 | 9.96 / 30.89 | 7/12 | 53 |
+| Middle edit | 668.63 / 1349.67 | 452.58 / 1121.99 | 409.83 / 593.92 | 12/12 | 310 |
+| Roughly one quarter revised | 638.44 / 1009.86 | 413.53 / 822.86 | 444.13 / 610.26 | 12/12 | 322 |
+| 100 statements | 702.98 / 870.36 | 541.52 / 762.13 | 549.81 / 1155.82 | 8/12 | 272 |
+| Repeated text | 411.14 / 540.10 | 422.21 / 686.26 | 241.56 / 321.41 | 12/12 | 314 |
+
+All six review digests agree across all three files. Both new runs had lower optimized p50 values in the four large workloads. The small English example regressed and the batch p95 regressed in both. The optimized revision-heavy case still trailed no reuse. The unchanged and repeated-text workloads justify keeping the scoped reuse optimization. The batch tail requires more samples. No production service-level objective follows from these runs.
 
 ## Controls and limits
 
