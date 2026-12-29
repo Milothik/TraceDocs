@@ -193,5 +193,9 @@ export function openLedger(file,limits,{now=Date.now}={}){
     },
     acknowledge,finish
   };
-  return Object.freeze({operator:Object.freeze(operator),reserve,dispatch,status,close:()=>db.close()});
+  function quote(calls){
+    validate(z.int().min(1).max(rules.maxCalls),calls);
+    return {calls,maximumFixtureUnits:calls*rules.maxUnitsPerCall,tariff:'simulated-units/1'};
+  }
+  return Object.freeze({operator:Object.freeze(operator),quote,reserve,dispatch,status,close:()=>db.close()});
 }

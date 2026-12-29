@@ -49,6 +49,10 @@ The **branch build** shows the actual work behind its example. Six statements ag
 
 ![Measured work in one fictional review, followed by the proposed access options](media/models-en.png)
 
+### A reproducible pilot experiment
+
+Run `npm run pilot:demo` after `npm ci` on Node 24. A synthetic identity delegates access to an MCP client, approves one bounded example, inspects a quotation and attempts a second use. The [isolated pilot](experiments/pilot/README.md) simulates all credentials, model responses and usage. Its concurrency and restart checks run with `npm run test:pilot`. The [other evaluator fixtures](experiments/providers/README.md) test quotation handling. No Google account, payment or model API is used.
+
 ## What changed in Next
 
 | Capability | Where to inspect it |

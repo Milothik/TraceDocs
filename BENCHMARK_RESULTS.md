@@ -8,6 +8,10 @@ Development evidence only. Distinguish extraction, proposed candidates, accepted
 
 A [12-repetition confirmation](benchmark/results/policy-scaling-v2.json) reduced middle-edit p50 from 668.63 to 409.83 ms with identical reports. Repeated text improved from 411.14 to 241.56 ms. The English demo p50 and the 100-statement p95 worsened. Review [the paired table](benchmark/policy-scaling.md) before generalizing.
 
+## Provider and trial controls
+
+Eight profile tests, eleven checks of two simulated protocols and thirteen isolated [pilot checks](experiments/pilot/README.md) passed on 29 December 2026. A six-connection trial race produced one reservation for one account and two for six identities under a two-reservation global cap. These are engineering controls. No model quality, financial margin, Google interoperability or third-party account demand was measured.
+
 ## Independent handoffs
 
 [Olfi acceptance](acceptance/README.md) uses 24 bilingual development cases from 12 phenomena. Rules 1.1 correctly classified 10/24 with 8/30 exact evidence locations. [Direct local NLI](experiments/nli/README.md) classified 13/24 with 9/30 exact locations. The guarded model scored 12/24 with 10/30. Each needed 46 pair judgments. These two methods use real offline weights. The live Jev comparison is unmeasured.

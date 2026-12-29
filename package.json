@@ -22,6 +22,8 @@
     "schemas": "node scripts/schemas.mjs",
     "test:php": "node --test tests/php-smoke.mjs",
     "build:site": "node tools/python3.mjs scripts/siteground.py",
+    "pilot:demo": "node experiments/pilot/demo.mjs",
+    "test:pilot": "node --test tests/pilot-*.test.mjs",
     "test:site": "node tests/site-browser.mjs",
     "acceptance:policy": "node acceptance/policy/run.mjs"
   },

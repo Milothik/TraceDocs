@@ -1,8 +1,14 @@
-# TraceDocs Next · state at 2026-12-29 21:03 UTC
+# TraceDocs Next · state at 2026-12-29 21:22 UTC
 
 **0.8.0-dev · [Draft PR #1](https://github.com/Milothik/TraceDocs/pull/1)** · [Working branch](https://github.com/Milothik/TraceDocs/tree/codex/tracedocs-next) · [README](README.md) · [Portable demo](demo/README.md) · [Technical walkthrough](docs/presentation.md) · [Quickstart](docs/quickstart.md)
 
 The default GitHub branch is main at ca600a5dd4a0dbb961def9960a15fc5a24ad5636. Next started from RC1 at 32f5837b4464cfc49443e3c5d14f82db1de09387. Before the language update, the remote topic branch and draft PR head both resolved to 2c2ec2583ace438c13ddef51ce8a6f81e812ac5e. Preserve this [recovery point](docs/recovery.md). Use the latest remote topic commit to resume. No merge, production deployment, release, automation or extra provider spend.
+
+## Agent plans and one-use pilot · 21:22 UTC
+
+* Last verified GitHub branch and PR head e76ebe4536659824cbe629815aef6b8dca236add. See [the bound plan API](docs/evaluator-profiles.md). Eight profile checks, both HTTP protocol negotiations and stdio passed with the official SDK. No live evaluation. ffa4213 confirms the optimized cache, including tail regressions. Rebuild the portable ZIP after changes to the execution module.
+* f269ffd exercises [two simulated protocols](experiments/providers/README.md). 87514d3 and a1e511c cover [an offline ledger and separate test issuers](experiments/pilot/README.md). Run `npm run pilot:demo` and `npm run test:pilot` on Node 24. Thirteen checks passed in the first integrated run. A test initially assumed automatic SDK negotiation, which defaults to the legacy mode in this invocation. Both modes are now explicitly exercised. No live identity provider, hosted grant, user key store or financial transaction was created.
+* The next deliverable is a fully checked static refresh for the operator. Server and experiment files must stay outside the deployment. Evaluate indirect restrictions and migration before changing the review rules. Preserve the existing public page.
 
 ## Fourth handoff and published website · 21:03 UTC
 

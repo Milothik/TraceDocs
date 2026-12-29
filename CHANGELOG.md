@@ -2,6 +2,12 @@
 
 ## 0.8.0-dev · 28–29 December 2026 · development only
 
+### Bounded agent evaluation
+
+* Added [evaluator profiles and receipts](docs/evaluator-profiles.md) for Node and MCP, with opt-in plan binding and duplicate guards. Retained the original unpinned request shape.
+* Added two offline structured judgment fixtures and a separate identity, scope, reservation and restart [experiment](experiments/pilot/README.md). No paid feature is live.
+* Tested an exact batch-scoped cache key on four large workloads. Published both improvements and the slower batch tail.
+
 ### Website and policy review
 
 * Reconciled Olfi’s published models preview and Classic links. The branch now measures local sample work separately from the simulator, keeps controls across languages and tests both languages at three widths.

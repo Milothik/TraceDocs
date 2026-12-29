@@ -1,5 +1,9 @@
 # Research log
 
+## 2026-12-29 · From roadmap to executable controls
+
+The [OpenAI Structured Outputs guide](https://developers.openai.com/api/docs/guides/structured-outputs?api-mode=responses) and [Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create/index.md) distinguish completed structured responses from refusal and incomplete output. [Fixture tests](experiments/providers/README.md) bound one literal quote to a unique occurrence and rejected ambiguous coordinates. The scripted 30-day example also shows why an exact location cannot establish entailment. The [pilot harness](experiments/pilot/README.md) separates authorization, accounting and inference. Remaining unknowns include real identity flows, invoice reconciliation and whether reviewers make better decisions per minute.
+
 ## 2026-12-29 · Fourth handoff, provider access and pricing
 
 * [Published vs. supplied files](docs/releases/2026-12-29-web.md) and [full review timing](benchmark/policy-scaling.md). A second paired run with 12 repetitions and a batch-scoped cache key preserved all review IDs and exact controls. Repeated text benefited most. Small examples did not consistently improve.

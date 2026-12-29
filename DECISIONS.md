@@ -1,5 +1,9 @@
 # Decision record
 
+## 014 · Keep financial and identity experiments out of the web runtime
+
+Use injected in-memory transports and reserved domains for identity and delegated-agent tests. Use SQLite only in the isolated local accounting experiment. Persist a reservation before dispatch. A crash or uncertain outcome keeps the full reservation until checked. Local signed fixtures and sample units do not authorize a commercial trial. Keep existing private single-principal operation independent.
+
 ## 012 · Reconcile the public site before changing behavior
 
 Keep the deployed scripts as a recoverable intermediate commit (f9739f8). Never overwrite the old asset directory, even when filenames are the same. Preserve the separate Classic host, lowercase alias and strict local CSP. The simulator holds non-sensitive example values in memory. Measured local work and proposed hosted units occupy different controls.

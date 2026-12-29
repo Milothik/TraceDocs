@@ -1,6 +1,8 @@
 # Resume from the last published commit
 
-**Resume from the fourth handoff.** Read the [deployed-site comparison](docs/releases/2026-12-29-web.md) and distinguish Olfi's published static build from branch changes. Confirm the latest remote commit. Repeat the offline scaling experiment, then validate provider selection, resource limits and isolation against synthetic fixtures. Use a fresh static package with a new content-derived prefix for the next private handoff. Preserve the active installation.
+**Resume from agent preflight and pilot simulation.** Read [the current state](PROJECT_STATE.md), run `npm run pilot:demo` and `npm run test:pilot`. Rebuild and test browser downloads, preserve both published revisions, and prepare operator handoff. The simulator and actual measured sample stay distinct. Any hosted service requires the [promotion checks](experiments/pilot/README.md#promotion-requirements).
+
+**Previous milestone.** Read the [deployed-site comparison](docs/releases/2026-12-29-web.md) and distinguish Olfi's published static build from branch changes. Confirm the latest remote commit. Repeat the offline scaling experiment, then validate provider selection, resource limits and isolation against synthetic fixtures. Use a fresh static package with a new content-derived prefix for the next private handoff. Preserve the active installation.
 
 **Policy review baseline.** Work in English and preserve [localized product behavior](docs/localization.md). Start with [draft PR #1](https://github.com/Milothik/TraceDocs/pull/1), the [overview](README.md), [portable demo](demo/README.md) and [technical presentation](docs/presentation.md). Build with npm run build, then npm run build:site and npm run test:site. Run npm run acceptance:policy and read the intentional failure of node acceptance/policy/run.mjs --strict. Never treat a review flag as automatic permission to ship an answer.
 

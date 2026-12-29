@@ -9,8 +9,8 @@
 | Static SiteGround handoff | Local candidate | Test an isolated HTTPS directory and rehearse rollback on the target host before any authorized promotion. |
 | Evaluation | In progress | Four measured splits and the Olfi ablation published. Collect new human-reviewed evidence for transfer. |
 | Structured evidence | Research | Test safer joins, conflicting versions, numerical changes and table structure without converting resemblance into support. |
-| Provider-neutral review | Design and offline tests | Pin profiles per run. Preserve existing Jev behavior, distinguish quotes from judgments and reject unverified output. Keep alternate transports disabled. |
-| Hosted pilot | Proposal only | Check access terms, scope grants and protect data. Require a durable single-use reservation, reconciliation after failure, a campaign ceiling and an operator stop before any actual trial. |
+| Provider-neutral review | [Pinned profiles](docs/evaluator-profiles.md) and [fixture adapters](experiments/providers/README.md) | Confirm real model behavior on a locked evaluation with consent. Keep alternate transports disabled. |
+| Hosted pilot | [Offline experiment](experiments/pilot/README.md) only | Check access terms, scope grants and protect data. Require a durable single-use reservation, reconciliation after failure, a campaign ceiling and an operator stop before any actual trial. |
 | Release review | Blocked on evidence | Human-reviewed hidden cases, cross-browser accessibility and privacy review, pinned provider evaluation with approval, real agent utility study and verified recovery of the production source. |
 
 No automatic version promotion. No merge into main or production deployment without the owner's decision.
