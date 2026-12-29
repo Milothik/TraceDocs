@@ -1,0 +1,48 @@
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { z } from 'zod';
+import { audit, receipt, annotations, sectionItems, exportRequest } from '../server/artifacts.mjs';
+import { tools, sectionPage } from '../server/contracts.mjs';
+
+const root = new URL('../schemas/', import.meta.url);
+const check = process.argv.includes('--check');
+if (!check) await mkdir(root, {recursive:true});
+
+function schema(object, io = 'output') {
+  return z.toJSONSchema(object,{target:'draft-2020-12',reused:'ref',io});
+}
+
+async function emit(name, value) {
+  const url = new URL(name, root);
+  const bytes = JSON.stringify(value, null, 2) + '\n';
+  if (!check) await writeFile(url, bytes);
+  else if (await readFile(url,'utf8') !== bytes) throw new Error('Outdated '+name+'. Run npm run schemas');
+}
+
+for (const [name, shape] of Object.entries({audit,receipt,annotations})) {
+  await emit(name+'.schema.json',schema(shape));
+}
+const entries = {};
+for (const [name,t] of Object.entries(tools)) {
+  const inputSchema = schema(t.input,'input');
+  if (['estimate_evaluation_cost','verify_answer'].includes(name)) {
+    inputSchema.oneOf = [{required:['answer']},{required:['claims']}];
+  }
+  if (name==='verify_answer') {
+    inputSchema.allOf = [{if:{required:['provider'],properties:{provider:{const:'jev'}}},
+      then:{required:['maxCalls'],properties:{maxCalls:{minimum:1,maximum:120}}}}];
+  }
+  if (name==='read_audit') {
+    inputSchema.allOf = [
+      {if:{properties:{section:{const:'review'}}},then:{required:['claimId']},
+        else:{not:{anyOf:[{required:['ranking']},{required:['reviewLimit']}]}}},
+      {if:{required:['claimId']},then:{properties:{section:{enum:[
+        'claims','sensitivity','evidence','trace','previews','review']}}}}
+    ];
+  }
+  const outputSchema = schema(name==='read_audit'
+    ? z.discriminatedUnion('section',Object.keys(sectionItems).map(sectionPage)) : t.output);
+  entries[name] = {description:t.description,inputSchema,outputSchema};
+}
+await emit('tools.json',entries);
+await emit('export-request.schema.json',schema(exportRequest,'input'));
+console.log('TraceDocs contracts '+(check?'verified':'written'));

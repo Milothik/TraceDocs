@@ -46,6 +46,11 @@ async function execute(name, parameter, flags) {
   }
   if (parameter && !['receipt','review'].includes(name)) throw new TypeError();
   const data = await input();
+  if (['receipt','annotations','review','replay','check'].includes(name)) {
+    const {audit,receipt} = await import('../server/artifacts.mjs');
+    // Reject unexpected fields before projecting potentially private exports.
+    (name === 'check' ? receipt : audit).parse(data);
+  }
   switch (name) {
     case 'inspect': return inspectCollection(data.documents, data);
     case 'compare': return compareDocuments(data.before, data.after);

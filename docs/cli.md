@@ -1,6 +1,6 @@
 # Verifying one portable claim offline
 
-Run from the root of the repository with Node 22.13 or later. These commands do not start a server, load keys or contact hosted inference services. The built-in fixture is synthetic. The original source texts are in [the Spanish example](../examples/audit-es.json) and [the English example](../examples/audit-en.json).
+Run from the root of the repository with Node 22.13 or later after npm ci. Imported reports and receipts are checked against the [wire contracts](../schemas/README.md). These commands do not start a server, load keys or contact hosted inference services. The built-in fixture is synthetic. The original source texts are in [the Spanish example](../examples/audit-es.json) and [the English example](../examples/audit-en.json).
 
 ```sh
 mkdir -p data/example

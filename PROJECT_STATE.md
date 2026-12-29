@@ -27,3 +27,7 @@ The measured results and both Olfi reproductions are published through b38c7e2. 
 ## 01:02 UTC · Olfi review integration
 
 The bounded candidate method is now exposed by reviewPassages, by the CLI ranking flag, by the read_audit review section and by the Studio review dialog. See experiments/olfi/README.md for matched costs and source-group intervals. Browser checks now exercise 14 views including mobile ranking selection. The review method cannot add an evidence edge or skip any initial Jev call. The default remains BM25 at three. The larger method is optional and its work-bound fallback is visible.
+
+## 01:09 UTC · contracts
+
+Remote branch verified at 9b4f6eba8bdb63b563cd6e7b52cb342ed59417bd. Direct Drive folder listing at 01:06 UTC showed no TraceDocs upload after the second handoff. The published draft 2020-12 contracts cover reports, receipts, Web Annotations, HTTP export and seven tools with ten paged variants. Typed checks run before CLI projection and page delivery. Eight invalid HTTP export shapes now fail closed. Previously an empty format could select the entire document. Fourteen focused tests passed including both official SDK transports. Run npm run schemas -- --check and node --test tests/contracts.test.mjs tests/cli.test.mjs tests/next-mcp.test.mjs tests/next-service.test.mjs.

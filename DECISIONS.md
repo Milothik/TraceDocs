@@ -25,3 +25,7 @@ Separate the Next Node tools from the classic endpoint. Retention requires an ex
 ## 006 · Evaluation contracts
 
 Use group-resampled intervals for correlated synthetic variants and linked abstracts. Count truncation as incomplete judgment. Protect against stable failure with paired changes and zero-success flags alongside MeaningCI divergence.
+
+## 007 · Contract size and disclosure
+
+Generate draft 2020-12 contracts locally from Zod. Keep the tool discovery response compact by expanding variant-specific rows in the offline schema catalog and validating each page at the service boundary. Accept an omitted format only for an unambiguous full export. Unexpected keys, invalid formats or a claim ID without a receipt request must fail before reading a retained report.

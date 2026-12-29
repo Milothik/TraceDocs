@@ -27,3 +27,12 @@ test('CLI never reflects malformed JSON or enables remote providers from untrust
   const data=JSON.parse(success(['demo','es']));
   assert.equal(run(['audit'],JSON.stringify({...data,provider:'jev'})).status,2);
 });
+
+test('CLI rejects a report with undeclared data before projecting a receipt',()=>{
+  const report=JSON.parse(success(['audit'],success(['demo','en'])));
+  report.claims[0].privateNote='unrelated contents';
+  const out=run(['receipt','c1'],JSON.stringify(report));
+  assert.equal(out.status,2);
+  assert.equal(out.stdout,'');
+  assert.doesNotMatch(out.stderr,/unrelated contents/);
+});

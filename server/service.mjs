@@ -1,5 +1,5 @@
 import { randomBytes } from 'node:crypto';
-import { tools } from './contracts.mjs';
+import { tools, sectionPage } from './contracts.mjs';
 import { inspectCollection, verifyAnswer, estimateEvaluationCost, sourceFragment,
   compareDocuments, reviewPassages, createJevProvider } from '../public_src/next/index.js';
 
@@ -140,7 +140,8 @@ export function createService({ now = Date.now, apiKey, jevCeiling = 0, requeste
         const result = await run(name, args, context);
         // Zod strips fields by default. This is the boundary between the
         // retained evidence and the compact public response.
-        return tools[name].output.parse(result);
+        const schema = name === 'read_audit' ? sectionPage(args.section) : tools[name].output;
+        return schema.parse(result);
       } catch (error) {
         if (error instanceof ServiceError) throw error;
         if (context.signal?.aborted) throw new ServiceError('CANCELLED', 408);
