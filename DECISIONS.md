@@ -1,5 +1,13 @@
 # Decision record
 
+## 012 · Reconcile the public site before changing behavior
+
+Keep the deployed scripts as a recoverable intermediate commit (f9739f8). Never overwrite the old asset directory, even when filenames are the same. Preserve the separate Classic host, lowercase alias and strict local CSP. The simulator holds non-sensitive example values in memory. Measured local work and proposed hosted units occupy different controls.
+
+## 013 · Own verification, constrain evaluators
+
+TraceDocs owns exact source positions, coverage, provenance and acceptance policy. Providers can issue fallible observations in a pinned configuration. A request cannot choose a URL, send credentials through a tool or change evaluators on failure. Preserve the existing Jev path and keep unvalidated transports simulated. Separate Google identity, delegated MCP permissions and provider access. A local pilot ledger is an engineering control only. Commercial access needs a contract review, owner ceiling and an independently tested production system.
+
 ## 001 · Base and boundaries · 2026-12-28
 
 Build from 32f5837. Preserve the classic question flow. Add claim auditing as a separate versioned contract and share portable JavaScript modules across browser and Node. Keep the existing PHP and Worker question surfaces compatible. Do not replicate the new decision policy in PHP. A graph is a projection of source and evaluation records, so a separate graph database is unnecessary until traversal or persistence measurements justify it.

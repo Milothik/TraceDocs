@@ -4,6 +4,9 @@
 
 ### Website and policy review
 
+* Reconciled Olfi’s published models preview and Classic links. The branch now measures local sample work separately from the simulator, keeps controls across languages and tests both languages at three widths.
+* Added the SDK decision queue example and the first end-to-end reuse study, including unfavorable latency results.
+
 * Added the bilingual homepage, interactive six-answer demo, private browser review desk, source highlighting, manual decisions, portable workspace and a separate SiteGround archive builder.
 * Added two-snapshot review, reference relocation, typed agent summaries, decision queues and CLI replay. Integrated Olfi’s third acceptance handoff and published missed restrictions.
 * Moved the old browser question flow to `/TraceDocs/classic.html` in this branch. Existing API paths remain. The static deployment archive does not include that legacy runtime. The portable ZIP now includes both `TraceDocs.html` and the original `TraceDocs-Next.html`.

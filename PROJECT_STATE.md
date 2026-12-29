@@ -1,8 +1,19 @@
-# TraceDocs Next · state at 2026-12-29 13:45 UTC
+# TraceDocs Next · state at 2026-12-29 21:03 UTC
 
 **0.8.0-dev · [Draft PR #1](https://github.com/Milothik/TraceDocs/pull/1)** · [Working branch](https://github.com/Milothik/TraceDocs/tree/codex/tracedocs-next) · [README](README.md) · [Portable demo](demo/README.md) · [Technical walkthrough](docs/presentation.md) · [Quickstart](docs/quickstart.md)
 
 The default GitHub branch is main at ca600a5dd4a0dbb961def9960a15fc5a24ad5636. Next started from RC1 at 32f5837b4464cfc49443e3c5d14f82db1de09387. Before the language update, the remote topic branch and draft PR head both resolved to 2c2ec2583ace438c13ddef51ce8a6f81e812ac5e. Preserve this [recovery point](docs/recovery.md). Use the latest remote topic commit to resume. No merge, production deployment, release, automation or extra provider spend.
+
+## Fourth handoff and published website · 21:03 UTC
+
+The remote branch and draft PR #1 both reached **f7236990b3164eed75b649741e507b287010ac13**. The download matched the local ZIP byte for byte. Main is still ca600a5. Olfi independently promoted the earlier static preview. No production writes, model requests or paid features were performed in this review.
+
+1. Read [the public comparison](docs/releases/2026-12-29-web.md) and [SiteGround instructions](docs/siteground.md). Original handoff a20ae6c passed a clean build, 126 Node tests including historical controls, 3 PHP tests, three packaged browser engines and a local Apache restore drill. Olfi’s revision changed the site after that test. The canonical source of the four revised web files is captured at f9739f8.
+2. c7b975e and f723699 address language resets, Classic links and the separation between simulated use and measured work. The updated 58-member package passed Chromium 156, Firefox 162.0.1 and WebKit 27.2 on loopback. Each ran 26 selected axe checks including 12 new model and simulator states at 320, 768 and 1440 pixels in English and Spanish. Both offline entry modes passed. This is branch QA, independent of production.
+3. 695a4c4 adds the bilingual SDK queue example. 9464ec0 records the negative [cache result](benchmark/policy-scaling.md). A second 12-repetition paired run confirmed lower median times on the four large workloads, with mixed results on the demos. No extrapolation to hosted costs.
+4. Fourth handoff priorities are bounded evaluator profiles, isolated identity and permissions, durable reservation and settlement simulations and testing. Hosted access, customer key custody and payments are disabled. The strict semantic gate remains red. Read [the research notes](RESEARCH_LOG.md) before enabling any new API. The connected Classic MCP manifest returned 12 blocks without text, filtering or Jev at 21:02 UTC. This is separate from the branch server.
+
+## Historical status
 
 ## Policy review and the third handoff
 

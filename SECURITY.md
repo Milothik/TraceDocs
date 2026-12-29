@@ -4,6 +4,8 @@ This development branch has no production approval. For sensitive material use a
 
 ## New website and policy reviews
 
+The models preview keeps a provider choice and two example numbers in tab memory until reload. It has no sign-in, secrets, inference, analytics or credit API. Its sample work counts come from the same local execution that renders the example. **Classic Jev online** opens a separate website in a new tab without referrer or opener. It does not carry over any documents. Read Classic's terms before submitting its separate form. Static and portable builds link to the public Classic installation. Local Node links to the local Classic entry.
+
 The static SiteGround ZIP loads same-origin code, CSS, local fonts and document readers. The host can see ordinary asset requests, network details and requested paths. The review itself issues no document upload, analytics request or provider call. The entry points set `connect-src 'none'`. External documentation opens only on user action. A hosting provider can alter served code, so use a verified offline download or trusted local build for sensitive work.
 
 The editor holds extracted texts, active PDF files, progress, judgments and human notes in tab memory. No app persistence or cookies are required. The demo and personal review are separate. Clear the personal review or close the tab to release it. Browser restoration, downloads, clipboard history, screen captures and file backups remain under device control. The original PDF is necessary for page rendering. Editing the text removes file coordinates. Saved workspaces exclude binary originals but include full extracted texts and notes.

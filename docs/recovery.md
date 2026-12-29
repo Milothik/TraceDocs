@@ -9,6 +9,8 @@ For the website, start from the pre-change topic head `eeddc5c8c9edd20d40095bb6c
 
 | State | Commit |
 | --- | --- |
+| Reconciled website, offline update and simulator fixes | `f7236990b3164eed75b649741e507b287010ac13` |
+| Original SiteGround handoff before Olfi's derived build | `a20ae6cf1fa59d63c6727201ecb822e8bce751fe` |
 | Original main 0.6.9 | `ca600a5dd4a0dbb961def9960a15fc5a24ad5636` |
 | Original 0.7.0 RC1 | `32f5837b4464cfc49443e3c5d14f82db1de09387` |
 | Next before first Olfi integration | `58800c9e4eceb443fcdaba3aea71d370bf754e83` |
@@ -84,4 +86,4 @@ Keep these files private and verify a fresh clone. Never put source documents in
 
 ## Production dependency
 
-The observed public server reported 0.6.10 and the repository heads differed. Neither the bundle nor a checkout establishes equivalence with that deployment. Before any authorized change, obtain the exact previous deployed application through the owner, its independent configuration, secret references, asset digests, web server rules and private usage-store backup. Rehearse the previous build in isolated staging and confirm provider behavior with synthetic data and explicit approval. Roll back by routing to the previously verified instance and restoring compatible configuration, retaining usage counters. Report handles are in memory and will need a fresh run. The historic public PDF reader requires separate remediation. If the deployed revision cannot be recovered, stop the promotion.
+The original public Classic server reported 0.6.10. See the [subsequent homepage change](releases/2026-12-29-web.md). Neither the bundle nor a checkout establishes equivalence with that deployment. Before any authorized change, obtain the exact previous deployed application through the owner, its independent configuration, secret references, asset digests, web server rules and private usage-store backup. Rehearse the previous build in isolated staging and confirm provider behavior with synthetic data and explicit approval. Roll back by routing to the previously verified instance and restoring compatible configuration, retaining usage counters. Report handles are in memory and will need a fresh run. The historic public PDF reader requires separate remediation. If the deployed revision cannot be recovered, stop the promotion.

@@ -1,5 +1,13 @@
 # Research log
 
+## 2026-12-29 · Fourth handoff, provider access and pricing
+
+* [Published vs. supplied files](docs/releases/2026-12-29-web.md) and [full review timing](benchmark/policy-scaling.md). A second paired run with 12 repetitions and a batch-scoped cache key preserved all review IDs and exact controls. Repeated text benefited most. Small examples did not consistently improve.
+* [TypeSafe models](https://docs.typesafe.ai/models) still list `jev-1.14.0` and `jev-1.16.0`. The displayed aliases and [model guidance](https://help.typesafe.ai/articles/6507161062-which-model-version-am-i-using-what-is-jev-latest) are a reason to require explicit versions. The standard list rate is USD 0.042 per million input tokens. The stated USD 0.021 promotion applies to 1.16 through 31 December 2026 UTC. Output tokens are free at those listed rates. Region and order terms can change the charge. Never estimate an invoice from call counts.
+* The [Master Customer Agreement](https://typesafe.ai/legal/mca) dated 17 December permits integration into customer applications subject to its terms, restricts standalone resale and requires credential confidentiality. Do not promise hosted Jev customer-key storage, resell API calls or fund a shared pilot from individual quotas. Verify the actual order, authorized data classes and rights before a hosted launch. See [the full checklist](docs/research/jev.md). No credentials or paid inference were used for this review.
+* [Google ID token validation](https://developers.google.com/identity/gsi/web/guides/verify-google-id-token) and [OpenID Connect](https://developers.google.com/identity/openid-connect/openid-connect) require defenses appropriate to the selected flow. For GIS POST check both CSRF values. Verify issuer, audience, signature, expiry, nonce and stable subject. A login token alone does not grant MCP permissions.
+* [MCP authorization, 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) calls for RFC 9728 resource metadata, resource indicators in authorization and token requests, and audience-bound access tokens. [Security considerations](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations) rule out passing credentials through to third parties. Keep local stdio independent. A simulated identity boundary is no evidence of real provider interoperability.
+
 ## 2026-12-28 · Starting observations
 
 See [initial audit](docs/baseline.md) for reproducible measurements, historical pilot, ecosystem, limitations and the independent private and public MCP surfaces.
