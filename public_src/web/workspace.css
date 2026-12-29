@@ -1,0 +1,2 @@
+.links .small-link { display:none }
+@media(max-width:600px){.links .small-link{display:inline-flex}}

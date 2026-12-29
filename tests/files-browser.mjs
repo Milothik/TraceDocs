@@ -22,7 +22,7 @@ try {
   page.on('request', req => { if (!req.url().startsWith(url) && req.url().startsWith('http')) external.push(req.url()); });
   await page.setContent('<style>body{margin:60px;font:18px Arial}</style><p>First entry.</p><div style="break-before:page">The permit lasts 60 days.</div>');
   const pdf = await page.pdf({ format: 'A4' });
-  await page.goto(url + '/');
+  await page.goto(url + '/classic.html');
   const results = await page.evaluate(async data => {
     const { readDocument, renderPage } = await import('./next/files.js');
     const { verifyAnswer } = await import('./next/index.js');

@@ -15,7 +15,7 @@ const JSZip=globalThis.JSZip;
 const dir=await mkdtemp(join(process.cwd(),'tracedocs-import-'));
 const port=Number(process.env.TRACEDOCS_TEST_PORT||41771);
 const origin=`http://127.0.0.1:${port}`;
-const local=`${origin}/TraceDocs/`;
+const local=`${origin}/TraceDocs/classic.html`;
 const server=spawn(process.execPath,['app.mjs'],{env:{...process.env,PORT:String(port),TYPESAFE_API_KEY:'',TRACEDOCS_DATA_FILE:join(dir,'quota.json'),TRACEDOCS_BASE_PATH:'TraceDocs'},stdio:['ignore','pipe','pipe']});
 let browser;
 const calls=[], errors=[], consoleErrors=[], stubbedExternal=[];

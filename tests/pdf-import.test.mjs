@@ -39,8 +39,10 @@ test('PDF import can run after a failed parse, and a subsequent document starts 
   assert.deepEqual(a,[{text:'NEW_DOCUMENT_FIRST_LINE',location:'PDF page 1 · lines 1–1'}]);
 });
 test('CSP is restrictive and the UI has no inline event handler', async () => {
-  const html=await readFile(new URL('../public_src/index.html',import.meta.url),'utf8');
-  assert.doesNotMatch(html,/\son\w+\s*=/i);
+  for(const entry of ['index','classic']) {
+    const html=await readFile(new URL('../public_src/'+entry+'.html',import.meta.url),'utf8');
+    assert.doesNotMatch(html,/\son\w+\s*=/i);
+  }
   const worker=(await import('../worker/index.js')).default;
   const res=await worker.fetch(new Request('https://local.test/'),{});
   const csp=res.headers.get('content-security-policy');
