@@ -1,5 +1,6 @@
 import { el, block, icon, btn, label, p, sheet, t, statusLabel, category, flash, save } from './common.js';
 import { makeSession, maxSessionBytes } from './session.js';
+import { makeQueue } from '../next/queue.js';
 
 export const decisionName=key=>({
   pending:t('Pending','Pendiente'),retain:t('Keep answer','Conservar respuesta'),
@@ -66,6 +67,9 @@ export function exportMenu(s){
       save(snapshot,prefix+'workspace.json');
       s.dirty=false;
     }),label(t('For agents and reproducibility','Para agentes y reproducción')),
+    option(t('Decision queue · JSON','Cola de decisiones · JSON'),t('Only IDs, categories, decisions and checksums. No source text, filenames or notes.',
+      'Solo identificadores, categorías, decisiones y huellas. Sin documentos, nombres de archivo ni notas.'),
+      async()=>json(await makeQueue(report,s.notes),'queue')),
     option(t('Machine report · JSON','Informe para agentes · JSON'),t('Rule outputs and quoted evidence, without reviewer notes.',
       'Resultados del motor y evidencia citada, sin notas del revisor.'),()=>json(report,'review')),
     option(t('Replay input · JSON','Entrada de reproducción · JSON'),t('Full extracted sources and statements for impact-check.',

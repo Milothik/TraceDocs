@@ -4,6 +4,9 @@ import { example } from '../public_src/web/example.js';
 import { draftFrom,inputFrom,markEdits,makeSession,parseSession,freshNotes } from '../public_src/web/session.js';
 import { compareDocuments } from '../public_src/next/compare.js';
 import { reviewPolicyChange } from '../public_src/next/impact.js';
+import { makeQueue,checkQueue } from '../public_src/next/queue.js';
+import { reviewQueue } from '../server/impact.mjs';
+import { spawnSync } from 'node:child_process';
 
 test('workspace serialization keeps file line endings, reviewed claims and human notes separate',async()=>{
   const input=example();
@@ -45,4 +48,23 @@ test('restoring valid JSON cannot inject behavior into an annotation',async()=>{
   notes[0].decision='retain';
   notes[0].note='a'.repeat(2001);
   await assert.rejects(attempt());
+});
+test('minimal queues omit notes and source text, bind the review and never grant approval',async()=>{
+  const input=example();
+  const report=await reviewPolicyChange(input);
+  const notes=input.claims.map(freshNotes);
+  notes[0]={note:'private text',decision:'revise'};
+  const queue=await makeQueue(report,notes);
+  reviewQueue.parse(queue);
+  assert.doesNotMatch(JSON.stringify(queue),/private text|Service policy|We keep|audit logs|policy:/);
+  const run=data=>spawnSync(process.execPath,['scripts/tracedocs.mjs','queue-check','--sources','examples/policy-change-en.json'],
+    {input:JSON.stringify(data),encoding:'utf8'});
+  const result=JSON.parse(run(queue).stdout);
+  assert.equal(result.automaticApproval,false);
+  assert.equal(result.authenticityChecked,false);
+  assert.equal(result.decisions.revise,1);
+  await assert.rejects(checkQueue({...input,afterDate:'2026-12-29'},queue));
+  await assert.rejects(checkQueue(input,{...queue,source:'private text'}));
+  queue.rows[0].decision='retain';
+  assert.equal(run(queue).status,2);
 });

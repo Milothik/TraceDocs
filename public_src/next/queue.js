@@ -1,0 +1,28 @@
+// Pass review outcomes between tools without passing the source text.
+// IDs are ordinal within the exact reviewId. This is a digest, not a signature.
+import { canonical } from './receipt.js';
+import { check,sha256 } from './source.js';
+import { reviewPolicyChange,categories,impactLimits } from './impact.js';
+
+export const decisions=Object.freeze(['pending','revise','retain','escalate']);
+
+export async function makeQueue(report,entries){
+  check(report?.schema==='tracedocs.impact.v1' && typeof report.reviewId==='string' &&
+    /^[a-f0-9]{64}$/.test(report.reviewId) && report.automaticApproval===false,'Invalid impact report');
+  check(Array.isArray(entries) && entries.length===report.items.length && entries.length>=1 &&
+    entries.length<=impactLimits.claims,'Invalid review count');
+  const rows=report.items.map(({id,category},i)=>{
+    const decision=entries[i]?.decision;
+    check(id==='r'+(i+1) && categories.includes(category) && decisions.includes(decision),'Invalid queue entry');
+    return {id,category,decision};
+  });
+  const result={schema:'tracedocs.review-queue.v1',reviewId:report.reviewId,automaticApproval:false,rows};
+  return {...result,checksum:await sha256(canonical(result))};
+}
+export async function checkQueue(input,queue){
+  const report=await reviewPolicyChange(input);
+  const expected=await makeQueue(report,queue?.rows);
+  check(canonical(expected)===canonical(queue),'Queue mismatch');
+  return {status:'MATCH',reviewId:report.reviewId,checksum:expected.checksum,automaticApproval:false,
+    authenticityChecked:false,decisions:Object.fromEntries(decisions.map(d=>[d,expected.rows.filter(r=>r.decision===d).length]))};
+}

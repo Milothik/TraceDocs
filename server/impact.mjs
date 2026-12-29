@@ -3,10 +3,15 @@
 import { z } from 'zod';
 import { statuses,limits } from '../public_src/next/index.js';
 import { categories,impactLimits } from '../public_src/next/impact.js';
+import { decisions } from '../public_src/next/queue.js';
 import { id,reference,digest,count,coverage,day } from './artifacts.mjs';
 
 const text=z.string();
 const choices=z.enum(categories);
+export const reviewQueue=z.strictObject({schema:z.literal('tracedocs.review-queue.v1'),
+  checksum:digest,reviewId:digest,automaticApproval:z.literal(false),
+  rows:z.array(z.strictObject({id:z.string().regex(/^r(?:[1-9]\d?|100)$/),category:choices,decision:z.enum(decisions)}))
+    .min(1).max(impactLimits.claims)});
 const positive=z.int().positive();
 const fields={line:positive,page:positive.nullable(),section:text.nullable(),paragraph:positive.nullable(),
   start:count,end:positive,documentId:id,fragmentId:reference,version:digest,quote:text};

@@ -3,10 +3,11 @@
 import { canonical } from '../next/receipt.js';
 import { check, sha256, stringField } from '../next/source.js';
 import { impactLimits } from '../next/impact.js';
+import { decisions } from '../next/queue.js';
 
 const format='tracedocs.workspace.v1';
 export const maxSessionBytes=32*1024*1024;
-export const decisions=['pending','revise','retain','escalate'];
+export { decisions };
 export const freshNotes=()=>({decision:'pending',note:''});
 export const emptyDraft=()=>({before:{text:''},after:{text:''},beforeDate:'',afterDate:'',statements:''});
 export const draftFrom=({before,after,beforeDate,afterDate,claims})=>({

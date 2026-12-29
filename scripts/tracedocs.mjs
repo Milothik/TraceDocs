@@ -5,6 +5,7 @@ import { estimateEvaluationCost, verifyAnswer, inspectCollection, reviewCandidat
   makeReceipt, verifyReceipt, replayAudit, compareDocuments, toAnnotations } from '../public_src/next/index.js';
 import { example } from '../public_src/studio/example.js';
 import { reviewPolicyChange, replayImpact } from '../public_src/next/impact.js';
+import { checkQueue } from '../public_src/next/queue.js';
 
 const help = [
   'TraceDocs Next · local JSON CLI · no hosted provider',
@@ -12,6 +13,7 @@ const help = [
   'node scripts/tracedocs.mjs audit < input.json > audit.json',
   'node scripts/tracedocs.mjs impact < policy-change.json > review.json',
   'node scripts/tracedocs.mjs impact-check --sources policy-change.json < review.json',
+  'node scripts/tracedocs.mjs queue-check --sources policy-change.json < queue.json',
   'node scripts/tracedocs.mjs inspect | estimate | compare    (each reads JSON from stdin)',
   'node scripts/tracedocs.mjs replay | annotations           (each reads a full audit)',
   'node scripts/tracedocs.mjs receipt c1 | review c1         (each reads a full audit)',
@@ -44,7 +46,7 @@ async function loadSources(file) {
 }
 async function execute(name, parameter, flags) {
   if ((flags.ranking || flags.limit) && name!=='review') throw new TypeError();
-  if ((flags.sources && !['check','impact-check'].includes(name)) || (flags.nli && name !== 'audit') || (flags.guarded && !flags.nli))
+  if ((flags.sources && !['check','impact-check','queue-check'].includes(name)) || (flags.nli && name !== 'audit') || (flags.guarded && !flags.nli))
     throw new TypeError();
   if (name === 'demo') {
     if (parameter && !['es','en'].includes(parameter)) throw new TypeError();
@@ -60,6 +62,7 @@ async function execute(name, parameter, flags) {
   switch (name) {
     case 'impact': return reviewPolicyChange(data);
     case 'impact-check': return replayImpact(await loadJSON(flags.sources),data);
+    case 'queue-check': return checkQueue(await loadJSON(flags.sources),data);
     case 'inspect': return inspectCollection(data.documents, data);
     case 'compare': return compareDocuments(data.before, data.after);
     case 'estimate': return estimateEvaluationCost(data);

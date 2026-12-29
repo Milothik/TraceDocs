@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "tracedocs.review-queue.v1"
+    },
+    "checksum": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "reviewId": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "automaticApproval": {
+      "type": "boolean",
+      "const": false
+    },
+    "rows": {
+      "minItems": 1,
+      "maxItems": 100,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema1"
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "checksum",
+    "reviewId",
+    "automaticApproval",
+    "rows"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "__schema1": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^r(?:[1-9]\\d?|100)$"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "INCOMPLETE",
+            "CONFLICT",
+            "SCOPE",
+            "CONTEXT",
+            "LOST",
+            "MOVED",
+            "CITATION",
+            "CHANGED",
+            "UNVERIFIED",
+            "UNCHANGED"
+          ]
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "revise",
+            "retain",
+            "escalate"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "category",
+        "decision"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
