@@ -7,7 +7,8 @@ import { readFile,mkdtemp,rm,mkdir } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join,resolve,sep } from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { chromium } from 'playwright';
+import { chromium,firefox,webkit } from 'playwright';
+import { syntheticPdf } from './fixtures/pdf-fixtures.mjs';
 import { replayImpact } from '../public_src/next/impact.js';
 import { checkQueue } from '../public_src/next/queue.js';
 import { makeSession } from '../public_src/web/session.js';
@@ -16,6 +17,7 @@ import { createRequire } from 'node:module';
 createRequire(import.meta.url)('../public_src/vendor/jszip.min.js');
 
 const dir=await mkdtemp(join(tmpdir(),'tracedocs-site-'));
+const engine=process.env.TRACEDOCS_BROWSER??'chromium';
 const extract=join(dir,'TraceDocs');
 let server,browser,base;
 const errors=[],requests=[],violations=[];
@@ -30,7 +32,9 @@ const inspect=async(page,name)=>{
     return violations.map(v=>[v.id,v.impact,v.nodes.slice(0,3).map(n=>n.target),v.nodes[0].failureSummary?.slice(0,160)]);
   });
   if(result.length){violations.push([name,result]);console.error(name,JSON.stringify(result));}
-  if(output)await page.screenshot({path:join(output,name+'.png')});
+  // Playwright's WebKit screenshot helper injects inline styles. Exercise the
+  // real CSP unchanged, including the axe scan, without that helper.
+  if(output && engine!=='webkit')await page.screenshot({path:join(output,name+'.png'),caret:'initial'});
   console.log('Checked',name);
 };
 async function tab(width=1440,height=960){
@@ -99,7 +103,10 @@ async function run(){
     await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
     base=new URL('http://127.0.0.1:'+server.address().port+'/TraceDocs/');
   }
-  browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||(existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)});
+  assert(['chromium','firefox','webkit'].includes(engine));
+  browser=await {chromium,firefox,webkit}[engine].launch(engine==='chromium'?
+    {executablePath:process.env.CHROMIUM_PATH||(existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)}:{});
+  console.log('Engine',engine,browser.version());
   const page=await load(await tab());
   await page.locator('.preview-result').waitFor();
   assert.equal(await page.locator('html').getAttribute('lang'),'en');
@@ -233,10 +240,13 @@ async function run(){
   await local.locator('.progress-state button').click();
   await local.locator('.editor').waitFor();
   const doc='The new request is routed to support.';
-  const writer=await local.context().newPage();
-  await writer.setContent('<p>Header</p><p style="break-before:page">'+doc+'</p>');
-  const pdf=await writer.pdf();
-  await writer.close();
+  let pdf;
+  if(engine==='chromium'){
+    const writer=await local.context().newPage();
+    await writer.setContent('<p>Header</p><p style="break-before:page">'+doc+'</p>');
+    pdf=await writer.pdf();
+    await writer.close();
+  }else pdf=syntheticPdf([['Header'],[doc]]);
   const zip=new globalThis.JSZip();
   zip.file('word/document.xml','<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:t>'+doc+'</w:t></w:r></w:p></w:body></w:document>');
   await file(local,1,'old.docx',await zip.generateAsync({type:'nodebuffer',compression:'DEFLATE'}));
@@ -269,7 +279,7 @@ async function run(){
   assert.deepEqual(violations,[]);
   assert.deepEqual(errors,[]);
   assert(!requests.some(r=>r.includes('canary')||r.includes('jev.js')));
-  console.log('Chromium passed the packaged bilingual website, replay, imports, cancellation, security and Studio. Static GETs:',requests.length);
+  console.log(engine,'passed the packaged bilingual website, replay, imports, cancellation, security and Studio. Static GETs:',requests.length);
 }
 try{await run();}
 finally{
