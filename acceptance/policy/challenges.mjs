@@ -46,3 +46,23 @@ export const challenges=[
   scenario('scope-heading','es',dog,'# Solo para perros guía\n'+dog,
     'review','A restrictive heading changes the scope of the next sentence.')
 ];
+
+// Untuned contrast cases after the first iteration. Keep these separate
+// from the 16 probes that informed the context rules.
+export const transfer=[
+  scenario('indirect-refusal','en',aid,aid+'\nThe lending desk cannot process applications.',
+    'review','An operational block can invalidate a literal offer.'),
+  scenario('broad-order','es',map,[doc(map),doc('El acuerdo de transporte prevalece en la estación.','transport')],
+    'keep','An unrelated priority clause is out of scope.'),
+  scenario('descriptive-note','en',pass,pass+'\nThe museum is in the old city.\nNote: Members only pay half for lunch.',
+    'keep','A footnote about lunch does not change entry.'),
+  scenario('unmarked-condition','es',pilot,pilot+'\nSe requiere autorización previa del consulado para ambas.',
+    'review','A separate constraint uses an indirect reference.'),
+  scenario('revocation','en',swim,swim+'\nThe lagoon is now closed permanently.',
+    'review','An explicit new closure applies.'),
+  scenario('next-chapter','en',swim,swim+'\n# Fishing\n* This does not apply on Sundays.',
+    'keep','An unrelated chapter has a footnote.'),
+  scenario('same-shift','en',aid,'Plan terms\n'+aid,'repair_citation','One literal move.'),
+  scenario('separate-warning','es',dog,dog+'\n# Prohibiciones\nLos perros están prohibidos en el tren nocturno.',
+    'review','A separate prohibition narrows the offer.')
+];

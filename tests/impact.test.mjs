@@ -96,3 +96,29 @@ test('the local CLI replays exported changes against the original input and refu
   assert.equal(edited.status,2);
   assert.doesNotMatch(edited.stderr,/sensitive-user-text/);
 });
+test('scope alerts do not depend on sibling claims, future restrictions or document order', async()=>{
+  const text=claim+'\nThis does not apply to annual subscriptions.';
+  const source={id:'policy',name:'A',text};
+  const appendix={id:'future',name:'B',text:'A new agreement takes precedence.',validFrom:'2027-01-01'};
+  for(const claims of [[claim],[claim,'Annual subscriptions expire every year.']]){
+    const input={before:{text:claim},after:{documents:[source,appendix]},afterDate:'2026-07-07',claims};
+    const result=await reviewPolicyChange(input);
+    assert.deepEqual(result.items[0].after.context.map(c=>c.method),['adjacent_cue']);
+    assert.equal(result.after.documents[1].active,false);
+    assert.equal(result.after.fragments,2);
+    assert.equal((await reviewPolicyChange({...input,afterDate:null})).items[0].category,'INCOMPLETE');
+    const active=await reviewPolicyChange({...input,afterDate:'2027-01-01'});
+    assert.deepEqual(active.items[0].after.context.map(c=>c.documentId),['policy','future']);
+  }
+});
+test('a PDF without a text layer on one page needs manual extraction review',async()=>{
+  const result=await reviewPolicyChange({before:{text:claim},after:{text:claim,warnings:['PDF_PAGE_WITHOUT_TEXT']},claims:[claim]});
+  assert.equal(result.items[0].category,'INCOMPLETE');
+  assert.equal(result.items[0].after.status,'SUPPORTED');
+  assert.equal(result.automaticApproval,false);
+});
+test('comparison rejects a silent rename of the policy, unknown keys and ambiguous versions',async()=>{
+  for (const before of [{text:claim,id:'wrong'},{documents:[{text:claim,name:'doc',id:'a',apiKey:'bogus'}]},
+    {documents:[{text:claim,name:'doc',id:'a'},{text:claim,name:'doc',id:'a'}]}])
+    await assert.rejects(reviewPolicyChange({before,after:{text:claim},claims:[claim]}));
+});

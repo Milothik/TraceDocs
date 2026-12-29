@@ -2,7 +2,7 @@ import { readFile,writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { reviewPolicyChange } from '../../public_src/next/impact.js';
-import { challenges } from './challenges.mjs';
+import { challenges,transfer } from './challenges.mjs';
 
 let attempts=0;
 globalThis.fetch=async()=>{attempts++;throw new Error('Offline test');};
@@ -49,15 +49,15 @@ async function run(inputs){
   return {proxy:metrics('proxy'),impact:metrics('actual'),cases};
 }
 const result={schema:'tracedocs.policy-development.v1',fixtureHash,
-  olfi:await run(cases),challenge:await run(challenges),networkAttempts:attempts};
+  olfi:await run(cases),challenge:await run(challenges),transfer:await run(transfer),networkAttempts:attempts};
 assert.equal(attempts,0);
-for(const [set,{impact,cases}] of Object.entries({olfi:result.olfi,challenge:result.challenge})){
+for(const [set,{impact,cases}] of Object.entries({olfi:result.olfi,challenge:result.challenge,transfer:result.transfer})){
   console.log(set,impact);
   console.table(cases.filter(c=>c.expected!==c.actual).map(({id,category,actual,expected})=>({id,category,actual,expected})));
 }
 const file=new URL('./results.json',import.meta.url);
 if(process.argv.includes('--write')) await writeFile(file,JSON.stringify(result,null,2)+'\n');
 else assert.deepEqual(result,JSON.parse(await readFile(file)),'Development results changed. Inspect before updating.');
-if(process.argv.includes('--strict')) for(const suite of [result.olfi,result.challenge]) {
+if(process.argv.includes('--strict')) for(const suite of [result.olfi,result.challenge,result.transfer]) {
   assert.equal(suite.impact.missedReview+suite.impact.missedRelocations,0,'Review or citation misses unresolved');
 }

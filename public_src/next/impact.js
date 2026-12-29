@@ -10,7 +10,10 @@ export const impactLimits = Object.freeze({ claims:100, pairsPerVersion:20000, q
 export const categories = Object.freeze(['INCOMPLETE','CONFLICT','SCOPE','CONTEXT','LOST','MOVED',
   'CITATION','CHANGED','UNVERIFIED','UNCHANGED']);
 const schema = 'tracedocs.impact.v1';
-const rule = 'context-review/2';
+const rule = 'context-review/3';
+const precedence = /\b(?:takes? precedence|overrides?|supersedes?|prev[aá]lece[n]?|tiene[n]? prioridad|deja[n]? sin efecto)\b/iu;
+const suspension = /\b(?:suspended|suspension|discontinued|closed (?:indefinitely|permanently)|permanently closed|no longer|prohibited|suspendid[oa]s?|suspensi[oó]n|cerrad[oa]s? (?:definitivamente|permanentemente)|ya no|prohibid[oa]s?)\b/iu;
+const footnote = /^(?:[*†‡]+|\[\d{1,3}\]|(?:note|nota)\s*\d*[:.])/iu;
 const cues = /\b(?:except(?:ion|ions|o)?|exclu(?:de[ds]?|sions?|id[oa]s?|ye[n]?|ir)|unless|ineligible|not (?:available|eligible|covered|applicable|included)|does not apply|only (?:for|if|when|to)|subject to|provided that|excepci[oó]n(?:es)?|salvo|a menos que|no (?:se aplica|aplica|incluye|cubre|disponible)|s[oó]lo (?:para|si)|sujet[oa]s? a|siempre que)\b/iu;
 const ignored = new Set(('this that their these those with when which from they will only also under your each shall have must after '+
   'para este esta estos estas desde cada como tiene todas todos cuando durante pueden puede solo mismo misma sobre entre '+
@@ -26,26 +29,33 @@ function terms(text) {
 function cueIndex(fragments, claims) {
   const topics = claims.map(c => terms(c.text));
   const locations = claims.map(c => {
-    const excerpts = new Map(), lines = new Set();
+    const excerpts = new Map(), lines = new Set(), sections = new Set();
     for (const e of c.evidence) {
       if (!excerpts.has(e.fragmentId)) excerpts.set(e.fragmentId, []);
       excerpts.get(e.fragmentId).push(e.quote);
       lines.add(JSON.stringify([e.documentId,e.page,e.section,e.line]));
+      sections.add(JSON.stringify([e.documentId,e.section]));
     }
-    return {excerpts,lines};
+    return {excerpts,lines,sections};
   });
   const signals = claims.map(()=>[]);
   for (const f of fragments) {
-    if (!f.active || !cues.test(f.text)) continue;
-    const words = terms(f.text);
+    if (!f.active) continue;
+    const order=precedence.test(f.text);
+    if (!order && !cues.test(f.text) && !suspension.test(f.text)) continue;
+    const words = [...terms(f.text)];
+    const note = footnote.test(f.text);
+    const section = JSON.stringify([f.documentId,f.section]);
     const adjacent = [f.line-1,f.line,f.line+1].map(n=>JSON.stringify([f.documentId,f.page,f.section,n]));
     for (const [i,location] of locations.entries()) {
       if (location.excerpts.get(f.id)?.includes(f.text.trim())) continue;
-      const matches = Array.from(words).some(w => topics[i].has(w));
+      const matches = words.some(w => topics[i].has(w));
       // Another claim in the batch must never suppress a nearby exception.
       const nearby = adjacent.some(key=>location.lines.has(key));
-      if (matches || nearby) signals[i].push({
-        method:matches?'topic_cue':'adjacent_cue',relation:null,fragmentId:f.id,documentId:f.documentId,
+      const method=order?'precedence_cue':matches?'topic_cue':nearby?'adjacent_cue':
+        note && location.sections.has(section)?'footnote_cue':null;
+      if (method) signals[i].push({
+        method,relation:null,fragmentId:f.id,documentId:f.documentId,
         quote:f.text,line:f.line,page:f.page,section:f.section,paragraph:f.paragraph,
         start:f.start,end:f.end,version:f.version
       });
