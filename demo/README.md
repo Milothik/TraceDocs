@@ -3,10 +3,13 @@
 **[Download the desktop ZIP](https://raw.githubusercontent.com/Milothik/TraceDocs/refs/heads/codex/tracedocs-next/demo/TraceDocs-Next-portable.zip)** · [SHA-256 checksums](SHA256SUMS) · [One-minute tour](../README.md#try-it-in-one-minute)
 
 1. Extract the ZIP. If GitHub opens a file preview, choose **Download raw file** first.
-2. Open **TraceDocs-Next.html** in a recent desktop version of Chrome or Chromium. Studio opens in English. Use **EN** in the toolbar to select Spanish.
-3. Select claim **01** and compare the highlighted sentence with the answer. Select **05** to see a supported statement with a bad citation.
+2. Open **TraceDocs.html** in a recent desktop version of Chrome or Chromium. Choose **Try the demo**. Select **ES** to switch to Spanish.
+3. Choose answer **01** to see a changed duration, **02** to inspect a separate exception and **03** for a moved citation. Select **Use my documents** for a private review.
+4. For a single answer across several documents, open **TraceDocs-Next.html** or select **Evidence Studio**. Its original five-claim demonstration is unchanged.
 
-The download contains the HTML with its licenses and [README.txt](README.txt). The browser computes the synthetic example with local rules, without a server or API key. Full reports include the submitted texts. Keep those downloads private. See the [walkthrough](../docs/presentation.md), [measured limits](../BENCHMARK_RESULTS.md) and [data flows](../SECURITY.md).
+Keep the two HTML files beside each other. Each contains the code, fonts, libraries and licenses needed to run it. [README.txt](README.txt) includes both tours. Local reviews run without an account, server or API key. The GitHub documentation links require a network connection. The downloadable ZIP is for desktop use. Build the [static website](../docs/siteground.md) separately for hosting.
+
+Treat all source text as untrusted. Keep the downloads private, particularly saved workspaces and replay inputs. A saved workspace includes both extracted texts and reviewer notes. It omits original binary files. See [policy review](../docs/policy-review.md), [known misses](../BENCHMARK_RESULTS.md) and [data flows](../SECURITY.md).
 
 ## Verify a download
 
@@ -28,7 +31,7 @@ npm run portable
 python3 scripts/package-demo.py --check
 ```
 
-The check compares each archived file with the local build and all three hashes with the manifest. To publish an intentional Studio change, first install the pinned Playwright browser with `npx playwright install chromium` if needed. Then test both ways of opening the HTML and rebuild the two-file archive.
+The check compares each archived file with the local build and all four hashes with the manifest. To publish an intentional Studio change, first install the pinned Playwright browser with `npx playwright install chromium` if needed. Then test both ways of opening the HTML and rebuild the two-file archive.
 
 ```sh
 npm run test:portable

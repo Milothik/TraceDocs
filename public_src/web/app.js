@@ -10,7 +10,7 @@ function selectLanguage(value){
   document.documentElement.lang=value;
   const url=new URL(location.href);
   url.searchParams.set('lang',value);
-  history.replaceState(null,'',url);
+  if(location.protocol!=='file:')history.replaceState(null,'',url);
   render(true);
 }
 function header(work){

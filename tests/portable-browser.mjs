@@ -60,4 +60,37 @@ try {
     console.log('Verified offline', name);
   }
   assert.deepEqual(errors,[]);
+  const policy=await browser.newPage({offline:true,viewport:{width:1280,height:840}});
+  policy.setDefaultTimeout(12000);
+  policy.on('pageerror',e=>{errors.push(e.message);console.error(e.message.slice(0,200));});
+  policy.on('console',e=>{if(e.type()==='error')errors.push(e.text().slice(0,180));});
+  policy.on('request',r=>{if(r.url().startsWith('http')&&!r.isNavigationRequest())errors.push('network request');});
+  const entry=direct?pathToFileURL('dist/TraceDocs.html').href:'http://localhost/TraceDocs.html';
+  if(!direct)await policy.route(entry,r=>r.fulfill({contentType:'text/html',path:'dist/TraceDocs.html'}));
+  await policy.goto(entry);
+  await policy.locator('.preview-result').waitFor();
+  await policy.locator('.languages [lang=es]').click();
+  await policy.locator('.hero .primary').click();
+  await policy.locator('.detail').waitFor();
+  assert.equal(await policy.locator('.answer-row').count(),6);
+  assert.match(await policy.locator('#statement-title').innerText(),/90 días/);
+  const studio=await policy.locator('.links a').nth(1).getAttribute('href');
+  assert.equal(studio,new URL('TraceDocs-Next.html?lang=es',entry).href);
+  await policy.locator('.languages [lang=en]').click();
+  await policy.locator('.detail').waitFor();
+  await policy.locator('.results .work-title .quiet').click();
+  await policy.locator('#before').fill('The permit lasts 60 days.');
+  await policy.locator('input[type=file]').nth(2).setInputFiles({
+    name:'permit.pdf',mimeType:'application/pdf',buffer:syntheticPdf([['The permit lasts 20 days.']])
+  });
+  await policy.locator('.file-label').filter({hasText:'permit.pdf'}).waitFor();
+  await policy.locator('#statements').fill('The permit lasts 60 days.');
+  await policy.locator('.run-bar .primary').click();
+  await policy.locator('.detail').waitFor();
+  assert.match(await policy.locator('.after .excerpt').innerText(),/20 days/);
+  await policy.locator('.after .quote-link').click();
+  await policy.locator('.pdf-preview .btn').click();
+  await policy.locator('canvas').waitFor();
+  console.log('Verified offline website, both languages, policy comparison and PDF preview');
+  assert.deepEqual(errors,[]);
 } finally { await browser.close(); }

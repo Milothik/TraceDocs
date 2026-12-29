@@ -42,3 +42,41 @@ html = html.replace('</body>', () => '<template id="licenses">' + licenses.join(
 await mkdir('dist', { recursive: true });
 await writeFile('dist/TraceDocs-Next.html', html);
 console.log('Portable Studio built in dist/TraceDocs-Next.html');
+
+// Keep the workspace as a second standalone entry. Only the optional Studio
+// link needs a sibling file. A file URL cannot start a module worker by path.
+const reviewWorker=await packageJS('../web/impact-worker.js');
+const webSource=await packageJS('../web/app.js',{
+  plugins:[{
+    name:'portable-review',
+    setup(builder){
+      builder.onLoad({filter:/(?:workspace|common|files)\.js$/},async({path})=>{
+        let contents=await readFile(path,'utf8');
+        if(path.endsWith('workspace.js')){
+          contents='const inlineWorker='+workerBlob(reviewWorker)+';\n'+
+            contents.replace("new Worker(new URL('./impact-worker.js',import.meta.url),{type:'module'})",'new Worker(inlineWorker)');
+        }
+        if(path.endsWith('common.js')){
+          contents=contents.replace("new URL('../studio/index.html?lang='+lang(),import.meta.url)",
+            "new URL('./TraceDocs-Next.html?lang='+lang(),location.href)");
+        }
+        if(path.endsWith('files.js')){
+          contents='const inlinePdf='+workerBlob(pdf)+';\n'+
+            contents.replace("new URL('../vendor/pdf.worker.min.js', import.meta.url).href",'inlinePdf');
+        }
+        return {contents,loader:'js'};
+      });
+    }
+  }]
+});
+const bundled=webSource.replace(/<\/script/gi,'<\\/script');
+const styles=await read('studio/fonts.css')+'\n'+await read('web/site.css')+'\n'+await read('web/workspace.css');
+const localPolicy=policy.replace(digest(js),digest(bundled)).replace(digest(css),digest(styles));
+const reviewHTML=(await read('index.html'))
+  .replace(/<meta http-equiv="Content-Security-Policy"[^>]+>/,()=>'<meta http-equiv="Content-Security-Policy" content="'+localPolicy+'">')
+  .replace(/  <link rel="stylesheet"[\s\S]*?<\/script>/,()=>'<style>'+styles+'</style><script type="module">'+bundled+'</script>')
+  .replace('</body>',()=>'<template id="licenses">'+licenses.join('\n').replaceAll('&','&amp;').replaceAll('<','&lt;')+'</template></body>');
+if(!reviewHTML.includes('sha256-'+digest(bundled))||reviewHTML.includes('src="./web/'))
+  throw new Error('Review portable entry points');
+await writeFile('dist/TraceDocs.html',reviewHTML);
+console.log('Portable policy review built in dist/TraceDocs.html');

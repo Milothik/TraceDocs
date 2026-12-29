@@ -1,11 +1,27 @@
 TraceDocs Next 0.8.0-dev
-Offline document audit
+Offline policy review and document audit
 
-Extract both files and open TraceDocs-Next.html in recent desktop Chrome
-or Chromium. The example runs locally. No account, server or API key is
-required. Use the EN menu to switch to Spanish.
+Extract all files into the same folder and open TraceDocs.html in a
+recent desktop Chrome or Chromium browser. The examples run locally.
+No account, server or API key is required. Choose ES for Spanish.
 
-A one-minute tour
+Policy review in one minute
+
+Select Try the demo. These two service policies are fictional.
+01  Check how a 90-day claim conflicts with the new 30-day policy.
+02  Read the separate exception for annual subscriptions.
+03  Inspect the citation that moved from policy:6 to policy:7.
+    Choose Policy edits to inspect changes independently of the rules.
+    Choose Export to download a report or save a workspace.
+
+Use my documents starts a separate review. Enter one claim per line.
+Always check both originals. Local rules can miss indirect restrictions.
+The workspace includes both extracted texts and any reviewer notes.
+Keep sensitive downloads private. Closing the tab clears unsaved work.
+
+Evidence Studio
+
+Open TraceDocs-Next.html to audit one answer across multiple sources.
 
 01  Compare the 90-day claim with the 30 days on line 7 of the policy.
 02  Open Graph. The guide and policy share a source.

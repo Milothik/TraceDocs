@@ -1,4 +1,4 @@
-"""Build or verify the small, offline Studio download linked from the README."""
+"""Build or verify the offline review and Studio download linked from the README."""
 import argparse
 from hashlib import sha256
 from pathlib import Path
@@ -8,7 +8,7 @@ root = Path(__file__).resolve().parents[1]
 folder = root / "demo"
 zip_path = folder / "TraceDocs-Next-portable.zip"
 manifest = folder / "SHA256SUMS"
-files = [root / "dist/TraceDocs-Next.html", folder / "README.txt"]
+files = [root / "dist/TraceDocs.html", root / "dist/TraceDocs-Next.html", folder / "README.txt"]
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--check", action="store_true")
