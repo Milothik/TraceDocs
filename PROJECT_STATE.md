@@ -35,3 +35,7 @@ Remote branch verified at 9b4f6eba8bdb63b563cd6e7b52cb342ed59417bd. Direct Drive
 ## 01:11 UTC · private operation
 
 d3c4bdd was verified on the remote. SECURITY.md maps data flows, retention, access and provider boundaries. The Node preview now disables all API and MCP paths, a public binding requires an explicit Next token even on loopback, and Next uses TRACEDOCS_NEXT_JEV_API_KEY with its own call ceiling. Enabling one provider path cannot enable the other using a shared environment variable. Eleven focused configuration, retention and official MCP checks passed. No live inference used.
+
+## 01:16 UTC · recovery drill and external documentation
+
+6ff62ffe03e48ef944ef9b7456002b8244fefae7 was verified on the remote. Created and verified a full five-ref Git bundle. Cloned the bundle in an empty directory, ran git fsck --full, npm ci, build, validate, schema checks and 107 tests with historical controls. Spanish replay returned MATCH, zero network calls. The receipt checked both input texts and one range. npm audit reported zero known registry vulnerabilities. Two subsequent integration tests ran examples/agent.mjs via stdio and examples/http.mjs via real authenticated NDJSON. Installation, architecture, API, MCP, data flow, recovery, contribution and agent guides are linked from both README editions. No provider traffic or production changes.

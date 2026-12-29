@@ -36,3 +36,9 @@ node scripts/tracedocs.mjs check --sources examples/audit-es.json < data/recibo.
 ```
 
 En la interfaz local no hacen falta claves. Los archivos con texto escaneado, tablas complejas, inferencias entre documentos y paráfrasis deben revisarse. El método local no recuperó las frases científicas anotadas en SciFact. Consulta [las mediciones](../BENCHMARK_RESULTS.md), [el trabajo de Olfi](../experiments/olfi/README.md) y [los pasos pendientes](../NEXT_STEPS.md).
+
+## Para integrar o continuar el proyecto
+
+Los [ejemplos de MCP](../examples/agent.mjs) y [HTTP](../examples/http.mjs) son ejecutables. En el repositorio encontrarás la [arquitectura y las reglas de decisión](architecture.md), [API](api.md), [MCP y WebMCP](mcp.md), [guía para agentes](agents.md), [esquemas JSON](../schemas/README.md), [seguridad y privacidad](../SECURITY.md), [despliegue](deployment.md), [recuperación](recovery.md), [contribuciones](../CONTRIBUTING.md) y [cambios](../CHANGELOG.md). La documentación técnica ampliada está en inglés.
+
+La rama de trabajo es codex/tracedocs-next. Consulta [estado](../PROJECT_STATE.md), [decisiones](../DECISIONS.md), [investigación](../RESEARCH_LOG.md) y [hoja de ruta](../ROADMAP.md) para retomar una sesión. El despliegue público anterior difiere del código recuperado. Evita abrir archivos PDF de procedencia incierta allí hasta que el propietario verifique la actualización del lector.

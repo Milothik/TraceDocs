@@ -1,0 +1,26 @@
+# Changelog
+
+## 0.8.0-dev · 28–29 December 2026 · development only
+
+### Added
+
+* Bilingual Studio, local extraction, complete-answer auditing, exact extracted text references, explicit coverage, a source comparison view and inspectable graph.
+* Time-bounded source scope, known-dependence grouping and removal sensitivity. Optional Jev adapter with a pinned model, request budgets and explicit uncalibrated signals.
+* Local receipts, offline replay, W3C-style JSON-LD selectors and draft 2020-12 contracts for agent tools and exports.
+* Private Node JSON and streaming interfaces, official MCP SDK stdio and Streamable HTTP clients and revocable browser-agent reads.
+* Original Olfi acceptance fixtures, reproduced retrieval study, optional reading suggestions, 1,200 synthetic benchmark cases, a SciFact protocol and an independent MeaningCI regression adapter.
+
+### Changed
+
+* Node 22.13+ is required for the revised PDF reader. Bundled PDF.js and JSZip were updated with integrity checks. Unsupported geometry is withheld.
+* Classic question routes remain available at their former paths. Next tools are separate. A classic Jev key cannot activate Next. A Next key cannot activate classic. See [deployment and migration](docs/deployment.md).
+* Next retention is opt-in and time-limited. Export validation rejects invalid formats before dereferencing a handle. The static demo disables all data routes.
+
+### Known issues
+
+* The local baseline misses paraphrases and many contradictions. SciFact transfer was poor. The optional NLI and Olfi arms have different goals and costs. See [all results](BENCHMARK_RESULTS.md).
+* PDF image-only pages, visual structure, multi-hop reasoning, independent human validation, broader interoperability and the exact older public deployment remain open. See [release criteria](ROADMAP.md).
+
+## 0.7.0 RC1 · starting point
+
+The [candidate commit](https://github.com/Milothik/TraceDocs/commit/32f5837b4464cfc49443e3c5d14f82db1de09387) preserved source coverage and isolated evidence across document changes. See [measured comparison](docs/baseline.md) and [earlier releases](CHANGES.md).

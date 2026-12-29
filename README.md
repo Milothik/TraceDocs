@@ -71,6 +71,14 @@ The caller supplies the answer. The engine splits explicit claims, reads the act
 | MCP stdio | node server/stdio.mjs | Same seven tools in a local child process. |
 | Original APIs | /TraceDocs/mcp and classic routes | Historical question flow and quota. A configured Jev server can send content externally. |
 
+## Reference
+
+[Architecture and decision rules](docs/architecture.md) · [API](docs/api.md) · [MCP and WebMCP](docs/mcp.md) · [Agent guide](docs/agents.md) · [JSON Schemas](schemas/README.md)
+
+[Private deployment](docs/deployment.md) · [Recovery](docs/recovery.md) · [Security and data flows](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+
+Try the official SDK client with `node examples/agent.mjs`. With the local service running, `node examples/http.mjs` reads streaming progress and validates a single claim from a synthetic audit. Both examples remove the retained record.
+
 ## Current evidence
 
 The [results ledger](BENCHMARK_RESULTS.md) includes unfavorable findings. Local audit got 154/240 synthetic test decisions correct but recovered **zero of 366** annotated SciFact dev sentences. The optional [NLI experiment](experiments/nli/README.md) improves some controlled examples and also makes errors. A high scan coverage cannot establish adequate retrieval. Never use an automated verdict alone for a consequential decision.
