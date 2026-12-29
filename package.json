@@ -19,7 +19,8 @@
     "acceptance": "node acceptance/run.mjs",
     "mcp": "node server/stdio.mjs",
     "preview": "node tools/preview.mjs",
-    "schemas": "node scripts/schemas.mjs"
+    "schemas": "node scripts/schemas.mjs",
+    "test:php": "node --test tests/php-smoke.mjs"
   },
   "devDependencies": {
     "@modelcontextprotocol/client": "2.6.0",

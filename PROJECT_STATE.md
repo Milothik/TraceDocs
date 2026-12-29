@@ -39,3 +39,7 @@ d3c4bdd was verified on the remote. SECURITY.md maps data flows, retention, acce
 ## 01:16 UTC · recovery drill and external documentation
 
 6ff62ffe03e48ef944ef9b7456002b8244fefae7 was verified on the remote. Created and verified a full five-ref Git bundle. Cloned the bundle in an empty directory, ran git fsck --full, npm ci, build, validate, schema checks and 107 tests with historical controls. Spanish replay returned MATCH, zero network calls. The receipt checked both input texts and one range. npm audit reported zero known registry vulnerabilities. Two subsequent integration tests ran examples/agent.mjs via stdio and examples/http.mjs via real authenticated NDJSON. Installation, architecture, API, MCP, data flow, recovery, contribution and agent guides are linked from both README editions. No provider traffic or production changes.
+
+## 07:37 UTC · pre-publication review
+
+The remote branch was read back at 123195f1193d0e4b6c623091cf332bb69843b5f0. GitHub reports main as the default. A direct Drive folder listing and a cross-folder search at 07:37 UTC found no later TraceDocs handoff. The local PHP 8.4.27 test initially found that classic inspect_document accepted unknown fields and empty argument arrays despite its declared schema. The PHP adapter now checks allowed argument keys and distinguishes an empty object from an array. All three isolated checks passed after the fix, including simulated provider errors, quota and preview coverage. The Node suite passed 109 tests with historical controls. No hosted provider calls.

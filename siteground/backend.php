@@ -145,6 +145,12 @@ function read_json_body() {
     $size=(int)($_SERVER['CONTENT_LENGTH']??0); if ($size>1800000) send_json(['error'=>'Request too large'],413);
     $raw=file_get_contents('php://input'); if (strlen($raw)>1800000) send_json(['error'=>'Request too large'],413);
     $data=json_decode($raw,true); if (!is_array($data)) send_json(['error'=>'Invalid JSON'],400);
+    // Associative decoding makes both {} and [] look like an empty array.
+    // Preserve this distinction for the zero-argument MCP inspection tool.
+    if (($data['method']??null)==='tools/call' && ($data['params']['arguments']??null)===[]) {
+        $rawArgs=json_decode($raw)->params->arguments??null;
+        if (!is_object($rawArgs)) $data['params']['arguments']=null;
+    }
     return $data;
 }
 try {
@@ -167,8 +173,9 @@ try {
         if ($input['method']==='tools/list') mcp_reply($id,['tools'=>tool_definitions()]);
         if ($input['method']!=='tools/call') mcp_error($id,-32601,'Method not found');
         $name=$input['params']['name']??null; $args=$input['params']['arguments']??null;
-        if (!in_array($name,array_column(tool_definitions(),'name'),true)) mcp_error($id,-32602,'Unknown tool');
-        if (!is_array($args)) mcp_error($id,-32602,'Invalid arguments');
+        $schemas=array_column(tool_definitions(),'inputSchema','name');
+        if (!is_string($name) || !isset($schemas[$name])) mcp_error($id,-32602,'Unknown tool');
+        if (!is_array($args) || array_diff_key($args,(array)$schemas[$name]['properties'])) mcp_error($id,-32602,'Invalid arguments');
         $case=demo_case(); $blocks=case_blocks($case); $document=['id'=>'research-case','name'=>$case['title'],'source_url'=>$case['url']];
         if ($name==='inspect_document' || $name==='search_case_evidence') { if ($name==='search_case_evidence' && !valid_question($args['query']??null)) mcp_error($id,-32602,'Invalid query'); $output=['document_id'=>'research-case','document'=>$case['title'],'source_url'=>$case['url'],'block_count'=>count($blocks),'blocks'=>$blocks,'evaluated_by_jev'=>false,'retrieval_filter'=>false]; }
         else {

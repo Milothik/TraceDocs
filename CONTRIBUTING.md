@@ -46,3 +46,5 @@ Check EN/ES labels, mobile layout, keyboard focus, motion preference, errors, em
 Describe the user impact, data boundary, tests actually run and any compatibility change. Link source evidence for research claims. If a method reduces work, include cost and evidence loss on identical inputs. Keep post-audit candidates distinct from judgment. A model score must not become a probability of truth without separate calibration evidence. Never hide a missed passage behind coverage or exclude failures from denominators.
 
 Update the relevant documentation and [continuity ledger](AGENTS.md). Use the private channel in [SECURITY.md](SECURITY.md) for sensitive findings. Do not change main, use shared inference budgets or deploy production as part of routine contribution checks.
+
+For the classic SiteGround adapter, run `npm run test:php` with PHP 8, cURL and mbstring after building. See the [isolated PHP test](docs/deployment.md#local-php-compatibility-check).

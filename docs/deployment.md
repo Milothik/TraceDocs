@@ -56,3 +56,7 @@ The Next development service previously read the classic key. Migrate by clearin
 3. Allow only the necessary paths at the proxy. The Next token does not apply to classic routes. Disable proxy buffering for streaming. Limit request size and request rate, configure timeouts and test cancellation. Do not route a retained handle across replicas.
 4. Verify a known contradiction, an incorrect citation, an invalid request, expired or deleted handle behavior, access denial, mobile rendering, offline use and the previous artifact from [the recovery guide](recovery.md).
 5. Confirm operators understand the data leaving the device, retention, provider region, usage ceiling and rollback owner. Promotion and any production write need a separate owner decision. No environment or deployment is created by these instructions.
+
+## Local PHP compatibility check
+
+With PHP 8 CLI, cURL and mbstring installed, run `npm run build && npm run test:php`. Optionally set PHP_BIN to the absolute path of the CLI. The tests start a loopback PHP development server in a temporary directory, copy only the adapter and the demo, disable native cURL calls, and inject synthetic responses. They compare classic tool discovery with the Worker, distinguish empty JSON objects from arrays, reject extra arguments, check null pages and preview coverage, and verify quota release and exhaustion. Never copy the test router to a web server. The checks do not exercise Apache rewrite rules, a hosted quota directory, a live model or the deployed SiteGround installation.
