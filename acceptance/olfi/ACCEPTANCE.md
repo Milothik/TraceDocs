@@ -1,15 +1,37 @@
-# TraceDocs Next — conjunto de aceptación de transición
-28/12/2026. **24 casos sintéticos originales, manualmente especificados, 12 ES + 12 EN.** No es un benchmark de precisión real, no sustituye los 500 casos de investigación ni una evaluación con Jev. No se realizaron llamadas evaluadoras.
+# TraceDocs Next transition acceptance set
 
-## Propósito
-Separar cuatro cuestiones: (1) estado de respaldo de una afirmación, (2) corrección de sus citas, (3) evidencia exacta y ubicación en el texto original, (4) cobertura/abstención. Así no se premia una respuesta acertada con una cita falsa.
+Olfi · 28 December 2026 · [Original Spanish specification](https://github.com/Milothik/TraceDocs/blob/2c2ec2583ace438c13ddef51ce8a6f81e812ac5e/acceptance/olfi/ACCEPTANCE.md) · [Current runner and results](../README.md)
 
-## Formato
-`acceptance_cases.jsonl`: un objeto por línea, documentos sintéticos, texto literal y SHA-256, grupo de procedencia, afirmación, citas que deben auditarse, estado de referencia, fragmentos esperados con offsets de puntos Unicode y de unidades UTF-16 (intervalos semiabiertos), papel del fragmento y notas. En caso de fuentes repetidas, el ordinal cuenta desde 1; verificar ocurrencia, no sólo igualdad del texto. No mostrar el campo `expected` a un modelo. No confundir etiqueta del fixture con probabilidad de verdad.
-`build_acceptance.py`: regenera corpus y valida la consistencia de las citas. `acceptance_manifest.json`: hash y recuentos, cero evaluaciones semánticas.
+This English translation describes the original handoff. The generator, manifest and bilingual cases retain their original bytes.
 
-## Integración propuesta
-Adaptar un runner a la API de Next; suministrar documentos, afirmación y provided_citations, guardar respuesta completa, comparar estados, precisión y recall de spans, exactitud de cita separadamente. No exact-match de redacción libre. Para EVALUATION_INCOMPLETE inducir límite de presupuesto con test independiente y verificar que no se convierta en INSUFFICIENT_EVIDENCE. En salidas ambiguas exigir evidencia de ambos lados o pregunta aclaratoria. En partial support exigir que se separen las dos afirmaciones atómicas. No considerar duplicados independientes por recuento: comparar provenance_group. Adoptar un mapeo explícito de etiquetas de cita propias de los fixtures a estados de Next. 
+The set contains **24 original, hand-specified synthetic cases**, 12 in English and 12 in Spanish. Creating the fixtures required zero evaluator calls. These cases are for development and acceptance. They cannot establish real-world accuracy, replace the planned 500-case study or measure Jev performance.
 
-## Métricas que reportar
-Por separado: estado de claim, exactitud de citas, recall de evidencia, falsos soportes, abstención, cobertura, llamadas reales y latencia. No calcular F1 global sin definir denominadores y política de spans alternativos. Las dos lenguas son pares mínimos de la misma lógica; no cuentan como 24 fenómenos independientes. No alterar los casos tras ver resultados; crear nuevos casos si hay ambigüedad o se requiere ajuste. El corpus es de desarrollo/aceptación, nunca test ciego final.
+## Purpose
+
+Score four questions separately so that a correct answer with a bad citation remains visible.
+
+1. Does the evidence support the claim?
+2. Do the supplied citations support it?
+3. Which exact passages provide evidence, and where do they occur in the original text?
+4. How much did the evaluator examine, and when did it abstain?
+
+## Format
+
+[acceptance_cases.jsonl](acceptance_cases.jsonl) contains one object per line. Each record includes synthetic documents, literal text and SHA-256 digests, provenance groups, a claim, supplied citations, a reference status, expected evidence and notes. Spans include their role and half-open offsets in Unicode code points and UTF-16 code units. When a quote occurs more than once, check its one-based occurrence as well as the text.
+
+Keep `expected` hidden from the model. A fixture label expresses a human judgment and carries no probability of truth.
+
+[build_acceptance.py](build_acceptance.py) regenerates the corpus and checks quote consistency. [acceptance_manifest.json](acceptance_manifest.json) records the digest, counts and zero semantic evaluations at generation time.
+
+## Proposed integration at handoff
+
+* Adapt a runner to the Next API. Supply the documents, claim and `provided_citations`. Save each full response privately. Compare claim status, exact-span precision and recall, and citation correctness separately. Allow variations in free-form wording.
+* In an independent test, force a budget limit and require `EVALUATION_INCOMPLETE`. Treat any conversion to `INSUFFICIENT_EVIDENCE` as a failure.
+* For ambiguous outputs, require evidence on both sides or a clarifying question. For partial support, require the two atomic assertions to be distinguished.
+* Compare `provenance_group` before counting repeated sources as independent. Map each fixture citation label explicitly to a Next status.
+
+## Reporting
+
+Report claim status, citation accuracy, evidence recall, false support, abstention, coverage, actual calls and latency separately. Define denominators and the handling of alternative spans before calculating an overall F1 score.
+
+The two languages form minimal pairs covering 12 underlying phenomena. Freeze the cases after scoring. If a case is ambiguous or needs adjustment, add a new case and preserve the original. Keep this development set separate from any blind final evaluation.

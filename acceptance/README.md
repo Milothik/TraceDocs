@@ -1,6 +1,6 @@
 # Bilingual acceptance checks
 
-The Olfi handoff dated 28 December 2026 supplied the four files under olfi/. The PDF patch was reproduced in a separate RC1 worktree. Its fixture generator, first-line and recovery tests, CSP checks and loader cleanup are integrated into Next. The distributed PDF.js legacy files match the verified npm 6.5.438 tarball byte-for-byte. The modern build passed Chromium but failed two extraction tests in Node 24 because Uint8Array.toHex was unavailable.
+The Olfi handoff dated 28 December 2026 supplied the [acceptance specification](olfi/ACCEPTANCE.md), generator, manifest and bilingual cases. The specification is available here in English with a link to the original. The three data and generation files are unchanged. The PDF patch was reproduced in a separate RC1 worktree. Its fixture generator, first-line and recovery tests, CSP checks and loader cleanup are integrated into Next. The distributed PDF.js legacy files match the verified npm 6.5.438 tarball byte-for-byte. The modern build passed Chromium but failed two extraction tests in Node 24 because Uint8Array.toHex was unavailable.
 
 Run `npm run acceptance` for the local rules and `node --test tests/acceptance.test.mjs` to check the fixtures, coverage and selector contracts. To retain each complete audit, create an output directory outside this checkout and pass it to `node acceptance/run.mjs DIRECTORY`. The generator can recreate the corpus via `python3 acceptance/olfi/build_acceptance.py`.
 
