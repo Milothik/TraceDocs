@@ -5,6 +5,7 @@ import { execFileSync } from 'node:child_process';
 import Ajv2020 from 'ajv/dist/2020.js';
 import { audit, receipt, annotations, sectionItems } from '../server/artifacts.mjs';
 import { createService } from '../server/service.mjs';
+import { reviewPolicyChange } from '../public_src/next/impact.js';
 import { createNextHTTP } from '../server/http.mjs';
 import { makeReceipt, verifyAnswer, createEvaluationCache, toAnnotations } from '../public_src/next/index.js';
 
@@ -66,7 +67,7 @@ test('schema and Zod admit real audit modes, geometry, abstention, partial runs,
   }
 });
 
-test('all seven operations and ten page variants obey the standalone schemas',async t=>{
+test('all eight operations and ten page variants obey the standalone schemas',async t=>{
   const service=createService(),ctx={principal:'test'};
   t.after(()=>service.close());
   async function run(name,args) {
@@ -78,6 +79,18 @@ test('all seven operations and ten page variants obey the standalone schemas',as
   }
   await run('inspect_collection',{documents:fixture.documents});
   await run('compare_documents',{before:fixture.documents[0],after:fixture.documents[1]});
+  for(const lang of ['en','es']){
+    const request=read('examples/policy-change-'+lang+'.json');
+    const result=await run('review_policy_change',request);
+    const full=await reviewPolicyChange(request);
+    matches(compile('impact'),full);
+    assert.equal(result.reviewId,full.reviewId);
+    assert.equal(result.excerptLimit,1);
+    assert.equal(result.schema,'tracedocs.impact-summary.v1');
+    assert.equal(result.items[2].moves[0].to,'policy:7');
+    assert(!('text' in result.after.documents[0]));
+    await assert.rejects(run('review_policy_change',{...request,provider:'jev'}));
+  }
   await run('estimate_evaluation_cost',fixture);
   const {handle}=await run('verify_answer',{...fixture,retain:true});
   await run('get_source_fragment',{handle,fragmentId:'guide:1'});

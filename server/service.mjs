@@ -1,5 +1,7 @@
 import { randomBytes } from 'node:crypto';
 import { tools, sectionPage } from './contracts.mjs';
+import { compactImpact } from './impact.mjs';
+import { reviewPolicyChange } from '../public_src/next/impact.js';
 import { inspectCollection, verifyAnswer, estimateEvaluationCost, sourceFragment,
   compareDocuments, reviewPassages, createJevProvider } from '../public_src/next/index.js';
 
@@ -78,6 +80,13 @@ export function createService({ now = Date.now, apiKey, jevCeiling = 0, requeste
     return { handle, expiresAt: new Date(expires).toISOString() };
   }
   async function run(name, args, { principal, signal, onProgress }) {
+    if(name==='review_policy_change'){
+      const report=await reviewPolicyChange(args,{signal,onProgress});
+      signal?.throwIfAborted();
+      const result=compactImpact(report);
+      if(size(result)>512000)throw new ServiceError('SPLIT_REVIEW_BATCH',413);
+      return result;
+    }
     if (name === 'inspect_collection') {
       const c = await inspectCollection(args.documents, args);
       return { documents: c.documents, ...paginate(c.fragments, args, 'fragments'), warnings: c.warnings };

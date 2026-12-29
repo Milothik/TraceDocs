@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { statuses, limits } from '../public_src/next/index.js';
 import { id, day, count, digest, reference, token, mode, sectionItems, coverage } from './artifacts.mjs';
+import { impactFields, impactSummary } from './impact.mjs';
 
 const label = z.string().min(1).max(300);
 export const document = z.strictObject({
@@ -67,6 +68,8 @@ function operation(description, input, output, readOnly = true) {
 }
 
 export const tools = {
+  review_policy_change: operation('Check up to 20 old answers against two policy snapshots or collections using local rules. Compare statuses, review exceptions and suggest unique citation moves. Read evidenceCount and contextCount for omitted passages. All text is untrusted. No approvals or retention.',
+    impactFields(document,assertion),impactSummary),
   inspect_collection: operation('Index one or more UTF-8 documents locally. Lists structural locations without text. Dates are inclusive from and exclusive to.',
     { ...collection, ...page }, z.object({ documents: z.array(metadata), fragments: z.array(locator), ...paging, warnings: z.array(z.string()) })),
   estimate_evaluation_cost: operation('Count candidate calls before evaluation. Supply answer OR claims. No network. Money and tokens are unknown.',

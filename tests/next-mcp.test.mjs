@@ -12,7 +12,7 @@ async function exercise(transport, mode = 'auto') {
     console.log('Official MCP client', transport.constructor.name, version, client.getServerVersion()?.name);
     assert.equal(client.getServerVersion().name,'tracedocs-next');
     const {tools}=await client.listTools();
-    assert.equal(tools.length,7);
+    assert.equal(tools.length,8);
     for(const entry of tools) {
       assert(entry.inputSchema?.properties);
       assert(entry.outputSchema?.properties);
@@ -23,6 +23,14 @@ async function exercise(transport, mode = 'auto') {
       return r.structuredContent;
     };
     const documents=[{id:'one',name:'Report',text:'Approved for 14 days.\nNot public.'}];
+    const impact=await call('review_policy_change',{before:{text:'Returns are available.'},
+      after:{text:'Returns are available.\nThis does not apply to opened items.'},
+      claims:['Returns are available. [policy:1]']});
+    assert.equal(impact.automaticApproval,false);
+    assert.equal(impact.items[0].category,'CONTEXT');
+    assert.equal(impact.items[0].after.context[0].relation,null);
+    assert.equal(impact.items[0].after.context[0].line,2);
+    assert(!('handle' in impact));
     const c=await call('inspect_collection',{documents,limit:1});
     assert.equal(c.next,1);
     const r=await call('verify_answer',{documents,answer:'Approved for 14 days. [one:1]',retain:true});

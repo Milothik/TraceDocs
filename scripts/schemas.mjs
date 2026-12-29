@@ -2,6 +2,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { z } from 'zod';
 import { audit, receipt, annotations, sectionItems, exportRequest } from '../server/artifacts.mjs';
 import { tools, sectionPage } from '../server/contracts.mjs';
+import { impactReport } from '../server/impact.mjs';
 
 const root = new URL('../schemas/', import.meta.url);
 const check = process.argv.includes('--check');
@@ -18,7 +19,7 @@ async function emit(name, value) {
   else if (await readFile(url,'utf8') !== bytes) throw new Error('Outdated '+name+'. Run npm run schemas');
 }
 
-for (const [name, shape] of Object.entries({audit,receipt,annotations})) {
+for (const [name, shape] of Object.entries({audit,receipt,annotations,impact:impactReport})) {
   await emit(name+'.schema.json',schema(shape));
 }
 const entries = {};
