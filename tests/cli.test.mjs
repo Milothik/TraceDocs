@@ -1,12 +1,21 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 const run=(args,input='') => spawnSync(process.execPath,['scripts/tracedocs.mjs',...args],{input,encoding:'utf8'});
 function success(args,input) {
   const result=run(args,input);
   assert.equal(result.status,0,result.stderr);
   return result.stdout;
 }
+
+test('the CLI defaults to the published English fixture and preserves both source texts',()=>{
+  assert.equal(success(['demo']),success(['demo','en']));
+  for (const lang of ['en','es']) {
+    const file = new URL('../examples/audit-'+lang+'.json',import.meta.url);
+    assert.deepEqual(JSON.parse(success(['demo',lang])),JSON.parse(readFileSync(file,'utf8')));
+  }
+});
 
 test('standalone JSON CLI can audit, export and replay a real example without server or network',()=>{
   const input=success(['demo','en']);

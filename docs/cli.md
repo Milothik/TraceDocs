@@ -1,10 +1,10 @@
 # Verifying one portable claim offline
 
-Run from the root of the repository with Node 22.13 or later after npm ci. Imported reports and receipts are checked against the [wire contracts](../schemas/README.md). These commands do not start a server, load keys or contact hosted inference services. The built-in fixture is synthetic. The original source texts are in [the Spanish example](../examples/audit-es.json) and [the English example](../examples/audit-en.json).
+Run from the root of the repository with Node 22.13 or later after npm ci. Imported reports and receipts are checked against the [wire contracts](../schemas/README.md). These commands do not start a server, load keys or contact hosted inference services. The built-in [English example](../examples/audit-en.json) is synthetic. `demo` and `demo en` produce the same input. Use `demo es` to run the [Spanish example](../examples/audit-es.json) with its own source text and offsets.
 
 ```sh
 mkdir -p data/example
-node scripts/tracedocs.mjs demo es > data/example/input.json
+node scripts/tracedocs.mjs demo en > data/example/input.json
 node scripts/tracedocs.mjs estimate < data/example/input.json
 node scripts/tracedocs.mjs audit < data/example/input.json > data/example/audit.json
 node scripts/tracedocs.mjs replay < data/example/audit.json

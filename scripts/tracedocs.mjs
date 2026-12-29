@@ -7,7 +7,7 @@ import { example } from '../public_src/studio/example.js';
 
 const help = [
   'TraceDocs Next · local JSON CLI · no hosted provider',
-  'node scripts/tracedocs.mjs demo [es|en] > input.json',
+  'node scripts/tracedocs.mjs demo [en|es] > input.json   (default: en)',
   'node scripts/tracedocs.mjs audit < input.json > audit.json',
   'node scripts/tracedocs.mjs inspect | estimate | compare    (each reads JSON from stdin)',
   'node scripts/tracedocs.mjs replay | annotations           (each reads a full audit)',
@@ -42,7 +42,7 @@ async function execute(name, parameter, flags) {
     throw new TypeError();
   if (name === 'demo') {
     if (parameter && !['es','en'].includes(parameter)) throw new TypeError();
-    return example(parameter ?? 'es');
+    return example(parameter ?? 'en');
   }
   if (parameter && !['receipt','review'].includes(name)) throw new TypeError();
   const data = await input();

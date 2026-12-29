@@ -15,12 +15,11 @@ const source = await packageJS('studio.js', {
   plugins: [{
     name: 'local-assets',
     setup(builder) {
-      builder.onLoad({filter: /(?:runner|privacy|files|studio)\.js$/}, async ({path}) => {
+      builder.onLoad({filter: /(?:runner|privacy|files)\.js$/}, async ({path}) => {
         let contents = await readFile(path, 'utf8');
         contents = contents.replace("new URL('./audit-worker.js', import.meta.url)", () => workerBlob(audit))
           .replace("new URL('../vendor/pdf.worker.min.js', import.meta.url).href", () => workerBlob(pdf))
-          .replace(/    el\('h3', \{\}, 'Jev'\)[\s\S]*?(?=    block\('modal-actions')/, '')
-          .replace("(navigator.language.toLowerCase().startsWith('es') ? 'es' : 'en')", "'es'");
+          .replace(/    el\('h3', \{\}, 'Jev'\)[\s\S]*?(?=    block\('modal-actions')/, '');
         return {contents, loader:'js'};
       });
     }
@@ -34,7 +33,7 @@ const policy = [
   "img-src data: blob:", "font-src data: blob:", "worker-src blob:", "connect-src 'none'",
   "object-src 'none'", "base-uri 'none'", "form-action 'none'"
 ].join('; ');
-let html = (await read('studio/index.html')).replace('lang="en"', 'lang="es"')
+let html = (await read('studio/index.html'))
   .replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="' + policy + '">')
   .replace(/  <link rel="stylesheet"[\s\S]*?<\/script>/, () => '<style>' + css + '</style><script type="module">' + js + '</script>');
 const licenses = await Promise.all(['studio/OFL-dm-sans.txt', 'studio/OFL-source-serif-4.txt', 'vendor/LICENSE-PDFJS.txt', 'vendor/LICENSE-JSZIP.txt'].map(read));

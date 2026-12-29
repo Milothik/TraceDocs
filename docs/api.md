@@ -4,7 +4,7 @@ Use the [CLI](cli.md) for a one-off check. Use the JS engine for a full local re
 
 ## HTTP quickstart
 
-Run `npm ci && npm run build && npm start`. Leave provider keys unset. In a second terminal at the same checkout run the authenticated-capable [streaming sample](../examples/http.mjs) with `node examples/http.mjs`. It submits the synthetic Spanish example, verifies a receipt using independent input text, and deletes the retained record. Both processes must have the same PORT and TRACEDOCS_TOKEN if set. The example uses the default base path.
+Run `npm ci && npm run build && npm start`. Leave provider keys unset. In a second terminal at the same checkout run the authenticated-capable [streaming sample](../examples/http.mjs) with `node examples/http.mjs`. It submits the [synthetic English example](../examples/audit-en.json), verifies a receipt using independent input text, and deletes the retained record. Both processes must have the same PORT and TRACEDOCS_TOKEN if set. The example uses the default base path.
 
 A request without retention is enough for the main verdicts.
 

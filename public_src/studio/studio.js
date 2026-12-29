@@ -18,8 +18,8 @@ const tabs = { source: sourceReader, compare: comparison, graph, trace };
 let view, pending;
 const focus = name => root.querySelector('[data-focus="' + name + '"]');
 
-setLanguage(new URLSearchParams(location.search).get('lang') ||
-  (navigator.language.toLowerCase().startsWith('es') ? 'es' : 'en'));
+// The same link opens the same example in Studio and the offline download.
+setLanguage(new URLSearchParams(location.search).get('lang') || document.documentElement.lang);
 
 function setView(next) {
   pending?.abort();

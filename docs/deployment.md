@@ -17,7 +17,7 @@ npm test
 npm start
 ```
 
-Open [Studio](http://127.0.0.1:3000/TraceDocs/studio/?lang=es) or the [English edition](http://127.0.0.1:3000/TraceDocs/studio/?lang=en). In another terminal run `node examples/http.mjs` to check the default JSON service with synthetic data. Stop Node with Ctrl+C. For an isolated stdio process, `node examples/agent.mjs` does not require the HTTP server. The examples never need paid credentials.
+Open [Studio in English](http://127.0.0.1:3000/TraceDocs/studio/) or [select Spanish](http://127.0.0.1:3000/TraceDocs/studio/?lang=es). In another terminal run `node examples/http.mjs` to check the default JSON service with synthetic data. Stop Node with Ctrl+C. For an isolated stdio process, `node examples/agent.mjs` does not require the HTTP server. The examples never need paid credentials.
 
 ## Pick the smallest runtime
 

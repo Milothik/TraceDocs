@@ -9,7 +9,7 @@ createRequire(import.meta.url)('../public_src/vendor/jszip.min.js');
 const direct = process.argv.includes('--file');
 const browser = await chromium.launch(direct ? {} : {executablePath: process.env.CHROMIUM_PATH || (existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined)});
 try {
-  const page = await browser.newPage({offline: true, viewport: {width: 1360, height: 830}});
+  const page = await browser.newPage({offline: true, locale:'es-ES', viewport: {width: 1360, height: 830}});
   page.setDefaultTimeout(7500);
   const errors = [];
   page.on('console', m => { if (m.type() === 'error') console.error(m.text().slice(0,200)); });
@@ -23,6 +23,15 @@ try {
   }
   await page.locator('.claim-button').first().waitFor();
   assert.equal(await page.locator('.claim-button').count(), 5);
+  assert.equal(await page.locator('html').getAttribute('lang'), 'en');
+  assert.match(await page.locator('.claim-button').first().innerText(), /90 days/);
+  assert.match(await page.locator('mark').first().innerText(), /30 days/);
+  await page.locator('.language').selectOption('es');
+  await page.locator('.claim-button').first().filter({hasText:'90 días'}).waitFor();
+  assert.equal(await page.locator('html').getAttribute('lang'), 'es');
+  assert.match(await page.locator('mark').first().innerText(), /30 días/);
+  await page.locator('.language').selectOption('en');
+  await page.locator('.claim-button').first().filter({hasText:'90 days'}).waitFor();
   for (const tab of ['graph','compare','trace','source']) await page.locator('[data-focus='+tab+']').click();
   await page.locator('.claim-button').nth(3).click();
   await page.locator('.review-pick').click();
@@ -47,7 +56,7 @@ try {
     await page.locator('dialog').waitFor({state:'hidden'});
     await page.waitForFunction(()=>document.querySelectorAll(".claim-button").length===1);
     assert.equal(await page.locator('.claim-button').count(), 1);
-    assert.match(await page.locator('.claim-button').first().innerText(),/Respaldada/i);
+    assert.match(await page.locator('.claim-button').first().innerText(),/^Supported$/im);
     console.log('Verified offline', name);
   }
   assert.deepEqual(errors,[]);

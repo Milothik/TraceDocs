@@ -6,7 +6,7 @@ import { verifyReceipt } from '../public_src/next/index.js';
 const port = Number(process.env.PORT ?? 3000);
 assert(Number.isInteger(port) && port > 0 && port < 65536);
 const root = 'http://127.0.0.1:'+port+'/TraceDocs/api/next/';
-const fixture = JSON.parse(await readFile(new URL('./audit-es.json',import.meta.url)));
+const fixture = JSON.parse(await readFile(new URL('./audit-en.json',import.meta.url)));
 async function post(operation,body,accept='application/json') {
   const response = await fetch(root+operation,{method:'POST',redirect:'error',headers:{
     'content-type':'application/json',accept,

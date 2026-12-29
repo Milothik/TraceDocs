@@ -60,13 +60,13 @@ npm run validate
 npm run schemas -- --check
 npm test
 mkdir -p data
-node scripts/tracedocs.mjs audit < examples/audit-es.json > data/check.json
+node scripts/tracedocs.mjs audit < examples/audit-en.json > data/check.json
 node scripts/tracedocs.mjs replay < data/check.json
-node scripts/tracedocs.mjs receipt c1 < data/check.json | node scripts/tracedocs.mjs check --sources examples/audit-es.json
+node scripts/tracedocs.mjs receipt c1 < data/check.json | node scripts/tracedocs.mjs check --sources examples/audit-en.json
 node examples/agent.mjs
 ```
 
-Expect replay MATCH with zero network calls and an unsigned receipt with two text streams and one evidence range checked. With Git history, run `TRACEDOCS_LEGACY_BENCH=1 node --test --test-concurrency=2 tests/*.test.mjs`. For visual review use `PORT=3101 TRACEDOCS_STATIC_ONLY=1 npm start` and open the Spanish Studio at port 3101. Shut it down after the check.
+Expect replay MATCH with zero network calls and an unsigned receipt with two text streams and one evidence range checked. With Git history, run `TRACEDOCS_LEGACY_BENCH=1 node --test --test-concurrency=2 tests/*.test.mjs`. For visual review use `PORT=3101 TRACEDOCS_STATIC_ONLY=1 npm start` and open [Studio](http://127.0.0.1:3101/TraceDocs/studio/) and check the language selector in both directions. Shut it down after the check.
 
 A new backup from another full checkout needs no special recovery refs.
 

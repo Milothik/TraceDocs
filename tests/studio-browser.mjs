@@ -20,7 +20,7 @@ const url = 'http://127.0.0.1:' + server.address().port;
 const executablePath = process.env.CHROMIUM_PATH || (existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined);
 let browser;
 async function setup(width, height, lang) {
-  const page = await browser.newPage({ viewport: {width, height}, reducedMotion:'reduce' });
+  const page = await browser.newPage({ viewport: {width, height}, reducedMotion:'reduce', locale:'es-ES' });
   page.setDefaultTimeout(20000);
   page.on('pageerror', e => errors.push(e.message));
   page.on('request',req=>{
@@ -28,11 +28,11 @@ async function setup(width, height, lang) {
       requests.push([req.method(),req.url().slice(0,100)]);
   });
   await page.addInitScript({path:'node_modules/axe-core/axe.min.js'});
-  await page.goto(url + '/studio/?lang=' + lang);
+  await page.goto(url + '/studio/' + (lang ? '?lang=' + lang : ''));
   await page.locator('.claim-button').first().waitFor();
   await page.evaluate(()=>document.fonts.ready);
   assert.equal(await page.locator('.claim-button').count(),5);
-  assert.equal(await page.locator('html').getAttribute('lang'),lang);
+  assert.equal(await page.locator('html').getAttribute('lang'),lang ?? 'en');
   return page;
 }
 async function inspect(page, name, capture=false) {
@@ -48,6 +48,18 @@ async function inspect(page, name, capture=false) {
   console.log('Checked', name);
 }
 const clickTab = (p,name) => p.locator('[data-focus='+name+']').click();
+async function openMobileReader(page, name, capture=false) {
+  const first = page.locator('.claim-button').first();
+  await first.click();
+  const button = page.locator('.compact-claim');
+  // Keep the tap target usable even when the translated claim fits on one line.
+  assert.ok((await button.boundingBox()).height >= 44);
+  await inspect(page,name,capture);
+  await button.click();
+  assert.equal(await page.locator('dialog blockquote').innerText(),await button.innerText());
+  await page.keyboard.press('Escape');
+  await page.locator('dialog').waitFor({state:'hidden'});
+}
 const download = async (p, format) => {
   await p.locator('dialog select').selectOption(format);
   const [file] = await Promise.all([p.waitForEvent('download'),p.locator('dialog button.primary').click()]);
@@ -56,11 +68,11 @@ const download = async (p, format) => {
 };
 try {
   browser = await chromium.launch({executablePath});
-  const p = await setup(1360,820,'es');
+  const p = await setup(1360,820);
   const claims = p.locator('.claim-button');
-  assert.match(await claims.first().innerText(),/90 días/);
-  assert.match(await p.locator('mark').first().innerText(),/30 días/);
-  await inspect(p,'studio-es',true);
+  assert.match(await claims.first().innerText(),/90 days/);
+  assert.match(await p.locator('mark').first().innerText(),/30 days/);
+  await inspect(p,'studio-en',true);
   await claims.nth(1).focus();
   await p.keyboard.press('Enter');
   assert.equal(await p.locator('button:focus').getAttribute('data-focus'),'claim-1');
@@ -76,10 +88,10 @@ try {
   await p.locator('.review-limit').selectOption('5');
   await p.locator('.review-line').first().waitFor();
   assert.ok(await p.locator('.review-line').count()<=5);
-  await inspect(p,'review',true);
+  await inspect(p,'olfi-review',true);
   await p.locator('.review-line').first().click();
   await p.locator('.unverified').waitFor();
-  assert.match(await claims.nth(3).innerText(),/insuficiente/i);
+  assert.match(await claims.nth(3).innerText(),/insufficient evidence/i);
   assert.equal(await p.locator('.dock .status').count(),0);
   await claims.last().click();
   assert.equal(await p.locator('.citation-check.flag').count(),1);
@@ -96,10 +108,13 @@ try {
   assert.ok((await download(p,'txt')).includes(audit.auditId));
   await p.keyboard.press('Escape');
   await p.locator('dialog').waitFor({state:'hidden'});
+  await p.locator('.language').selectOption('es');
+  await claims.first().filter({hasText:'90 días'}).waitFor();
+  assert.match(await p.locator('mark').first().innerText(),/30 días/);
+  assert.equal(await p.locator('html').getAttribute('lang'),'es');
+  await inspect(p,'studio-es',true);
   await p.locator('.language').selectOption('en');
-  await p.locator('.claim-button').first().waitFor();
-  assert.match(await claims.first().innerText(),/90 days/);
-  await inspect(p,'studio-en',true);
+  await claims.first().filter({hasText:'90 days'}).waitFor();
   await p.locator('.appbar .new').click();
   await inspect(p,'editor');
   const submit = p.locator('dialog .modal-actions > button.primary:visible').last();
@@ -130,10 +145,14 @@ try {
   assert.equal(await p.locator('.sheet h2').count(),0);
   assert.match(await p.locator('.sheet').innerText(),/Untrusted markup/);
   await p.close();
-  const phone=await setup(390,844,'es');
-  await inspect(phone,'studio-mobile-es',true);
-  await phone.locator('.claim-button').first().click();
-  await inspect(phone,'studio-mobile-reader',true);
+  const spanish=await setup(390,844,'es');
+  assert.match(await spanish.locator('.claim-button').first().innerText(),/90 días/);
+  await inspect(spanish,'studio-mobile-es',true);
+  await openMobileReader(spanish,'studio-mobile-reader-es');
+  await spanish.close();
+  const phone=await setup(390,844,'en');
+  await inspect(phone,'studio-mobile-en',true);
+  await openMobileReader(phone,'studio-mobile-reader',true);
   await clickTab(phone,'graph');
   await inspect(phone,'mobile-graph');
   await clickTab(phone,'mobile-claim');
