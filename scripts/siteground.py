@@ -12,7 +12,7 @@ PUBLIC = ROOT / 'public_src'
 OUT = ROOT / 'dist' / 'siteground'
 # Opt in individual files. A stray file in an allowed directory is still private.
 FILES = {
-    'web': """app.js common.js example.js export.js home.js impact-worker.js providers.js results.js
+    'web': """app.js common.js example.js export.js handoff.js home.js impact-worker.js providers.js results.js
               session.js site.css workspace.css workspace.js""",
     'studio': """OFL-dm-sans.txt OFL-source-serif-4.txt agent.js audit-worker.js
                  editor.js example.js fonts.css index.html locale.js model.js privacy.js

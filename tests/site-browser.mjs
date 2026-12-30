@@ -9,8 +9,8 @@ import { join,resolve,sep } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { chromium,firefox,webkit } from 'playwright';
 import { syntheticPdf } from './fixtures/pdf-fixtures.mjs';
-import { replayImpact } from '../public_src/next/impact.js';
-import { checkQueue } from '../public_src/next/queue.js';
+import { replayImpact,reviewPolicyChange } from '../public_src/next/impact.js';
+import { checkQueue,makeQueue } from '../public_src/next/queue.js';
 import { makeSession } from '../public_src/web/session.js';
 import { example } from '../public_src/web/example.js';
 import { createRequire } from 'node:module';
@@ -81,6 +81,44 @@ async function download(page,index){
   const d=await wait;
   assert.equal(await d.failure(),null);
   return readFile(await d.path(),'utf8');
+}
+async function checkComparison(page,lang){
+  const report=await reviewPolicyChange(example(lang));
+  const queue=await makeQueue(report,report.items.map((_,i)=>({decision:i===1?'escalate':'pending'})));
+  const open=()=>press(page,'.compare-queue','Enter');
+  const load=buffer=>page.locator('dialog.handoff input[type=file]').setInputFiles({
+    name:'queue.json',mimeType:'application/json',buffer});
+  await open();
+  await load(Buffer.from(JSON.stringify({...queue,unexpected:'private marker'})));
+  await page.locator('.handoff .error').waitFor();
+  assert.equal(await page.locator('.handoff-row').count(),0);
+  assert.doesNotMatch(await page.locator('.handoff').innerText(),/private marker/);
+  await load(Buffer.from(JSON.stringify(queue)));
+  await page.locator('.handoff-count').waitFor();
+  assert.equal(await page.locator('.handoff-row').count(),6);
+  assert.equal(await page.locator('.handoff-row.differs').count(),lang==='es'?1:2);
+  await inspect(page,'decisions-'+lang);
+  await page.locator('.handoff input[type=checkbox]').check();
+  assert.equal(await page.locator('.handoff-row').count(),lang==='es'?1:2);
+  await page.locator('.handoff-row').filter({hasText:/refund|reembolso/}).click();
+  await page.locator('.incoming-note').waitFor();
+  assert.match(await page.locator('#statement-title').innerText(),/refund|reembolso/);
+  assert.equal(await page.locator('.decision select').inputValue(),'pending');
+  assert.match(await page.locator('.incoming-note').innerText(),/specialist|especialista/);
+  assert.equal(await page.evaluate(()=>document.activeElement.id),'statement-title');
+  const out=JSON.parse(await download(page,2));
+  assert.equal(out.rows[1].decision,'pending');
+  await open();
+  await load(Buffer.alloc(65537));
+  await page.locator('.handoff .error').waitFor();
+  assert.equal(await page.locator('.handoff-row').count(),6);
+  await page.locator('.handoff-clear').click();
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('.incoming-note').count(),0);
+  if(lang==='en'){
+    await pick(page,2);
+    assert.equal(await page.locator('.decision textarea').inputValue(),'Review the shifted clause.');
+  }
 }
 async function checkModels(width,lang){
   const page=await tab(width,width===320?720:920);
@@ -205,6 +243,7 @@ async function run(){
   assert.deepEqual(input,example());
   assert.equal((await replayImpact(input,machine)).status,'MATCH');
   assert(!JSON.stringify(machine).includes('Review the shifted clause'));
+  await checkComparison(page,'en');
   await page.locator('.results .work-title .quiet').click();
   await page.locator('.editor').waitFor();
   await inspect(page,'editor-en');
@@ -240,6 +279,7 @@ async function run(){
   await mobile.locator('.hero .primary').click();
   await mobile.locator('.detail').waitFor();
   await inspect(mobile,'demo-es-mobile');
+  await checkComparison(mobile,'es');
   await mobile.locator('.jump').click();
   await pick(mobile,1);
   assert.match(await mobile.locator('.condition').innerText(),/suscripciones anuales/);

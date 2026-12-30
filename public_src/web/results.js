@@ -3,6 +3,7 @@ import { el, block, txt, data, icon, btn, link, p, label, heading, alertText, sh
 import { select } from '../studio/ui.js';
 import { decisions } from './session.js';
 import { exportMenu,decisionName } from './export.js';
+import { compareQueue } from './handoff.js';
 import { sha256 } from '../next/source.js';
 import { renderPage } from '../next/files.js';
 
@@ -156,7 +157,10 @@ function detail(s,rows,choose,rerender){
       reasons.map(v=>el('code',{},v))),
     block('compare',passagePanel(s,'before',row),passagePanel(s,'after',row)),
     contextPanel(s,row.after,'after'),contextPanel(s,row.before,'before'),
-    block('decision',block('decision-head',el('strong',{},t('Your decision','Tu decisión')),toggle),area),
+    block('decision',block('decision-head',el('strong',{},t('Your decision','Tu decisión')),toggle),
+      s.incoming&&block('incoming-note',icon('info',16),
+        txt(t('Other queue · ','Otra cola · ')+decisionName(s.incoming.rows[idx].decision)+
+          t(' · Reviewer unverified',' · Revisor sin verificar'))),area),
     el('details',{class:'technical'},el('summary',{},t('How this was checked','Cómo se comprobó')),
       p(t('Claim type','Tipo de afirmación')+' · '+row.kind),
       ['before','after'].map(side=>block('technical-column',txt(sideName(side)+' · '+row[side].coverage.evaluated+
@@ -277,7 +281,8 @@ export function resultView(s,actions){
     block('subnav',el('nav',{'aria-label':t('Review views','Vistas de la revisión')},
       pages.map(([page,id,name,n])=>el('button',{type:'button','data-view':page,'aria-pressed':String(s.tab===page),
         onclick:()=>{s.tab=page;actions.rerender('[data-view="'+page+'"]');}},icon(id,17),name,n!==null&&txt(n)))),
-      block('tools',btn('text-btn',documents,icon('source',16),t('Sources','Fuentes')),
+      block('tools',btn('text-btn compare-queue',()=>compareQueue(s,actions),icon('swap',16),
+        t('Compare decisions','Comparar decisiones')),btn('text-btn',documents,icon('source',16),t('Sources','Fuentes')),
         btn('text-btn',actions.edit,icon('marker',16),t('Edit input','Editar datos')))),
     warnings.length>0&&block('warning-strip',icon('info',18),t('Only extracted text was evaluated. Check original files and extraction warnings in the audit trail.',
       'Solo se evaluó el texto extraído. Comprueba los archivos originales y los avisos en Trazabilidad.')),

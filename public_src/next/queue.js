@@ -19,10 +19,16 @@ export async function makeQueue(report,entries){
   const result={schema:'tracedocs.review-queue.v1',reviewId:report.reviewId,automaticApproval:false,rows};
   return {...result,checksum:await sha256(canonical(result))};
 }
-export async function checkQueue(input,queue){
-  const report=await reviewPolicyChange(input);
+// For an already computed, trusted in-memory report only. External files
+// never supply this report. For an independent replay use checkQueue below.
+export async function matchQueue(report,queue){
   const expected=await makeQueue(report,queue?.rows);
   check(canonical(expected)===canonical(queue),'Queue mismatch');
+  return expected;
+}
+export async function checkQueue(input,queue){
+  const report=await reviewPolicyChange(input);
+  const expected=await matchQueue(report,queue);
   return {status:'MATCH',reviewId:report.reviewId,checksum:expected.checksum,automaticApproval:false,
     authenticityChecked:false,decisions:Object.fromEntries(decisions.map(d=>[d,expected.rows.filter(r=>r.decision===d).length]))};
 }

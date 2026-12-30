@@ -4,7 +4,7 @@ import { example } from '../public_src/web/example.js';
 import { draftFrom,inputFrom,markEdits,makeSession,parseSession,freshNotes } from '../public_src/web/session.js';
 import { compareDocuments } from '../public_src/next/compare.js';
 import { reviewPolicyChange } from '../public_src/next/impact.js';
-import { makeQueue,checkQueue } from '../public_src/next/queue.js';
+import { makeQueue,checkQueue,matchQueue } from '../public_src/next/queue.js';
 import { reviewQueue } from '../server/impact.mjs';
 import { spawnSync } from 'node:child_process';
 
@@ -67,4 +67,18 @@ test('minimal queues omit notes and source text, bind the review and never grant
   await assert.rejects(checkQueue(input,{...queue,source:'private text'}));
   queue.rows[0].decision='retain';
   assert.equal(run(queue).status,2);
+});
+test('a received queue is rebuilt from the local review and cannot mutate it',async()=>{
+  const report=await reviewPolicyChange(example('es'));
+  const queue=await makeQueue(report,report.items.map(freshNotes));
+  const snapshot=structuredClone(report);
+  const checked=await matchQueue(report,queue);
+  queue.rows[0].decision='revise';
+  assert.equal(checked.rows[0].decision,'pending');
+  await assert.rejects(matchQueue(report,queue));
+  await assert.rejects(matchQueue(await reviewPolicyChange(example('en')),checked));
+  const withText=structuredClone(checked);
+  withText.rows[1].note='Private';
+  await assert.rejects(matchQueue(report,withText));
+  assert.deepEqual(report,snapshot);
 });

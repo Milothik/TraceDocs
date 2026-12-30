@@ -7,7 +7,7 @@ import { resultView } from './results.js';
 
 const sessions=new Map();
 const create=sample=>({sample,locale:lang(),dirty:false,view:'edit',pdf:{},draft:sample?draftFrom(example(lang())):emptyDraft(),
-  result:null,notes:[],row:0,tab:'answers',filter:'all',error:null,progress:null,controller:null,worker:null});
+  result:null,notes:[],incoming:null,row:0,tab:'answers',filter:'all',error:null,progress:null,controller:null,worker:null});
 export const hasUnsavedChanges=()=>[...sessions.values()].some(s=>s.dirty);
 const hasNotes=s=>s.notes.some(n=>n.decision!=='pending'||n.note);
 function confirmAction(prompt,action) {
@@ -81,6 +81,7 @@ function start(s,session=null){
       stop(s);
       s.input=restored?.input??input;
       s.result=result;
+      s.incoming=null;
       s.notes=restored?.notes??(same?s.notes:result.report.items.map(freshNotes));
       if(restored){
         s.draft=draftFrom(s.input);
@@ -251,7 +252,7 @@ function draw(s,move=false){
 export function workspace(page){
   const sample=page==='demo';
   let s=sessions.get(page);
-  if(!s || (sample && s.locale!==lang() && !s.dirty && !hasNotes(s))){
+  if(!s || (sample && s.locale!==lang() && !s.dirty && !s.incoming && !hasNotes(s))){
     if(s)stop(s);
     s=create(sample);
     sessions.set(page,s);

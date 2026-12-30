@@ -287,3 +287,38 @@ mark.after,.added { background:#cef3e5 }
   .work-title .actions { gap:6px }
   .date-field { flex-wrap:wrap }
 }
+
+/* Inspect a second queue without treating it as approval. */
+.sheet.handoff { width:min(820px,94%) }
+.handoff .sheet-body p { font-size:15px; color:var(--muted); line-height:1.55 }
+.handoff-source { display:grid; gap:4px; background:var(--bg); padding:12px 16px; border-radius:10px }
+.handoff-source code { font:13px/1.5 var(--code); overflow-wrap:anywhere; color:var(--muted) }
+.handoff-actions,.handoff-head { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:8px 18px }
+.handoff-actions .btn { font-size:15px; min-height:44px }
+.handoff-head { border-top:1px solid var(--line); padding-top:16px }
+.handoff-head label { display:flex; align-items:center; gap:8px; min-height:44px; cursor:pointer; font-size:14px }
+.handoff-head input { width:18px; height:18px; accent-color:var(--violet) }
+.handoff-list { display:grid; gap:8px }
+.handoff-row { display:grid; grid-template-columns:30px minmax(0,1.8fr) minmax(0,1fr) minmax(0,1fr) 20px; align-items:center;
+  text-align:left; gap:12px; border:1px solid var(--line); border-radius:11px; padding:14px; font-size:14px; line-height:1.45 }
+.handoff-row.differs { background:#f6f5ff; border-color:#c3bff7; box-shadow:inset 3px 0 var(--violet) }
+.handoff-row:hover { border-color:var(--violet) }
+.handoff-row .num,.handoff-row>.icon { color:var(--deep) }
+.handoff-claim { overflow-wrap:anywhere; white-space:pre-wrap }
+.handoff-pair { display:grid; gap:3px; overflow-wrap:anywhere }
+.handoff-pair span { font-size:12px; color:var(--muted) }
+.incoming-note { display:flex; gap:7px; color:var(--deep); align-items:center; margin:4px 0 10px; font-size:14px }
+.incoming-note svg { flex-shrink:0 }
+.tools { flex-wrap:wrap; row-gap:0 }
+@media (max-width:1070px) {
+  .subnav { flex-wrap:wrap; row-gap:5px }
+}
+@media (max-width:650px) {
+  .handoff-row { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px 16px }
+  .handoff-row .num { grid-row:1; grid-column:1 }
+  .handoff-row>svg { grid-row:1; grid-column:2; justify-self:end }
+  .handoff-claim { grid-column:1/-1 }
+  .handoff-pair { align-self:start }
+  .handoff .sheet-body { padding:16px }
+  .handoff-actions .btn { white-space:normal }
+}
