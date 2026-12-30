@@ -1,5 +1,7 @@
 # Security and privacy
 
+The [local register](docs/register.md) retains complete document history and reviewer notes in a plaintext file. Use a private local folder, verify independent head receipts, and control backups. The optional stdio service binds only to an operator-selected file. A connected MCP client can disclose excerpts to its provider. Never share private data without authorization.
+
 This development branch has no production approval. For sensitive material use a trusted checkout on an isolated device and the local Studio or CLI. Do not send unapproved documents to hosted inference, shared agents, issue trackers, public sites or third-party PDF viewers.
 
 ## Planned agent requests

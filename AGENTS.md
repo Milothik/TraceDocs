@@ -1,5 +1,7 @@
 # Working on TraceDocs Next
 
+Run `npm run test:register` and `node examples/register-agent.mjs es` for register work. Never accept a tool-supplied path, expose the register over HTTP or transfer a retain decision to a different evidence binding.
+
 Run `npm run test:scope` after context changes. Preserve the pre-transfer checkpoint 82037d0 and first measurement 5e8a45b. Use --legacy for rule 3. Old review IDs must never carry an implicit approval to new versions.
 
 For industrial work run `node acceptance/industrial/run.mjs` and `node acceptance/industrial/challenge.mjs`. Preserve the first measured snapshot at a681ab2. Keep the strict failures visible. Check both PDF revisions and both languages before packaging. See [the operator manifest](docs/releases/2026-12-30-sop.md).

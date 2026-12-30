@@ -1,5 +1,9 @@
 # Decision record
 
+## 017 · Treat documentary support and stale decisions as independent facts
+
+An exact answer can still depend on a superseded instruction. Recheck all active evidence, then walk a declared acyclic graph. Preserve direct and inherited reasons. Replay the selected private journal and pin the head on writes. Use stdio only, and permit agent additions only by operator opt-in. No file path from a model.
+
 ## 016 · Keep claim polarity separate from changed scope
 
 After a full audit, flag operational limits, adjacent obligations, repetitions, explicit references and possible replacement lines as context with null relation. Preserve prior reports and reproduce the first transfer with rule 4. Ship rule 5 with separate footnote handling. Do not approve a claim on a context match.

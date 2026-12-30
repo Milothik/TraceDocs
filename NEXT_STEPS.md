@@ -1,5 +1,7 @@
 # Resume from the last published commit
 
+**07:33 UTC.** Expose the local journal in the bilingual web and portable builds with a navigable source path, explicit save/reopen, real revisions, dates and guarded human review. Exercise old sessions, tampering, mobile, keyboard and SDK interop. Then run the release gates and hand off a new, separate operator archive.
+
 **07:21 UTC.** Build a local dependency register for explicit instructions, decisions and downstream agent answers. Require rechecks on source changes, retain earlier audit versions and test restart, rollback, false alarms, and the difference between stale and contradicted. Preserve the operator boundary.
 
 **Current priority · 30 December.** Start with [the SOP handoff](docs/releases/2026-12-30-sop.md). Run `node acceptance/industrial/run.mjs` and `node acceptance/industrial/challenge.mjs`. Freeze fresh group-disjoint counterexamples covering changes split across lines and documents, then test bounded contextual expansion and explicit abstention. Validate layouts and incomplete source detection before a controlled pilot. Obtain owner-approved examples and consent before outreach. Leave billing, provider spending and production changes disabled.

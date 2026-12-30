@@ -1,5 +1,9 @@
 # Measurement ledger · 2026-12-30 UTC
 
+## 30 December · Dependency register checks
+
+Sixteen core, store and transport checks passed. In both language versions of one fictional workflow, four of five recorded decisions went stale and the unrelated instruction stayed reviewed. One of three concurrent writers succeeded. These are functionality checks with simulated human input.
+
 ## 30 December · [Scope sensitivity and false alarms](acceptance/scope/README.md)
 
 First transfer rule 4 found 21/22 mandatory changes versus 3/22 under rule 3, with eight versus two false alarms. Rule 5 retest found 22/22 after inspecting a miss. On the original 100 industrial actions it finds 38/38 and scores 96/100 overall, below the literal baseline of 98/100. Run `npm run test:scope`. Historical strict failures remain reproducible via --legacy or first transfer without --retest.

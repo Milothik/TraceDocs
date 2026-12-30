@@ -1,5 +1,9 @@
 # Research log
 
+## 30 December · Dependency propagation
+
+A fictional four-entry chain and unrelated control isolated human review validity from literal support. In two languages the answer stayed SUPPORTED but became STALE. A new review of the unchanged root could not silently reinstate its descendants. A real SDK process reopened the recorded state. The graph remains explicitly authored and is not an estimate of field recall.
+
 ## 30 December 2026 · Matched scope controls
 
 [Protocol 590356a](acceptance/scope/README.md) froze 37 development and 38 transfer variants. First transfer at 5e8a45b missed a detached footnote. Changed limiting notes are now surfaced within the same page and section. The exposed retest repaired the miss with eight false alarms still present. No field or paid model study.

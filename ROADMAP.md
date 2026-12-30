@@ -1,5 +1,7 @@
 # Roadmap
 
+**Local register.** [CLI and stdio](docs/register.md) now support explicit dependent records and history. Next are browser interoperability and measurement of review burden. Keep the system local until authorized human validation.
+
 **Scope checkpoint.** Warning coverage improved on exposed cases. Preserve false positives and unresolved human validation. Build a reviewable dependency history and query it locally before considering any hosted service.
 
 **First vertical · Controlled industrial documents.** The current desk compares two revisions and an explicit checklist. The next gates are independently adjudicated scope and exception tests, missing-page detection, named dependent records and timed blind review. Later consider signed decisions and agent integrations. Commercial infrastructure follows evidence of buyer value. [Pilot checklist](docs/industrial-pilot.md).

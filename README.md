@@ -1,5 +1,7 @@
 # TraceDocs Next
 
+**New in source · [Dependency register for agents](docs/register.md)**. Run `node examples/register-agent.mjs en` after `npm ci`. A client's answer can remain textually supported while its earlier review has gone stale. Inspect the first [scope transfer and retest](acceptance/scope/README.md).
+
 **A procedure changed. Which checklist items need review?** Compare revisions, inspect the original PDF passages and reconcile two reviewers’ decisions. TraceDocs helps a quality team trace a change before updating its work instructions.
 
 **[Download the new offline desk](https://raw.githubusercontent.com/Milothik/TraceDocs/refs/heads/codex/tracedocs-next/demo/TraceDocs-Next-portable.zip)** · [See the SOP workflow](docs/industrial-review.md) · [100 industrial checks](acceptance/industrial/README.md) · [Pilot guide](docs/industrial-pilot.md) · [Draft PR #1](https://github.com/Milothik/TraceDocs/pull/1)

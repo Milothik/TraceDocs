@@ -1,5 +1,7 @@
 # TraceDocs Next wire contracts
 
+[Local register](../docs/register.md) · [File](register.schema.json) · [Event](register-event.schema.json) · [Separate stdio tools](register-tools.json). Always replay against the pinned head. A valid JSON shape alone does not establish a valid history.
+
 These JSON Schemas target draft 2020-12. Generate them with `npm run schemas` and check for drift with `npm run schemas -- --check`. The generator reads [the portable artifact shapes](../server/artifacts.mjs) and [the Node service contracts](../server/contracts.mjs). No remote schema resolver is required.
 
 | File | Payload | Information exposed |

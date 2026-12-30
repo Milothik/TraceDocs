@@ -1,5 +1,7 @@
 # TraceDocs Next · state at 2026-12-30
 
+**07:33 UTC · Register milestone.** Commits c86cdcb, 798c2eb and 04563a1 implement [a portable local dependency register](docs/register.md), CLI and file-scoped stdio. Sixteen checks passed. The SDK reads the root cause of a stale agent review in both languages. Last remote verified 4377984. Do not deploy. The portable and SiteGround releases still refer to the prior candidate until the browser integration is packaged.
+
 **07:21 UTC · Scope rules.** Source moved to rule 5, with compatible rule 3 replay. 31 targeted checks, build, schema generation and the offline scope runner passed. [Frozen transfer and retest](acceptance/scope/README.md). Last verified remote c3f8ea1 is also the recovery point for the prior download. The web delivery still needs rebuilding after the next feature.
 
 **30 December 2026 · Industrial desk.** [Procedure walkthrough](docs/industrial-review.md) · [operator manifest](docs/releases/2026-12-30-sop.md). The working branch now brings up a bilingual PDF review from the home screen. The previous commercial prototype stays isolated. The public installation is unchanged. Verified remote checkpoint 1892242 included the offline demo and the draft review. Read the current [next steps](NEXT_STEPS.md) first.
