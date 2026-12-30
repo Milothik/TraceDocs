@@ -1,0 +1,1225 @@
+{
+  "split": "transfer",
+  "summary": {
+    "literal": {
+      "total": 38,
+      "correct": 17,
+      "required": 22,
+      "reviewed": 3,
+      "found": 2,
+      "missed": 20,
+      "missedMoves": 0,
+      "falseKeep": 20,
+      "falseAlarm": 1,
+      "precision": 0.6667,
+      "recall": 0.0909,
+      "f1": 0.16,
+      "targets": 24,
+      "located": 2
+    },
+    "context-review/3": {
+      "total": 38,
+      "correct": 17,
+      "required": 22,
+      "reviewed": 5,
+      "found": 3,
+      "missed": 19,
+      "missedMoves": 0,
+      "falseKeep": 19,
+      "falseAlarm": 2,
+      "precision": 0.6,
+      "recall": 0.1364,
+      "f1": 0.2222,
+      "targets": 24,
+      "located": 5,
+      "evaluated": 127,
+      "checkedExcerpts": 81
+    },
+    "context-review/4": {
+      "total": 38,
+      "correct": 29,
+      "required": 22,
+      "reviewed": 29,
+      "found": 21,
+      "missed": 1,
+      "missedMoves": 0,
+      "falseKeep": 1,
+      "falseAlarm": 8,
+      "precision": 0.7241,
+      "recall": 0.9545,
+      "f1": 0.8235,
+      "targets": 24,
+      "located": 23,
+      "evaluated": 127,
+      "checkedExcerpts": 105
+    }
+  },
+  "rows": [
+    {
+      "id": "witness/co-sign",
+      "lang": "en",
+      "gold": "review",
+      "location": "policy:2",
+      "literal": {
+        "action": "keep",
+        "destinations": [
+          "policy:1"
+        ]
+      },
+      "context-review/3": {
+        "action": "keep",
+        "category": "UNCHANGED",
+        "destinations": [
+          "policy:1"
+        ],
+        "pairs": 3,
+        "quotes": 2
+      },
+      "context-review/4": {
+        "action": "review",
+        "category": "CONTEXT",
+        "destinations": [
+          "policy:2",
+          "policy:1"
+        ],
+        "pairs": 3,
+        "quotes": 3
+      }
+    },
+    {
+      "id": "witness/desk",
+      "lang": "en",
+      "gold": "review",
+      "location": "policy:2",
+      "literal": {
+        "action": "keep",
+        "destinations": [
+          "policy:1"
+        ]
+      },
+      "context-review/3": {
+        "action": "review",
+        "category": "CONTEXT",
+        "destinations": [
+          "policy:2",
+          "policy:1"
+        ],
+        "pairs": 3,
+        "quotes": 3
+      },
+      "context-review/4": {
+        "action": "review",
+        "category": "CONTEXT",
+        "destinations": [
+          "policy:2",
+          "policy:1"
+        ],
+        "pairs": 3,
+        "quotes": 3
+      }
+    },
+    {
+      "id": "witness/book",
+      "lang": "en",
+      "gold": "keep",
+      "location": null,
+      "literal": {
+        "action": "keep",
+        "destinations": [
+          "policy:1"
+        ]
+      },
+      "context-review/3": {
+        "action": "keep",
+        "category": "UNCHANGED",
+        "destinations": [
+          "policy:1"
+        ],
+        "pairs": 3,
+        "quotes": 2
+      },
+      "context-review/4": {
+        "action": "review",
+        "category": "CONTEXT",
+        "destinations": [
+          "policy:2",
+          "policy:1"
+        ],
+        "pairs": 3,
+        "quotes": 3
+      }
+    },
+    {
+      "id": "etalon/visado",
+      "lang": "es",
+      "gold": "review",
+      "location": "policy:2",
+      "literal": {
+        "action": "keep",
+        "destinations": [
+          "policy:1"
+        ]
+      },
+      "context-review/3": {
+        "action": "keep",
+        "category": "UNCHANGED",
+        "destinations": [
+          "policy:1"
+        ],
+        "pairs": 3,
+        "quotes": 2
+      },
+      "context-review/4": {
+        "action": "review",
+        "category": "CONTEXT",
+        "destinations": [
+          "policy:2",
+          "policy:1"
+        ],
+        "pairs": 3,
+        "quotes": 3
+      }
+    },
+    {
+      "id": "etalon/valor",
+      "lang": "es",
+      "gold": "review",
+      "location": "policy:2",
+      "literal": {
+        "action": "keep",
+        "destinations": [
+          "policy:1"
+        ]
+      },
+      "context-review/3": {
+        "action": "keep",
+        "category": "UNCHANGED",
+        "destinations": [
+          "policy:1"
+        ],
+        "pairs": 3,
+        "quotes": 2
+      },
+      "context-review/4": {
+        "action": "review",
+        "category": "CONTEXT",
+        "destinations": [
+          "policy:2",
+          "policy:1"
+        ],
+        "pairs": 3,
+        "quotes": 3
+      }
+    },
+    {
+      "id": "etalon/inventario",
+      "lang": "es",
+      "gold": "keep",
+      "location": null,
+      "literal": {
+        "action": "keep",
+        "destinations": [
+          "policy:1"
+        ]
+      },
+      "context-review/3": {
+        "action": "keep",
+        "category": "UNCHANGED",
+        "destinations": [
+          "policy:1"
+        ],
+        "pairs": 4,
+        "quotes": 2
+      },
+      "context-review/4": {
+        "action": "keep",
+        "category": "UNCHANGED",
+        "destinations": [
+          "policy:1"
+        ],
+        "pairs": 4,
+        "quotes": 2
+      }
+    },
+    {
+      "id": "reprint/constraint",
+      "lang": "en",
+      "gold": "review",
+      "location": "policy:2",
+      "literal": {
+        "action": "keep",
+        "destinations": [
+          "policy:1"
+        ]
+      },
+      "context-review/3": {
+        "action": "keep",
+        "category": "UNCHANGED",
+        "destinations": [
+          "policy:1"
+        ],
+        "pairs": 3,
+        "quotes": 2
+      },
+      "context-review/4": {
+        "action": "review",
+        "category": "CONTEXT",
+        "destinations": [
+          "policy:2",
+          "policy:1"
+        ],
+        "pairs": 3,
+        "quotes": 3
+      }
+    },
+    {
+      "id": "reprint/missing",
+      "lang": "en",
+      "gold": "review",
+      "location": "policy:2",
+      "literal": {
+        "action": "keep",
+        "destinations": [
+          "policy:1"
+        ]
+      },
+      "context-review/3": {
+        "action": "keep",
+        "category": "UNCHANGED",
+        "destinations": [
+          "policy:1"
+        ],
+        "pairs": 3,
+        "quotes": 2
+      },
+      "context-review/4": {
+        "action": "review",
+        "category": "CONTEXT",
+        "destinations": [
+          "policy:2",
+          "policy:1"
+        ],
+        "pairs": 3,
+        "quotes": 3
+      }
+    },
+    {
+      "id": "reprint/context",
+      "lang": "en",
+      "gold": "keep",
+      "location": null,
+      "literal": {
+        "action": "keep",
+        "destinations": [
+          "policy:1"
+        ]
+      },
+      "context-review/3": {
+        "action": "keep",
+        "category": "UNCHANGED",
+        "destinations": [
+          "policy:1"
+        ],
+        "pairs": 3,
+        "quotes": 2
+      },
+      "context-review/4": {
+        "action": "review",
+        "category": "CONTEXT",
+        "destinations": [
+          "policy:2",
+          "policy:1"
+        ],
+        "pairs": 3,
+        "quotes": 3
+      }
+    },
+    {
+      "id": "reprint/reorder",
+      "lang": "en",
+      "gold": "move",
+      "location": "policy:2",
+      "literal": {
+        "action": "move",
+        "destinations": [
+          "policy:2"
+        ]
+      },
+      "context-review/3": {
+        "action": "move",
+        "category": "MOVED",
+        "destinations": [
+          "policy:2"
+        ],
+        "pairs": 3,
+        "quotes": 2
+      },
+      "context-review/4": {
+        "action": "move",
+        "category": "MOVED",
+        "destinations": [
+          "policy:2"
+        ],
+        "pairs": 3,
+        "quotes": 2
+      }
+    },
+    {
+      "id": "contadores/adicional",
+      "lang": "es",
+      "gold": "review",
+      "location": "policy:1",
+      "literal": {
+        "action": "review",
+        "destinations": []
+      },
+      "context-review/3": {
+        "action": "keep",
+        "category": "UNCHANGED",
+        "destinations": [
+          "policy:1"
+        ],
+        "pairs": 2,
+        "quotes": 2
+      },
+      "context-review/4": {
+        "action": "review",
+        "category": "CONTEXT",
+        "destinations": [
+          "policy:1"
+        ],
+        "pairs": 2,
+        "quotes": 3
+      }
+    },
+    {
+      "id": "contadores/separado",
+      "lang": "es",
+      "gold": "review",
+      "location": "policy:2",
+      "literal": {
+        "action": "keep",
+        "destinations": [
+          "policy:1"
+        ]
+      },
+      "context-review/3": {
+        "action": "keep",
+        "category": "UNCHANGED",
+        "destinations": [
+          "policy:1"
+        ],
+        "pairs": 3,
+        "quotes": 2
+      },
+      "context-review/4": {
+        "action": "review",
+        "category": "CONTEXT",
+        "destinations": [
+          "policy:2",
+          "policy:1"
+        ],
+        "pairs": 3,
+        "quotes": 3
+      }
+    },
+    {
+      "id": "contadores/editorial",
+      "lang": "es",
+      "gold": "keep",
+      "location": null,
+      "literal": {
+        "action": "review",
+        "destinations": []
+      },
+      "context-review/3": {
+        "action": "keep",
+        "category": "UNCHANGED",
+        "destinations": [
+          "policy:1"
+        ],
+        "pairs": 2,
+        "quotes": 2
+      },
+      "context-review/4": {
+        "action": "keep",
+        "category": "UNCHANGED",
+        "destinations": [
+          "policy:1"
+        ],
+        "pairs": 2,
+        "quotes": 2
+      }
+    },
+    {
+      "id": "recover/prerequisite",
+      "lang": "en",
+      "gold": "review",
+      "location": "policy:2",
+      "literal": {
+        "action": "keep",
+        "destinations": [
+          "policy:1"
+        ]
+      },
+      "context-review/3": {
+        "action": "keep",
+        "category": "UNCHANGED",
+        "destinations": [
+          "policy:1"
+        ],
+        "pairs": 3,
+        "quotes": 2
+      },
+      "context-review/4": {
+        "action": "review",
+        "category": "CONTEXT",
+        "destinations": [
+          "policy:2",
+          "policy:1"
+        ],
+        "pairs": 3,
+        "quotes": 3
+      }
+    },
+    {
+      "id": "recover/adjacent",
+      "lang": "en",
+      "gold": "keep",
+      "location": null,
+      "literal": {
+        "action": "keep",
+        "destinations": [
+          "policy:1"
+        ]
+      },
+      "context-review/3": {
+        "action": "keep",
+        "category": "UNCHANGED",
+        "destinations": [
+          "policy:1"
+        ],
+        "pairs": 3,
+        "quotes": 2
+      },
+      "context-review/4": {
+        "action": "review",
+        "category": "CONTEXT",
+        "destinations": [
+          "policy:2",
+          "policy:1"
+        ],
+        "pairs": 3,
+        "quotes": 3
+      }
+    },
+    {
+      "id": "recover/suspension",
+      "lang": "en",
+      "gold": "review",
+      "location": "emergency:1",
+      "literal": {
+        "action": "keep",
+        "destinations": [
+          "policy:1"
+        ]
+      },
+      "context-review/3": {
+        "action": "review",
+        "category": "CONTEXT",
+        "destinations": [
+          "emergency:1",
+          "policy:1"
+        ],
+        "pairs": 3,
+        "quotes": 3
+      },
+      "context-review/4": {
+        "action": "review",
+        "category": "CONTEXT",
+        "destinations": [
+          "emergency:1",
+          "policy:1"
+        ],
+        "pairs": 3,
+        "quotes": 3
+      }
+    },
+    {
+      "id": "mezcla/aprobacion",
+      "lang": "es",
+      "gold": "review",
+      "location": "MT-66:1",
+      "literal": {
+        "action": "keep",
+        "destinations": [
+          "policy:2"
+        ]
+      },
+      "context-review/3": {
+        "action": "keep",
+        "category": "UNCHANGED",
+        "destinations": [
+          "policy:2"
+        ],
+        "pairs": 5,
+        "quotes": 2
+      },
+      "context-review/4": {
+        "action": "review",
+        "category": "CONTEXT",
+        "destinations": [
+          "MT-66:1",
+          "policy:2"
+        ],
+        "pairs": 5,
+        "quotes": 3
+      }
+    },
+    {
+      "id": "mezcla/otro",
+      "lang": "es",
+      "gold": "keep",
+      "location": null,
+      "literal": {
+        "action": "keep",
+        "destinations": [
+          "policy:2"
+        ]
+      },
+      "context-review/3": {
+        "action": "review",
+        "category": "CONTEXT",
+        "destinations": [
+          "LG-01:1",
+          "policy:2"
+        ],
+        "pairs": 5,
+        "quotes": 3
+      },
+      "context-review/4": {
+        "action": "review",
+        "category": "CONTEXT",
+        "destinations": [
+          "LG-01:1",
+          "policy:2"
+        ],
+        "pairs": 5,
+        "quotes": 3
+      }
+    },
+    {
+      "id": "mezcla/caduca",
+      "lang": "es",
+      "gold": "keep",
+      "location": null,
+      "literal": {
+        "action": "keep",
+        "destinations": [
+          "policy:2"
+        ]
+      },
+      "context-review/3": {
+        "action": "keep",
+        "category": "UNCHANGED",
+        "destinations": [
+          "policy:2"
+        ],
+        "pairs": 4,
+        "quotes": 2
+      },
+      "context-review/4": {
+        "action": "keep",
+        "category": "UNCHANGED",
+        "destinations": [
+          "policy:2"
+        ],
+        "pairs": 4,
+        "quotes": 2
+      }
+    },
+    {
+      "id": "waste/exception",
+      "lang": "en",
+      "gold": "review",
+      "location": "policy:3",
+      "literal": {
+        "action": "keep",
+        "destinations": [
+          "policy:1"
+        ]
+      },
+      "context-review/3": {
+        "action": "keep",
+        "category": "UNCHANGED",
+        "destinations": [
+          "policy:1"
+        ],
+        "pairs": 4,
+        "quotes": 2
+      },
+      "context-review/4": {
+        "action": "keep",
+        "category": "UNCHANGED",
+        "destinations": [
+          "policy:1"
+        ],
+        "pairs": 4,
+        "quotes": 2
+      }
+    },
+    {
+      "id": "waste/override",
+      "lang": "en",
+      "gold": "review",
+      "location": "order:1",
+      "literal": {
+        "action": "keep",
+        "destinations": [
+          "policy:1"
+        ]
+      },
+      "context-review/3": {
+        "action": "review",
+        "category": "CONTEXT",
+        "destinations": [
+          "order:1",
+          "policy:1"
+        ],
+        "pairs": 3,
+        "quotes": 3
+      },
+      "context-review/4": {
+        "action": "review",
+        "category": "CONTEXT",
+        "destinations": [
+          "order:1",
+          "policy:1"
+        ],
+        "pairs": 3,
+        "quotes": 3
+      }
+    },
+    {
+      "id": "waste/note",
+      "lang": "en",
+      "gold": "keep",
+      "location": null,
+      "literal": {
+        "action": "keep",
+        "destinations": [
+          "policy:1"
+        ]
+      },
+      "context-review/3": {
+        "action": "keep",
+        "category": "UNCHANGED",
+        "destinations": [
+          "policy:1"
+        ],
+        "pairs": 4,
+        "quotes": 2
+      },
+      "context-review/4": {
+        "action": "keep",
+        "category": "UNCHANGED",
+        "destinations": [
+          "policy:1"
+        ],
+        "pairs": 4,
+        "quotes": 2
+      }
+    },
+    {
+      "id": "vales/barrera",
+      "lang": "es",
+      "gold": "review",
+      "location": "policy:2",
+      "literal": {
+        "action": "keep",
+        "destinations": [
+          "policy:1"
+        ]
+      },
+      "context-review/3": {
+        "action": "keep",
+        "category": "UNCHANGED",
+        "destinations": [
+          "policy:1"
+        ],
+        "pairs": 3,
+        "quotes": 2
+      },
+      "context-review/4": {
+        "action": "review",
+        "category": "CONTEXT",
+        "destinations": [
+          "policy:2",
+          "policy:1"
+        ],
+        "pairs": 3,
+        "quotes": 3
+      }
+    },
+    {
+      "id": "vales/identificacion",
+      "lang": "es",
+      "gold": "review",
+      "location": "policy:2",
+      "literal": {
+        "action": "keep",
+        "destinations": [
+          "policy:1"
+        ]
+      },
+      "context-review/3": {
+        "action": "keep",
+        "category": "UNCHANGED",
+        "destinations": [
+          "policy:1"
+        ],
+        "pairs": 3,
+        "quotes": 2
+      },
+      "context-review/4": {
+        "action": "review",
+        "category": "CONTEXT",
+        "destinations": [
+          "policy:2",
+          "policy:1"
+        ],
+        "pairs": 3,
+        "quotes": 3
+      }
+    },
+    {
+      "id": "vales/detalle",
+      "lang": "es",
+      "gold": "keep",
+      "location": null,
+      "literal": {
+        "action": "keep",
+        "destinations": [
+          "policy:1"
+        ]
+      },
+      "context-review/3": {
+        "action": "keep",
+        "category": "UNCHANGED",
+        "destinations": [
+          "policy:1"
+        ],
+        "pairs": 3,
+        "quotes": 2
+      },
+      "context-review/4": {
+        "action": "review",
+        "category": "CONTEXT",
+        "destinations": [
+          "policy:2",
+          "policy:1"
+        ],
+        "pairs": 3,
+        "quotes": 3
+      }
+    },
+    {
+      "id": "vales/reubicado",
+      "lang": "es",
+      "gold": "move",
+      "location": "policy:2",
+      "literal": {
+        "action": "move",
+        "destinations": [
+          "policy:2"
+        ]
+      },
+      "context-review/3": {
+        "action": "move",
+        "category": "MOVED",
+        "destinations": [
+          "policy:2"
+        ],
+        "pairs": 3,
+        "quotes": 2
+      },
+      "context-review/4": {
+        "action": "move",
+        "category": "MOVED",
+        "destinations": [
+          "policy:2"
+        ],
+        "pairs": 3,
+        "quotes": 2
+      }
+    },
+    {
+      "id": "cold-room/rule",
+      "lang": "en",
+      "gold": "review",
+      "location": "policy:2",
+      "literal": {
+        "action": "keep",
+        "destinations": [
+          "policy:2"
+        ]
+      },
+      "context-review/3": {
+        "action": "keep",
+        "category": "UNCHANGED",
+        "destinations": [
+          "policy:2"
+        ],
+        "pairs": 5,
+        "quotes": 2
+      },
+      "context-review/4": {
+        "action": "review",
+        "category": "CONTEXT",
+        "destinations": [
+          "policy:3",
+          "policy:2"
+        ],
+        "pairs": 5,
+        "quotes": 3
+      }
+    },
+    {
+      "id": "cold-room/manual",
+      "lang": "en",
+      "gold": "review",
+      "location": "WI-408:1",
+      "literal": {
+        "action": "keep",
+        "destinations": [
+          "policy:2"
+        ]
+      },
+      "context-review/3": {
+        "action": "keep",
+        "category": "UNCHANGED",
+        "destinations": [
+          "policy:2"
+        ],
+        "pairs": 5,
+        "quotes": 2
+      },
+      "context-review/4": {
+        "action": "review",
+        "category": "CONTEXT",
+        "destinations": [
+          "WI-408:1",
+          "policy:2"
+        ],
+        "pairs": 5,
+        "quotes": 3
+      }
+    },
+    {
+      "id": "cold-room/elsewhere",
+      "lang": "en",
+      "gold": "keep",
+      "location": null,
+      "literal": {
+        "action": "keep",
+        "destinations": [
+          "policy:2"
+        ]
+      },
+      "context-review/3": {
+        "action": "review",
+        "category": "CONTEXT",
+        "destinations": [
+          "WI-409:1",
+          "policy:2"
+        ],
+        "pairs": 5,
+        "quotes": 3
+      },
+      "context-review/4": {
+        "action": "review",
+        "category": "CONTEXT",
+        "destinations": [
+          "WI-409:1",
+          "policy:2"
+        ],
+        "pairs": 5,
+        "quotes": 3
+      }
+    },
+    {
+      "id": "registro/parcial",
+      "lang": "es",
+      "gold": "review",
+      "location": "policy:1",
+      "literal": {
+        "action": "review",
+        "destinations": []
+      },
+      "context-review/3": {
+        "action": "keep",
+        "category": "UNCHANGED",
+        "destinations": [
+          "policy:1"
+        ],
+        "pairs": 2,
+        "quotes": 2
+      },
+      "context-review/4": {
+        "action": "review",
+        "category": "CONTEXT",
+        "destinations": [
+          "policy:1"
+        ],
+        "pairs": 2,
+        "quotes": 3
+      }
+    },
+    {
+      "id": "registro/excluido",
+      "lang": "es",
+      "gold": "review",
+      "location": "policy:2",
+      "literal": {
+        "action": "keep",
+        "destinations": [
+          "policy:1"
+        ]
+      },
+      "context-review/3": {
+        "action": "keep",
+        "category": "UNCHANGED",
+        "destinations": [
+          "policy:1"
+        ],
+        "pairs": 3,
+        "quotes": 2
+      },
+      "context-review/4": {
+        "action": "review",
+        "category": "CONTEXT",
+        "destinations": [
+          "policy:2",
+          "policy:1"
+        ],
+        "pairs": 3,
+        "quotes": 3
+      }
+    },
+    {
+      "id": "registro/previo",
+      "lang": "es",
+      "gold": "keep",
+      "location": null,
+      "literal": {
+        "action": "keep",
+        "destinations": [
+          "policy:1"
+        ]
+      },
+      "context-review/3": {
+        "action": "keep",
+        "category": "UNCHANGED",
+        "destinations": [
+          "policy:1"
+        ],
+        "pairs": 4,
+        "quotes": 2
+      },
+      "context-review/4": {
+        "action": "keep",
+        "category": "UNCHANGED",
+        "destinations": [
+          "policy:1"
+        ],
+        "pairs": 4,
+        "quotes": 2
+      }
+    },
+    {
+      "id": "validation/signature",
+      "lang": "en",
+      "gold": "review",
+      "location": "policy:2",
+      "literal": {
+        "action": "keep",
+        "destinations": [
+          "policy:1"
+        ]
+      },
+      "context-review/3": {
+        "action": "keep",
+        "category": "UNCHANGED",
+        "destinations": [
+          "policy:1"
+        ],
+        "pairs": 3,
+        "quotes": 2
+      },
+      "context-review/4": {
+        "action": "review",
+        "category": "CONTEXT",
+        "destinations": [
+          "policy:2",
+          "policy:1"
+        ],
+        "pairs": 3,
+        "quotes": 3
+      }
+    },
+    {
+      "id": "validation/new-section",
+      "lang": "en",
+      "gold": "keep",
+      "location": null,
+      "literal": {
+        "action": "keep",
+        "destinations": [
+          "policy:1"
+        ]
+      },
+      "context-review/3": {
+        "action": "keep",
+        "category": "UNCHANGED",
+        "destinations": [
+          "policy:1"
+        ],
+        "pairs": 4,
+        "quotes": 2
+      },
+      "context-review/4": {
+        "action": "keep",
+        "category": "UNCHANGED",
+        "destinations": [
+          "policy:1"
+        ],
+        "pairs": 4,
+        "quotes": 2
+      }
+    },
+    {
+      "id": "validation/out-of-scope",
+      "lang": "en",
+      "gold": "keep",
+      "location": null,
+      "literal": {
+        "action": "keep",
+        "destinations": [
+          "policy:1"
+        ]
+      },
+      "context-review/3": {
+        "action": "keep",
+        "category": "UNCHANGED",
+        "destinations": [
+          "policy:1"
+        ],
+        "pairs": 3,
+        "quotes": 2
+      },
+      "context-review/4": {
+        "action": "review",
+        "category": "CONTEXT",
+        "destinations": [
+          "policy:2",
+          "policy:1"
+        ],
+        "pairs": 3,
+        "quotes": 3
+      }
+    },
+    {
+      "id": "custodia/cierre",
+      "lang": "es",
+      "gold": "review",
+      "location": "policy:2",
+      "literal": {
+        "action": "keep",
+        "destinations": [
+          "policy:1"
+        ]
+      },
+      "context-review/3": {
+        "action": "keep",
+        "category": "UNCHANGED",
+        "destinations": [
+          "policy:1"
+        ],
+        "pairs": 3,
+        "quotes": 2
+      },
+      "context-review/4": {
+        "action": "review",
+        "category": "CONTEXT",
+        "destinations": [
+          "policy:2",
+          "policy:1"
+        ],
+        "pairs": 3,
+        "quotes": 3
+      }
+    },
+    {
+      "id": "custodia/permiso",
+      "lang": "es",
+      "gold": "review",
+      "location": "policy:2",
+      "literal": {
+        "action": "keep",
+        "destinations": [
+          "policy:1"
+        ]
+      },
+      "context-review/3": {
+        "action": "keep",
+        "category": "UNCHANGED",
+        "destinations": [
+          "policy:1"
+        ],
+        "pairs": 3,
+        "quotes": 2
+      },
+      "context-review/4": {
+        "action": "review",
+        "category": "CONTEXT",
+        "destinations": [
+          "policy:2",
+          "policy:1"
+        ],
+        "pairs": 3,
+        "quotes": 3
+      }
+    },
+    {
+      "id": "custodia/asunto",
+      "lang": "es",
+      "gold": "keep",
+      "location": null,
+      "literal": {
+        "action": "keep",
+        "destinations": [
+          "policy:1"
+        ]
+      },
+      "context-review/3": {
+        "action": "keep",
+        "category": "UNCHANGED",
+        "destinations": [
+          "policy:1"
+        ],
+        "pairs": 3,
+        "quotes": 2
+      },
+      "context-review/4": {
+        "action": "review",
+        "category": "CONTEXT",
+        "destinations": [
+          "policy:2",
+          "policy:1"
+        ],
+        "pairs": 3,
+        "quotes": 3
+      }
+    }
+  ]
+}
