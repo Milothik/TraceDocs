@@ -4,11 +4,12 @@ import {startRegister,registerLimits} from '../public_src/next/registry.js';
 import {registerExample} from '../public_src/next/registry-demo.js';
 import {changeImpact,checkValidity,readDependency} from '../public_src/next/registry-read.js';
 import {storeAt,errorCode,RegisterError} from '../server/register/store.mjs';
+import {registerGraph} from '../public_src/next/registry-graph.js';
 
 const commands={
   demo:['lang'],create:[],append:['head'],status:['head','at','filter','offset','limit'],
   validity:['head','at','id','as-of'],passage:['head','at','id','side','kind','index'],
-  history:['head']
+  history:['head'],graph:['head','at']
 };
 const help=[
   'TraceDocs register • one private local file, no network',
@@ -18,6 +19,7 @@ const help=[
   'node scripts/register.mjs validity --file <file> --id <entry> --as-of YYYY-MM-DD',
   'node scripts/register.mjs passage --file <file> --id <entry> --side before|after --kind evidence|context [--index 0]',
   'node scripts/register.mjs history --file <file>',
+  'node scripts/register.mjs graph --file <file> [--at N]',
   'node scripts/register.mjs append --file <file> --head <latest digest> < event.json',
   'Use --at N for a historical read and --head <latest digest> to pin the file.',
   'Use --pretty for indentation. Passage reads disclose untrusted text. Protect the file and output.'
@@ -58,7 +60,8 @@ async function run(){
   }else state=await store.read(options);
   const {view}=state;
   let result;
-  if(name==='history')result={head:view.head,history:view.history,work:view.work,automaticApproval:false};
+  if(name==='graph')result=registerGraph(view);
+  else if(name==='history')result={head:view.head,history:view.history,work:view.work,automaticApproval:false};
   else if(name==='validity')result=checkValidity(view,{id:f.id,asOf:f['as-of']});
   else if(name==='passage')result=readDependency(view,{id:f.id,side:f.side,kind:f.kind,index:number(f.index)});
   else result=changeImpact(view,{filter:f.filter,limit:number(f.limit),offset:number(f.offset)});

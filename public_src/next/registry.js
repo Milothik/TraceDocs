@@ -63,6 +63,7 @@ async function reduce(previous,payload,seq,work,signal){
   const head=await sha256(canonical({schema:registerFormat,rule:currentRule,seq,
     previous:previous?.head??null,payload,result}));
   return {name:model.name,asOf:model.asOf,entries:model.entries,documents:model.documents,order:model.order,
+    beforeDocuments:deciding?previous.beforeDocuments:previous?.documents??model.documents,
     rows,hits,report,head,seq,revision:deciding?previous.revision:seq};
 }
 
