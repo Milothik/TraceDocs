@@ -1,5 +1,6 @@
 // Experimental second pass on one pair of extracted texts. Never downgrade an alert.
 import {readFile} from 'node:fs/promises';
+import {pathToFileURL} from 'node:url';
 import {replayImpact} from '../../public_src/next/impact.js';
 
 function lineAt(source,q){
@@ -23,7 +24,7 @@ export function lineGuard(input,report){
   }
   return {reviewId:report.reviewId,automaticApproval:false,flags};
 }
-if(import.meta.main){
+if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
   const {input,report}=JSON.parse(await readFile(process.argv[2],'utf8'));
   if((await replayImpact(input,report)).status!=='MATCH')throw Error('Replay mismatch');
   console.log(JSON.stringify(lineGuard(input,report),null,2));
