@@ -1,5 +1,9 @@
 # Resume from the last published commit
 
+**Current priority · 30 December.** Start with [the SOP handoff](docs/releases/2026-12-30-sop.md). Run `node acceptance/industrial/run.mjs` and `node acceptance/industrial/challenge.mjs`. Freeze fresh group-disjoint counterexamples covering changes split across lines and documents, then test bounded contextual expansion and explicit abstention. Validate layouts and incomplete source detection before a controlled pilot. Obtain owner-approved examples and consent before outreach. Leave billing, provider spending and production changes disabled.
+
+## Earlier checkpoints
+
 **Resume from agent preflight and pilot simulation.** Read [the current state](PROJECT_STATE.md), run `npm run pilot:demo` and `npm run test:pilot`. Rebuild and test browser downloads, preserve both published revisions, and prepare operator handoff. The simulator and actual measured sample stay distinct. Any hosted service requires the [promotion checks](experiments/pilot/README.md#promotion-requirements).
 
 **Previous milestone.** Read the [deployed-site comparison](docs/releases/2026-12-29-web.md) and distinguish Olfi's published static build from branch changes. Confirm the latest remote commit. Repeat the offline scaling experiment, then validate provider selection, resource limits and isolation against synthetic fixtures. Use a fresh static package with a new content-derived prefix for the next private handoff. Preserve the active installation.

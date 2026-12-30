@@ -1,6 +1,8 @@
 # Static SiteGround package
 
-Use this route for the new TraceDocs homepage, policy review and Evidence Studio. The previous installation can keep serving its PHP endpoints and Classic assets. Publishing under a new subdirectory lets an operator test the new product without changing the existing entry.
+[Industrial desk candidate and validation](releases/2026-12-30-sop.md) · [Procedure workflow](industrial-review.md)
+
+Use this route for the new TraceDocs homepage, procedure review, policy review and Evidence Studio. The previous installation can keep serving its PHP endpoints and Classic assets. Publishing under a new subdirectory lets an operator test the new product without changing the existing entry.
 
 On 29 December 2026 the [public homepage](https://noirway.nite.black/TraceDocs/) was already running Olfi’s preview. Read the [reconciliation report](releases/2026-12-29-web.md) before preparing an update. Preserve Classic, both lowercase alias files, the previous preview and the existing hashed directory. The static and portable builds deliberately link to the public Classic installation. A local Node checkout links to its own sibling Classic page.
 
@@ -37,7 +39,7 @@ The asset directory derives from the content. The packager permits specific file
 1. Confirm the domain's document root and the exact casing of the intended URL in **Site Tools → Site → File Manager**. Check the real active index file and any redirects. The path `public_html/TraceDocs/` is an example, not a discovery of a specific account's configuration.
 2. Keep the previous site backup and its access controls outside the public directory. Record hashes of the previous index, server rules and independently managed backend files. Never copy secrets or usage data into a web-accessible backup.
 3. Create a new, empty testing directory outside the active installation. Restrict access if needed. Upload and extract **only** the deployment ZIP there. Confirm that the test directory directly contains `index.html` and `td-<id>/`. Remove the uploaded archive from the web root. Keep a verified copy locally.
-4. Use HTTPS with a trailing slash. Open the directory URL, then `?lang=es#demo`, `#review` and the **Evidence Studio** link. Use a recent browser and a private window to avoid a cached entry. If access to a shell is available, run `sha256sum -c /private/path/files.sha256` from the extracted directory.
+4. Use HTTPS with a trailing slash. Open the directory URL, then `#sop`, `?lang=es#sop`, `?lang=es#demo`, `#review` and the **Evidence Studio** link. Use a recent browser and a private window to avoid a cached entry. If access to a shell is available, run `sha256sum -c /private/path/files.sha256` from the extracted directory.
 5. Serve JS modules as JavaScript, CSS as `text/css`, HTML as `text/html`. The entry should revalidate. Disable script combination, rewriting, injection or delayed loading for this path. Deny directory listings. Set `X-Content-Type-Options: nosniff` and `Referrer-Policy: no-referrer`. Apply a header such as `Content-Security-Policy: frame-ancestors 'self'` on the new static pages. Do not relax the existing site policy to fix a blocked script.
 6. Confirm all checks below. Keep the isolated URL or, **only after explicit approval**, install the new versioned asset directory first and replace the active `index.html` last. Stop if the active entry uses a different filename or if the new directory exists with different contents. Never overwrite `.htaccess`, `backend.php`, secrets, counters, prior asset trees or existing API/MCP routes. Use the hosting control panel to purge the relevant dynamic and CDN caches.
 

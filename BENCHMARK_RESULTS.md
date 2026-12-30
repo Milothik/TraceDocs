@@ -1,4 +1,8 @@
-# Measurement ledger · 2026-12-29 UTC
+# Measurement ledger · 2026-12-30 UTC
+
+## 30 December · [Industrial actions](acceptance/industrial/README.md)
+
+100 authored actions, 38 requiring review. Browser rules found 33, literal comparison 38, post hoc warning 38. Exact-action totals were 91, 98 and 96 respectively. The strict gate fails. The alternative misses a restriction in a separate block. Browser receipts for the separate SOP example replay in both languages.
 
 Development evidence only. Distinguish extraction, proposed candidates, accepted evidence, correct source locations and correct documentary decisions. No claim of superiority or calibrated truth probabilities. No hosted inference was used for the experiments below. [Earlier integration observations](docs/baseline.md) used two one-block evaluations from the private MCP.
 

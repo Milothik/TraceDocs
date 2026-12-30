@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.0-dev · 30 December 2026
+
+Added a bilingual SOP-17 PDF review, queue disagreement navigation, [an industrial benchmark](acceptance/industrial/README.md) and an offline experimental warning. See the [package manifest](docs/releases/2026-12-30-sop.md). The public website still serves the earlier version.
+
 ## 0.8.0-dev · 28–29 December 2026 · development only
 
 ### Bounded agent evaluation

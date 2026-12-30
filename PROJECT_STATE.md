@@ -1,4 +1,8 @@
-# TraceDocs Next · state at 2026-12-29 21:22 UTC
+# TraceDocs Next · state at 2026-12-30
+
+**30 December 2026 · Industrial desk.** [Procedure walkthrough](docs/industrial-review.md) · [operator manifest](docs/releases/2026-12-30-sop.md). The working branch now brings up a bilingual PDF review from the home screen. The previous commercial prototype stays isolated. The public installation is unchanged. Verified remote checkpoint 1892242 included the offline demo and the draft review. Read the current [next steps](NEXT_STEPS.md) first.
+
+## Historical state at the earlier checkpoint
 
 **0.8.0-dev · [Draft PR #1](https://github.com/Milothik/TraceDocs/pull/1)** · [Working branch](https://github.com/Milothik/TraceDocs/tree/codex/tracedocs-next) · [README](README.md) · [Portable demo](demo/README.md) · [Technical walkthrough](docs/presentation.md) · [Quickstart](docs/quickstart.md)
 

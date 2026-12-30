@@ -1,18 +1,28 @@
 # TraceDocs Next
 
-**Your policy changed. Which AI answers need a second look?** Compare two versions against the answers your agent already gives. Follow each alert to its exact source, inspect exceptions and hand a review list back to your team.
+**A procedure changed. Which checklist items need review?** Compare revisions, inspect the original PDF passages and reconcile two reviewers’ decisions. TraceDocs helps a quality team trace a change before updating its work instructions.
 
-**[Try the public demo](https://noirway.nite.black/TraceDocs/#demo)** · [Español](https://noirway.nite.black/TraceDocs/?lang=es#demo) · **[Download the branch offline](https://raw.githubusercontent.com/Milothik/TraceDocs/refs/heads/codex/tracedocs-next/demo/TraceDocs-Next-portable.zip)** · [See the review workflow](docs/policy-review.md) · [Build for SiteGround](docs/siteground.md) · [Draft PR #1](https://github.com/Milothik/TraceDocs/pull/1)
+**[Download the new offline desk](https://raw.githubusercontent.com/Milothik/TraceDocs/refs/heads/codex/tracedocs-next/demo/TraceDocs-Next-portable.zip)** · [See the SOP workflow](docs/industrial-review.md) · [100 industrial checks](acceptance/industrial/README.md) · [Pilot guide](docs/industrial-pilot.md) · [Draft PR #1](https://github.com/Milothik/TraceDocs/pull/1)
 
 > **0.8.0-dev · Development build**
 >
 > This page belongs to **codex/tracedocs-next**. GitHub opens `main` by default. [Bookmark the new version](https://github.com/Milothik/TraceDocs/tree/codex/tracedocs-next) or select **Code → main → codex/tracedocs-next**. The public website runs [Olfi's static preview](docs/releases/2026-12-29-web.md). The latest changes here are available in the offline download and source. [Classic Jev](https://noirway.nite.black/TraceDocs/classic.html) remains a separate service.
 
-![The new homepage with a comparison of the earlier and current retention periods](media/home-en.png)
+![Checklist CL-04 with SOP-17 revisions A and B side by side](media/sop-en.png)
 
 ## Try it in one minute
 
-Extract the [desktop ZIP](https://raw.githubusercontent.com/Milothik/TraceDocs/refs/heads/codex/tracedocs-next/demo/TraceDocs-Next-portable.zip) into one folder. Open **TraceDocs.html** in a recent desktop Chrome or Chromium browser. Select **Try the demo** or choose **ES** for Spanish. Both policy versions are fictional. The browser computes the review locally without an account, API key or installation.
+Extract the [desktop ZIP](https://raw.githubusercontent.com/Milothik/TraceDocs/refs/heads/codex/tracedocs-next/demo/TraceDocs-Next-portable.zip) into one folder. Open **TraceDocs.html** in a recent desktop Chrome or Chromium browser. Choose **Review a procedure** or switch to **ES** for Spanish. The browser reads two fictional PDF revisions without an account or API key.
+
+1. Open item 01. Inspectors used to check 12 parts per batch. The new instruction says 20. Open each page 2 reference and select the PDF preview. [See the original](media/sop-en-before.png) · [See the revision](media/sop-en-after.png)
+2. Decide what to do with the missing retention period and the new exception for trial batches. A human must review the original documents.
+3. Export a decision queue. **Compare decisions** highlights differences with another queue from the same review. It leaves local notes and decisions intact.
+
+**Known limit** · In 100 fictional actions, the browser caught 33 of 38 mandatory reviews. An exact whole-line comparison caught all 38 on this templated set. [See the five misses and the failed counterexample](acceptance/industrial/README.md). Treat the current release as a development tool.
+
+## Review a service policy
+
+Select **Try a policy example** in the kit or [open the earlier public demo](https://noirway.nite.black/TraceDocs/#demo). [Spanish demo](https://noirway.nite.black/TraceDocs/?lang=es#demo) · [Policy workflow](docs/policy-review.md) · [SiteGround build](docs/siteground.md)
 
 1. **01 · Conflict** shows the earlier promise of 90 days beside the new 30-day rule. Select a passage to see its source.
 2. **02 · Check context** shows a valid quotation about refunds. The next sentence excludes annual subscriptions. A reviewer decides whether it matters.

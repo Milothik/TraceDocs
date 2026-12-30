@@ -1,5 +1,9 @@
 # Research log
 
+## 30 December 2026 · Controlled revision hypothesis
+
+The fifth handoff prioritizes quality teams. [Protocol and outputs](acceptance/industrial/README.md) cover 20 fictional pairs. Test whether a lost enclosing line warrants review even if the original sentence survives. It recovered five misses retrospectively but failed when an added condition started on another line and overflagged a typesetting note. No customer or model evaluation was conducted. Next test adjacent blocks with topic boundaries and matched unrelated edits.
+
 ## 2026-12-29 · From roadmap to executable controls
 
 The [OpenAI Structured Outputs guide](https://developers.openai.com/api/docs/guides/structured-outputs?api-mode=responses) and [Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create/index.md) distinguish completed structured responses from refusal and incomplete output. [Fixture tests](experiments/providers/README.md) bound one literal quote to a unique occurrence and rejected ambiguous coordinates. The scripted 30-day example also shows why an exact location cannot establish entailment. The [pilot harness](experiments/pilot/README.md) separates authorization, accounting and inference. Remaining unknowns include real identity flows, invoice reconciliation and whether reviewers make better decisions per minute.

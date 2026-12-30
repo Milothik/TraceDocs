@@ -3,7 +3,7 @@
 **[Download the desktop ZIP](https://raw.githubusercontent.com/Milothik/TraceDocs/refs/heads/codex/tracedocs-next/demo/TraceDocs-Next-portable.zip)** · [SHA-256 checksums](SHA256SUMS) · [One-minute tour](../README.md#try-it-in-one-minute)
 
 1. Extract the ZIP. If GitHub opens a file preview, choose **Download raw file** first.
-2. Open **TraceDocs.html** in a recent desktop version of Chrome or Chromium. Choose **Try the demo**. Select **ES** to switch to Spanish.
+2. Open **TraceDocs.html** in a recent desktop version of Chrome or Chromium. Choose **Review a procedure** for the [industrial walkthrough](../docs/industrial-review.md) or **Try a policy example** for the steps below. Select **ES** to switch to Spanish.
 3. Choose answer **01** to see a changed duration, **02** to inspect a separate exception and **03** for a moved citation. Select **Use my documents** for a private review.
 4. For a single answer across several documents, open **TraceDocs-Next.html** or select **Evidence Studio**. Its original five-claim demonstration is unchanged.
 

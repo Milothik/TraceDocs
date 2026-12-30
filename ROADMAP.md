@@ -1,5 +1,7 @@
 # Roadmap
 
+**First vertical · Controlled industrial documents.** The current desk compares two revisions and an explicit checklist. The next gates are independently adjudicated scope and exception tests, missing-page detection, named dependent records and timed blind review. Later consider signed decisions and agent integrations. Commercial infrastructure follows evidence of buyer value. [Pilot checklist](docs/industrial-pilot.md).
+
 | Stage | Status | Exit criterion |
 | --- | --- | --- |
 | Recover classic behavior | Measured | Both Git heads, their tests and the deployed discrepancy recorded in [baseline](docs/baseline.md). |

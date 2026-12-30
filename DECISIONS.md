@@ -1,5 +1,9 @@
 # Decision record
 
+## 015 · Start with a controlled revision and a dependent checklist
+
+Use the existing exhaustive comparison for a concrete task in quality management. Keep the alternative whole-line guard experimental. Its gains depend on line layout and came after observing misses. Review queues convey decisions without authenticating people. Reconciliation remains a local human action.
+
 ## 014 · Keep financial and identity experiments out of the web runtime
 
 Use injected in-memory transports and reserved domains for identity and delegated-agent tests. Use SQLite only in the isolated local accounting experiment. Persist a reservation before dispatch. A crash or uncertain outcome keeps the full reservation until checked. Local signed fixtures and sample units do not authorize a commercial trial. Keep existing private single-principal operation independent.

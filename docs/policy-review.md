@@ -8,7 +8,7 @@ A support team publishes an answer promising a 14-day refund. The new policy sti
 
 ## Review a real change
 
-1. Open `/TraceDocs/` and choose **Use my documents**. In the portable download, open `TraceDocs.html`. The **Try the demo** route uses separate, fictional data and calculates every result locally.
+1. Open `/TraceDocs/` and choose **Use my documents**. In the portable download, open `TraceDocs.html`. The **Try a policy example** route uses separate, fictional data and calculates every result locally.
 2. Paste the earlier and current texts or drop a UTF-8 TXT, Markdown, DOCX or PDF into each field. Set the two optional dates. A file can be at most 25 MiB. Only DOCX body text and the PDF text layer are considered. No OCR. Check original tables, page order, headers, annotations and omitted text manually. Editing extracted text discards the original hash and layout.
 3. Enter one claim per line, optionally followed by an earlier fragment reference such as `[policy:2]`. It identifies the second extracted, nonblank fragment, which need not be line 2. A long line may split into several fragments. The separate Evidence Studio can decompose prose and inspect multiple documents.
 4. Choose **Review answers**. Start with **Conflict**, **Missing condition** and **Check context**. Select a passage to see the exact extracted characters, document version and source range. Select a supplied citation to see the passage it actually resolves to, even if it is wrong.
