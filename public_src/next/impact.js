@@ -4,13 +4,15 @@ import { verifyAnswer, createEvaluationCache, compareDocuments } from './index.j
 import { check, inspectCollection, limits, normalize, sha256, stringField } from './source.js';
 import { canonical } from './receipt.js';
 import { parseClaims } from './claims.js';
+import { extendScope } from './scope.js';
 import { POLICY } from './decision.js';
 
 export const impactLimits = Object.freeze({ claims:100, pairsPerVersion:20000, quotesPerSide:6, contextPerSide:4 });
 export const categories = Object.freeze(['INCOMPLETE','CONFLICT','SCOPE','CONTEXT','LOST','MOVED',
   'CITATION','CHANGED','UNVERIFIED','UNCHANGED']);
 const schema = 'tracedocs.impact.v1';
-const rule = 'context-review/3';
+export const previousRule='context-review/3';
+export const currentRule='context-review/4';
 const precedence = /\b(?:takes? precedence|overrides?|supersedes?|prev[aá]lece[n]?|tiene[n]? prioridad|deja[n]? sin efecto)\b/iu;
 const suspension = /\b(?:suspended|suspension|discontinued|closed (?:indefinitely|permanently)|permanently closed|no longer|prohibited|suspendid[oa]s?|suspensi[oó]n|cerrad[oa]s? (?:definitivamente|permanentemente)|ya no|prohibid[oa]s?)\b/iu;
 const footnote = /^(?:[*†‡]+|\[\d{1,3}\]|(?:note|nota)\s*\d*[:.])/iu;
@@ -148,7 +150,8 @@ function classify(before,after,moves) {
   return 'UNCHANGED';
 }
 
-export async function reviewPolicyChange(input, {signal,onProgress}={}) {
+export async function reviewPolicyChange(input, {signal,onProgress,rule=previousRule}={}) {
+  check(rule===currentRule||rule===previousRule,'Unknown review rule');
   signal?.throwIfAborted();
   check(input && Object.keys(input).every(k=>['before','after','claims','beforeDate','afterDate'].includes(k)), 'Invalid change request');
   check(Array.isArray(input.claims) && input.claims.length>0 && input.claims.length<=impactLimits.claims,'Statement limit');
@@ -196,7 +199,10 @@ export async function reviewPolicyChange(input, {signal,onProgress}={}) {
     }
   }
   signal?.throwIfAborted();
-  const cuesBySide=collections.map((s,i)=>cueIndex(s.fragments,results[i]));
+  const cuesBySide=collections.map((s,i)=>{
+    const prior=cueIndex(s.fragments,results[i]);
+    return rule===previousRule?prior:extendScope(s,collections[1-i],results[i],results[1-i],prior);
+  });
   const totals=Object.fromEntries(categories.map(c=>[c,0]));
   const items=results[0].map((claim,i)=>{
     const current=results[1][i];

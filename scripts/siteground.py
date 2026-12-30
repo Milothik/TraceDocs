@@ -19,7 +19,7 @@ FILES = {
                  reader.js report.js runner.js status.js studio.css studio.js ui.js views.js""",
     'next': """annotations.js archive.js citations.js claims.js compare.js decision.js
                execution.js files.js graph.js impact.js index.js local.js olfi.js plan.js
-               queue.js receipt.js replay.js review.js source.js""",
+               queue.js receipt.js replay.js review.js scope.js source.js""",
     'vendor': """LICENSE-JSZIP.txt LICENSE-PDFJS.txt jszip.min.js pdf.min.js pdf.worker.min.js"""
 }
 PROVIDER = b"export { createJevProvider } from './jev.js';\n"
