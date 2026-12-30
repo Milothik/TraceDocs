@@ -1,6 +1,7 @@
 import {readFile,writeFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {reviewPolicyChange} from '../../public_src/next/impact.js';
+import {lineGuard} from './guard.mjs';
 const path=name=>new URL(name,import.meta.url);
 const samples=(await readFile(path('cases.jsonl'),'utf8')).trim().split('\n').map(JSON.parse);
 assert.equal(new Set(samples.map(s=>s.id)).size,20);
@@ -15,6 +16,7 @@ for(const [i,s] of samples.entries()){
   const claims=a.map((text,j)=>({text,citations:['policy:'+(j+1)]}));
   const start=performance.now();
   const report=await reviewPolicyChange({before,after,claims});
+  const flags=lineGuard({before,after},report).flags;
   times.push(performance.now()-start);
   assert.equal(report.automaticApproval,false);
   for(const [j,item] of report.items.entries()){
@@ -34,7 +36,7 @@ for(const [i,s] of samples.entries()){
     const lines=[...new Set(item.after.evidence.map(q=>q.line))];
     rows.push({id:s.id,split:i<15?'development':'transfer',line:j+1,target,
       reason:[s.reason,'control','relocation','stable','withdrawn'][j],expected,exact,predicted,
-      category:item.category,lines,complete:item.before.coverage.complete&&item.after.coverage.complete});
+      guarded:flags.some(f=>f.id===item.id)?'review':predicted,category:item.category,lines,complete:item.before.coverage.complete&&item.after.coverage.complete});
   }
 }
 function score(set,key){
@@ -54,7 +56,7 @@ const summary={quotes,locations:rows.filter(r=>r.lines.includes(r.target)).lengt
   targets:rows.filter(r=>r.target).length,complete:rows.filter(r=>r.complete).length};
 for(const split of ['development','transfer','all']){
   const set=rows.filter(r=>r.split===split||split==='all');
-  summary[split]={exact:score(set,'exact'),rules:score(set,'predicted')};
+  summary[split]={exact:score(set,'exact'),rules:score(set,'predicted'),guarded:score(set,'guarded')};
 }
 times.sort((a,b)=>a-b);
 console.log(JSON.stringify(summary.all),summary.locations,summary.targets,quotes,summary.complete,'p50/p95',times[9],times[18]);

@@ -62,6 +62,35 @@
             "move": 15
           }
         }
+      },
+      "guarded": {
+        "n": 75,
+        "correct": 71,
+        "required": 28,
+        "flagged": 32,
+        "tp": 28,
+        "misses": 0,
+        "falseKeep": 0,
+        "precision": 0.875,
+        "recall": 1,
+        "f1": 0.9333333333333333,
+        "confusion": {
+          "review": {
+            "keep": 0,
+            "review": 28,
+            "move": 0
+          },
+          "keep": {
+            "keep": 28,
+            "review": 4,
+            "move": 0
+          },
+          "move": {
+            "keep": 0,
+            "review": 0,
+            "move": 15
+          }
+        }
       }
     },
     "transfer": {
@@ -109,6 +138,35 @@
           "review": {
             "keep": 2,
             "review": 8,
+            "move": 0
+          },
+          "keep": {
+            "keep": 10,
+            "review": 0,
+            "move": 0
+          },
+          "move": {
+            "keep": 0,
+            "review": 0,
+            "move": 5
+          }
+        }
+      },
+      "guarded": {
+        "n": 25,
+        "correct": 25,
+        "required": 10,
+        "flagged": 10,
+        "tp": 10,
+        "misses": 0,
+        "falseKeep": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "confusion": {
+          "review": {
+            "keep": 0,
+            "review": 10,
             "move": 0
           },
           "keep": {
@@ -182,6 +240,35 @@
             "move": 20
           }
         }
+      },
+      "guarded": {
+        "n": 100,
+        "correct": 96,
+        "required": 38,
+        "flagged": 42,
+        "tp": 38,
+        "misses": 0,
+        "falseKeep": 0,
+        "precision": 0.9047619047619048,
+        "recall": 1,
+        "f1": 0.95,
+        "confusion": {
+          "review": {
+            "keep": 0,
+            "review": 38,
+            "move": 0
+          },
+          "keep": {
+            "keep": 38,
+            "review": 4,
+            "move": 0
+          },
+          "move": {
+            "keep": 0,
+            "review": 0,
+            "move": 20
+          }
+        }
       }
     }
   },
@@ -195,6 +282,7 @@
       "expected": "review",
       "exact": "review",
       "predicted": "review",
+      "guarded": "review",
       "category": "CONFLICT",
       "lines": [
         1
@@ -210,6 +298,7 @@
       "expected": "keep",
       "exact": "keep",
       "predicted": "keep",
+      "guarded": "keep",
       "category": "UNCHANGED",
       "lines": [
         2
@@ -225,6 +314,7 @@
       "expected": "move",
       "exact": "move",
       "predicted": "move",
+      "guarded": "move",
       "category": "MOVED",
       "lines": [
         5
@@ -240,6 +330,7 @@
       "expected": "keep",
       "exact": "keep",
       "predicted": "keep",
+      "guarded": "keep",
       "category": "UNCHANGED",
       "lines": [
         4
@@ -255,6 +346,7 @@
       "expected": "review",
       "exact": "review",
       "predicted": "review",
+      "guarded": "review",
       "category": "LOST",
       "lines": [],
       "complete": true
@@ -268,6 +360,7 @@
       "expected": "review",
       "exact": "review",
       "predicted": "review",
+      "guarded": "review",
       "category": "LOST",
       "lines": [],
       "complete": true
@@ -281,6 +374,7 @@
       "expected": "keep",
       "exact": "keep",
       "predicted": "keep",
+      "guarded": "keep",
       "category": "UNCHANGED",
       "lines": [
         2
@@ -296,6 +390,7 @@
       "expected": "move",
       "exact": "move",
       "predicted": "move",
+      "guarded": "move",
       "category": "MOVED",
       "lines": [
         5
@@ -311,6 +406,7 @@
       "expected": "keep",
       "exact": "keep",
       "predicted": "keep",
+      "guarded": "keep",
       "category": "UNCHANGED",
       "lines": [
         4
@@ -326,6 +422,7 @@
       "expected": "review",
       "exact": "review",
       "predicted": "review",
+      "guarded": "review",
       "category": "LOST",
       "lines": [],
       "complete": true
@@ -339,6 +436,7 @@
       "expected": "review",
       "exact": "review",
       "predicted": "keep",
+      "guarded": "review",
       "category": "UNCHANGED",
       "lines": [
         1
@@ -354,6 +452,7 @@
       "expected": "keep",
       "exact": "keep",
       "predicted": "keep",
+      "guarded": "keep",
       "category": "UNCHANGED",
       "lines": [
         2
@@ -369,6 +468,7 @@
       "expected": "move",
       "exact": "move",
       "predicted": "move",
+      "guarded": "move",
       "category": "MOVED",
       "lines": [
         5
@@ -384,6 +484,7 @@
       "expected": "keep",
       "exact": "keep",
       "predicted": "keep",
+      "guarded": "keep",
       "category": "UNCHANGED",
       "lines": [
         4
@@ -399,6 +500,7 @@
       "expected": "review",
       "exact": "review",
       "predicted": "review",
+      "guarded": "review",
       "category": "LOST",
       "lines": [],
       "complete": true
@@ -412,6 +514,7 @@
       "expected": "review",
       "exact": "review",
       "predicted": "review",
+      "guarded": "review",
       "category": "CONTEXT",
       "lines": [
         1
@@ -427,6 +530,7 @@
       "expected": "keep",
       "exact": "keep",
       "predicted": "review",
+      "guarded": "review",
       "category": "CONTEXT",
       "lines": [
         2
@@ -442,6 +546,7 @@
       "expected": "move",
       "exact": "move",
       "predicted": "move",
+      "guarded": "move",
       "category": "MOVED",
       "lines": [
         5
@@ -457,6 +562,7 @@
       "expected": "keep",
       "exact": "keep",
       "predicted": "keep",
+      "guarded": "keep",
       "category": "UNCHANGED",
       "lines": [
         4
@@ -472,6 +578,7 @@
       "expected": "review",
       "exact": "review",
       "predicted": "review",
+      "guarded": "review",
       "category": "LOST",
       "lines": [],
       "complete": true
@@ -485,6 +592,7 @@
       "expected": "review",
       "exact": "review",
       "predicted": "review",
+      "guarded": "review",
       "category": "LOST",
       "lines": [],
       "complete": true
@@ -498,6 +606,7 @@
       "expected": "keep",
       "exact": "keep",
       "predicted": "keep",
+      "guarded": "keep",
       "category": "UNCHANGED",
       "lines": [
         2
@@ -513,6 +622,7 @@
       "expected": "move",
       "exact": "move",
       "predicted": "move",
+      "guarded": "move",
       "category": "MOVED",
       "lines": [
         5
@@ -528,6 +638,7 @@
       "expected": "keep",
       "exact": "keep",
       "predicted": "keep",
+      "guarded": "keep",
       "category": "UNCHANGED",
       "lines": [
         4
@@ -543,6 +654,7 @@
       "expected": "review",
       "exact": "review",
       "predicted": "review",
+      "guarded": "review",
       "category": "LOST",
       "lines": [],
       "complete": true
@@ -556,6 +668,7 @@
       "expected": "keep",
       "exact": "review",
       "predicted": "review",
+      "guarded": "review",
       "category": "LOST",
       "lines": [],
       "complete": true
@@ -569,6 +682,7 @@
       "expected": "keep",
       "exact": "keep",
       "predicted": "keep",
+      "guarded": "keep",
       "category": "UNCHANGED",
       "lines": [
         2
@@ -584,6 +698,7 @@
       "expected": "move",
       "exact": "move",
       "predicted": "move",
+      "guarded": "move",
       "category": "MOVED",
       "lines": [
         5
@@ -599,6 +714,7 @@
       "expected": "keep",
       "exact": "keep",
       "predicted": "keep",
+      "guarded": "keep",
       "category": "UNCHANGED",
       "lines": [
         4
@@ -614,6 +730,7 @@
       "expected": "review",
       "exact": "review",
       "predicted": "review",
+      "guarded": "review",
       "category": "LOST",
       "lines": [],
       "complete": true
@@ -627,6 +744,7 @@
       "expected": "review",
       "exact": "review",
       "predicted": "keep",
+      "guarded": "review",
       "category": "UNCHANGED",
       "lines": [
         1
@@ -642,6 +760,7 @@
       "expected": "keep",
       "exact": "keep",
       "predicted": "keep",
+      "guarded": "keep",
       "category": "UNCHANGED",
       "lines": [
         2
@@ -657,6 +776,7 @@
       "expected": "move",
       "exact": "move",
       "predicted": "move",
+      "guarded": "move",
       "category": "MOVED",
       "lines": [
         5
@@ -672,6 +792,7 @@
       "expected": "keep",
       "exact": "keep",
       "predicted": "keep",
+      "guarded": "keep",
       "category": "UNCHANGED",
       "lines": [
         4
@@ -687,6 +808,7 @@
       "expected": "review",
       "exact": "review",
       "predicted": "review",
+      "guarded": "review",
       "category": "LOST",
       "lines": [],
       "complete": true
@@ -700,6 +822,7 @@
       "expected": "review",
       "exact": "review",
       "predicted": "review",
+      "guarded": "review",
       "category": "CONFLICT",
       "lines": [
         1
@@ -715,6 +838,7 @@
       "expected": "keep",
       "exact": "keep",
       "predicted": "keep",
+      "guarded": "keep",
       "category": "UNCHANGED",
       "lines": [
         2
@@ -730,6 +854,7 @@
       "expected": "move",
       "exact": "move",
       "predicted": "move",
+      "guarded": "move",
       "category": "MOVED",
       "lines": [
         5
@@ -745,6 +870,7 @@
       "expected": "keep",
       "exact": "keep",
       "predicted": "keep",
+      "guarded": "keep",
       "category": "UNCHANGED",
       "lines": [
         4
@@ -760,6 +886,7 @@
       "expected": "review",
       "exact": "review",
       "predicted": "review",
+      "guarded": "review",
       "category": "LOST",
       "lines": [],
       "complete": true
@@ -773,6 +900,7 @@
       "expected": "review",
       "exact": "review",
       "predicted": "review",
+      "guarded": "review",
       "category": "LOST",
       "lines": [],
       "complete": true
@@ -786,6 +914,7 @@
       "expected": "keep",
       "exact": "keep",
       "predicted": "keep",
+      "guarded": "keep",
       "category": "UNCHANGED",
       "lines": [
         2
@@ -801,6 +930,7 @@
       "expected": "move",
       "exact": "move",
       "predicted": "move",
+      "guarded": "move",
       "category": "MOVED",
       "lines": [
         5
@@ -816,6 +946,7 @@
       "expected": "keep",
       "exact": "keep",
       "predicted": "keep",
+      "guarded": "keep",
       "category": "UNCHANGED",
       "lines": [
         4
@@ -831,6 +962,7 @@
       "expected": "review",
       "exact": "review",
       "predicted": "review",
+      "guarded": "review",
       "category": "LOST",
       "lines": [],
       "complete": true
@@ -844,6 +976,7 @@
       "expected": "review",
       "exact": "review",
       "predicted": "keep",
+      "guarded": "review",
       "category": "UNCHANGED",
       "lines": [
         1
@@ -859,6 +992,7 @@
       "expected": "keep",
       "exact": "keep",
       "predicted": "keep",
+      "guarded": "keep",
       "category": "UNCHANGED",
       "lines": [
         2
@@ -874,6 +1008,7 @@
       "expected": "move",
       "exact": "move",
       "predicted": "move",
+      "guarded": "move",
       "category": "MOVED",
       "lines": [
         5
@@ -889,6 +1024,7 @@
       "expected": "keep",
       "exact": "keep",
       "predicted": "keep",
+      "guarded": "keep",
       "category": "UNCHANGED",
       "lines": [
         4
@@ -904,6 +1040,7 @@
       "expected": "review",
       "exact": "review",
       "predicted": "review",
+      "guarded": "review",
       "category": "LOST",
       "lines": [],
       "complete": true
@@ -917,6 +1054,7 @@
       "expected": "keep",
       "exact": "review",
       "predicted": "review",
+      "guarded": "review",
       "category": "LOST",
       "lines": [],
       "complete": true
@@ -930,6 +1068,7 @@
       "expected": "keep",
       "exact": "keep",
       "predicted": "keep",
+      "guarded": "keep",
       "category": "UNCHANGED",
       "lines": [
         2
@@ -945,6 +1084,7 @@
       "expected": "move",
       "exact": "move",
       "predicted": "move",
+      "guarded": "move",
       "category": "MOVED",
       "lines": [
         5
@@ -960,6 +1100,7 @@
       "expected": "keep",
       "exact": "keep",
       "predicted": "keep",
+      "guarded": "keep",
       "category": "UNCHANGED",
       "lines": [
         4
@@ -975,6 +1116,7 @@
       "expected": "review",
       "exact": "review",
       "predicted": "review",
+      "guarded": "review",
       "category": "LOST",
       "lines": [],
       "complete": true
@@ -988,6 +1130,7 @@
       "expected": "review",
       "exact": "review",
       "predicted": "review",
+      "guarded": "review",
       "category": "CONFLICT",
       "lines": [
         1
@@ -1003,6 +1146,7 @@
       "expected": "keep",
       "exact": "keep",
       "predicted": "keep",
+      "guarded": "keep",
       "category": "UNCHANGED",
       "lines": [
         2
@@ -1018,6 +1162,7 @@
       "expected": "move",
       "exact": "move",
       "predicted": "move",
+      "guarded": "move",
       "category": "MOVED",
       "lines": [
         5
@@ -1033,6 +1178,7 @@
       "expected": "keep",
       "exact": "keep",
       "predicted": "keep",
+      "guarded": "keep",
       "category": "UNCHANGED",
       "lines": [
         4
@@ -1048,6 +1194,7 @@
       "expected": "review",
       "exact": "review",
       "predicted": "review",
+      "guarded": "review",
       "category": "LOST",
       "lines": [],
       "complete": true
@@ -1061,6 +1208,7 @@
       "expected": "review",
       "exact": "review",
       "predicted": "review",
+      "guarded": "review",
       "category": "SCOPE",
       "lines": [
         1
@@ -1076,6 +1224,7 @@
       "expected": "keep",
       "exact": "keep",
       "predicted": "review",
+      "guarded": "review",
       "category": "CONTEXT",
       "lines": [
         2
@@ -1091,6 +1240,7 @@
       "expected": "move",
       "exact": "move",
       "predicted": "move",
+      "guarded": "move",
       "category": "MOVED",
       "lines": [
         5
@@ -1106,6 +1256,7 @@
       "expected": "keep",
       "exact": "keep",
       "predicted": "keep",
+      "guarded": "keep",
       "category": "UNCHANGED",
       "lines": [
         4
@@ -1121,6 +1272,7 @@
       "expected": "review",
       "exact": "review",
       "predicted": "review",
+      "guarded": "review",
       "category": "LOST",
       "lines": [],
       "complete": true
@@ -1134,6 +1286,7 @@
       "expected": "review",
       "exact": "review",
       "predicted": "review",
+      "guarded": "review",
       "category": "LOST",
       "lines": [],
       "complete": true
@@ -1147,6 +1300,7 @@
       "expected": "keep",
       "exact": "keep",
       "predicted": "keep",
+      "guarded": "keep",
       "category": "UNCHANGED",
       "lines": [
         2
@@ -1162,6 +1316,7 @@
       "expected": "move",
       "exact": "move",
       "predicted": "move",
+      "guarded": "move",
       "category": "MOVED",
       "lines": [
         5
@@ -1177,6 +1332,7 @@
       "expected": "keep",
       "exact": "keep",
       "predicted": "keep",
+      "guarded": "keep",
       "category": "UNCHANGED",
       "lines": [
         4
@@ -1192,6 +1348,7 @@
       "expected": "review",
       "exact": "review",
       "predicted": "review",
+      "guarded": "review",
       "category": "LOST",
       "lines": [],
       "complete": true
@@ -1205,6 +1362,7 @@
       "expected": "review",
       "exact": "review",
       "predicted": "review",
+      "guarded": "review",
       "category": "LOST",
       "lines": [],
       "complete": true
@@ -1218,6 +1376,7 @@
       "expected": "keep",
       "exact": "keep",
       "predicted": "keep",
+      "guarded": "keep",
       "category": "UNCHANGED",
       "lines": [
         2
@@ -1233,6 +1392,7 @@
       "expected": "move",
       "exact": "move",
       "predicted": "move",
+      "guarded": "move",
       "category": "MOVED",
       "lines": [
         5
@@ -1248,6 +1408,7 @@
       "expected": "keep",
       "exact": "keep",
       "predicted": "keep",
+      "guarded": "keep",
       "category": "UNCHANGED",
       "lines": [
         4
@@ -1263,6 +1424,7 @@
       "expected": "review",
       "exact": "review",
       "predicted": "review",
+      "guarded": "review",
       "category": "LOST",
       "lines": [],
       "complete": true
@@ -1276,6 +1438,7 @@
       "expected": "review",
       "exact": "review",
       "predicted": "review",
+      "guarded": "review",
       "category": "LOST",
       "lines": [],
       "complete": true
@@ -1289,6 +1452,7 @@
       "expected": "keep",
       "exact": "keep",
       "predicted": "keep",
+      "guarded": "keep",
       "category": "UNCHANGED",
       "lines": [
         2
@@ -1304,6 +1468,7 @@
       "expected": "move",
       "exact": "move",
       "predicted": "move",
+      "guarded": "move",
       "category": "MOVED",
       "lines": [
         5
@@ -1319,6 +1484,7 @@
       "expected": "keep",
       "exact": "keep",
       "predicted": "keep",
+      "guarded": "keep",
       "category": "UNCHANGED",
       "lines": [
         4
@@ -1334,6 +1500,7 @@
       "expected": "review",
       "exact": "review",
       "predicted": "review",
+      "guarded": "review",
       "category": "LOST",
       "lines": [],
       "complete": true
@@ -1347,6 +1514,7 @@
       "expected": "review",
       "exact": "review",
       "predicted": "keep",
+      "guarded": "review",
       "category": "UNCHANGED",
       "lines": [
         1
@@ -1362,6 +1530,7 @@
       "expected": "keep",
       "exact": "keep",
       "predicted": "keep",
+      "guarded": "keep",
       "category": "UNCHANGED",
       "lines": [
         2
@@ -1377,6 +1546,7 @@
       "expected": "move",
       "exact": "move",
       "predicted": "move",
+      "guarded": "move",
       "category": "MOVED",
       "lines": [
         5
@@ -1392,6 +1562,7 @@
       "expected": "keep",
       "exact": "keep",
       "predicted": "keep",
+      "guarded": "keep",
       "category": "UNCHANGED",
       "lines": [
         4
@@ -1407,6 +1578,7 @@
       "expected": "review",
       "exact": "review",
       "predicted": "review",
+      "guarded": "review",
       "category": "LOST",
       "lines": [],
       "complete": true
@@ -1420,6 +1592,7 @@
       "expected": "review",
       "exact": "review",
       "predicted": "review",
+      "guarded": "review",
       "category": "CONFLICT",
       "lines": [
         1
@@ -1435,6 +1608,7 @@
       "expected": "keep",
       "exact": "keep",
       "predicted": "keep",
+      "guarded": "keep",
       "category": "UNCHANGED",
       "lines": [
         2
@@ -1450,6 +1624,7 @@
       "expected": "move",
       "exact": "move",
       "predicted": "move",
+      "guarded": "move",
       "category": "MOVED",
       "lines": [
         5
@@ -1465,6 +1640,7 @@
       "expected": "keep",
       "exact": "keep",
       "predicted": "keep",
+      "guarded": "keep",
       "category": "UNCHANGED",
       "lines": [
         4
@@ -1480,6 +1656,7 @@
       "expected": "review",
       "exact": "review",
       "predicted": "review",
+      "guarded": "review",
       "category": "LOST",
       "lines": [],
       "complete": true
@@ -1493,6 +1670,7 @@
       "expected": "review",
       "exact": "review",
       "predicted": "review",
+      "guarded": "review",
       "category": "LOST",
       "lines": [],
       "complete": true
@@ -1506,6 +1684,7 @@
       "expected": "keep",
       "exact": "keep",
       "predicted": "keep",
+      "guarded": "keep",
       "category": "UNCHANGED",
       "lines": [
         2
@@ -1521,6 +1700,7 @@
       "expected": "move",
       "exact": "move",
       "predicted": "move",
+      "guarded": "move",
       "category": "MOVED",
       "lines": [
         5
@@ -1536,6 +1716,7 @@
       "expected": "keep",
       "exact": "keep",
       "predicted": "keep",
+      "guarded": "keep",
       "category": "UNCHANGED",
       "lines": [
         4
@@ -1551,6 +1732,7 @@
       "expected": "review",
       "exact": "review",
       "predicted": "review",
+      "guarded": "review",
       "category": "LOST",
       "lines": [],
       "complete": true
@@ -1564,6 +1746,7 @@
       "expected": "review",
       "exact": "review",
       "predicted": "keep",
+      "guarded": "review",
       "category": "UNCHANGED",
       "lines": [
         1
@@ -1579,6 +1762,7 @@
       "expected": "keep",
       "exact": "keep",
       "predicted": "keep",
+      "guarded": "keep",
       "category": "UNCHANGED",
       "lines": [
         2
@@ -1594,6 +1778,7 @@
       "expected": "move",
       "exact": "move",
       "predicted": "move",
+      "guarded": "move",
       "category": "MOVED",
       "lines": [
         5
@@ -1609,6 +1794,7 @@
       "expected": "keep",
       "exact": "keep",
       "predicted": "keep",
+      "guarded": "keep",
       "category": "UNCHANGED",
       "lines": [
         4
@@ -1624,6 +1810,7 @@
       "expected": "review",
       "exact": "review",
       "predicted": "review",
+      "guarded": "review",
       "category": "LOST",
       "lines": [],
       "complete": true
