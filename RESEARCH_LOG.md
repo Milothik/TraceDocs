@@ -1,5 +1,7 @@
 # Research log
 
+**07:51 UTC · Register UI.** The first browser run exposed a boolean text artifact. A mobile screenshot placed the source below the initial viewport, so a compact selector now replaces the long list there. A simultaneous keyboard fill test sent two values to one input and was corrected to serialize those interactions. Both Chromium and WebKit completed the focused scenario after the fixes.
+
 ## 30 December · Dependency propagation
 
 A fictional four-entry chain and unrelated control isolated human review validity from literal support. In two languages the answer stayed SUPPORTED but became STALE. A new review of the unchanged root could not silently reinstate its descendants. A real SDK process reopened the recorded state. The graph remains explicitly authored and is not an estimate of field recall.

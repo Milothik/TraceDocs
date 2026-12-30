@@ -1,6 +1,10 @@
 # TraceDocs Next
 
-**New in source · [Dependency register for agents](docs/register.md)**. Run `node examples/register-agent.mjs en` after `npm ci`. A client's answer can remain textually supported while its earlier review has gone stale. Inspect the first [scope transfer and retest](acceptance/scope/README.md).
+**New in source · [Follow a changed requirement through an agent's answer](docs/register.md)**
+
+The updated procedure changes a sample size from 12 to 20. The agent's answer still matches its source. Its previous review is stale because a required step changed. Open **Trace dependencies** in the [local web build](docs/register.md) or run `node examples/register-agent.mjs en` after `npm ci`. The example is fictional. [Inspect the scope errors and retest](acceptance/scope/README.md).
+
+![A revision invalidates four linked reviews while an independent instruction stays current](media/register-en.png)
 
 **A procedure changed. Which checklist items need review?** Compare revisions, inspect the original PDF passages and reconcile two reviewers’ decisions. TraceDocs helps a quality team trace a change before updating its work instructions.
 
@@ -8,7 +12,7 @@
 
 > **0.8.0-dev · Development build**
 >
-> This page belongs to **codex/tracedocs-next**. GitHub opens `main` by default. [Bookmark the new version](https://github.com/Milothik/TraceDocs/tree/codex/tracedocs-next) or select **Code → main → codex/tracedocs-next**. The public website runs [Olfi's static preview](docs/releases/2026-12-29-web.md). The latest changes here are available in the offline download and source. [Classic Jev](https://noirway.nite.black/TraceDocs/classic.html) remains a separate service.
+> This page belongs to **codex/tracedocs-next**. GitHub opens `main` by default. [Bookmark the new version](https://github.com/Milothik/TraceDocs/tree/codex/tracedocs-next) or select **Code → main → codex/tracedocs-next**. The public website runs [Olfi's static preview](docs/releases/2026-12-29-web.md). The offline download below still contains the earlier SOP preview while the dependency register is being packaged. [Classic Jev](https://noirway.nite.black/TraceDocs/classic.html) remains a separate service.
 
 ![Checklist CL-04 with SOP-17 revisions A and B side by side](media/sop-en.png)
 

@@ -1,5 +1,7 @@
 # Decision record
 
+**Browser handoff.** Keep one portable JSON journal for web, CLI and local agent. Show one traversable dependency path and all immediate edges. Export declared and extracted links separately from rule findings. Keep earlier events read-only. Only a deliberate save should persist source text. Preserve old comparison decisions in their own file.
+
 ## 017 · Treat documentary support and stale decisions as independent facts
 
 An exact answer can still depend on a superseded instruction. Recheck all active evidence, then walk a declared acyclic graph. Preserve direct and inherited reasons. Replay the selected private journal and pin the head on writes. Use stdio only, and permit agent additions only by operator opt-in. No file path from a model.

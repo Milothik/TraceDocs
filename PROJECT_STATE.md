@@ -1,5 +1,7 @@
 # TraceDocs Next · state at 2026-12-30
 
+**07:51 UTC · Browser register.** [Screenshots and instructions](docs/register.md) cover the web desk, graph and CLI. Commits 2408ed4 and 37f4099 passed three graph tests and focused browser checks in Chromium and WebKit. Last verified remote 44a39b9. Rebuild the offline application after further integration. No change to production.
+
 **07:33 UTC · Register milestone.** Commits c86cdcb, 798c2eb and 04563a1 implement [a portable local dependency register](docs/register.md), CLI and file-scoped stdio. Sixteen checks passed. The SDK reads the root cause of a stale agent review in both languages. Last remote verified 4377984. Do not deploy. The portable and SiteGround releases still refer to the prior candidate until the browser integration is packaged.
 
 **07:21 UTC · Scope rules.** Source moved to rule 5, with compatible rule 3 replay. 31 targeted checks, build, schema generation and the offline scope runner passed. [Frozen transfer and retest](acceptance/scope/README.md). Last verified remote c3f8ea1 is also the recovery point for the prior download. The web delivery still needs rebuilding after the next feature.

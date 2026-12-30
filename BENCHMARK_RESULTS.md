@@ -1,5 +1,7 @@
 # Measurement ledger · 2026-12-30 UTC
 
+**07:51 UTC · Interface checks.** 13 focused register views in each of Chromium 156 and WebKit 27.2 passed the configured automated axe checks and page width assertions. Includes English and Spanish, 320, 390 and 1440 px, keyboard, replay, historical edit protection, both source PDFs, interrupted trust via a changed head and importing a previous workspace without its decisions. Three graph tests passed. These checks measure UI behavior only.
+
 ## 30 December · Dependency register checks
 
 Sixteen core, store and transport checks passed. In both language versions of one fictional workflow, four of five recorded decisions went stale and the unrelated instruction stayed reviewed. One of three concurrent writers succeeded. These are functionality checks with simulated human input.

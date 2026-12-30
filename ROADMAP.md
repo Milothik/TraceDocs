@@ -1,5 +1,7 @@
 # Roadmap
 
+**Browser register available in source.** Next test whether the dependency view reduces unnecessary rechecks under known and missing links. Keep external validation separate from regression checks.
+
 **Local register.** [CLI and stdio](docs/register.md) now support explicit dependent records and history. Next are browser interoperability and measurement of review burden. Keep the system local until authorized human validation.
 
 **Scope checkpoint.** Warning coverage improved on exposed cases. Preserve false positives and unresolved human validation. Build a reviewable dependency history and query it locally before considering any hosted service.

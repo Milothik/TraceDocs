@@ -4,6 +4,30 @@
 
 A quality team has already reviewed a work instruction, a release decision and an agent response. A supplier publishes a revision that affects the instruction but does not edit either downstream sentence. Which prior reviews need attention? Can a reviewer still see the exact wording that applied then?
 
+## Follow a revision in the browser
+
+1. Open **Trace dependencies** on the home page or use `#register` in the local web build. The example uses fictional sources and simulated previous decisions. The values in the register come from replaying those events.
+2. Select **BOT-02**. Its sentence has identical support in both versions. The previous decision depended on DEC-08, CL-04 and ultimately SPEC-17. Select **Trace to SPEC-17** and open the two source links to inspect 12 → 20. The separate warehouse entry LOG-03 remains reviewed.
+3. Switch the event selector from **3 · Revision** to **2 · Decision**. Inspect the old basis. Historical events are read-only. Return to the latest event before editing.
+4. Choose **Edit entry**, change the quantity to 20, and check the new result. **Record decision** requires a label and a reason. Keeping a blocked entry is disabled. Reviewing SPEC-17 alone does not close the downstream work.
+5. Choose **Save a copy**. Keep the `.tracedocs.json` file private. The download includes every event, even from a historical view. Use **Files → Open register** to replay it after reopening the app. A successful download is under browser control. Verify that a file exists before leaving. **Clear this tab** removes the register from this view, leaving separately opened comparisons and saved files alone.
+
+![A supported answer with a stale upstream review](../media/register-answer-en.png)
+
+### Start a private register
+
+Choose **Files → New register**. Enter a name, effective date, stable IDs, source name, text or file, and one verifiable requirement. Use **Revision** to add a source, revise one or advance the evaluation date. **Add** records another entry. Choose its type and explicit parent entries. A watch requests review for changes anywhere in the indicated source. Use the existing ID for a revised source. An ID is local to this register.
+
+The upload control accepts text, Markdown, supported DOCX body text and text PDFs. Editing extracted text discards the original file coordinates. A PDF preview can use the bytes held in the same tab. Saved files retain extracted text and location metadata, excluding binary originals. Keep original files separately to verify their hashes and appearance.
+
+**Files → Import review workspace** replays a saved comparison with two effective dates. It starts a fresh register of named entries E1, E2 and so on. It preserves the statement and any embedded fragment references. It never imports previous decisions, notes or inferred relationships. Add dependencies explicitly after checking the import. Reopen older formats in the originating version if they cannot be replayed.
+
+### Export a graph
+
+Use **Files → Export graph** or `node scripts/register.mjs graph --file /private/review.tracedocs.json --at 3`. Each `tracedocs.register-graph.v1` snapshot includes the selected head, review ID, date, rule, typed nodes and uniquely identified links. Entry IDs are local to the register. Resolve an entry against the exact head. Versioned locations are half-open UTF-16 ranges in extracted text. The same location can be used by multiple entries. `REPLACES_SNAPSHOT` describes an operator change to a named source, with no assertion of legal precedence.
+
+**Declared** dependencies, citations, watches and decisions are supplied by people or callers. **Extracted** links locate fragments. **Rule** links classify selected passages and label context separately. `truncated` signals a display cap. Full evaluation counts describe checked pairs within the extracted material. The projection omits names, quotes, statements, actor labels and notes. Identifiers, hashes, dates and dependency structure can still be sensitive. Replaying a full journal is necessary to verify the projection.
+
 ## Safety invariants
 
 * A register is a local, replayable JSON journal. Storing a register deliberately retains its source text, earlier versions, claimant-supplied actor labels and notes. No provider, database server or shared account is needed. The register file belongs outside a served or version-controlled tree.

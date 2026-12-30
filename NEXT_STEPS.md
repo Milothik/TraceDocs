@@ -1,5 +1,7 @@
 # Resume from the last published commit
 
+**07:51 UTC.** Link a dated review to a clean register without transferring decisions. Verify previous rule replay and explicit rechecks. Exercise the impact of missing dependencies and prepare a private, independently scored practitioner exercise. Rebuild the offline and operator artifacts after completing the gates.
+
 **07:33 UTC.** Expose the local journal in the bilingual web and portable builds with a navigable source path, explicit save/reopen, real revisions, dates and guarded human review. Exercise old sessions, tampering, mobile, keyboard and SDK interop. Then run the release gates and hand off a new, separate operator archive.
 
 **07:21 UTC.** Build a local dependency register for explicit instructions, decisions and downstream agent answers. Require rechecks on source changes, retain earlier audit versions and test restart, rollback, false alarms, and the difference between stale and contradicted. Preserve the operator boundary.
