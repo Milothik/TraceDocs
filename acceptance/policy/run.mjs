@@ -1,9 +1,11 @@
 import { readFile,writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
-import { reviewPolicyChange } from '../../public_src/next/impact.js';
+import { reviewPolicyChange,currentRule,previousRule } from '../../public_src/next/impact.js';
 import { challenges,transfer } from './challenges.mjs';
 
+const legacy=process.argv.includes('--legacy');
+const rule=legacy?previousRule:currentRule;
 let attempts=0;
 globalThis.fetch=async()=>{attempts++;throw new Error('Offline test');};
 const bytes=await readFile(new URL('./olfi.jsonl',import.meta.url));
@@ -23,7 +25,7 @@ async function run(inputs){
     const {id,language,before,after,claim,gold}=sample;
     const input={before:{documents:before.documents},after:{documents:after.documents},
       beforeDate:before.asOf,afterDate:after.asOf,claims:[claim]};
-    const report=await reviewPolicyChange(input);
+    const report=await reviewPolicyChange(input,{rule});
     const item=report.items[0];
     assert.equal(report.automaticApproval,false);
     for(const side of ['before','after']){
@@ -55,7 +57,8 @@ for(const [set,{impact,cases}] of Object.entries({olfi:result.olfi,challenge:res
   console.log(set,impact);
   console.table(cases.filter(c=>c.expected!==c.actual).map(({id,category,actual,expected})=>({id,category,actual,expected})));
 }
-const file=new URL('./results.json',import.meta.url);
+if(!legacy)result.rule=rule;
+const file=new URL(legacy?'./results.json':'./results-v4.json',import.meta.url);
 if(process.argv.includes('--write')) await writeFile(file,JSON.stringify(result,null,2)+'\n');
 else assert.deepEqual(result,JSON.parse(await readFile(file)),'Development results changed. Inspect before updating.');
 if(process.argv.includes('--strict')) for(const suite of [result.olfi,result.challenge,result.transfer]) {
