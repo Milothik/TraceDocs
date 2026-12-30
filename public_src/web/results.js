@@ -60,15 +60,17 @@ function pagePreview(dialog,file,snapshot,q){
   return block('pdf-preview',button,area);
 }
 function source(s,side,q){
-  const doc=s.result.report[side];
-  const text=s.input[side].text;
+  showSource(s.result.report[side],s.input[side],s.pdf[side],sideName(side,s),q);
+}
+export function showSource(doc,input,file,title,q){
+  const text=input.text;
   if(doc.version!==q.version||q.start<0||q.end>text.length||q.quote!==undefined&&text.slice(q.start,q.end)!==q.quote){
     flash(t('Source mismatch. Run the review again.','La fuente no coincide. Vuelve a revisar.'));
     return;
   }
   const mark=el('mark',{},text.slice(q.start,q.end));
   const box=el('div',{class:'source-body',tabindex:'0',dir:'auto'},text.slice(0,q.start),mark,text.slice(q.end));
-  const dialog=sheet(sideName(side,s),block('sheet-body',
+  const dialog=sheet(title,block('sheet-body',
     block('docname',icon('source'),data(doc.name),txt(day(doc.asOf))),
     block('location',txt(q.fragmentId,'cite'),txt(loc(q)),q.section&&data(q.section)),
     box,
@@ -78,12 +80,12 @@ function source(s,side,q){
     block('version',txt('SHA-256 · '+doc.hashScope),el('code',{},doc.sha256)),
     p(doc.extractor)));
   dialog.classList.add('reader');
-  if(q.page && s.pdf[side])box.after(pagePreview(dialog,s.pdf[side],s.input[side],q));
+  if(q.page && file)box.after(pagePreview(dialog,file,input,q));
   else if(q.page)box.after(p(t('Only extracted text is included in a saved workspace.',
     'Una sesión guardada solo incluye el texto extraído.')));
   box.scrollTop=mark.offsetTop-box.clientHeight/3;
 }
-function emphasis(text,other,side){
+export function emphasis(text,other,side){
   if(!other||other===text)return [text];
   const tokens=s=>s.match(/[\p{L}\p{N}\p{M}]+|[^\p{L}\p{N}\p{M}]/gu)??[];
   const now=tokens(text),old=tokens(other);
@@ -98,7 +100,7 @@ function excerpt(s,side,quote,other){
   return block('excerpt',el('blockquote',{dir:'auto'},emphasis(quote.quote,other,side)),
     btn('quote-link',open,txt('['+quote.fragmentId+']','cite'),txt(loc(quote)),icon('external',15)));
 }
-const method=id=>({
+export const method=id=>({
   condition_cue:t('Possible requirement','Posible requisito'),
   operation_cue:t('Operational restriction','Restricción operativa'),
   repeat_cue:t('Additional check','Comprobación adicional'),

@@ -3,7 +3,7 @@ import { home } from './home.js';
 const app=document.getElementById('app');
 const requested=new URL(location.href).searchParams.get('lang');
 document.documentElement.lang=requested==='es'?'es':'en';
-let space;
+let space,registry;
 let navID=0;
 function selectLanguage(value){
   if(lang()===value)return;
@@ -24,6 +24,7 @@ function header(work){
   const nav=el('nav',{class:'links',id:'nav','aria-label':t('Main navigation','Navegación principal')},
     work?link('#home','',t('Home','Inicio')):link('#how','',t('How it works','Cómo funciona')),
     work?outside(studioURL(),'',t('Evidence Studio','Estudio de evidencias')):link('#agents','',t('For agents','Para agentes')),
+    work&&link('#register','',t('Dependencies','Dependencias')),
     !work&&link('#providers','',t('Models & plans','Modelos y planes')),
     outside(repo,'','GitHub'),!work&&link('#review','small-link',t('Open workspace','Abrir espacio de trabajo')));
   const menu=el('button',{type:'button',class:'menu','aria-label':t('Menu','Menú'),'aria-expanded':'false',
@@ -45,9 +46,10 @@ function header(work){
 async function render(keep=false){
   const action=++navID;
   const page=location.hash.slice(1);
-  const work=['review','demo','sop'].includes(page);
-  document.title=work?t('Policy review · TraceDocs','Revisión de políticas · TraceDocs'):
-    t('TraceDocs · Review AI answers when policies change','TraceDocs · Revisa respuestas de IA cuando cambian las normas');
+  const work=['review','demo','sop','register'].includes(page);
+  document.title=page==='register'?t('Dependency register · TraceDocs','Registro de dependencias · TraceDocs'):
+    work?t('Document review · TraceDocs','Revisión documental · TraceDocs'):
+    t('TraceDocs · Trace the impact of a revision','TraceDocs · Sigue el impacto de una revisión');
   document.body.classList.toggle('app-view',work);
   document.querySelectorAll('dialog[open]').forEach(dialog=>dialog.close());
   app.replaceChildren(...header(work));
@@ -56,9 +58,10 @@ async function render(keep=false){
     const loading=el('main',{class:'wrap boot',role:'status'},t('Opening workspace…','Abriendo espacio de trabajo…'));
     app.append(loading);
     try{
-      space??=await import('./workspace.js');
+      if(page==='register')registry??=await import('./register.js');
+      else space??=await import('./workspace.js');
       if(navID!==action)return;
-      loading.replaceWith(space.workspace(page));
+      loading.replaceWith(page==='register'?registry.openDesk():space.workspace(page));
     }catch(error){
       if(navID!==action)return;
       loading.replaceChildren(alertText(t('The workspace could not load. Check the connection and reload.',
@@ -79,7 +82,7 @@ async function render(keep=false){
 }
 window.addEventListener('hashchange',()=>render());
 window.addEventListener('beforeunload',event=>{
-  if(space?.hasUnsavedChanges()){
+  if(space?.hasUnsavedChanges()||registry?.hasUnsavedChanges()){
     event.preventDefault();
     event.returnValue='';
   }

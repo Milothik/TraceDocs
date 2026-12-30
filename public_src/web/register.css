@@ -1,0 +1,132 @@
+/* One selected dependency path above the source reading surface. */
+.register { --rail:#dedef0; --edge:#dfdfe9; overflow-wrap:anywhere; padding-top:30px }
+.reg-top,.reg-history,.reg-meta,.reg-ribbon,.reg-stage,.reg-steps,.reg-subtitle,.reg-foot,.reg-why,
+.reg-decision,.reg-links,.reg-notice { display:flex; align-items:center; gap:12px }
+.reg-top,.reg-meta,.reg-decision,.reg-foot { justify-content:space-between }
+.reg-top,.reg-history,.reg-meta,.reg-stage,.reg-ribbon,.reg-subtitle,.reg-why,.reg-links,.reg-foot { flex-wrap:wrap }
+.reg-top { gap:16px }
+.reg-top h1 { font-size:clamp(32px,3vw,44px); font-weight:580; letter-spacing:-.055em; margin:5px 0 8px }
+.reg-subtitle { color:var(--muted); font-size:15px }
+.reg-history { margin:20px 0; gap:20px; padding-block:12px; border-block:1px solid var(--edge) }
+.reg-history select { font-size:14px; background:white }
+.reg-sources { margin-left:auto }
+.reg-route { margin-bottom:22px; background:#ececf6; padding:16px 21px 20px; border-radius:16px }
+.reg-ribbon { font-size:14px; font-weight:660; gap:8px; color:#363265 }
+.reg-ribbon p { margin-left:6px; font-size:14px; font-weight:420 }
+.reg-steps { gap:32px; overflow:auto; padding:8px; margin:6px -8px -8px; scrollbar-width:thin }
+.reg-step { position:relative; flex:1 0 220px; background:white; border:1px solid #d5d4e5; border-radius:11px;
+  min-height:87px; padding:13px 15px; text-align:left; box-shadow:0 2px 3px #20194806; transition:border-color .15s,background .15s }
+.reg-step+.reg-step::before { content:''; position:absolute; width:27px; height:2px; left:-31px; top:50%; background:#9894ba }
+.reg-step+.reg-step::after { content:''; position:absolute; width:9px; height:9px; border-top:2px solid #6d64a1; border-right:2px solid #6d64a1;
+  transform:rotate(45deg); left:-14px; top:calc(50% - 3.5px) }
+.reg-step .reg-meta { margin-top:8px; gap:6px }
+.reg-step .reg-meta bdi { font:600 16px var(--code); letter-spacing:-.035em }
+.reg-step:hover { border-color:var(--violet) }
+.reg-step[aria-pressed=true] { border-color:var(--violet); box-shadow:0 0 0 1px var(--violet); background:#fafaff }
+.reg-stage { color:var(--muted); font-size:14px; font-weight:560; gap:8px }
+.reg-stage .num { color:var(--deep); font-size:12px }
+.reg-tag { display:inline-block; font-size:12px; letter-spacing:0; font-weight:650; border-radius:7px; padding:4px 8px; line-height:1.25 }
+.reg-tag.risk { background:#ffebea; color:#95262a }
+.reg-tag.warn { background:#fff0d4; color:#784101 }
+.reg-tag.ok { background:#e1f4ec; color:#14543e }
+.reg-tag.neutral { background:var(--lavender); color:#3e3397 }
+.reg-layout { display:grid; grid-template-columns:minmax(255px,29%) minmax(0,1fr); gap:22px; align-items:start }
+.reg-detail,.reg-queue { min-width:0; border-radius:16px; border:1px solid var(--edge); background:white; box-shadow:0 5px 17px #20194804 }
+.reg-queue { overflow:hidden }
+.reg-queue>.reg-meta { padding:8px 18px; border-bottom:1px solid var(--edge) }
+.reg-queue .reg-select { display:none }
+.reg-queue select { font-size:16px; border:none; font-weight:620; padding-left:0; flex:1 }
+.reg-list { max-height:610px; overflow:auto; scrollbar-width:thin }
+.reg-list>p { padding:20px }
+.reg-row { display:block; width:100%; text-align:left; padding:17px 19px }
+.reg-row+.reg-row { border-top:1px solid #eeeef4 }
+.reg-row:hover { background:#f7f7fb }
+.reg-row[aria-current=true] { background:#f0efff; box-shadow:inset 4px 0 var(--violet) }
+.reg-row:focus-visible { outline-offset:-4px }
+.reg-label { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; margin-top:8px; font-size:15px; line-height:1.35 }
+.reg-row .reg-meta { gap:5px }
+.reg-detail { padding:21px clamp(18px,2.1vw,32px) 25px }
+.register .cite { color:var(--deep); font-size:13px; font-weight:600 }
+.register .text-btn { font-size:14px; min-height:34px }
+.reg-detail h2 { font:530 clamp(23px,2.15vw,34px)/1.26 var(--serif); letter-spacing:-.035em; margin:13px 0 12px; scroll-margin-top:20px }
+.reg-why { font-size:14px; color:var(--muted); gap:6px 12px }
+.reg-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; align-items:start }
+.reg-passages { margin:19px 0 13px; align-items:stretch }
+.reg-passage { border:1px solid var(--edge); background:#fbfbfd; padding:16px 19px 11px; border-radius:13px }
+.reg-passage>.reg-meta { color:var(--muted); font-size:13px; gap:8px; font-weight:540; margin-bottom:12px }
+.reg-excerpt blockquote { font:475 20px/1.45 var(--serif); letter-spacing:-.025em; white-space:pre-wrap }
+.reg-excerpt .quote-link { min-height:37px; margin-top:6px; font-size:13px }
+.reg-excerpt mark { padding:0 .12em; border-radius:.18em }
+.reg-excerpt mark.before { color:#8c2327; background:#ffdcda }
+.reg-excerpt mark.after { color:#0a513b; background:#c9efde }
+.reg-notice,.reg-cues { padding:14px 16px; border-radius:10px; background:#fff7e7; color:#72450d; margin:12px 0 }
+.reg-notice p { color:inherit }
+.reg-cues .reg-excerpt blockquote { font-size:17px }
+.reg-cues { font-size:14px; margin-top:11px }
+.reg-hint { display:block; font-size:13px; font-weight:600; margin:9px 0 5px }
+.reg-edges { display:flex; gap:5px 20px; flex-wrap:wrap; align-items:center }
+.reg-links { color:var(--muted); gap:5px 11px; font-size:14px }
+.reg-decision { border-top:1px solid var(--edge); margin-top:16px; padding-top:19px; gap:17px }
+.reg-decision .btn { flex:none }
+.reg-decision p,.reg-foot p,.reg-receipt p { font-size:14px }
+.reg-decision summary,.reg-receipt summary,.reg-passage summary { font-size:14px; color:var(--deep); font-weight:530; padding:6px 0 }
+.reg-last p { white-space:pre-wrap }
+.reg-receipt { margin-top:10px }
+.reg-foot { margin:21px 0 }
+.reg-empty { display:grid; justify-items:start; gap:14px; padding:9vh 0 }
+.reg-empty>svg { color:var(--violet) }
+.sheet.reg-dialog { width:min(660px,94%) }
+.reg-form .actions { position:sticky; bottom:0; background:white; padding:12px 0; border-top:1px solid var(--line); margin-bottom:-12px }
+.reg-field,.reg-source-input { display:grid; min-width:0; gap:6px; font-size:14px; font-weight:580 }
+.reg-source-input { gap:9px }
+.reg-field input,.reg-field select { border:1px solid #c5c6cf; border-radius:8px; font-size:16px; font-weight:420; width:100%; padding:10px; background:white }
+.reg-field input:read-only:not([type=date]) { background:var(--bg); color:var(--muted) }
+.reg-field textarea { font-weight:400; min-height:95px }
+.reg-field [name=text] { min-height:140px }
+.reg-form p { font-weight:400; font-size:14px }
+.reg-choices { max-height:180px; overflow:auto; border:1px solid #c5c6cf; border-radius:8px }
+.reg-choices legend { font-weight:570; font-size:14px }
+.reg-choices label { display:flex; align-items:center; gap:10px; padding:8px 0; cursor:pointer; font-size:14px }
+.reg-choices input { min-width:18px; height:18px; accent-color:var(--violet) }
+.reg-error:empty { display:none }
+@media(max-width:980px){
+  .reg-layout { grid-template-columns:minmax(220px,32%) minmax(0,1fr); gap:15px }
+  .reg-step { flex-basis:186px; padding:11px 12px }
+  .reg-passages { grid-template-columns:1fr }
+  .reg-decision { align-items:start; flex-direction:column }
+  .reg-step .reg-meta bdi { font-size:14px }
+  .reg-route { padding:15px }
+}
+@media(max-width:720px){
+  .register { padding-top:15px }
+  .reg-top { gap:10px }
+  .reg-top h1 { font-size:clamp(25px,6.6vw,32px); margin-block:3px 4px }
+  .reg-subtitle { font-size:14px }
+  .reg-queue .reg-filter,.reg-queue .reg-list { display:none }
+  .reg-queue .reg-select { display:block; min-width:0; max-width:100%; overflow:hidden; text-overflow:ellipsis }
+  .reg-queue>.reg-meta { flex-wrap:nowrap; padding:4px 14px; border-bottom:none; gap:9px }
+  .reg-queue .reg-add { flex:none }
+  .reg-top .actions { gap:7px }
+  .reg-top .actions .btn { padding:11px; font-size:14px; gap:6px }
+  .reg-top .actions .btn svg { display:none }
+  .reg-history { gap:7px; margin:10px 0; padding-block:6px }
+  .reg-ribbon p { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .reg-layout,.reg-pair { grid-template-columns:minmax(0,1fr); gap:12px }
+  .reg-list { max-height:167px }
+  .reg-row { padding:12px 16px }
+  .reg-row .reg-label { font-size:14px; margin-top:4px; -webkit-line-clamp:1 }
+  .reg-steps { gap:22px; scroll-snap-type:x proximity }
+  .reg-step { flex:0 0 199px; scroll-snap-align:center; min-height:69px; padding:9px 10px }
+  .reg-step+.reg-step::before { left:-21px; width:17px }
+  .reg-step+.reg-step::after { left:-12px }
+  .reg-step .reg-meta { gap:4px; margin-top:4px }
+  .reg-route { margin-bottom:10px; padding:10px 15px 13px }
+  .reg-tag { font-size:11.5px }
+  .reg-detail { padding:15px; scroll-margin-top:12px }
+  .reg-detail>.reg-meta { gap:6px }
+  .reg-passage { padding:14px }
+  .reg-sources { margin:0 }
+  .reg-form .actions { position:static }
+  .reg-field input[type=date] { min-width:0; max-width:100% }
+}
+@media(prefers-reduced-motion:reduce){.reg-step{transition:none}}

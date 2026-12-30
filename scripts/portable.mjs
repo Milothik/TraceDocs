@@ -46,12 +46,17 @@ console.log('Portable Studio built in dist/TraceDocs-Next.html');
 // Keep the workspace as a second standalone entry. Only the optional Studio
 // link needs a sibling file. A file URL cannot start a module worker by path.
 const reviewWorker=await packageJS('../web/impact-worker.js');
+const registerWorker=await packageJS('../web/register-worker.js');
 const webSource=await packageJS('../web/app.js',{
   plugins:[{
     name:'portable-review',
     setup(builder){
-      builder.onLoad({filter:/(?:workspace|common|files)\.js$/},async({path})=>{
+      builder.onLoad({filter:/(?:workspace|register|common|files)\.js$/},async({path})=>{
         let contents=await readFile(path,'utf8');
+        if(path.endsWith('/register.js')||path.endsWith('\\register.js')){
+          contents='const registerURL='+workerBlob(registerWorker)+';\n'+
+            contents.replace("new Worker(new URL('./register-worker.js',import.meta.url),{type:'module'})",'new Worker(registerURL)');
+        }
         if(path.endsWith('workspace.js')){
           contents='const inlineWorker='+workerBlob(reviewWorker)+';\n'+
             contents.replace("new Worker(new URL('./impact-worker.js',import.meta.url),{type:'module'})",'new Worker(inlineWorker)');
@@ -70,7 +75,7 @@ const webSource=await packageJS('../web/app.js',{
   }]
 });
 const bundled=webSource.replace(/<\/script/gi,'<\\/script');
-const styles=await read('studio/fonts.css')+'\n'+await read('web/site.css')+'\n'+await read('web/workspace.css');
+const styles=await read('studio/fonts.css')+'\n'+await read('web/site.css')+'\n'+await read('web/workspace.css')+'\n'+await read('web/register.css');
 const localPolicy=policy.replace(digest(js),digest(bundled)).replace(digest(css),digest(styles));
 const reviewHTML=(await read('index.html'))
   .replace('<html lang="en">','<html lang="en" data-static>')

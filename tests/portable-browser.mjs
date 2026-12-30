@@ -107,6 +107,17 @@ try {
   await policy.locator('.after .quote-link').click();
   await policy.locator('.pdf-preview .btn').click();
   await policy.locator('canvas').waitFor();
-  console.log('Verified offline website, both languages, policy comparison and PDF preview');
+  await policy.keyboard.press('Escape');
+  await policy.evaluate(()=>location.hash='register');
+  await policy.locator('.reg-detail').waitFor();
+  assert.equal(await policy.locator('.reg-row').count(),5);
+  await policy.locator('.reg-step[data-entry="BOT-02"]').click();
+  await policy.locator('.reg-cause').click();
+  assert.deepEqual(await policy.locator('.reg-passage mark').allTextContents(),['12','20']);
+  await policy.locator('.reg-timeline').selectOption('2');
+  await policy.locator('.reg-row .ok').first().waitFor();
+  assert.equal(await policy.locator('.reg-row .ok').count(),5);
+  assert.equal(await policy.locator('.reg-edit').count(),0);
+  console.log('Verified offline website, both languages, policy comparison, PDF preview and register replay');
   assert.deepEqual(errors,[]);
 } finally { await browser.close(); }

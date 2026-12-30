@@ -13,13 +13,13 @@ OUT = ROOT / 'dist' / 'siteground'
 # Opt in individual files. A stray file in an allowed directory is still private.
 FILES = {
     'web': """app.js common.js example.js export.js handoff.js sop.js home.js impact-worker.js providers.js results.js
-              session.js site.css workspace.css workspace.js""",
+              session.js site.css workspace.css workspace.js register.js register-copy.js register-forms.js register-worker.js register-view.js register.css""",
     'studio': """OFL-dm-sans.txt OFL-source-serif-4.txt agent.js audit-worker.js
                  editor.js example.js fonts.css index.html locale.js model.js privacy.js
                  reader.js report.js runner.js status.js studio.css studio.js ui.js views.js""",
     'next': """annotations.js archive.js citations.js claims.js compare.js decision.js
                execution.js files.js graph.js impact.js index.js local.js olfi.js plan.js
-               queue.js receipt.js replay.js review.js scope.js source.js""",
+               queue.js receipt.js replay.js review.js scope.js source.js registry.js registry-read.js registry-model.js registry-state.js registry-graph.js registry-demo.js registry-fixture.js""",
     'vendor': """LICENSE-JSZIP.txt LICENSE-PDFJS.txt jszip.min.js pdf.min.js pdf.worker.min.js"""
 }
 PROVIDER = b"export { createJevProvider } from './jev.js';\n"

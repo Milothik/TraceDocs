@@ -27,13 +27,13 @@ function contours(){
   return wave;
 }
 function paper(current){
-  const title=t('Data retention','Retención de datos');
-  const old=t('Earlier policy','Política anterior'), now=t('Current policy','Política actual');
-  const number=current?'30':'90';
+  const title=t('Batch inspection','Inspección de lotes');
+  const old=t('Earlier revision','Revisión anterior'), now=t('Current revision','Revisión actual');
+  const number=current?'20':'12';
   return block('paper '+(current?'front':'back'),
     block('paper-top',block('mini-logo',icon('source',17),current?now:old),txt(current?'V.02':'V.01','sheet-tag')),
-    block('paper-body',txt('§ 2.1','folio'),heading(3,title),
-      p(t('We keep audit logs for ','Guardamos los datos '),el(current?'ins':'del',{},number+t(' days',' días')),'.'),
+    block('paper-body',txt('SOP-17','folio'),heading(3,title),
+      p(t('Inspect ','Revisar '),el(current?'ins':'del',{},number+t(' parts',' piezas')),t(' per batch.',' por lote.')),
       block('lines',txt(''),txt(''),txt(''))));
 }
 
@@ -43,7 +43,7 @@ function illustration(){
       svg('svg',{class:'route',viewBox:'0 0 550 460',fill:'none'},
         svg('path',{d:'M 73 175 C 5 188 38 339 115 344 L 206 354',stroke:'#5450c1','stroke-width':1.7,'stroke-dasharray':'4 5'}),
         [73,206].map((x,i)=>svg('circle',{cx:x,cy:i?354:175,r:6,fill:'#625ade',stroke:'white','stroke-width':2}))),
-      block('stamp',block('stamp-icon',icon('alert',20)),t('Answer needs review','Revisar respuesta'))));
+      block('stamp',block('stamp-icon',icon('alert',20)),t('Checklist needs review','Revisar lista de control'))));
 }
 function hero(){
   return el('section',{class:'wrap hero'},
@@ -55,6 +55,7 @@ function hero(){
       block('actions',link('#sop','btn primary',t('Review a procedure','Revisar procedimiento'),arrow()),
         link('#review','btn quiet',icon('upload',17),t('Use my documents','Usar mis documentos'))),
       localNotice(),block('hero-links',
+        link('#register','register-link',icon('graph',18),t('Trace dependencies','Ver dependencias'),arrow()),
         link('#demo','',t('Try a policy example','Probar una política'),arrow()),
         link('#providers','',t('Explore models & plans','Explorar modelos y planes'),arrow()),
         classicLink())),illustration());

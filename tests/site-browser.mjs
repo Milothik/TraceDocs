@@ -12,6 +12,7 @@ import { syntheticPdf } from './fixtures/pdf-fixtures.mjs';
 import { replayImpact,reviewPolicyChange } from '../public_src/next/impact.js';
 import { checkQueue,makeQueue } from '../public_src/next/queue.js';
 import { makeSession } from '../public_src/web/session.js';
+import {checkRegister,legacySession} from './register-browser.mjs';
 import { example } from '../public_src/web/example.js';
 import { createRequire } from 'node:module';
 createRequire(import.meta.url)('../public_src/vendor/jszip.min.js');
@@ -198,6 +199,12 @@ async function run(){
   browser=await {chromium,firefox,webkit}[engine].launch(engine==='chromium'?
     {executablePath:process.env.CHROMIUM_PATH||(existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)}:{});
   console.log('Engine',engine,browser.version());
+  for(const lang of ['en','es'])await checkRegister({inspect,load,tab,press},lang);
+  if(process.env.TRACEDOCS_CHECK_REGISTER_ONLY==='1'){
+    assert.deepEqual(violations,[]);
+    assert.deepEqual(errors,[]);
+    return;
+  }
   for(const lang of ['en','es']){
     const sop=await load(await tab(lang==='en'?1440:390), '?lang='+lang);
     await sop.locator('.hero .primary').click();
