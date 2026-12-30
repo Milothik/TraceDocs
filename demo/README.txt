@@ -1,5 +1,5 @@
 TraceDocs Next 0.8.0-dev
-Offline policy review and document audit
+Offline procedure review and document audit
 
 Extract all files into the same folder and open TraceDocs.html in a
 recent desktop Chrome or Chromium browser. The examples run locally.
@@ -9,9 +9,17 @@ Models & plans shows measured local work and a separate illustrative
 simulator. It does not configure a model or sell credits. Classic Jev
 online opens a separate website with its own data handling and quota.
 
+Procedure review in one minute
+
+Select Review a procedure. Inspect the fictional checklist against
+SOP-17 revisions A and B. Open the first item, then each page 2 link
+and the PDF preview. Check the change from 12 to 20 parts per batch.
+Use Compare decisions with a queue exported from the same review.
+Only local decisions count. Check all changed lines manually.
+
 Policy review in one minute
 
-Select Try the demo. These two service policies are fictional.
+Select Try a policy example. These two service policies are fictional.
 01  Check how a 90-day claim conflicts with the new 30-day policy.
 02  Read the separate exception for annual subscriptions.
 03  Inspect the citation that moved from policy:6 to policy:7.

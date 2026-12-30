@@ -1,0 +1,844 @@
+{
+  "input": {
+    "before": {
+      "name": "SOP-17-A.pdf",
+      "sha256": "5648794fe1e30fe5066093b3b7e29565db259fe2526684b0685d5650c0c6ae14",
+      "text": "SOP-17  /  A  2026-03-01\nIncoming inspection\nFictional procedure  /  Quality\nCL-04  /  Inspection checklist\nSOP-17  /  A  2026-03-01\n02  Batch controls\nInspectors check 12 parts per batch.\nThe supervisor signs the log.\nRecords are retained for 90 days.\nRemote checks are allowed.",
+      "spans": [
+        {
+          "page": 1,
+          "rects": [
+            {
+              "x": 0.06535947712418301,
+              "y": 0.03871969696969697,
+              "width": 0.07555718954248368,
+              "height": 0.015183080808080805
+            },
+            {
+              "x": 0.15863235294117647,
+              "y": 0.03871969696969697,
+              "width": 0.005905228758169928,
+              "height": 0.015183080808080805
+            },
+            {
+              "x": 0.18225326797385624,
+              "y": 0.03871969696969697,
+              "width": 0.014168300653594784,
+              "height": 0.015183080808080805
+            },
+            {
+              "x": 0.23185294117647065,
+              "y": 0.03871969696969697,
+              "width": 0.10863071895424836,
+              "height": 0.015183080808080805
+            }
+          ],
+          "start": 0,
+          "end": 24
+        },
+        {
+          "page": 1,
+          "rects": [
+            {
+              "x": 0.06535947712418301,
+              "y": 0.08126010101010102,
+              "width": 0.2743513071895424,
+              "height": 0.022190656565656566
+            }
+          ],
+          "start": 25,
+          "end": 44
+        },
+        {
+          "page": 1,
+          "rects": [
+            {
+              "x": 0.06535947712418301,
+              "y": 0.13467929292929293,
+              "width": 0.18061928104575165,
+              "height": 0.015183080808080812
+            },
+            {
+              "x": 0.2636944444444445,
+              "y": 0.13467929292929293,
+              "width": 0.005905228758169956,
+              "height": 0.015183080808080812
+            },
+            {
+              "x": 0.2873153594771243,
+              "y": 0.13467929292929293,
+              "width": 0.06610457516339868,
+              "height": 0.015183080808080812
+            }
+          ],
+          "start": 45,
+          "end": 76
+        },
+        {
+          "page": 1,
+          "rects": [
+            {
+              "x": 0.06535947712418301,
+              "y": 0.1826590909090909,
+              "width": 0.05784150326797387,
+              "height": 0.015183080808080812
+            },
+            {
+              "x": 0.1409166666666667,
+              "y": 0.1826590909090909,
+              "width": 0.005905228758169928,
+              "height": 0.015183080808080812
+            },
+            {
+              "x": 0.16453758169934646,
+              "y": 0.1826590909090909,
+              "width": 0.18416666666666665,
+              "height": 0.015183080808080812
+            }
+          ],
+          "start": 77,
+          "end": 107
+        },
+        {
+          "page": 2,
+          "rects": [
+            {
+              "x": 0.06535947712418301,
+              "y": 0.03871969696969697,
+              "width": 0.07555718954248368,
+              "height": 0.015183080808080805
+            },
+            {
+              "x": 0.15863235294117647,
+              "y": 0.03871969696969697,
+              "width": 0.005905228758169928,
+              "height": 0.015183080808080805
+            },
+            {
+              "x": 0.18225326797385624,
+              "y": 0.03871969696969697,
+              "width": 0.014168300653594784,
+              "height": 0.015183080808080805
+            },
+            {
+              "x": 0.23185294117647065,
+              "y": 0.03871969696969697,
+              "width": 0.10863071895424836,
+              "height": 0.015183080808080805
+            }
+          ],
+          "start": 108,
+          "end": 132
+        },
+        {
+          "page": 2,
+          "rects": [
+            {
+              "x": 0.06535947712418301,
+              "y": 0.08126010101010102,
+              "width": 0.03452287581699347,
+              "height": 0.022190656565656566
+            },
+            {
+              "x": 0.1344052287581699,
+              "y": 0.08126010101010102,
+              "width": 0.19670588235294123,
+              "height": 0.022190656565656566
+            }
+          ],
+          "start": 133,
+          "end": 151
+        },
+        {
+          "page": 2,
+          "rects": [
+            {
+              "x": 0.06535947712418301,
+              "y": 0.13467929292929293,
+              "width": 0.34239705882352955,
+              "height": 0.015183080808080812
+            }
+          ],
+          "start": 152,
+          "end": 188
+        },
+        {
+          "page": 2,
+          "rects": [
+            {
+              "x": 0.06535947712418301,
+              "y": 0.1826590909090909,
+              "width": 0.27153431372549025,
+              "height": 0.015183080808080812
+            }
+          ],
+          "start": 189,
+          "end": 218
+        },
+        {
+          "page": 2,
+          "rects": [
+            {
+              "x": 0.06535947712418301,
+              "y": 0.2306388888888889,
+              "width": 0.31522875816993473,
+              "height": 0.015183080808080812
+            }
+          ],
+          "start": 219,
+          "end": 252
+        },
+        {
+          "page": 2,
+          "rects": [
+            {
+              "x": 0.06535947712418301,
+              "y": 0.27861868686868685,
+              "width": 0.26679738562091504,
+              "height": 0.015183080808080784
+            }
+          ],
+          "start": 253,
+          "end": 279
+        }
+      ],
+      "warnings": [
+        "PDF_TEXT_LAYER_ONLY"
+      ],
+      "extractor": "pdfjs-legacy-6.5.438/text-runs-1"
+    },
+    "after": {
+      "name": "SOP-17-B.pdf",
+      "sha256": "e3664395fbb48534ded7c869dcc65f4be6e29bf594c9e04cb25aecfe6c668ae0",
+      "text": "SOP-17  /  B  2026-09-01\nIncoming inspection\nFictional procedure  /  Quality\nCL-04  /  Inspection checklist\nSOP-17  /  B  2026-09-01\n02  Batch controls\nInspectors check 20 parts per batch.\nThe supervisor signs the log.\nRemote checks are allowed.\nTrial batches are excluded.",
+      "spans": [
+        {
+          "page": 1,
+          "rects": [
+            {
+              "x": 0.06535947712418301,
+              "y": 0.03871969696969697,
+              "width": 0.07555718954248368,
+              "height": 0.015183080808080805
+            },
+            {
+              "x": 0.15863235294117647,
+              "y": 0.03871969696969697,
+              "width": 0.005905228758169928,
+              "height": 0.015183080808080805
+            },
+            {
+              "x": 0.18225326797385624,
+              "y": 0.03871969696969697,
+              "width": 0.014168300653594784,
+              "height": 0.015183080808080805
+            },
+            {
+              "x": 0.23185294117647065,
+              "y": 0.03871969696969697,
+              "width": 0.10863071895424836,
+              "height": 0.015183080808080805
+            }
+          ],
+          "start": 0,
+          "end": 24
+        },
+        {
+          "page": 1,
+          "rects": [
+            {
+              "x": 0.06535947712418301,
+              "y": 0.08126010101010102,
+              "width": 0.2743513071895424,
+              "height": 0.022190656565656566
+            }
+          ],
+          "start": 25,
+          "end": 44
+        },
+        {
+          "page": 1,
+          "rects": [
+            {
+              "x": 0.06535947712418301,
+              "y": 0.13467929292929293,
+              "width": 0.18061928104575165,
+              "height": 0.015183080808080812
+            },
+            {
+              "x": 0.2636944444444445,
+              "y": 0.13467929292929293,
+              "width": 0.005905228758169956,
+              "height": 0.015183080808080812
+            },
+            {
+              "x": 0.2873153594771243,
+              "y": 0.13467929292929293,
+              "width": 0.06610457516339868,
+              "height": 0.015183080808080812
+            }
+          ],
+          "start": 45,
+          "end": 76
+        },
+        {
+          "page": 1,
+          "rects": [
+            {
+              "x": 0.06535947712418301,
+              "y": 0.1826590909090909,
+              "width": 0.05784150326797387,
+              "height": 0.015183080808080812
+            },
+            {
+              "x": 0.1409166666666667,
+              "y": 0.1826590909090909,
+              "width": 0.005905228758169928,
+              "height": 0.015183080808080812
+            },
+            {
+              "x": 0.16453758169934646,
+              "y": 0.1826590909090909,
+              "width": 0.18416666666666665,
+              "height": 0.015183080808080812
+            }
+          ],
+          "start": 77,
+          "end": 107
+        },
+        {
+          "page": 2,
+          "rects": [
+            {
+              "x": 0.06535947712418301,
+              "y": 0.03871969696969697,
+              "width": 0.07555718954248368,
+              "height": 0.015183080808080805
+            },
+            {
+              "x": 0.15863235294117647,
+              "y": 0.03871969696969697,
+              "width": 0.005905228758169928,
+              "height": 0.015183080808080805
+            },
+            {
+              "x": 0.18225326797385624,
+              "y": 0.03871969696969697,
+              "width": 0.014168300653594784,
+              "height": 0.015183080808080805
+            },
+            {
+              "x": 0.23185294117647065,
+              "y": 0.03871969696969697,
+              "width": 0.10863071895424836,
+              "height": 0.015183080808080805
+            }
+          ],
+          "start": 108,
+          "end": 132
+        },
+        {
+          "page": 2,
+          "rects": [
+            {
+              "x": 0.06535947712418301,
+              "y": 0.08126010101010102,
+              "width": 0.03452287581699347,
+              "height": 0.022190656565656566
+            },
+            {
+              "x": 0.1344052287581699,
+              "y": 0.08126010101010102,
+              "width": 0.19670588235294123,
+              "height": 0.022190656565656566
+            }
+          ],
+          "start": 133,
+          "end": 151
+        },
+        {
+          "page": 2,
+          "rects": [
+            {
+              "x": 0.06535947712418301,
+              "y": 0.13467929292929293,
+              "width": 0.34239705882352955,
+              "height": 0.015183080808080812
+            }
+          ],
+          "start": 152,
+          "end": 188
+        },
+        {
+          "page": 2,
+          "rects": [
+            {
+              "x": 0.06535947712418301,
+              "y": 0.1826590909090909,
+              "width": 0.27153431372549025,
+              "height": 0.015183080808080812
+            }
+          ],
+          "start": 189,
+          "end": 218
+        },
+        {
+          "page": 2,
+          "rects": [
+            {
+              "x": 0.06535947712418301,
+              "y": 0.2306388888888889,
+              "width": 0.26679738562091504,
+              "height": 0.015183080808080812
+            }
+          ],
+          "start": 219,
+          "end": 245
+        },
+        {
+          "page": 2,
+          "rects": [
+            {
+              "x": 0.06535947712418301,
+              "y": 0.27861868686868685,
+              "width": 0.25500816993464054,
+              "height": 0.015183080808080784
+            }
+          ],
+          "start": 246,
+          "end": 273
+        }
+      ],
+      "warnings": [
+        "PDF_TEXT_LAYER_ONLY"
+      ],
+      "extractor": "pdfjs-legacy-6.5.438/text-runs-1"
+    },
+    "beforeDate": "2026-03-01",
+    "afterDate": "2026-09-01",
+    "claims": [
+      "Inspectors check 12 parts per batch.",
+      "The supervisor signs the log.",
+      "Records are retained for 90 days.",
+      "Remote checks are allowed."
+    ]
+  },
+  "report": {
+    "schema": "tracedocs.impact.v1",
+    "policy": "tracedocs.claim-policy/1",
+    "rule": "context-review/3",
+    "provider": {
+      "id": "local-rules",
+      "version": "1.1",
+      "method": "rule",
+      "calibrated": false
+    },
+    "sourceTrust": "untrusted_document",
+    "automaticApproval": false,
+    "before": {
+      "id": "policy",
+      "name": "SOP-17-A.pdf",
+      "version": "e959f1353769c5db58781fd68d2ef4df405ca77ece3cf7db12990a8f769defaf",
+      "sha256": "5648794fe1e30fe5066093b3b7e29565db259fe2526684b0685d5650c0c6ae14",
+      "textHash": "3411a64001f1859a028dd27fb2ef331d7fbc95b13af3a725d1ba268e212b97c1",
+      "hashScope": "declared_file_bytes",
+      "offsetUnit": "utf16",
+      "extractor": "pdfjs-legacy-6.5.438/text-runs-1",
+      "validFrom": null,
+      "validTo": null,
+      "derivedFrom": [],
+      "active": true,
+      "warnings": [
+        "policy: PDF_TEXT_LAYER_ONLY"
+      ],
+      "fragments": 10,
+      "characters": 279,
+      "documents": [
+        {
+          "id": "policy",
+          "name": "SOP-17-A.pdf",
+          "version": "e959f1353769c5db58781fd68d2ef4df405ca77ece3cf7db12990a8f769defaf",
+          "sha256": "5648794fe1e30fe5066093b3b7e29565db259fe2526684b0685d5650c0c6ae14",
+          "textHash": "3411a64001f1859a028dd27fb2ef331d7fbc95b13af3a725d1ba268e212b97c1",
+          "hashScope": "declared_file_bytes",
+          "offsetUnit": "utf16",
+          "extractor": "pdfjs-legacy-6.5.438/text-runs-1",
+          "validFrom": null,
+          "validTo": null,
+          "derivedFrom": [],
+          "active": true,
+          "warnings": [
+            "PDF_TEXT_LAYER_ONLY"
+          ],
+          "fragments": 10,
+          "characters": 279
+        }
+      ],
+      "asOf": "2026-03-01",
+      "coverage": {
+        "evaluated": 40,
+        "total": 40,
+        "complete": true
+      },
+      "calls": 36,
+      "reused": 4,
+      "audits": [
+        "365f622d6cf1bd3b0b1c97ab4d62f4070ed27571cc677b91cb7820be4b007df5"
+      ]
+    },
+    "after": {
+      "id": "policy",
+      "name": "SOP-17-B.pdf",
+      "version": "698031d9c2b2a1115c5d2cd2cfc8598d6ea740d5b2b2612d1816e38c33c19e6c",
+      "sha256": "e3664395fbb48534ded7c869dcc65f4be6e29bf594c9e04cb25aecfe6c668ae0",
+      "textHash": "51c946ba51f520814fd4752147527e9d47d3a36d4ea4ec4f127bcc70dc6fd417",
+      "hashScope": "declared_file_bytes",
+      "offsetUnit": "utf16",
+      "extractor": "pdfjs-legacy-6.5.438/text-runs-1",
+      "validFrom": null,
+      "validTo": null,
+      "derivedFrom": [],
+      "active": true,
+      "warnings": [
+        "policy: PDF_TEXT_LAYER_ONLY"
+      ],
+      "fragments": 10,
+      "characters": 273,
+      "documents": [
+        {
+          "id": "policy",
+          "name": "SOP-17-B.pdf",
+          "version": "698031d9c2b2a1115c5d2cd2cfc8598d6ea740d5b2b2612d1816e38c33c19e6c",
+          "sha256": "e3664395fbb48534ded7c869dcc65f4be6e29bf594c9e04cb25aecfe6c668ae0",
+          "textHash": "51c946ba51f520814fd4752147527e9d47d3a36d4ea4ec4f127bcc70dc6fd417",
+          "hashScope": "declared_file_bytes",
+          "offsetUnit": "utf16",
+          "extractor": "pdfjs-legacy-6.5.438/text-runs-1",
+          "validFrom": null,
+          "validTo": null,
+          "derivedFrom": [],
+          "active": true,
+          "warnings": [
+            "PDF_TEXT_LAYER_ONLY"
+          ],
+          "fragments": 10,
+          "characters": 273
+        }
+      ],
+      "asOf": "2026-09-01",
+      "coverage": {
+        "evaluated": 40,
+        "total": 40,
+        "complete": true
+      },
+      "calls": 12,
+      "reused": 28,
+      "audits": [
+        "425ceb4efe029ce3d593d1452b556fa052c32898c437752c02c6f94825db33b3"
+      ]
+    },
+    "changes": {
+      "added": 4,
+      "removed": 4
+    },
+    "totals": {
+      "INCOMPLETE": 0,
+      "CONFLICT": 1,
+      "SCOPE": 0,
+      "CONTEXT": 1,
+      "LOST": 1,
+      "MOVED": 0,
+      "CITATION": 0,
+      "CHANGED": 0,
+      "UNVERIFIED": 0,
+      "UNCHANGED": 1
+    },
+    "items": [
+      {
+        "id": "r1",
+        "text": "Inspectors check 12 parts per batch.",
+        "kind": "paraphrase",
+        "category": "CONFLICT",
+        "before": {
+          "status": "SUPPORTED",
+          "coverage": {
+            "total": 10,
+            "evaluated": 10,
+            "previewOnly": 0,
+            "skipped": 0,
+            "complete": true,
+            "fraction": 1
+          },
+          "reasons": [],
+          "citations": [],
+          "evidenceCount": 1,
+          "evidence": [
+            {
+              "relation": "SUPPORTS",
+              "method": "rule",
+              "fragmentId": "policy:7",
+              "documentId": "policy",
+              "quote": "Inspectors check 12 parts per batch.",
+              "line": 7,
+              "page": 2,
+              "section": null,
+              "paragraph": null,
+              "start": 152,
+              "end": 188,
+              "version": "e959f1353769c5db58781fd68d2ef4df405ca77ece3cf7db12990a8f769defaf"
+            }
+          ],
+          "contextCount": 0,
+          "context": []
+        },
+        "after": {
+          "status": "CONTRADICTED",
+          "coverage": {
+            "total": 10,
+            "evaluated": 10,
+            "previewOnly": 0,
+            "skipped": 0,
+            "complete": true,
+            "fraction": 1
+          },
+          "reasons": [],
+          "citations": [],
+          "evidenceCount": 1,
+          "evidence": [
+            {
+              "relation": "CONTRADICTS",
+              "method": "rule",
+              "fragmentId": "policy:7",
+              "documentId": "policy",
+              "quote": "Inspectors check 20 parts per batch.",
+              "line": 7,
+              "page": 2,
+              "section": null,
+              "paragraph": null,
+              "start": 152,
+              "end": 188,
+              "version": "698031d9c2b2a1115c5d2cd2cfc8598d6ea740d5b2b2612d1816e38c33c19e6c"
+            }
+          ],
+          "contextCount": 0,
+          "context": []
+        },
+        "moves": []
+      },
+      {
+        "id": "r2",
+        "text": "The supervisor signs the log.",
+        "kind": "paraphrase",
+        "category": "UNCHANGED",
+        "before": {
+          "status": "SUPPORTED",
+          "coverage": {
+            "total": 10,
+            "evaluated": 10,
+            "previewOnly": 0,
+            "skipped": 0,
+            "complete": true,
+            "fraction": 1
+          },
+          "reasons": [],
+          "citations": [],
+          "evidenceCount": 1,
+          "evidence": [
+            {
+              "relation": "SUPPORTS",
+              "method": "rule",
+              "fragmentId": "policy:8",
+              "documentId": "policy",
+              "quote": "The supervisor signs the log.",
+              "line": 8,
+              "page": 2,
+              "section": null,
+              "paragraph": null,
+              "start": 189,
+              "end": 218,
+              "version": "e959f1353769c5db58781fd68d2ef4df405ca77ece3cf7db12990a8f769defaf"
+            }
+          ],
+          "contextCount": 0,
+          "context": []
+        },
+        "after": {
+          "status": "SUPPORTED",
+          "coverage": {
+            "total": 10,
+            "evaluated": 10,
+            "previewOnly": 0,
+            "skipped": 0,
+            "complete": true,
+            "fraction": 1
+          },
+          "reasons": [],
+          "citations": [],
+          "evidenceCount": 1,
+          "evidence": [
+            {
+              "relation": "SUPPORTS",
+              "method": "rule",
+              "fragmentId": "policy:8",
+              "documentId": "policy",
+              "quote": "The supervisor signs the log.",
+              "line": 8,
+              "page": 2,
+              "section": null,
+              "paragraph": null,
+              "start": 189,
+              "end": 218,
+              "version": "698031d9c2b2a1115c5d2cd2cfc8598d6ea740d5b2b2612d1816e38c33c19e6c"
+            }
+          ],
+          "contextCount": 0,
+          "context": []
+        },
+        "moves": []
+      },
+      {
+        "id": "r3",
+        "text": "Records are retained for 90 days.",
+        "kind": "paraphrase",
+        "category": "LOST",
+        "before": {
+          "status": "SUPPORTED",
+          "coverage": {
+            "total": 10,
+            "evaluated": 10,
+            "previewOnly": 0,
+            "skipped": 0,
+            "complete": true,
+            "fraction": 1
+          },
+          "reasons": [],
+          "citations": [],
+          "evidenceCount": 1,
+          "evidence": [
+            {
+              "relation": "SUPPORTS",
+              "method": "rule",
+              "fragmentId": "policy:9",
+              "documentId": "policy",
+              "quote": "Records are retained for 90 days.",
+              "line": 9,
+              "page": 2,
+              "section": null,
+              "paragraph": null,
+              "start": 219,
+              "end": 252,
+              "version": "e959f1353769c5db58781fd68d2ef4df405ca77ece3cf7db12990a8f769defaf"
+            }
+          ],
+          "contextCount": 0,
+          "context": []
+        },
+        "after": {
+          "status": "INSUFFICIENT_EVIDENCE",
+          "coverage": {
+            "total": 10,
+            "evaluated": 10,
+            "previewOnly": 0,
+            "skipped": 0,
+            "complete": true,
+            "fraction": 1
+          },
+          "reasons": [],
+          "citations": [],
+          "evidenceCount": 0,
+          "evidence": [],
+          "contextCount": 0,
+          "context": []
+        },
+        "moves": []
+      },
+      {
+        "id": "r4",
+        "text": "Remote checks are allowed.",
+        "kind": "paraphrase",
+        "category": "CONTEXT",
+        "before": {
+          "status": "SUPPORTED",
+          "coverage": {
+            "total": 10,
+            "evaluated": 10,
+            "previewOnly": 0,
+            "skipped": 0,
+            "complete": true,
+            "fraction": 1
+          },
+          "reasons": [],
+          "citations": [],
+          "evidenceCount": 1,
+          "evidence": [
+            {
+              "relation": "SUPPORTS",
+              "method": "rule",
+              "fragmentId": "policy:10",
+              "documentId": "policy",
+              "quote": "Remote checks are allowed.",
+              "line": 10,
+              "page": 2,
+              "section": null,
+              "paragraph": null,
+              "start": 253,
+              "end": 279,
+              "version": "e959f1353769c5db58781fd68d2ef4df405ca77ece3cf7db12990a8f769defaf"
+            }
+          ],
+          "contextCount": 0,
+          "context": []
+        },
+        "after": {
+          "status": "SUPPORTED",
+          "coverage": {
+            "total": 10,
+            "evaluated": 10,
+            "previewOnly": 0,
+            "skipped": 0,
+            "complete": true,
+            "fraction": 1
+          },
+          "reasons": [],
+          "citations": [],
+          "evidenceCount": 1,
+          "evidence": [
+            {
+              "relation": "SUPPORTS",
+              "method": "rule",
+              "fragmentId": "policy:9",
+              "documentId": "policy",
+              "quote": "Remote checks are allowed.",
+              "line": 9,
+              "page": 2,
+              "section": null,
+              "paragraph": null,
+              "start": 219,
+              "end": 245,
+              "version": "698031d9c2b2a1115c5d2cd2cfc8598d6ea740d5b2b2612d1816e38c33c19e6c"
+            }
+          ],
+          "contextCount": 1,
+          "context": [
+            {
+              "method": "adjacent_cue",
+              "relation": null,
+              "fragmentId": "policy:10",
+              "documentId": "policy",
+              "quote": "Trial batches are excluded.",
+              "line": 10,
+              "page": 2,
+              "section": null,
+              "paragraph": null,
+              "start": 246,
+              "end": 273,
+              "version": "698031d9c2b2a1115c5d2cd2cfc8598d6ea740d5b2b2612d1816e38c33c19e6c"
+            }
+          ]
+        },
+        "moves": []
+      }
+    ],
+    "reviewId": "5eb878adaa62db0cfac2035a2bbcf011c3a83623fbc63659ad628b9afe05ef11"
+  }
+}

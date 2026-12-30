@@ -1,0 +1,844 @@
+{
+  "input": {
+    "before": {
+      "name": "SOP-17-A.pdf",
+      "sha256": "809d009a096b62a74f8a9fa881b49513eab41068629f6b03c5f4d049757901e1",
+      "text": "SOP-17  /  A  2026-03-01\nInspección de recepción\nEjemplo ficticio  /  Calidad\nCL-04  /  Lista de control\nSOP-17  /  A  2026-03-01\n02  Control de lotes\nLos inspectores revisan 12 piezas por lote.\nEl supervisor firma el registro.\nSe conservan los registros durante 90 días.\nSe permiten controles remotos.",
+      "spans": [
+        {
+          "page": 1,
+          "rects": [
+            {
+              "x": 0.06535947712418301,
+              "y": 0.03871969696969697,
+              "width": 0.07555718954248368,
+              "height": 0.015183080808080805
+            },
+            {
+              "x": 0.15863235294117647,
+              "y": 0.03871969696969697,
+              "width": 0.005905228758169928,
+              "height": 0.015183080808080805
+            },
+            {
+              "x": 0.18225326797385624,
+              "y": 0.03871969696969697,
+              "width": 0.014168300653594784,
+              "height": 0.015183080808080805
+            },
+            {
+              "x": 0.23185294117647065,
+              "y": 0.03871969696969697,
+              "width": 0.10863071895424836,
+              "height": 0.015183080808080805
+            }
+          ],
+          "start": 0,
+          "end": 24
+        },
+        {
+          "page": 1,
+          "rects": [
+            {
+              "x": 0.06535947712418301,
+              "y": 0.08126010101010102,
+              "width": 0.33476633986928095,
+              "height": 0.022190656565656566
+            }
+          ],
+          "start": 25,
+          "end": 48
+        },
+        {
+          "page": 1,
+          "rects": [
+            {
+              "x": 0.06535947712418301,
+              "y": 0.13467929292929293,
+              "width": 0.14164052287581702,
+              "height": 0.015183080808080812
+            },
+            {
+              "x": 0.22471568627450977,
+              "y": 0.13467929292929293,
+              "width": 0.005905228758169928,
+              "height": 0.015183080808080812
+            },
+            {
+              "x": 0.24833660130718954,
+              "y": 0.13467929292929293,
+              "width": 0.07200980392156864,
+              "height": 0.015183080808080812
+            }
+          ],
+          "start": 49,
+          "end": 77
+        },
+        {
+          "page": 1,
+          "rects": [
+            {
+              "x": 0.06535947712418301,
+              "y": 0.1826590909090909,
+              "width": 0.05784150326797387,
+              "height": 0.015183080808080812
+            },
+            {
+              "x": 0.1409166666666667,
+              "y": 0.1826590909090909,
+              "width": 0.005905228758169928,
+              "height": 0.015183080808080812
+            },
+            {
+              "x": 0.16453758169934646,
+              "y": 0.1826590909090909,
+              "width": 0.14404084967320263,
+              "height": 0.015183080808080812
+            }
+          ],
+          "start": 78,
+          "end": 104
+        },
+        {
+          "page": 2,
+          "rects": [
+            {
+              "x": 0.06535947712418301,
+              "y": 0.03871969696969697,
+              "width": 0.07555718954248368,
+              "height": 0.015183080808080805
+            },
+            {
+              "x": 0.15863235294117647,
+              "y": 0.03871969696969697,
+              "width": 0.005905228758169928,
+              "height": 0.015183080808080805
+            },
+            {
+              "x": 0.18225326797385624,
+              "y": 0.03871969696969697,
+              "width": 0.014168300653594784,
+              "height": 0.015183080808080805
+            },
+            {
+              "x": 0.23185294117647065,
+              "y": 0.03871969696969697,
+              "width": 0.10863071895424836,
+              "height": 0.015183080808080805
+            }
+          ],
+          "start": 105,
+          "end": 129
+        },
+        {
+          "page": 2,
+          "rects": [
+            {
+              "x": 0.06535947712418301,
+              "y": 0.08126010101010102,
+              "width": 0.03452287581699347,
+              "height": 0.022190656565656566
+            },
+            {
+              "x": 0.1344052287581699,
+              "y": 0.08126010101010102,
+              "width": 0.21741339869281046,
+              "height": 0.022190656565656566
+            }
+          ],
+          "start": 130,
+          "end": 150
+        },
+        {
+          "page": 2,
+          "rects": [
+            {
+              "x": 0.06535947712418301,
+              "y": 0.13467929292929293,
+              "width": 0.4025964052287583,
+              "height": 0.015183080808080812
+            }
+          ],
+          "start": 151,
+          "end": 194
+        },
+        {
+          "page": 2,
+          "rects": [
+            {
+              "x": 0.06535947712418301,
+              "y": 0.1826590909090909,
+              "width": 0.2809232026143792,
+              "height": 0.015183080808080812
+            }
+          ],
+          "start": 195,
+          "end": 227
+        },
+        {
+          "page": 2,
+          "rects": [
+            {
+              "x": 0.06535947712418301,
+              "y": 0.2306388888888889,
+              "width": 0.4096911764705884,
+              "height": 0.015183080808080812
+            }
+          ],
+          "start": 228,
+          "end": 271
+        },
+        {
+          "page": 2,
+          "rects": [
+            {
+              "x": 0.06535947712418301,
+              "y": 0.27861868686868685,
+              "width": 0.29513398692810466,
+              "height": 0.015183080808080784
+            }
+          ],
+          "start": 272,
+          "end": 302
+        }
+      ],
+      "warnings": [
+        "PDF_TEXT_LAYER_ONLY"
+      ],
+      "extractor": "pdfjs-legacy-6.5.438/text-runs-1"
+    },
+    "after": {
+      "name": "SOP-17-B.pdf",
+      "sha256": "1ff07c04e0e74ee1d42b591ad6fe248f9355609f9b6c69404725cd495c64f46f",
+      "text": "SOP-17  /  B  2026-09-01\nInspección de recepción\nEjemplo ficticio  /  Calidad\nCL-04  /  Lista de control\nSOP-17  /  B  2026-09-01\n02  Control de lotes\nLos inspectores revisan 20 piezas por lote.\nEl supervisor firma el registro.\nSe permiten controles remotos.\nSe excluyen los lotes de prueba.",
+      "spans": [
+        {
+          "page": 1,
+          "rects": [
+            {
+              "x": 0.06535947712418301,
+              "y": 0.03871969696969697,
+              "width": 0.07555718954248368,
+              "height": 0.015183080808080805
+            },
+            {
+              "x": 0.15863235294117647,
+              "y": 0.03871969696969697,
+              "width": 0.005905228758169928,
+              "height": 0.015183080808080805
+            },
+            {
+              "x": 0.18225326797385624,
+              "y": 0.03871969696969697,
+              "width": 0.014168300653594784,
+              "height": 0.015183080808080805
+            },
+            {
+              "x": 0.23185294117647065,
+              "y": 0.03871969696969697,
+              "width": 0.10863071895424836,
+              "height": 0.015183080808080805
+            }
+          ],
+          "start": 0,
+          "end": 24
+        },
+        {
+          "page": 1,
+          "rects": [
+            {
+              "x": 0.06535947712418301,
+              "y": 0.08126010101010102,
+              "width": 0.33476633986928095,
+              "height": 0.022190656565656566
+            }
+          ],
+          "start": 25,
+          "end": 48
+        },
+        {
+          "page": 1,
+          "rects": [
+            {
+              "x": 0.06535947712418301,
+              "y": 0.13467929292929293,
+              "width": 0.14164052287581702,
+              "height": 0.015183080808080812
+            },
+            {
+              "x": 0.22471568627450977,
+              "y": 0.13467929292929293,
+              "width": 0.005905228758169928,
+              "height": 0.015183080808080812
+            },
+            {
+              "x": 0.24833660130718954,
+              "y": 0.13467929292929293,
+              "width": 0.07200980392156864,
+              "height": 0.015183080808080812
+            }
+          ],
+          "start": 49,
+          "end": 77
+        },
+        {
+          "page": 1,
+          "rects": [
+            {
+              "x": 0.06535947712418301,
+              "y": 0.1826590909090909,
+              "width": 0.05784150326797387,
+              "height": 0.015183080808080812
+            },
+            {
+              "x": 0.1409166666666667,
+              "y": 0.1826590909090909,
+              "width": 0.005905228758169928,
+              "height": 0.015183080808080812
+            },
+            {
+              "x": 0.16453758169934646,
+              "y": 0.1826590909090909,
+              "width": 0.14404084967320263,
+              "height": 0.015183080808080812
+            }
+          ],
+          "start": 78,
+          "end": 104
+        },
+        {
+          "page": 2,
+          "rects": [
+            {
+              "x": 0.06535947712418301,
+              "y": 0.03871969696969697,
+              "width": 0.07555718954248368,
+              "height": 0.015183080808080805
+            },
+            {
+              "x": 0.15863235294117647,
+              "y": 0.03871969696969697,
+              "width": 0.005905228758169928,
+              "height": 0.015183080808080805
+            },
+            {
+              "x": 0.18225326797385624,
+              "y": 0.03871969696969697,
+              "width": 0.014168300653594784,
+              "height": 0.015183080808080805
+            },
+            {
+              "x": 0.23185294117647065,
+              "y": 0.03871969696969697,
+              "width": 0.10863071895424836,
+              "height": 0.015183080808080805
+            }
+          ],
+          "start": 105,
+          "end": 129
+        },
+        {
+          "page": 2,
+          "rects": [
+            {
+              "x": 0.06535947712418301,
+              "y": 0.08126010101010102,
+              "width": 0.03452287581699347,
+              "height": 0.022190656565656566
+            },
+            {
+              "x": 0.1344052287581699,
+              "y": 0.08126010101010102,
+              "width": 0.21741339869281046,
+              "height": 0.022190656565656566
+            }
+          ],
+          "start": 130,
+          "end": 150
+        },
+        {
+          "page": 2,
+          "rects": [
+            {
+              "x": 0.06535947712418301,
+              "y": 0.13467929292929293,
+              "width": 0.4025964052287583,
+              "height": 0.015183080808080812
+            }
+          ],
+          "start": 151,
+          "end": 194
+        },
+        {
+          "page": 2,
+          "rects": [
+            {
+              "x": 0.06535947712418301,
+              "y": 0.1826590909090909,
+              "width": 0.2809232026143792,
+              "height": 0.015183080808080812
+            }
+          ],
+          "start": 195,
+          "end": 227
+        },
+        {
+          "page": 2,
+          "rects": [
+            {
+              "x": 0.06535947712418301,
+              "y": 0.2306388888888889,
+              "width": 0.29513398692810466,
+              "height": 0.015183080808080812
+            }
+          ],
+          "start": 228,
+          "end": 258
+        },
+        {
+          "page": 2,
+          "rects": [
+            {
+              "x": 0.06535947712418301,
+              "y": 0.27861868686868685,
+              "width": 0.3069869281045753,
+              "height": 0.015183080808080784
+            }
+          ],
+          "start": 259,
+          "end": 291
+        }
+      ],
+      "warnings": [
+        "PDF_TEXT_LAYER_ONLY"
+      ],
+      "extractor": "pdfjs-legacy-6.5.438/text-runs-1"
+    },
+    "beforeDate": "2026-03-01",
+    "afterDate": "2026-09-01",
+    "claims": [
+      "Los inspectores revisan 12 piezas por lote.",
+      "El supervisor firma el registro.",
+      "Se conservan los registros durante 90 días.",
+      "Se permiten controles remotos."
+    ]
+  },
+  "report": {
+    "schema": "tracedocs.impact.v1",
+    "policy": "tracedocs.claim-policy/1",
+    "rule": "context-review/3",
+    "provider": {
+      "id": "local-rules",
+      "version": "1.1",
+      "method": "rule",
+      "calibrated": false
+    },
+    "sourceTrust": "untrusted_document",
+    "automaticApproval": false,
+    "before": {
+      "id": "policy",
+      "name": "SOP-17-A.pdf",
+      "version": "59c38716d44cb563741006379409e5eef76a6a07560d8c4ef389105b2853e64e",
+      "sha256": "809d009a096b62a74f8a9fa881b49513eab41068629f6b03c5f4d049757901e1",
+      "textHash": "3e19cae28e37bc0f6136e06dbf6e9607afb5f4e4263f9ee6f342a0e69cc42927",
+      "hashScope": "declared_file_bytes",
+      "offsetUnit": "utf16",
+      "extractor": "pdfjs-legacy-6.5.438/text-runs-1",
+      "validFrom": null,
+      "validTo": null,
+      "derivedFrom": [],
+      "active": true,
+      "warnings": [
+        "policy: PDF_TEXT_LAYER_ONLY"
+      ],
+      "fragments": 10,
+      "characters": 302,
+      "documents": [
+        {
+          "id": "policy",
+          "name": "SOP-17-A.pdf",
+          "version": "59c38716d44cb563741006379409e5eef76a6a07560d8c4ef389105b2853e64e",
+          "sha256": "809d009a096b62a74f8a9fa881b49513eab41068629f6b03c5f4d049757901e1",
+          "textHash": "3e19cae28e37bc0f6136e06dbf6e9607afb5f4e4263f9ee6f342a0e69cc42927",
+          "hashScope": "declared_file_bytes",
+          "offsetUnit": "utf16",
+          "extractor": "pdfjs-legacy-6.5.438/text-runs-1",
+          "validFrom": null,
+          "validTo": null,
+          "derivedFrom": [],
+          "active": true,
+          "warnings": [
+            "PDF_TEXT_LAYER_ONLY"
+          ],
+          "fragments": 10,
+          "characters": 302
+        }
+      ],
+      "asOf": "2026-03-01",
+      "coverage": {
+        "evaluated": 40,
+        "total": 40,
+        "complete": true
+      },
+      "calls": 36,
+      "reused": 4,
+      "audits": [
+        "18a42475f6b0add054309fec1985390861f431b0a833489301e58bf7854d8aab"
+      ]
+    },
+    "after": {
+      "id": "policy",
+      "name": "SOP-17-B.pdf",
+      "version": "07d32442e05b4ef2133aacdb5ae73f531f7473a62ad4cf5d9d2210d869d013ae",
+      "sha256": "1ff07c04e0e74ee1d42b591ad6fe248f9355609f9b6c69404725cd495c64f46f",
+      "textHash": "134d26e540aa7d9959ba5c0b5c52b8c020fc3528be7b0e505c5f378a00333c8c",
+      "hashScope": "declared_file_bytes",
+      "offsetUnit": "utf16",
+      "extractor": "pdfjs-legacy-6.5.438/text-runs-1",
+      "validFrom": null,
+      "validTo": null,
+      "derivedFrom": [],
+      "active": true,
+      "warnings": [
+        "policy: PDF_TEXT_LAYER_ONLY"
+      ],
+      "fragments": 10,
+      "characters": 291,
+      "documents": [
+        {
+          "id": "policy",
+          "name": "SOP-17-B.pdf",
+          "version": "07d32442e05b4ef2133aacdb5ae73f531f7473a62ad4cf5d9d2210d869d013ae",
+          "sha256": "1ff07c04e0e74ee1d42b591ad6fe248f9355609f9b6c69404725cd495c64f46f",
+          "textHash": "134d26e540aa7d9959ba5c0b5c52b8c020fc3528be7b0e505c5f378a00333c8c",
+          "hashScope": "declared_file_bytes",
+          "offsetUnit": "utf16",
+          "extractor": "pdfjs-legacy-6.5.438/text-runs-1",
+          "validFrom": null,
+          "validTo": null,
+          "derivedFrom": [],
+          "active": true,
+          "warnings": [
+            "PDF_TEXT_LAYER_ONLY"
+          ],
+          "fragments": 10,
+          "characters": 291
+        }
+      ],
+      "asOf": "2026-09-01",
+      "coverage": {
+        "evaluated": 40,
+        "total": 40,
+        "complete": true
+      },
+      "calls": 12,
+      "reused": 28,
+      "audits": [
+        "0b79e365328f5ea45c1564f8538b9264177ba194e4cb3036e2303fa0c8dc725b"
+      ]
+    },
+    "changes": {
+      "added": 4,
+      "removed": 4
+    },
+    "totals": {
+      "INCOMPLETE": 0,
+      "CONFLICT": 1,
+      "SCOPE": 0,
+      "CONTEXT": 1,
+      "LOST": 1,
+      "MOVED": 0,
+      "CITATION": 0,
+      "CHANGED": 0,
+      "UNVERIFIED": 0,
+      "UNCHANGED": 1
+    },
+    "items": [
+      {
+        "id": "r1",
+        "text": "Los inspectores revisan 12 piezas por lote.",
+        "kind": "paraphrase",
+        "category": "CONFLICT",
+        "before": {
+          "status": "SUPPORTED",
+          "coverage": {
+            "total": 10,
+            "evaluated": 10,
+            "previewOnly": 0,
+            "skipped": 0,
+            "complete": true,
+            "fraction": 1
+          },
+          "reasons": [],
+          "citations": [],
+          "evidenceCount": 1,
+          "evidence": [
+            {
+              "relation": "SUPPORTS",
+              "method": "rule",
+              "fragmentId": "policy:7",
+              "documentId": "policy",
+              "quote": "Los inspectores revisan 12 piezas por lote.",
+              "line": 7,
+              "page": 2,
+              "section": null,
+              "paragraph": null,
+              "start": 151,
+              "end": 194,
+              "version": "59c38716d44cb563741006379409e5eef76a6a07560d8c4ef389105b2853e64e"
+            }
+          ],
+          "contextCount": 0,
+          "context": []
+        },
+        "after": {
+          "status": "CONTRADICTED",
+          "coverage": {
+            "total": 10,
+            "evaluated": 10,
+            "previewOnly": 0,
+            "skipped": 0,
+            "complete": true,
+            "fraction": 1
+          },
+          "reasons": [],
+          "citations": [],
+          "evidenceCount": 1,
+          "evidence": [
+            {
+              "relation": "CONTRADICTS",
+              "method": "rule",
+              "fragmentId": "policy:7",
+              "documentId": "policy",
+              "quote": "Los inspectores revisan 20 piezas por lote.",
+              "line": 7,
+              "page": 2,
+              "section": null,
+              "paragraph": null,
+              "start": 151,
+              "end": 194,
+              "version": "07d32442e05b4ef2133aacdb5ae73f531f7473a62ad4cf5d9d2210d869d013ae"
+            }
+          ],
+          "contextCount": 0,
+          "context": []
+        },
+        "moves": []
+      },
+      {
+        "id": "r2",
+        "text": "El supervisor firma el registro.",
+        "kind": "paraphrase",
+        "category": "UNCHANGED",
+        "before": {
+          "status": "SUPPORTED",
+          "coverage": {
+            "total": 10,
+            "evaluated": 10,
+            "previewOnly": 0,
+            "skipped": 0,
+            "complete": true,
+            "fraction": 1
+          },
+          "reasons": [],
+          "citations": [],
+          "evidenceCount": 1,
+          "evidence": [
+            {
+              "relation": "SUPPORTS",
+              "method": "rule",
+              "fragmentId": "policy:8",
+              "documentId": "policy",
+              "quote": "El supervisor firma el registro.",
+              "line": 8,
+              "page": 2,
+              "section": null,
+              "paragraph": null,
+              "start": 195,
+              "end": 227,
+              "version": "59c38716d44cb563741006379409e5eef76a6a07560d8c4ef389105b2853e64e"
+            }
+          ],
+          "contextCount": 0,
+          "context": []
+        },
+        "after": {
+          "status": "SUPPORTED",
+          "coverage": {
+            "total": 10,
+            "evaluated": 10,
+            "previewOnly": 0,
+            "skipped": 0,
+            "complete": true,
+            "fraction": 1
+          },
+          "reasons": [],
+          "citations": [],
+          "evidenceCount": 1,
+          "evidence": [
+            {
+              "relation": "SUPPORTS",
+              "method": "rule",
+              "fragmentId": "policy:8",
+              "documentId": "policy",
+              "quote": "El supervisor firma el registro.",
+              "line": 8,
+              "page": 2,
+              "section": null,
+              "paragraph": null,
+              "start": 195,
+              "end": 227,
+              "version": "07d32442e05b4ef2133aacdb5ae73f531f7473a62ad4cf5d9d2210d869d013ae"
+            }
+          ],
+          "contextCount": 0,
+          "context": []
+        },
+        "moves": []
+      },
+      {
+        "id": "r3",
+        "text": "Se conservan los registros durante 90 días.",
+        "kind": "paraphrase",
+        "category": "LOST",
+        "before": {
+          "status": "SUPPORTED",
+          "coverage": {
+            "total": 10,
+            "evaluated": 10,
+            "previewOnly": 0,
+            "skipped": 0,
+            "complete": true,
+            "fraction": 1
+          },
+          "reasons": [],
+          "citations": [],
+          "evidenceCount": 1,
+          "evidence": [
+            {
+              "relation": "SUPPORTS",
+              "method": "rule",
+              "fragmentId": "policy:9",
+              "documentId": "policy",
+              "quote": "Se conservan los registros durante 90 días.",
+              "line": 9,
+              "page": 2,
+              "section": null,
+              "paragraph": null,
+              "start": 228,
+              "end": 271,
+              "version": "59c38716d44cb563741006379409e5eef76a6a07560d8c4ef389105b2853e64e"
+            }
+          ],
+          "contextCount": 0,
+          "context": []
+        },
+        "after": {
+          "status": "INSUFFICIENT_EVIDENCE",
+          "coverage": {
+            "total": 10,
+            "evaluated": 10,
+            "previewOnly": 0,
+            "skipped": 0,
+            "complete": true,
+            "fraction": 1
+          },
+          "reasons": [],
+          "citations": [],
+          "evidenceCount": 0,
+          "evidence": [],
+          "contextCount": 0,
+          "context": []
+        },
+        "moves": []
+      },
+      {
+        "id": "r4",
+        "text": "Se permiten controles remotos.",
+        "kind": "paraphrase",
+        "category": "CONTEXT",
+        "before": {
+          "status": "SUPPORTED",
+          "coverage": {
+            "total": 10,
+            "evaluated": 10,
+            "previewOnly": 0,
+            "skipped": 0,
+            "complete": true,
+            "fraction": 1
+          },
+          "reasons": [],
+          "citations": [],
+          "evidenceCount": 1,
+          "evidence": [
+            {
+              "relation": "SUPPORTS",
+              "method": "rule",
+              "fragmentId": "policy:10",
+              "documentId": "policy",
+              "quote": "Se permiten controles remotos.",
+              "line": 10,
+              "page": 2,
+              "section": null,
+              "paragraph": null,
+              "start": 272,
+              "end": 302,
+              "version": "59c38716d44cb563741006379409e5eef76a6a07560d8c4ef389105b2853e64e"
+            }
+          ],
+          "contextCount": 0,
+          "context": []
+        },
+        "after": {
+          "status": "SUPPORTED",
+          "coverage": {
+            "total": 10,
+            "evaluated": 10,
+            "previewOnly": 0,
+            "skipped": 0,
+            "complete": true,
+            "fraction": 1
+          },
+          "reasons": [],
+          "citations": [],
+          "evidenceCount": 1,
+          "evidence": [
+            {
+              "relation": "SUPPORTS",
+              "method": "rule",
+              "fragmentId": "policy:9",
+              "documentId": "policy",
+              "quote": "Se permiten controles remotos.",
+              "line": 9,
+              "page": 2,
+              "section": null,
+              "paragraph": null,
+              "start": 228,
+              "end": 258,
+              "version": "07d32442e05b4ef2133aacdb5ae73f531f7473a62ad4cf5d9d2210d869d013ae"
+            }
+          ],
+          "contextCount": 1,
+          "context": [
+            {
+              "method": "adjacent_cue",
+              "relation": null,
+              "fragmentId": "policy:10",
+              "documentId": "policy",
+              "quote": "Se excluyen los lotes de prueba.",
+              "line": 10,
+              "page": 2,
+              "section": null,
+              "paragraph": null,
+              "start": 259,
+              "end": 291,
+              "version": "07d32442e05b4ef2133aacdb5ae73f531f7473a62ad4cf5d9d2210d869d013ae"
+            }
+          ]
+        },
+        "moves": []
+      }
+    ],
+    "reviewId": "b711e0719fb3fa1441744c68001625aa75555f8c580b7694e666e44eed033582"
+  }
+}
