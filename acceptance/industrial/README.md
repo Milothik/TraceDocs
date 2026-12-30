@@ -16,10 +16,17 @@ Run from the root after npm ci.
 node acceptance/industrial/run.mjs
 node acceptance/industrial/challenge.mjs
 node acceptance/industrial/guard.mjs acceptance/industrial/demo/sop-en.json
-node acceptance/industrial/run.mjs --strict  # expected exit 1
+node acceptance/industrial/run.mjs --strict
+node acceptance/industrial/run.mjs --legacy --strict  # rule 3, expected exit 1
 ```
 
-The first command compares the full output with [frozen results](results.json). Timing is printed separately and includes the additional line check. Use --record only when deliberately reviewing a new snapshot. The guard command replays one paired input and report bundle before emitting locations for human inspection. A successful replay only shows consistency with the included input. Compare original PDF hashes independently.
+The first command compares the full output with [current results](results-v5.json). Timing is printed separately and includes the additional line check. Use --record only when deliberately reviewing a new snapshot. The guard command replays one paired input and report bundle before emitting locations for human inspection. A successful replay only shows consistency with the included input. Compare original PDF hashes independently.
+
+## Change since the first test
+
+Rule 5 flags all 38 mandatory reviews including all five historical misses, recovers 20/20 citation moves and produces four false alarms. Overall it classifies 96/100 actions correctly. The exact comparator still scores 98/100. Evidence locations remain 71/79. These cases informed the rule. See the [separate first transfer and retest](../scope/README.md). Use --legacy to compare with the [original](results.json) and --first for [rule 4](results-v4.json).
+
+## Historical results under rule 3
 
 | Method | Correct action / 100 | Mandatory found / 38 | Review flags | False keep | Review F1 |
 |---|---:|---:|---:|---:|---:|

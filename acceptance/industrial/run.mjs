@@ -1,13 +1,15 @@
 import {readFile,writeFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
-import {reviewPolicyChange,currentRule,previousRule} from '../../public_src/next/impact.js';
+import {reviewPolicyChange,currentRule,previousRule,transferRule} from '../../public_src/next/impact.js';
 import {lineGuard} from './guard.mjs';
 const path=name=>new URL(name,import.meta.url);
 const samples=(await readFile(path('cases.jsonl'),'utf8')).trim().split('\n').map(JSON.parse);
 assert.equal(new Set(samples.map(s=>s.id)).size,20);
 globalThis.fetch=()=>{throw Error('Network disabled');};
 const legacy=process.argv.includes('--legacy');
-const rule=legacy?previousRule:currentRule;
+const first=process.argv.includes('--first');
+const rule=legacy?previousRule:first?transferRule:currentRule;
+const output=path(legacy?'results.json':first?'results-v4.json':'results-v5.json');
 const rows=[],times=[];
 let quotes=0;
 for(const [i,s] of samples.entries()){
@@ -63,6 +65,6 @@ for(const split of ['development','transfer','all']){
 times.sort((a,b)=>a-b);
 console.log(JSON.stringify(summary.all),summary.locations,summary.targets,quotes,summary.complete,'p50/p95',times[9],times[18]);
 const result=JSON.stringify(legacy?{summary,rows}:{rule,summary,rows},null,2)+'\n';
-if(process.argv.includes('--record'))await writeFile(path(legacy?'results.json':'results-v4.json'),result);
-else assert.ok(result===await readFile(path(legacy?'results.json':'results-v4.json'),'utf8'),'Industrial regression. Review per-case differences.');
+if(process.argv.includes('--record'))await writeFile(output,result);
+else assert.ok(result===await readFile(output,'utf8'),'Industrial regression. Review per-case differences.');
 if(process.argv.includes('--strict')&&(summary.all.rules.misses||summary.all.rules.confusion.move.move!==20||summary.complete!==100))process.exitCode=1;

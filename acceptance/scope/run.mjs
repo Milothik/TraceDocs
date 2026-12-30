@@ -13,6 +13,8 @@ for(const entry of (await readFile(path('SHA256SUMS'),'utf8')).trim().split('\n'
   const [digest,file]=entry.split('  ');
   assert.equal(createHash('sha256').update(await readFile(path(file))).digest('hex'),digest,file);
 }
+const retest=args.includes('--retest');
+if(retest)methods.push('context-review/5');
 const cases=(await import('./'+split+'.mjs'))[split];
 assert.equal(new Set(cases.map(s=>s.id)).size,cases.length);
 
@@ -92,7 +94,7 @@ for(const r of rows){
 }
 if(!args.includes('--baseline')){
   const body=JSON.stringify({split,summary,rows},null,2)+'\n';
-  const output=path('results-'+split+'.json');
+  const output=path((retest?'results-v5-':'results-')+split+'.json');
   if(args.includes('--record'))await writeFile(output,body);
   else assert.equal(body===await readFile(output,'utf8'),true,'Review changed results before updating the snapshot');
 }

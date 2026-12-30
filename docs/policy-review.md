@@ -17,6 +17,12 @@ A support team publishes an answer promising a 14-day refund. The new policy sti
 
 English and Spanish are selected by **EN** and **ES**. The language switch preserves personal input and notes. Switching an untouched demo also changes its sources. Local examples and browser state do not call a model. See [security and data flow](../SECURITY.md).
 
+## Rule versions
+
+Current reports use `context-review/5`. Operational barriers, additional checks, explicit document codes in section headings, limiting notes and possible replacements are review hints only. A replacement needs three shared tokens, a distinct-word Dice score of at least 0.65 and a margin of 0.15 over the next qualifying candidate in the same section and document. It cannot certify meaning, change a citation or restore support. See [the scope transfer](../acceptance/scope/README.md) for excessive warnings on unrelated instructions.
+
+A saved workspace or queue from the earlier shipped rule 3 can be checked against its original inputs. A historical workspace shows a warning. Rerunning uses the current rules and starts fresh decisions. Never copy a queue between rule versions. Rule 4 was a benchmark checkpoint, not a shipped workspace. Audit replay accepts an explicitly identified rule and recomputes the entire report.
+
 ## Run the MCP example
 
 With Node 24 and `npm ci`, start in the repository root. Replace `en` with `es` in both places for Spanish.

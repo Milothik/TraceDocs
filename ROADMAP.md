@@ -1,5 +1,7 @@
 # Roadmap
 
+**Scope checkpoint.** Warning coverage improved on exposed cases. Preserve false positives and unresolved human validation. Build a reviewable dependency history and query it locally before considering any hosted service.
+
 **First vertical · Controlled industrial documents.** The current desk compares two revisions and an explicit checklist. The next gates are independently adjudicated scope and exception tests, missing-page detection, named dependent records and timed blind review. Later consider signed decisions and agent integrations. Commercial infrastructure follows evidence of buyer value. [Pilot checklist](docs/industrial-pilot.md).
 
 | Stage | Status | Exit criterion |

@@ -25,6 +25,7 @@
     "pilot:demo": "node experiments/pilot/demo.mjs",
     "test:pilot": "node --test tests/pilot-*.test.mjs",
     "test:site": "node tests/site-browser.mjs",
+    "test:scope": "node acceptance/industrial/run.mjs --strict && node acceptance/industrial/challenge.mjs && node acceptance/industrial/check-demo.mjs && node acceptance/policy/run.mjs --strict && node acceptance/scope/run.mjs && node acceptance/scope/run.mjs --transfer && node acceptance/scope/run.mjs --retest --strict && node acceptance/scope/run.mjs --retest --transfer --strict",
     "acceptance:policy": "node acceptance/policy/run.mjs"
   },
   "devDependencies": {

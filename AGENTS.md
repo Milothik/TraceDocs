@@ -1,5 +1,7 @@
 # Working on TraceDocs Next
 
+Run `npm run test:scope` after context changes. Preserve the pre-transfer checkpoint 82037d0 and first measurement 5e8a45b. Use --legacy for rule 3. Old review IDs must never carry an implicit approval to new versions.
+
 For industrial work run `node acceptance/industrial/run.mjs` and `node acceptance/industrial/challenge.mjs`. Preserve the first measured snapshot at a681ab2. Keep the strict failures visible. Check both PDF revisions and both languages before packaging. See [the operator manifest](docs/releases/2026-12-30-sop.md).
 
 Read PROJECT_STATE.md, NEXT_STEPS.md, DECISIONS.md, RESEARCH_LOG.md and BENCHMARK_RESULTS.md before choosing work. Check git status and preserve existing changes. Work on topic branches. Production, main and shared model quotas require separate decisions.

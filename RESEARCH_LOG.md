@@ -1,5 +1,9 @@
 # Research log
 
+## 30 December 2026 · Matched scope controls
+
+[Protocol 590356a](acceptance/scope/README.md) froze 37 development and 38 transfer variants. First transfer at 5e8a45b missed a detached footnote. Changed limiting notes are now surfaced within the same page and section. The exposed retest repaired the miss with eight false alarms still present. No field or paid model study.
+
 ## 30 December 2026 · Controlled revision hypothesis
 
 The fifth handoff prioritizes quality teams. [Protocol and outputs](acceptance/industrial/README.md) cover 20 fictional pairs. Test whether a lost enclosing line warrants review even if the original sentence survives. It recovered five misses retrospectively but failed when an added condition started on another line and overflagged a typesetting note. No customer or model evaluation was conducted. Next test adjacent blocks with topic boundaries and matched unrelated edits.

@@ -1,5 +1,9 @@
 # Decision record
 
+## 016 · Keep claim polarity separate from changed scope
+
+After a full audit, flag operational limits, adjacent obligations, repetitions, explicit references and possible replacement lines as context with null relation. Preserve prior reports and reproduce the first transfer with rule 4. Ship rule 5 with separate footnote handling. Do not approve a claim on a context match.
+
 ## 015 · Start with a controlled revision and a dependent checklist
 
 Use the existing exhaustive comparison for a concrete task in quality management. Keep the alternative whole-line guard experimental. Its gains depend on line layout and came after observing misses. Review queues convey decisions without authenticating people. Reconciliation remains a local human action.

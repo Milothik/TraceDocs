@@ -7,7 +7,9 @@ npm run acceptance:policy
 node acceptance/policy/run.mjs --strict
 ```
 
-The first command compares every row and review identifier to [the ledger](results.json), checks literal ranges against active source versions and blocks network access. The second intentionally exits nonzero while any required review or relocation is missed. Inspect the diff before approving a new ledger with `node acceptance/policy/run.mjs --write`.
+The first command compares every row and review identifier to [the current ledger](results-v5.json), checks literal ranges against active source versions and blocks network access. The second intentionally exits nonzero while any required review or relocation is missed. Inspect the diff before approving a new ledger with `node acceptance/policy/run.mjs --write`.
+
+The current rule passes the mandatory-review and citation gate on this suite. It still produces four false alarms in Olfi's set and one on the eight further probes. Use --legacy to reproduce [rule 3](results.json), including the two missed reviews, or --first for [rule 4](results-v4.json). Read the [separate scope transfer](../scope/README.md) before interpreting the new result.
 
 ## Provenance
 
