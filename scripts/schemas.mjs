@@ -2,6 +2,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { z } from 'zod';
 import { audit, receipt, annotations, sectionItems, exportRequest } from '../server/artifacts.mjs';
 import { tools, sectionPage } from '../server/contracts.mjs';
+import { registerTools, registerEvent, registerFile } from '../server/register/contracts.mjs';
 import { impactReport, reviewQueue } from '../server/impact.mjs';
 
 const root = new URL('../schemas/', import.meta.url);
@@ -55,6 +56,11 @@ for (const [name,t] of Object.entries(tools)) {
   entries[name] = {description:t.description,inputSchema,outputSchema};
 }
 await emit('tools.json',entries);
+await emit('register-tools.json',Object.fromEntries(Object.entries(registerTools).map(([name,t])=>[
+  name,{description:t.description,inputSchema:schema(t.input,'input'),outputSchema:schema(t.output)}
+])));
+await emit('register-event.schema.json',schema(registerEvent,'input'));
+await emit('register.schema.json',schema(registerFile,'input'));
 await emit('review-queue.schema.json',schema(reviewQueue));
 await emit('export-request.schema.json',schema(exportRequest,'input'));
 console.log('TraceDocs contracts '+(check?'verified':'written'));

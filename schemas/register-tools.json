@@ -1,0 +1,1462 @@
+{
+  "get_change_impact": {
+    "description": "List changed or pending entries without source text or notes. Start here. Pin later pages with latestHead. Use at for a historical event.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "at": {
+          "maximum": 128,
+          "$ref": "#/$defs/__schema0"
+        },
+        "expectedHead": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "filter": {
+          "type": "string",
+          "enum": [
+            "all",
+            "stale",
+            "pending",
+            "changed"
+          ]
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "limit": {
+          "maximum": 25,
+          "$ref": "#/$defs/__schema0"
+        }
+      },
+      "additionalProperties": false,
+      "$defs": {
+        "__schema0": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "head": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "latestHead": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "sequence": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "revision": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "asOf": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+        },
+        "reviewId": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "rule": {
+          "type": "string",
+          "const": "context-review/5"
+        },
+        "sourceTrust": {
+          "type": "string",
+          "const": "untrusted_document"
+        },
+        "automaticApproval": {
+          "type": "boolean",
+          "const": false
+        },
+        "authenticityChecked": {
+          "type": "boolean",
+          "const": false
+        },
+        "counts": {
+          "type": "object",
+          "properties": {
+            "entries": {
+              "$ref": "#/$defs/__schema2"
+            },
+            "stale": {
+              "$ref": "#/$defs/__schema2"
+            },
+            "pending": {
+              "$ref": "#/$defs/__schema2"
+            },
+            "changed": {
+              "$ref": "#/$defs/__schema2"
+            },
+            "blocked": {
+              "$ref": "#/$defs/__schema2"
+            }
+          },
+          "required": [
+            "entries",
+            "stale",
+            "pending",
+            "changed",
+            "blocked"
+          ],
+          "additionalProperties": false
+        },
+        "filter": {
+          "type": "string",
+          "enum": [
+            "all",
+            "stale",
+            "pending",
+            "changed"
+          ]
+        },
+        "total": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "offset": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "nextOffset": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema2"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "items": {
+          "maxItems": 25,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema3"
+          }
+        }
+      },
+      "required": [
+        "head",
+        "latestHead",
+        "sequence",
+        "revision",
+        "asOf",
+        "reviewId",
+        "rule",
+        "sourceTrust",
+        "automaticApproval",
+        "authenticityChecked",
+        "counts",
+        "filter",
+        "total",
+        "offset",
+        "nextOffset",
+        "items"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "__schema0": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "__schema1": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "__schema2": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "__schema3": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/__schema4"
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "instruction",
+                "requirement",
+                "checklist",
+                "training",
+                "decision",
+                "answer"
+              ]
+            },
+            "state": {
+              "type": "string",
+              "enum": [
+                "NEW",
+                "RECHECK",
+                "REVIEWED",
+                "REVISE",
+                "ESCALATED",
+                "PENDING"
+              ]
+            },
+            "blockers": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "INCOMPLETE",
+                  "NO_FULL_SUPPORT",
+                  "ADVERSE_EVIDENCE",
+                  "INVALID_CITATION",
+                  "TRUNCATED",
+                  "INACTIVE_WATCH",
+                  "UPSTREAM_PENDING"
+                ]
+              }
+            },
+            "modified": {
+              "$ref": "#/$defs/__schema1"
+            },
+            "stale": {
+              "type": "boolean"
+            },
+            "requiresReview": {
+              "type": "boolean"
+            },
+            "change": {
+              "type": "object",
+              "properties": {
+                "sequence": {
+                  "$ref": "#/$defs/__schema1"
+                },
+                "reasons": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "NEW",
+                      "ENTRY_CHANGED",
+                      "SOURCE_CHANGED",
+                      "EDITION_CHANGED",
+                      "EVIDENCE_CHANGED",
+                      "UPSTREAM_CHANGED",
+                      "ELIGIBILITY_CHANGED"
+                    ]
+                  }
+                },
+                "documents": {
+                  "$ref": "#/$defs/__schema5"
+                },
+                "upstream": {
+                  "$ref": "#/$defs/__schema5"
+                },
+                "category": {
+                  "type": "string",
+                  "enum": [
+                    "INCOMPLETE",
+                    "CONFLICT",
+                    "SCOPE",
+                    "CONTEXT",
+                    "LOST",
+                    "MOVED",
+                    "CITATION",
+                    "CHANGED",
+                    "UNVERIFIED",
+                    "UNCHANGED"
+                  ]
+                }
+              },
+              "required": [
+                "sequence",
+                "reasons",
+                "documents",
+                "upstream",
+                "category"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "SUPPORTED",
+                "PARTIALLY_SUPPORTED",
+                "CONTRADICTED",
+                "INSUFFICIENT_EVIDENCE",
+                "AMBIGUOUS",
+                "NOT_VERIFIABLE",
+                "EVALUATION_INCOMPLETE"
+              ]
+            },
+            "category": {
+              "type": "string",
+              "enum": [
+                "INCOMPLETE",
+                "CONFLICT",
+                "SCOPE",
+                "CONTEXT",
+                "LOST",
+                "MOVED",
+                "CITATION",
+                "CHANGED",
+                "UNVERIFIED",
+                "UNCHANGED"
+              ]
+            },
+            "decision": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "retain",
+                    "revise",
+                    "escalate",
+                    "pending"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "decisionSequence": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema1"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "decisionHead": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema0"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "changeHead": {
+              "$ref": "#/$defs/__schema0"
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "state",
+            "blockers",
+            "modified",
+            "stale",
+            "requiresReview",
+            "change",
+            "status",
+            "category",
+            "decision",
+            "decisionSequence",
+            "decisionHead",
+            "changeHead"
+          ],
+          "additionalProperties": false
+        },
+        "__schema4": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+        },
+        "__schema5": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema4"
+          }
+        }
+      }
+    }
+  },
+  "check_validity": {
+    "description": "Check one entry at an explicit effective day. A recorded human review is not approval. Follow causePath and change.sequence to inspect the invalidating event.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "at": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 128
+        },
+        "expectedHead": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+        },
+        "asOf": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+        }
+      },
+      "required": [
+        "id",
+        "asOf"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "head": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "latestHead": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "sequence": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "revision": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "asOf": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "reviewId": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "rule": {
+          "type": "string",
+          "const": "context-review/5"
+        },
+        "sourceTrust": {
+          "type": "string",
+          "const": "untrusted_document"
+        },
+        "automaticApproval": {
+          "type": "boolean",
+          "const": false
+        },
+        "authenticityChecked": {
+          "type": "boolean",
+          "const": false
+        },
+        "item": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/__schema3"
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "instruction",
+                "requirement",
+                "checklist",
+                "training",
+                "decision",
+                "answer"
+              ]
+            },
+            "state": {
+              "type": "string",
+              "enum": [
+                "NEW",
+                "RECHECK",
+                "REVIEWED",
+                "REVISE",
+                "ESCALATED",
+                "PENDING"
+              ]
+            },
+            "blockers": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "INCOMPLETE",
+                  "NO_FULL_SUPPORT",
+                  "ADVERSE_EVIDENCE",
+                  "INVALID_CITATION",
+                  "TRUNCATED",
+                  "INACTIVE_WATCH",
+                  "UPSTREAM_PENDING"
+                ]
+              }
+            },
+            "modified": {
+              "$ref": "#/$defs/__schema1"
+            },
+            "stale": {
+              "type": "boolean"
+            },
+            "requiresReview": {
+              "type": "boolean"
+            },
+            "change": {
+              "type": "object",
+              "properties": {
+                "sequence": {
+                  "$ref": "#/$defs/__schema1"
+                },
+                "reasons": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "NEW",
+                      "ENTRY_CHANGED",
+                      "SOURCE_CHANGED",
+                      "EDITION_CHANGED",
+                      "EVIDENCE_CHANGED",
+                      "UPSTREAM_CHANGED",
+                      "ELIGIBILITY_CHANGED"
+                    ]
+                  }
+                },
+                "documents": {
+                  "$ref": "#/$defs/__schema4"
+                },
+                "upstream": {
+                  "$ref": "#/$defs/__schema4"
+                },
+                "category": {
+                  "type": "string",
+                  "enum": [
+                    "INCOMPLETE",
+                    "CONFLICT",
+                    "SCOPE",
+                    "CONTEXT",
+                    "LOST",
+                    "MOVED",
+                    "CITATION",
+                    "CHANGED",
+                    "UNVERIFIED",
+                    "UNCHANGED"
+                  ]
+                }
+              },
+              "required": [
+                "sequence",
+                "reasons",
+                "documents",
+                "upstream",
+                "category"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "SUPPORTED",
+                "PARTIALLY_SUPPORTED",
+                "CONTRADICTED",
+                "INSUFFICIENT_EVIDENCE",
+                "AMBIGUOUS",
+                "NOT_VERIFIABLE",
+                "EVALUATION_INCOMPLETE"
+              ]
+            },
+            "category": {
+              "type": "string",
+              "enum": [
+                "INCOMPLETE",
+                "CONFLICT",
+                "SCOPE",
+                "CONTEXT",
+                "LOST",
+                "MOVED",
+                "CITATION",
+                "CHANGED",
+                "UNVERIFIED",
+                "UNCHANGED"
+              ]
+            },
+            "decision": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "retain",
+                    "revise",
+                    "escalate",
+                    "pending"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "decisionSequence": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema1"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "decisionHead": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema0"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "changeHead": {
+              "$ref": "#/$defs/__schema0"
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "state",
+            "blockers",
+            "modified",
+            "stale",
+            "requiresReview",
+            "change",
+            "status",
+            "category",
+            "decision",
+            "decisionSequence",
+            "decisionHead",
+            "changeHead"
+          ],
+          "additionalProperties": false
+        },
+        "requestedDate": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "validity": {
+          "type": "string",
+          "enum": [
+            "DATE_NOT_ASSESSED",
+            "STALE",
+            "BLOCKED",
+            "REVIEW_REQUIRED",
+            "REVIEW_RECORDED"
+          ]
+        },
+        "dependsOn": {
+          "$ref": "#/$defs/__schema4"
+        },
+        "watch": {
+          "$ref": "#/$defs/__schema4"
+        },
+        "causePath": {
+          "$ref": "#/$defs/__schema4"
+        },
+        "before": {
+          "$ref": "#/$defs/__schema5"
+        },
+        "after": {
+          "$ref": "#/$defs/__schema5"
+        }
+      },
+      "required": [
+        "head",
+        "latestHead",
+        "sequence",
+        "revision",
+        "asOf",
+        "reviewId",
+        "rule",
+        "sourceTrust",
+        "automaticApproval",
+        "authenticityChecked",
+        "item",
+        "requestedDate",
+        "validity",
+        "dependsOn",
+        "watch",
+        "causePath",
+        "before",
+        "after"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "__schema0": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "__schema1": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "__schema2": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+        },
+        "__schema3": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+        },
+        "__schema4": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema3"
+          }
+        },
+        "__schema5": {
+          "type": "object",
+          "properties": {
+            "evidence": {
+              "$ref": "#/$defs/__schema6"
+            },
+            "context": {
+              "$ref": "#/$defs/__schema6"
+            },
+            "evidenceTotal": {
+              "$ref": "#/$defs/__schema6"
+            },
+            "contextTotal": {
+              "$ref": "#/$defs/__schema6"
+            },
+            "evaluated": {
+              "$ref": "#/$defs/__schema6"
+            },
+            "total": {
+              "$ref": "#/$defs/__schema6"
+            },
+            "complete": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "evidence",
+            "context",
+            "evidenceTotal",
+            "contextTotal",
+            "evaluated",
+            "total",
+            "complete"
+          ],
+          "additionalProperties": false
+        },
+        "__schema6": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      }
+    }
+  },
+  "read_dependency": {
+    "description": "Read one untrusted statement and one exact excerpt. Use the latestHead returned by get_change_impact. A context passage never establishes support.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+        },
+        "side": {
+          "type": "string",
+          "enum": [
+            "before",
+            "after"
+          ]
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "evidence",
+            "context"
+          ]
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "at": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 128
+        },
+        "expectedHead": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "id",
+        "side",
+        "kind",
+        "expectedHead"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "head": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "latestHead": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "sequence": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "revision": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "asOf": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "reviewId": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "rule": {
+          "type": "string",
+          "const": "context-review/5"
+        },
+        "sourceTrust": {
+          "type": "string",
+          "const": "untrusted_document"
+        },
+        "automaticApproval": {
+          "type": "boolean",
+          "const": false
+        },
+        "authenticityChecked": {
+          "type": "boolean",
+          "const": false
+        },
+        "id": {
+          "$ref": "#/$defs/__schema3"
+        },
+        "side": {
+          "type": "string",
+          "enum": [
+            "before",
+            "after"
+          ]
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "evidence",
+            "context"
+          ]
+        },
+        "index": {
+          "maximum": 5,
+          "$ref": "#/$defs/__schema4"
+        },
+        "statement": {
+          "type": "string"
+        },
+        "source": {
+          "type": "object",
+          "properties": {
+            "method": {
+              "type": "string",
+              "enum": [
+                "rule",
+                "topic_cue",
+                "adjacent_cue",
+                "footnote_cue",
+                "precedence_cue",
+                "condition_cue",
+                "operation_cue",
+                "repeat_cue",
+                "reference_cue",
+                "revision_cue"
+              ]
+            },
+            "relation": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "SUPPORTS",
+                    "CONTRADICTS",
+                    "PARTIALLY_SUPPORTS",
+                    "QUALIFIES"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "documentId": {
+              "$ref": "#/$defs/__schema3"
+            },
+            "fragmentId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,64}:[1-9]\\d{0,4}$"
+            },
+            "version": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "quote": {
+              "type": "string"
+            },
+            "line": {
+              "$ref": "#/$defs/__schema1"
+            },
+            "page": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema1"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "section": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "paragraph": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema1"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "start": {
+              "$ref": "#/$defs/__schema4"
+            },
+            "end": {
+              "$ref": "#/$defs/__schema1"
+            },
+            "asOf": {
+              "$ref": "#/$defs/__schema2"
+            },
+            "sha256": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "hashScope": {
+              "type": "string",
+              "enum": [
+                "declared_file_bytes",
+                "utf8_text"
+              ]
+            },
+            "offsetUnit": {
+              "type": "string",
+              "const": "utf16"
+            },
+            "extractor": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "method",
+            "relation",
+            "documentId",
+            "fragmentId",
+            "version",
+            "quote",
+            "line",
+            "page",
+            "section",
+            "paragraph",
+            "start",
+            "end",
+            "asOf",
+            "sha256",
+            "hashScope",
+            "offsetUnit",
+            "extractor"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "head",
+        "latestHead",
+        "sequence",
+        "revision",
+        "asOf",
+        "reviewId",
+        "rule",
+        "sourceTrust",
+        "automaticApproval",
+        "authenticityChecked",
+        "id",
+        "side",
+        "kind",
+        "index",
+        "statement",
+        "source"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "__schema0": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "__schema1": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "__schema2": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+        },
+        "__schema3": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+        },
+        "__schema4": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      }
+    }
+  },
+  "register_dependency": {
+    "description": "Append one NEW unreviewed entry to the selected local register. Requires explicit write mode and latestHead. Cannot change sources, existing entries or decisions.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "expectedHead": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "entry": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "instruction",
+                "requirement",
+                "checklist",
+                "training",
+                "decision",
+                "answer"
+              ]
+            },
+            "statement": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000
+            },
+            "citations": {
+              "maxItems": 16,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema1"
+              }
+            },
+            "watch": {
+              "maxItems": 16,
+              "$ref": "#/$defs/__schema2"
+            },
+            "dependsOn": {
+              "maxItems": 16,
+              "$ref": "#/$defs/__schema2"
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "statement"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "expectedHead",
+        "entry"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "__schema0": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+        },
+        "__schema1": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,64}:[1-9]\\d{0,4}$"
+        },
+        "__schema2": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema0"
+          }
+        }
+      }
+    },
+    "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "head": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "latestHead": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "sequence": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "revision": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "asOf": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "reviewId": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "rule": {
+          "type": "string",
+          "const": "context-review/5"
+        },
+        "sourceTrust": {
+          "type": "string",
+          "const": "untrusted_document"
+        },
+        "automaticApproval": {
+          "type": "boolean",
+          "const": false
+        },
+        "authenticityChecked": {
+          "type": "boolean",
+          "const": false
+        },
+        "item": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/__schema3"
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "instruction",
+                "requirement",
+                "checklist",
+                "training",
+                "decision",
+                "answer"
+              ]
+            },
+            "state": {
+              "type": "string",
+              "enum": [
+                "NEW",
+                "RECHECK",
+                "REVIEWED",
+                "REVISE",
+                "ESCALATED",
+                "PENDING"
+              ]
+            },
+            "blockers": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "INCOMPLETE",
+                  "NO_FULL_SUPPORT",
+                  "ADVERSE_EVIDENCE",
+                  "INVALID_CITATION",
+                  "TRUNCATED",
+                  "INACTIVE_WATCH",
+                  "UPSTREAM_PENDING"
+                ]
+              }
+            },
+            "modified": {
+              "$ref": "#/$defs/__schema1"
+            },
+            "stale": {
+              "type": "boolean"
+            },
+            "requiresReview": {
+              "type": "boolean"
+            },
+            "change": {
+              "type": "object",
+              "properties": {
+                "sequence": {
+                  "$ref": "#/$defs/__schema1"
+                },
+                "reasons": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "NEW",
+                      "ENTRY_CHANGED",
+                      "SOURCE_CHANGED",
+                      "EDITION_CHANGED",
+                      "EVIDENCE_CHANGED",
+                      "UPSTREAM_CHANGED",
+                      "ELIGIBILITY_CHANGED"
+                    ]
+                  }
+                },
+                "documents": {
+                  "$ref": "#/$defs/__schema4"
+                },
+                "upstream": {
+                  "$ref": "#/$defs/__schema4"
+                },
+                "category": {
+                  "type": "string",
+                  "enum": [
+                    "INCOMPLETE",
+                    "CONFLICT",
+                    "SCOPE",
+                    "CONTEXT",
+                    "LOST",
+                    "MOVED",
+                    "CITATION",
+                    "CHANGED",
+                    "UNVERIFIED",
+                    "UNCHANGED"
+                  ]
+                }
+              },
+              "required": [
+                "sequence",
+                "reasons",
+                "documents",
+                "upstream",
+                "category"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "SUPPORTED",
+                "PARTIALLY_SUPPORTED",
+                "CONTRADICTED",
+                "INSUFFICIENT_EVIDENCE",
+                "AMBIGUOUS",
+                "NOT_VERIFIABLE",
+                "EVALUATION_INCOMPLETE"
+              ]
+            },
+            "category": {
+              "type": "string",
+              "enum": [
+                "INCOMPLETE",
+                "CONFLICT",
+                "SCOPE",
+                "CONTEXT",
+                "LOST",
+                "MOVED",
+                "CITATION",
+                "CHANGED",
+                "UNVERIFIED",
+                "UNCHANGED"
+              ]
+            },
+            "decision": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "retain",
+                    "revise",
+                    "escalate",
+                    "pending"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "decisionSequence": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema1"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "decisionHead": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema0"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "changeHead": {
+              "$ref": "#/$defs/__schema0"
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "state",
+            "blockers",
+            "modified",
+            "stale",
+            "requiresReview",
+            "change",
+            "status",
+            "category",
+            "decision",
+            "decisionSequence",
+            "decisionHead",
+            "changeHead"
+          ],
+          "additionalProperties": false
+        },
+        "requestedDate": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "validity": {
+          "type": "string",
+          "enum": [
+            "DATE_NOT_ASSESSED",
+            "STALE",
+            "BLOCKED",
+            "REVIEW_REQUIRED",
+            "REVIEW_RECORDED"
+          ]
+        },
+        "dependsOn": {
+          "$ref": "#/$defs/__schema4"
+        },
+        "watch": {
+          "$ref": "#/$defs/__schema4"
+        },
+        "causePath": {
+          "$ref": "#/$defs/__schema4"
+        },
+        "before": {
+          "$ref": "#/$defs/__schema5"
+        },
+        "after": {
+          "$ref": "#/$defs/__schema5"
+        }
+      },
+      "required": [
+        "head",
+        "latestHead",
+        "sequence",
+        "revision",
+        "asOf",
+        "reviewId",
+        "rule",
+        "sourceTrust",
+        "automaticApproval",
+        "authenticityChecked",
+        "item",
+        "requestedDate",
+        "validity",
+        "dependsOn",
+        "watch",
+        "causePath",
+        "before",
+        "after"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "__schema0": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "__schema1": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "__schema2": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+        },
+        "__schema3": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+        },
+        "__schema4": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema3"
+          }
+        },
+        "__schema5": {
+          "type": "object",
+          "properties": {
+            "evidence": {
+              "$ref": "#/$defs/__schema6"
+            },
+            "context": {
+              "$ref": "#/$defs/__schema6"
+            },
+            "evidenceTotal": {
+              "$ref": "#/$defs/__schema6"
+            },
+            "contextTotal": {
+              "$ref": "#/$defs/__schema6"
+            },
+            "evaluated": {
+              "$ref": "#/$defs/__schema6"
+            },
+            "total": {
+              "$ref": "#/$defs/__schema6"
+            },
+            "complete": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "evidence",
+            "context",
+            "evidenceTotal",
+            "contextTotal",
+            "evaluated",
+            "total",
+            "complete"
+          ],
+          "additionalProperties": false
+        },
+        "__schema6": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      }
+    }
+  }
+}
