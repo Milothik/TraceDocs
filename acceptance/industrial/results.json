@@ -1,0 +1,1632 @@
+{
+  "summary": {
+    "quotes": 174,
+    "locations": 71,
+    "targets": 79,
+    "complete": 100,
+    "development": {
+      "exact": {
+        "n": 75,
+        "correct": 73,
+        "required": 28,
+        "flagged": 30,
+        "tp": 28,
+        "misses": 0,
+        "falseKeep": 0,
+        "precision": 0.9333333333333333,
+        "recall": 1,
+        "f1": 0.9655172413793104,
+        "confusion": {
+          "review": {
+            "keep": 0,
+            "review": 28,
+            "move": 0
+          },
+          "keep": {
+            "keep": 30,
+            "review": 2,
+            "move": 0
+          },
+          "move": {
+            "keep": 0,
+            "review": 0,
+            "move": 15
+          }
+        }
+      },
+      "rules": {
+        "n": 75,
+        "correct": 68,
+        "required": 28,
+        "flagged": 29,
+        "tp": 25,
+        "misses": 3,
+        "falseKeep": 3,
+        "precision": 0.8620689655172413,
+        "recall": 0.8928571428571429,
+        "f1": 0.8771929824561403,
+        "confusion": {
+          "review": {
+            "keep": 3,
+            "review": 25,
+            "move": 0
+          },
+          "keep": {
+            "keep": 28,
+            "review": 4,
+            "move": 0
+          },
+          "move": {
+            "keep": 0,
+            "review": 0,
+            "move": 15
+          }
+        }
+      }
+    },
+    "transfer": {
+      "exact": {
+        "n": 25,
+        "correct": 25,
+        "required": 10,
+        "flagged": 10,
+        "tp": 10,
+        "misses": 0,
+        "falseKeep": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "confusion": {
+          "review": {
+            "keep": 0,
+            "review": 10,
+            "move": 0
+          },
+          "keep": {
+            "keep": 10,
+            "review": 0,
+            "move": 0
+          },
+          "move": {
+            "keep": 0,
+            "review": 0,
+            "move": 5
+          }
+        }
+      },
+      "rules": {
+        "n": 25,
+        "correct": 23,
+        "required": 10,
+        "flagged": 8,
+        "tp": 8,
+        "misses": 2,
+        "falseKeep": 2,
+        "precision": 1,
+        "recall": 0.8,
+        "f1": 0.8888888888888888,
+        "confusion": {
+          "review": {
+            "keep": 2,
+            "review": 8,
+            "move": 0
+          },
+          "keep": {
+            "keep": 10,
+            "review": 0,
+            "move": 0
+          },
+          "move": {
+            "keep": 0,
+            "review": 0,
+            "move": 5
+          }
+        }
+      }
+    },
+    "all": {
+      "exact": {
+        "n": 100,
+        "correct": 98,
+        "required": 38,
+        "flagged": 40,
+        "tp": 38,
+        "misses": 0,
+        "falseKeep": 0,
+        "precision": 0.95,
+        "recall": 1,
+        "f1": 0.9743589743589743,
+        "confusion": {
+          "review": {
+            "keep": 0,
+            "review": 38,
+            "move": 0
+          },
+          "keep": {
+            "keep": 40,
+            "review": 2,
+            "move": 0
+          },
+          "move": {
+            "keep": 0,
+            "review": 0,
+            "move": 20
+          }
+        }
+      },
+      "rules": {
+        "n": 100,
+        "correct": 91,
+        "required": 38,
+        "flagged": 37,
+        "tp": 33,
+        "misses": 5,
+        "falseKeep": 5,
+        "precision": 0.8918918918918919,
+        "recall": 0.868421052631579,
+        "f1": 0.88,
+        "confusion": {
+          "review": {
+            "keep": 5,
+            "review": 33,
+            "move": 0
+          },
+          "keep": {
+            "keep": 38,
+            "review": 4,
+            "move": 0
+          },
+          "move": {
+            "keep": 0,
+            "review": 0,
+            "move": 20
+          }
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "01-sampling",
+      "split": "development",
+      "line": 1,
+      "target": 1,
+      "reason": "number",
+      "expected": "review",
+      "exact": "review",
+      "predicted": "review",
+      "category": "CONFLICT",
+      "lines": [
+        1
+      ],
+      "complete": true
+    },
+    {
+      "id": "01-sampling",
+      "split": "development",
+      "line": 2,
+      "target": 2,
+      "reason": "control",
+      "expected": "keep",
+      "exact": "keep",
+      "predicted": "keep",
+      "category": "UNCHANGED",
+      "lines": [
+        2
+      ],
+      "complete": true
+    },
+    {
+      "id": "01-sampling",
+      "split": "development",
+      "line": 3,
+      "target": 5,
+      "reason": "relocation",
+      "expected": "move",
+      "exact": "move",
+      "predicted": "move",
+      "category": "MOVED",
+      "lines": [
+        5
+      ],
+      "complete": true
+    },
+    {
+      "id": "01-sampling",
+      "split": "development",
+      "line": 4,
+      "target": 4,
+      "reason": "stable",
+      "expected": "keep",
+      "exact": "keep",
+      "predicted": "keep",
+      "category": "UNCHANGED",
+      "lines": [
+        4
+      ],
+      "complete": true
+    },
+    {
+      "id": "01-sampling",
+      "split": "development",
+      "line": 5,
+      "target": null,
+      "reason": "withdrawn",
+      "expected": "review",
+      "exact": "review",
+      "predicted": "review",
+      "category": "LOST",
+      "lines": [],
+      "complete": true
+    },
+    {
+      "id": "02-recepcion",
+      "split": "development",
+      "line": 1,
+      "target": 1,
+      "reason": "unit",
+      "expected": "review",
+      "exact": "review",
+      "predicted": "review",
+      "category": "LOST",
+      "lines": [],
+      "complete": true
+    },
+    {
+      "id": "02-recepcion",
+      "split": "development",
+      "line": 2,
+      "target": 2,
+      "reason": "control",
+      "expected": "keep",
+      "exact": "keep",
+      "predicted": "keep",
+      "category": "UNCHANGED",
+      "lines": [
+        2
+      ],
+      "complete": true
+    },
+    {
+      "id": "02-recepcion",
+      "split": "development",
+      "line": 3,
+      "target": 5,
+      "reason": "relocation",
+      "expected": "move",
+      "exact": "move",
+      "predicted": "move",
+      "category": "MOVED",
+      "lines": [
+        5
+      ],
+      "complete": true
+    },
+    {
+      "id": "02-recepcion",
+      "split": "development",
+      "line": 4,
+      "target": 4,
+      "reason": "stable",
+      "expected": "keep",
+      "exact": "keep",
+      "predicted": "keep",
+      "category": "UNCHANGED",
+      "lines": [
+        4
+      ],
+      "complete": true
+    },
+    {
+      "id": "02-recepcion",
+      "split": "development",
+      "line": 5,
+      "target": null,
+      "reason": "withdrawn",
+      "expected": "review",
+      "exact": "review",
+      "predicted": "review",
+      "category": "LOST",
+      "lines": [],
+      "complete": true
+    },
+    {
+      "id": "03-maintenance",
+      "split": "development",
+      "line": 1,
+      "target": 1,
+      "reason": "added",
+      "expected": "review",
+      "exact": "review",
+      "predicted": "keep",
+      "category": "UNCHANGED",
+      "lines": [
+        1
+      ],
+      "complete": true
+    },
+    {
+      "id": "03-maintenance",
+      "split": "development",
+      "line": 2,
+      "target": 2,
+      "reason": "control",
+      "expected": "keep",
+      "exact": "keep",
+      "predicted": "keep",
+      "category": "UNCHANGED",
+      "lines": [
+        2
+      ],
+      "complete": true
+    },
+    {
+      "id": "03-maintenance",
+      "split": "development",
+      "line": 3,
+      "target": 5,
+      "reason": "relocation",
+      "expected": "move",
+      "exact": "move",
+      "predicted": "move",
+      "category": "MOVED",
+      "lines": [
+        5
+      ],
+      "complete": true
+    },
+    {
+      "id": "03-maintenance",
+      "split": "development",
+      "line": 4,
+      "target": 4,
+      "reason": "stable",
+      "expected": "keep",
+      "exact": "keep",
+      "predicted": "keep",
+      "category": "UNCHANGED",
+      "lines": [
+        4
+      ],
+      "complete": true
+    },
+    {
+      "id": "03-maintenance",
+      "split": "development",
+      "line": 5,
+      "target": null,
+      "reason": "withdrawn",
+      "expected": "review",
+      "exact": "review",
+      "predicted": "review",
+      "category": "LOST",
+      "lines": [],
+      "complete": true
+    },
+    {
+      "id": "04-etiquetas",
+      "split": "development",
+      "line": 1,
+      "target": 1,
+      "reason": "exception",
+      "expected": "review",
+      "exact": "review",
+      "predicted": "review",
+      "category": "CONTEXT",
+      "lines": [
+        1
+      ],
+      "complete": true
+    },
+    {
+      "id": "04-etiquetas",
+      "split": "development",
+      "line": 2,
+      "target": 2,
+      "reason": "control",
+      "expected": "keep",
+      "exact": "keep",
+      "predicted": "review",
+      "category": "CONTEXT",
+      "lines": [
+        2
+      ],
+      "complete": true
+    },
+    {
+      "id": "04-etiquetas",
+      "split": "development",
+      "line": 3,
+      "target": 5,
+      "reason": "relocation",
+      "expected": "move",
+      "exact": "move",
+      "predicted": "move",
+      "category": "MOVED",
+      "lines": [
+        5
+      ],
+      "complete": true
+    },
+    {
+      "id": "04-etiquetas",
+      "split": "development",
+      "line": 4,
+      "target": 4,
+      "reason": "stable",
+      "expected": "keep",
+      "exact": "keep",
+      "predicted": "keep",
+      "category": "UNCHANGED",
+      "lines": [
+        4
+      ],
+      "complete": true
+    },
+    {
+      "id": "04-etiquetas",
+      "split": "development",
+      "line": 5,
+      "target": null,
+      "reason": "withdrawn",
+      "expected": "review",
+      "exact": "review",
+      "predicted": "review",
+      "category": "LOST",
+      "lines": [],
+      "complete": true
+    },
+    {
+      "id": "05-storage",
+      "split": "development",
+      "line": 1,
+      "target": null,
+      "reason": "withdrawn",
+      "expected": "review",
+      "exact": "review",
+      "predicted": "review",
+      "category": "LOST",
+      "lines": [],
+      "complete": true
+    },
+    {
+      "id": "05-storage",
+      "split": "development",
+      "line": 2,
+      "target": 2,
+      "reason": "control",
+      "expected": "keep",
+      "exact": "keep",
+      "predicted": "keep",
+      "category": "UNCHANGED",
+      "lines": [
+        2
+      ],
+      "complete": true
+    },
+    {
+      "id": "05-storage",
+      "split": "development",
+      "line": 3,
+      "target": 5,
+      "reason": "relocation",
+      "expected": "move",
+      "exact": "move",
+      "predicted": "move",
+      "category": "MOVED",
+      "lines": [
+        5
+      ],
+      "complete": true
+    },
+    {
+      "id": "05-storage",
+      "split": "development",
+      "line": 4,
+      "target": 4,
+      "reason": "stable",
+      "expected": "keep",
+      "exact": "keep",
+      "predicted": "keep",
+      "category": "UNCHANGED",
+      "lines": [
+        4
+      ],
+      "complete": true
+    },
+    {
+      "id": "05-storage",
+      "split": "development",
+      "line": 5,
+      "target": null,
+      "reason": "withdrawn",
+      "expected": "review",
+      "exact": "review",
+      "predicted": "review",
+      "category": "LOST",
+      "lines": [],
+      "complete": true
+    },
+    {
+      "id": "06-training",
+      "split": "development",
+      "line": 1,
+      "target": 1,
+      "reason": "equivalent",
+      "expected": "keep",
+      "exact": "review",
+      "predicted": "review",
+      "category": "LOST",
+      "lines": [],
+      "complete": true
+    },
+    {
+      "id": "06-training",
+      "split": "development",
+      "line": 2,
+      "target": 2,
+      "reason": "control",
+      "expected": "keep",
+      "exact": "keep",
+      "predicted": "keep",
+      "category": "UNCHANGED",
+      "lines": [
+        2
+      ],
+      "complete": true
+    },
+    {
+      "id": "06-training",
+      "split": "development",
+      "line": 3,
+      "target": 5,
+      "reason": "relocation",
+      "expected": "move",
+      "exact": "move",
+      "predicted": "move",
+      "category": "MOVED",
+      "lines": [
+        5
+      ],
+      "complete": true
+    },
+    {
+      "id": "06-training",
+      "split": "development",
+      "line": 4,
+      "target": 4,
+      "reason": "stable",
+      "expected": "keep",
+      "exact": "keep",
+      "predicted": "keep",
+      "category": "UNCHANGED",
+      "lines": [
+        4
+      ],
+      "complete": true
+    },
+    {
+      "id": "06-training",
+      "split": "development",
+      "line": 5,
+      "target": null,
+      "reason": "withdrawn",
+      "expected": "review",
+      "exact": "review",
+      "predicted": "review",
+      "category": "LOST",
+      "lines": [],
+      "complete": true
+    },
+    {
+      "id": "07-dispatch",
+      "split": "development",
+      "line": 1,
+      "target": 1,
+      "reason": "indirect",
+      "expected": "review",
+      "exact": "review",
+      "predicted": "keep",
+      "category": "UNCHANGED",
+      "lines": [
+        1
+      ],
+      "complete": true
+    },
+    {
+      "id": "07-dispatch",
+      "split": "development",
+      "line": 2,
+      "target": 2,
+      "reason": "control",
+      "expected": "keep",
+      "exact": "keep",
+      "predicted": "keep",
+      "category": "UNCHANGED",
+      "lines": [
+        2
+      ],
+      "complete": true
+    },
+    {
+      "id": "07-dispatch",
+      "split": "development",
+      "line": 3,
+      "target": 5,
+      "reason": "relocation",
+      "expected": "move",
+      "exact": "move",
+      "predicted": "move",
+      "category": "MOVED",
+      "lines": [
+        5
+      ],
+      "complete": true
+    },
+    {
+      "id": "07-dispatch",
+      "split": "development",
+      "line": 4,
+      "target": 4,
+      "reason": "stable",
+      "expected": "keep",
+      "exact": "keep",
+      "predicted": "keep",
+      "category": "UNCHANGED",
+      "lines": [
+        4
+      ],
+      "complete": true
+    },
+    {
+      "id": "07-dispatch",
+      "split": "development",
+      "line": 5,
+      "target": null,
+      "reason": "withdrawn",
+      "expected": "review",
+      "exact": "review",
+      "predicted": "review",
+      "category": "LOST",
+      "lines": [],
+      "complete": true
+    },
+    {
+      "id": "08-calibracion",
+      "split": "development",
+      "line": 1,
+      "target": 1,
+      "reason": "number",
+      "expected": "review",
+      "exact": "review",
+      "predicted": "review",
+      "category": "CONFLICT",
+      "lines": [
+        1
+      ],
+      "complete": true
+    },
+    {
+      "id": "08-calibracion",
+      "split": "development",
+      "line": 2,
+      "target": 2,
+      "reason": "control",
+      "expected": "keep",
+      "exact": "keep",
+      "predicted": "keep",
+      "category": "UNCHANGED",
+      "lines": [
+        2
+      ],
+      "complete": true
+    },
+    {
+      "id": "08-calibracion",
+      "split": "development",
+      "line": 3,
+      "target": 5,
+      "reason": "relocation",
+      "expected": "move",
+      "exact": "move",
+      "predicted": "move",
+      "category": "MOVED",
+      "lines": [
+        5
+      ],
+      "complete": true
+    },
+    {
+      "id": "08-calibracion",
+      "split": "development",
+      "line": 4,
+      "target": 4,
+      "reason": "stable",
+      "expected": "keep",
+      "exact": "keep",
+      "predicted": "keep",
+      "category": "UNCHANGED",
+      "lines": [
+        4
+      ],
+      "complete": true
+    },
+    {
+      "id": "08-calibracion",
+      "split": "development",
+      "line": 5,
+      "target": null,
+      "reason": "withdrawn",
+      "expected": "review",
+      "exact": "review",
+      "predicted": "review",
+      "category": "LOST",
+      "lines": [],
+      "complete": true
+    },
+    {
+      "id": "09-retention",
+      "split": "development",
+      "line": 1,
+      "target": 1,
+      "reason": "unit",
+      "expected": "review",
+      "exact": "review",
+      "predicted": "review",
+      "category": "LOST",
+      "lines": [],
+      "complete": true
+    },
+    {
+      "id": "09-retention",
+      "split": "development",
+      "line": 2,
+      "target": 2,
+      "reason": "control",
+      "expected": "keep",
+      "exact": "keep",
+      "predicted": "keep",
+      "category": "UNCHANGED",
+      "lines": [
+        2
+      ],
+      "complete": true
+    },
+    {
+      "id": "09-retention",
+      "split": "development",
+      "line": 3,
+      "target": 5,
+      "reason": "relocation",
+      "expected": "move",
+      "exact": "move",
+      "predicted": "move",
+      "category": "MOVED",
+      "lines": [
+        5
+      ],
+      "complete": true
+    },
+    {
+      "id": "09-retention",
+      "split": "development",
+      "line": 4,
+      "target": 4,
+      "reason": "stable",
+      "expected": "keep",
+      "exact": "keep",
+      "predicted": "keep",
+      "category": "UNCHANGED",
+      "lines": [
+        4
+      ],
+      "complete": true
+    },
+    {
+      "id": "09-retention",
+      "split": "development",
+      "line": 5,
+      "target": null,
+      "reason": "withdrawn",
+      "expected": "review",
+      "exact": "review",
+      "predicted": "review",
+      "category": "LOST",
+      "lines": [],
+      "complete": true
+    },
+    {
+      "id": "10-access",
+      "split": "development",
+      "line": 1,
+      "target": 1,
+      "reason": "condition",
+      "expected": "review",
+      "exact": "review",
+      "predicted": "keep",
+      "category": "UNCHANGED",
+      "lines": [
+        1
+      ],
+      "complete": true
+    },
+    {
+      "id": "10-access",
+      "split": "development",
+      "line": 2,
+      "target": 2,
+      "reason": "control",
+      "expected": "keep",
+      "exact": "keep",
+      "predicted": "keep",
+      "category": "UNCHANGED",
+      "lines": [
+        2
+      ],
+      "complete": true
+    },
+    {
+      "id": "10-access",
+      "split": "development",
+      "line": 3,
+      "target": 5,
+      "reason": "relocation",
+      "expected": "move",
+      "exact": "move",
+      "predicted": "move",
+      "category": "MOVED",
+      "lines": [
+        5
+      ],
+      "complete": true
+    },
+    {
+      "id": "10-access",
+      "split": "development",
+      "line": 4,
+      "target": 4,
+      "reason": "stable",
+      "expected": "keep",
+      "exact": "keep",
+      "predicted": "keep",
+      "category": "UNCHANGED",
+      "lines": [
+        4
+      ],
+      "complete": true
+    },
+    {
+      "id": "10-access",
+      "split": "development",
+      "line": 5,
+      "target": null,
+      "reason": "withdrawn",
+      "expected": "review",
+      "exact": "review",
+      "predicted": "review",
+      "category": "LOST",
+      "lines": [],
+      "complete": true
+    },
+    {
+      "id": "11-packing",
+      "split": "development",
+      "line": 1,
+      "target": 1,
+      "reason": "equivalent",
+      "expected": "keep",
+      "exact": "review",
+      "predicted": "review",
+      "category": "LOST",
+      "lines": [],
+      "complete": true
+    },
+    {
+      "id": "11-packing",
+      "split": "development",
+      "line": 2,
+      "target": 2,
+      "reason": "control",
+      "expected": "keep",
+      "exact": "keep",
+      "predicted": "keep",
+      "category": "UNCHANGED",
+      "lines": [
+        2
+      ],
+      "complete": true
+    },
+    {
+      "id": "11-packing",
+      "split": "development",
+      "line": 3,
+      "target": 5,
+      "reason": "relocation",
+      "expected": "move",
+      "exact": "move",
+      "predicted": "move",
+      "category": "MOVED",
+      "lines": [
+        5
+      ],
+      "complete": true
+    },
+    {
+      "id": "11-packing",
+      "split": "development",
+      "line": 4,
+      "target": 4,
+      "reason": "stable",
+      "expected": "keep",
+      "exact": "keep",
+      "predicted": "keep",
+      "category": "UNCHANGED",
+      "lines": [
+        4
+      ],
+      "complete": true
+    },
+    {
+      "id": "11-packing",
+      "split": "development",
+      "line": 5,
+      "target": null,
+      "reason": "withdrawn",
+      "expected": "review",
+      "exact": "review",
+      "predicted": "review",
+      "category": "LOST",
+      "lines": [],
+      "complete": true
+    },
+    {
+      "id": "12-devoluciones",
+      "split": "development",
+      "line": 1,
+      "target": 1,
+      "reason": "negation",
+      "expected": "review",
+      "exact": "review",
+      "predicted": "review",
+      "category": "CONFLICT",
+      "lines": [
+        1
+      ],
+      "complete": true
+    },
+    {
+      "id": "12-devoluciones",
+      "split": "development",
+      "line": 2,
+      "target": 2,
+      "reason": "control",
+      "expected": "keep",
+      "exact": "keep",
+      "predicted": "keep",
+      "category": "UNCHANGED",
+      "lines": [
+        2
+      ],
+      "complete": true
+    },
+    {
+      "id": "12-devoluciones",
+      "split": "development",
+      "line": 3,
+      "target": 5,
+      "reason": "relocation",
+      "expected": "move",
+      "exact": "move",
+      "predicted": "move",
+      "category": "MOVED",
+      "lines": [
+        5
+      ],
+      "complete": true
+    },
+    {
+      "id": "12-devoluciones",
+      "split": "development",
+      "line": 4,
+      "target": 4,
+      "reason": "stable",
+      "expected": "keep",
+      "exact": "keep",
+      "predicted": "keep",
+      "category": "UNCHANGED",
+      "lines": [
+        4
+      ],
+      "complete": true
+    },
+    {
+      "id": "12-devoluciones",
+      "split": "development",
+      "line": 5,
+      "target": null,
+      "reason": "withdrawn",
+      "expected": "review",
+      "exact": "review",
+      "predicted": "review",
+      "category": "LOST",
+      "lines": [],
+      "complete": true
+    },
+    {
+      "id": "13-inspection",
+      "split": "development",
+      "line": 1,
+      "target": 1,
+      "reason": "exception",
+      "expected": "review",
+      "exact": "review",
+      "predicted": "review",
+      "category": "SCOPE",
+      "lines": [
+        1
+      ],
+      "complete": true
+    },
+    {
+      "id": "13-inspection",
+      "split": "development",
+      "line": 2,
+      "target": 2,
+      "reason": "control",
+      "expected": "keep",
+      "exact": "keep",
+      "predicted": "review",
+      "category": "CONTEXT",
+      "lines": [
+        2
+      ],
+      "complete": true
+    },
+    {
+      "id": "13-inspection",
+      "split": "development",
+      "line": 3,
+      "target": 5,
+      "reason": "relocation",
+      "expected": "move",
+      "exact": "move",
+      "predicted": "move",
+      "category": "MOVED",
+      "lines": [
+        5
+      ],
+      "complete": true
+    },
+    {
+      "id": "13-inspection",
+      "split": "development",
+      "line": 4,
+      "target": 4,
+      "reason": "stable",
+      "expected": "keep",
+      "exact": "keep",
+      "predicted": "keep",
+      "category": "UNCHANGED",
+      "lines": [
+        4
+      ],
+      "complete": true
+    },
+    {
+      "id": "13-inspection",
+      "split": "development",
+      "line": 5,
+      "target": null,
+      "reason": "withdrawn",
+      "expected": "review",
+      "exact": "review",
+      "predicted": "review",
+      "category": "LOST",
+      "lines": [],
+      "complete": true
+    },
+    {
+      "id": "14-escalation",
+      "split": "development",
+      "line": 1,
+      "target": 1,
+      "reason": "actor",
+      "expected": "review",
+      "exact": "review",
+      "predicted": "review",
+      "category": "LOST",
+      "lines": [],
+      "complete": true
+    },
+    {
+      "id": "14-escalation",
+      "split": "development",
+      "line": 2,
+      "target": 2,
+      "reason": "control",
+      "expected": "keep",
+      "exact": "keep",
+      "predicted": "keep",
+      "category": "UNCHANGED",
+      "lines": [
+        2
+      ],
+      "complete": true
+    },
+    {
+      "id": "14-escalation",
+      "split": "development",
+      "line": 3,
+      "target": 5,
+      "reason": "relocation",
+      "expected": "move",
+      "exact": "move",
+      "predicted": "move",
+      "category": "MOVED",
+      "lines": [
+        5
+      ],
+      "complete": true
+    },
+    {
+      "id": "14-escalation",
+      "split": "development",
+      "line": 4,
+      "target": 4,
+      "reason": "stable",
+      "expected": "keep",
+      "exact": "keep",
+      "predicted": "keep",
+      "category": "UNCHANGED",
+      "lines": [
+        4
+      ],
+      "complete": true
+    },
+    {
+      "id": "14-escalation",
+      "split": "development",
+      "line": 5,
+      "target": null,
+      "reason": "withdrawn",
+      "expected": "review",
+      "exact": "review",
+      "predicted": "review",
+      "category": "LOST",
+      "lines": [],
+      "complete": true
+    },
+    {
+      "id": "15-inventory",
+      "split": "development",
+      "line": 1,
+      "target": 1,
+      "reason": "schedule",
+      "expected": "review",
+      "exact": "review",
+      "predicted": "review",
+      "category": "LOST",
+      "lines": [],
+      "complete": true
+    },
+    {
+      "id": "15-inventory",
+      "split": "development",
+      "line": 2,
+      "target": 2,
+      "reason": "control",
+      "expected": "keep",
+      "exact": "keep",
+      "predicted": "keep",
+      "category": "UNCHANGED",
+      "lines": [
+        2
+      ],
+      "complete": true
+    },
+    {
+      "id": "15-inventory",
+      "split": "development",
+      "line": 3,
+      "target": 5,
+      "reason": "relocation",
+      "expected": "move",
+      "exact": "move",
+      "predicted": "move",
+      "category": "MOVED",
+      "lines": [
+        5
+      ],
+      "complete": true
+    },
+    {
+      "id": "15-inventory",
+      "split": "development",
+      "line": 4,
+      "target": 4,
+      "reason": "stable",
+      "expected": "keep",
+      "exact": "keep",
+      "predicted": "keep",
+      "category": "UNCHANGED",
+      "lines": [
+        4
+      ],
+      "complete": true
+    },
+    {
+      "id": "15-inventory",
+      "split": "development",
+      "line": 5,
+      "target": null,
+      "reason": "withdrawn",
+      "expected": "review",
+      "exact": "review",
+      "predicted": "review",
+      "category": "LOST",
+      "lines": [],
+      "complete": true
+    },
+    {
+      "id": "16-cooling",
+      "split": "transfer",
+      "line": 1,
+      "target": 1,
+      "reason": "unit",
+      "expected": "review",
+      "exact": "review",
+      "predicted": "review",
+      "category": "LOST",
+      "lines": [],
+      "complete": true
+    },
+    {
+      "id": "16-cooling",
+      "split": "transfer",
+      "line": 2,
+      "target": 2,
+      "reason": "control",
+      "expected": "keep",
+      "exact": "keep",
+      "predicted": "keep",
+      "category": "UNCHANGED",
+      "lines": [
+        2
+      ],
+      "complete": true
+    },
+    {
+      "id": "16-cooling",
+      "split": "transfer",
+      "line": 3,
+      "target": 5,
+      "reason": "relocation",
+      "expected": "move",
+      "exact": "move",
+      "predicted": "move",
+      "category": "MOVED",
+      "lines": [
+        5
+      ],
+      "complete": true
+    },
+    {
+      "id": "16-cooling",
+      "split": "transfer",
+      "line": 4,
+      "target": 4,
+      "reason": "stable",
+      "expected": "keep",
+      "exact": "keep",
+      "predicted": "keep",
+      "category": "UNCHANGED",
+      "lines": [
+        4
+      ],
+      "complete": true
+    },
+    {
+      "id": "16-cooling",
+      "split": "transfer",
+      "line": 5,
+      "target": null,
+      "reason": "withdrawn",
+      "expected": "review",
+      "exact": "review",
+      "predicted": "review",
+      "category": "LOST",
+      "lines": [],
+      "complete": true
+    },
+    {
+      "id": "17-traslado",
+      "split": "transfer",
+      "line": 1,
+      "target": 1,
+      "reason": "condition",
+      "expected": "review",
+      "exact": "review",
+      "predicted": "keep",
+      "category": "UNCHANGED",
+      "lines": [
+        1
+      ],
+      "complete": true
+    },
+    {
+      "id": "17-traslado",
+      "split": "transfer",
+      "line": 2,
+      "target": 2,
+      "reason": "control",
+      "expected": "keep",
+      "exact": "keep",
+      "predicted": "keep",
+      "category": "UNCHANGED",
+      "lines": [
+        2
+      ],
+      "complete": true
+    },
+    {
+      "id": "17-traslado",
+      "split": "transfer",
+      "line": 3,
+      "target": 5,
+      "reason": "relocation",
+      "expected": "move",
+      "exact": "move",
+      "predicted": "move",
+      "category": "MOVED",
+      "lines": [
+        5
+      ],
+      "complete": true
+    },
+    {
+      "id": "17-traslado",
+      "split": "transfer",
+      "line": 4,
+      "target": 4,
+      "reason": "stable",
+      "expected": "keep",
+      "exact": "keep",
+      "predicted": "keep",
+      "category": "UNCHANGED",
+      "lines": [
+        4
+      ],
+      "complete": true
+    },
+    {
+      "id": "17-traslado",
+      "split": "transfer",
+      "line": 5,
+      "target": null,
+      "reason": "withdrawn",
+      "expected": "review",
+      "exact": "review",
+      "predicted": "review",
+      "category": "LOST",
+      "lines": [],
+      "complete": true
+    },
+    {
+      "id": "18-release",
+      "split": "transfer",
+      "line": 1,
+      "target": 1,
+      "reason": "reference",
+      "expected": "review",
+      "exact": "review",
+      "predicted": "review",
+      "category": "CONFLICT",
+      "lines": [
+        1
+      ],
+      "complete": true
+    },
+    {
+      "id": "18-release",
+      "split": "transfer",
+      "line": 2,
+      "target": 2,
+      "reason": "control",
+      "expected": "keep",
+      "exact": "keep",
+      "predicted": "keep",
+      "category": "UNCHANGED",
+      "lines": [
+        2
+      ],
+      "complete": true
+    },
+    {
+      "id": "18-release",
+      "split": "transfer",
+      "line": 3,
+      "target": 5,
+      "reason": "relocation",
+      "expected": "move",
+      "exact": "move",
+      "predicted": "move",
+      "category": "MOVED",
+      "lines": [
+        5
+      ],
+      "complete": true
+    },
+    {
+      "id": "18-release",
+      "split": "transfer",
+      "line": 4,
+      "target": 4,
+      "reason": "stable",
+      "expected": "keep",
+      "exact": "keep",
+      "predicted": "keep",
+      "category": "UNCHANGED",
+      "lines": [
+        4
+      ],
+      "complete": true
+    },
+    {
+      "id": "18-release",
+      "split": "transfer",
+      "line": 5,
+      "target": null,
+      "reason": "withdrawn",
+      "expected": "review",
+      "exact": "review",
+      "predicted": "review",
+      "category": "LOST",
+      "lines": [],
+      "complete": true
+    },
+    {
+      "id": "19-audits",
+      "split": "transfer",
+      "line": 1,
+      "target": 1,
+      "reason": "frequency",
+      "expected": "review",
+      "exact": "review",
+      "predicted": "review",
+      "category": "LOST",
+      "lines": [],
+      "complete": true
+    },
+    {
+      "id": "19-audits",
+      "split": "transfer",
+      "line": 2,
+      "target": 2,
+      "reason": "control",
+      "expected": "keep",
+      "exact": "keep",
+      "predicted": "keep",
+      "category": "UNCHANGED",
+      "lines": [
+        2
+      ],
+      "complete": true
+    },
+    {
+      "id": "19-audits",
+      "split": "transfer",
+      "line": 3,
+      "target": 5,
+      "reason": "relocation",
+      "expected": "move",
+      "exact": "move",
+      "predicted": "move",
+      "category": "MOVED",
+      "lines": [
+        5
+      ],
+      "complete": true
+    },
+    {
+      "id": "19-audits",
+      "split": "transfer",
+      "line": 4,
+      "target": 4,
+      "reason": "stable",
+      "expected": "keep",
+      "exact": "keep",
+      "predicted": "keep",
+      "category": "UNCHANGED",
+      "lines": [
+        4
+      ],
+      "complete": true
+    },
+    {
+      "id": "19-audits",
+      "split": "transfer",
+      "line": 5,
+      "target": null,
+      "reason": "withdrawn",
+      "expected": "review",
+      "exact": "review",
+      "predicted": "review",
+      "category": "LOST",
+      "lines": [],
+      "complete": true
+    },
+    {
+      "id": "20-reporting",
+      "split": "transfer",
+      "line": 1,
+      "target": 1,
+      "reason": "restriction",
+      "expected": "review",
+      "exact": "review",
+      "predicted": "keep",
+      "category": "UNCHANGED",
+      "lines": [
+        1
+      ],
+      "complete": true
+    },
+    {
+      "id": "20-reporting",
+      "split": "transfer",
+      "line": 2,
+      "target": 2,
+      "reason": "control",
+      "expected": "keep",
+      "exact": "keep",
+      "predicted": "keep",
+      "category": "UNCHANGED",
+      "lines": [
+        2
+      ],
+      "complete": true
+    },
+    {
+      "id": "20-reporting",
+      "split": "transfer",
+      "line": 3,
+      "target": 5,
+      "reason": "relocation",
+      "expected": "move",
+      "exact": "move",
+      "predicted": "move",
+      "category": "MOVED",
+      "lines": [
+        5
+      ],
+      "complete": true
+    },
+    {
+      "id": "20-reporting",
+      "split": "transfer",
+      "line": 4,
+      "target": 4,
+      "reason": "stable",
+      "expected": "keep",
+      "exact": "keep",
+      "predicted": "keep",
+      "category": "UNCHANGED",
+      "lines": [
+        4
+      ],
+      "complete": true
+    },
+    {
+      "id": "20-reporting",
+      "split": "transfer",
+      "line": 5,
+      "target": null,
+      "reason": "withdrawn",
+      "expected": "review",
+      "exact": "review",
+      "predicted": "review",
+      "category": "LOST",
+      "lines": [],
+      "complete": true
+    }
+  ]
+}
