@@ -76,7 +76,7 @@ try {
   await policy.locator('.languages [lang=es]').click();
   assert.equal(await policy.locator('#roadmap-provider').inputValue(),'open');
   assert.equal(await policy.locator('.roadmap-total').textContent(),'63');
-  await policy.locator('.hero .primary').click();
+  await policy.locator('.hero a[href="#demo"]').click();
   await policy.locator('.detail').waitFor();
   assert.equal(await policy.locator('.answer-row').count(),6);
   assert.match(await policy.locator('#statement-title').innerText(),/90 días/);

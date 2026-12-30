@@ -1,12 +1,13 @@
 import { el, block, txt, data, icon, btn, link, p, label, heading, localNotice, alertText, focus, flash,
   sheet, t, lang, announce } from './common.js';
 import { readDocument } from '../next/files.js';
+import { sop } from './sop.js';
 import { example } from './example.js';
 import { emptyDraft, draftFrom, inputFrom, linesOf, freshNotes, maxSessionBytes } from './session.js';
 import { resultView } from './results.js';
 
 const sessions=new Map();
-const create=sample=>({sample,locale:lang(),dirty:false,view:'edit',pdf:{},draft:sample?draftFrom(example(lang())):emptyDraft(),
+const create=sample=>({sample,locale:lang(),dirty:false,view:'edit',pdf:{},draft:sample===true?draftFrom(example(lang())):emptyDraft(),
   result:null,notes:[],incoming:null,row:0,tab:'answers',filter:'all',error:null,progress:null,controller:null,worker:null});
 export const hasUnsavedChanges=()=>[...sessions.values()].some(s=>s.dirty);
 const hasNotes=s=>s.notes.some(n=>n.decision!=='pending'||n.note);
@@ -22,11 +23,30 @@ function stop(s){
   s.controller=s.worker=s.progress=null;
   s.view='edit';
 }
+async function runSample(s){
+  if(s.sample!=='sop')return start(s);
+  const controller=new AbortController();
+  s.controller=controller;
+  s.view='opening';
+  draw(s);
+  try{
+    const {before,after,...plan}=sop(s.locale);
+    const draft=draftFrom(plan);
+    for(const [key,file] of Object.entries({before,after})){
+      const {id,...source}=await readDocument(file,{signal:controller.signal});
+      if(controller.signal.aborted)return;
+      draft[key]=source;
+    }
+    s.pdf={before,after};
+    s.draft=draft;
+    start(s);
+  }catch{if(!controller.signal.aborted)fail(s,'open');}
+}
 function reset(s){
   const clear=()=>{
     stop(s);
     Object.assign(s,create(s.sample));
-    if(s.sample)start(s);
+    if(s.sample)runSample(s);
     else draw(s,true);
   };
   if(s.dirty||hasNotes(s))confirmAction(t('This clears the current documents, results and notes from this tab. Save a workspace first if you need them.',
@@ -250,7 +270,7 @@ function draw(s,move=false){
   if(move&&s.root.isConnected){window.scrollTo(0,0);focus(s.root);}
 }
 export function workspace(page){
-  const sample=page==='demo';
+  const sample=page==='sop'?'sop':page==='demo';
   let s=sessions.get(page);
   if(!s || (sample && s.locale!==lang() && !s.dirty && !s.incoming && !hasNotes(s))){
     if(s)stop(s);
@@ -258,7 +278,7 @@ export function workspace(page){
     sessions.set(page,s);
   }
   s.root=el('main',{id:'content',class:'wrap work',tabindex:'-1'});
-  if(sample && !s.result && !s.worker && !s.controller && !s.error && !s.dirty)start(s);
+  if(sample && !s.result && !s.worker && !s.controller && !s.error && !s.dirty)runSample(s);
   else draw(s);
   return s.root;
 }

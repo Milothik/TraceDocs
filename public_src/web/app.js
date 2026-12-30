@@ -45,7 +45,7 @@ function header(work){
 async function render(keep=false){
   const action=++navID;
   const page=location.hash.slice(1);
-  const work=['review','demo'].includes(page);
+  const work=['review','demo','sop'].includes(page);
   document.title=work?t('Policy review · TraceDocs','Revisión de políticas · TraceDocs'):
     t('TraceDocs · Review AI answers when policies change','TraceDocs · Revisa respuestas de IA cuando cambian las normas');
   document.body.classList.toggle('app-view',work);

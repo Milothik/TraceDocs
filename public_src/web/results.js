@@ -9,7 +9,9 @@ import { renderPage } from '../next/files.js';
 
 const earlier=()=>t('Earlier policy','Política anterior');
 const current=()=>t('Current policy','Política actual');
-const sideName=side=>side==='before'?earlier():current();
+const sideName=(side,s)=>s.sample==='sop'?
+  (side==='before'?t('Earlier revision','Revisión anterior'):t('Current revision','Revisión actual')):
+  side==='before'?earlier():current();
 const day=value=>value?new Intl.DateTimeFormat(lang()==='es'?'es-ES':'en-GB',{day:'numeric',month:'short',year:'numeric',
   timeZone:'UTC'}).format(new Date(value)):t('No date','Sin fecha');
 const count=n=>n.toLocaleString(lang());
@@ -65,7 +67,7 @@ function source(s,side,q){
   }
   const mark=el('mark',{},text.slice(q.start,q.end));
   const box=el('div',{class:'source-body',tabindex:'0',dir:'auto'},text.slice(0,q.start),mark,text.slice(q.end));
-  const dialog=sheet(sideName(side),block('sheet-body',
+  const dialog=sheet(sideName(side,s),block('sheet-body',
     block('docname',icon('source'),data(doc.name),txt(day(doc.asOf))),
     block('location',txt(q.fragmentId,'cite'),txt(loc(q)),q.section&&data(q.section)),
     box,
@@ -105,7 +107,7 @@ function passagePanel(s,side,row){
   const other=row[side==='before'?'after':'before'].evidence[0]?.quote;
   const more=record.evidence.slice(1);
   return block('passage '+side,block('passage-head',
-    block('date-head',txt(sideName(side)),el('time',{datetime:meta.asOf},day(meta.asOf))),
+    block('date-head',txt(sideName(side,s)),el('time',{datetime:meta.asOf},day(meta.asOf))),
     txt(statusLabel(record.status),'verdict '+record.status)),
     record.evidence.length?excerpt(s,side,record.evidence[0],other):
       p(t('No passage selected by the rules. Check the full text.','Las reglas no seleccionaron un fragmento. Comprueba el texto completo.')),
@@ -120,7 +122,7 @@ function passagePanel(s,side,row){
 }
 function contextPanel(s,record,side){
   return record.context.length>0 && block('condition',block('condition-head',icon('info',17),
-    el('strong',{},t('Context to check','Contexto por revisar')),txt(sideName(side))),
+    el('strong',{},t('Context to check','Contexto por revisar')),txt(sideName(side,s))),
     record.context.map(q=>block('context-excerpt',txt(method(q.method)),excerpt(s,side,q))),
     record.context.length<record.contextCount&&p(t('Passages shown','Fragmentos mostrados')+' '+record.context.length+' / '+record.contextCount),
     p(t('A rule flagged this text for inspection. It has not been classified as supporting or contradicting the answer.',
@@ -149,7 +151,7 @@ function detail(s,rows,choose,rerender){
   area.value=note.note;
   const reasons=[...new Set([...row.before.reasons,...row.after.reasons])];
   return el('article',{class:'detail','aria-labelledby':'statement-title'},
-    block('detail-top',block('flags',label(t('Answer ','Respuesta ')+order(idx)),badge(row.category)),navigation(s,rows,choose)),
+    block('detail-top',block('flags',label((s.sample==='sop'?t('Item ','Punto '):t('Answer ','Respuesta '))+order(idx)),badge(row.category)),navigation(s,rows,choose)),
     el('h2',{id:'statement-title',tabindex:'-1',dir:'auto'},row.text),p(explanation(row.category)),
     row.moves.map(m=>block('move',icon('swap'),txt(t('Suggested reference','Referencia sugerida')),
       data('['+m.from+'] → ['+m.to+']','cite'))),
@@ -163,7 +165,7 @@ function detail(s,rows,choose,rerender){
           t(' · Reviewer unverified',' · Revisor sin verificar'))),area),
     el('details',{class:'technical'},el('summary',{},t('How this was checked','Cómo se comprobó')),
       p(t('Claim type','Tipo de afirmación')+' · '+row.kind),
-      ['before','after'].map(side=>block('technical-column',txt(sideName(side)+' · '+row[side].coverage.evaluated+
+      ['before','after'].map(side=>block('technical-column',txt(sideName(side,s)+' · '+row[side].coverage.evaluated+
         ' / '+row[side].coverage.total),row[side].reasons.map(r=>el('code',{},r)),
         row[side].evidence.map(e=>el('code',{},e.fragmentId+' · '+e.method+' · '+e.relation))))));
 }
@@ -186,7 +188,7 @@ function answers(s,{rerender}){
     }
   };
   const filter=select(t('Filter answers','Filtrar respuestas'),s.filter,[
-    ['all',t('All answers','Todas las respuestas')+' · '+report.items.length],
+    ['all',(s.sample==='sop'?t('All items','Todos los puntos'):t('All answers','Todas las respuestas'))+' · '+report.items.length],
     ['pending',t('Pending decision','Sin decisión')+' · '+s.notes.filter(n=>n.decision==='pending').length],
     ['changes',t('Flagged','Con alerta')+' · '+(report.items.length-report.totals.UNCHANGED)],
     ...Object.entries(report.totals).filter(([,n])=>n).map(([k,n])=>[k,category(k)+' · '+n])
@@ -239,7 +241,7 @@ function auditView(s){
       'La cobertura mide los pares comprobados en el texto extraído. No garantiza una extracción o interpretación completa.')),
     block('audit-columns',['before','after'].map(side=>{
       const v=report[side];
-      return block('audit-card',heading(3,sideName(side)),el('dl',{},
+      return block('audit-card',heading(3,sideName(side,s)),el('dl',{},
         item(t('Source','Fuente'),v.name),item(t('As of','Fecha'),day(v.asOf)),
         item(t('Fragments','Fragmentos'),count(v.fragments)),item(t('Pairs','Pares'),count(v.coverage.evaluated)+' / '+count(v.coverage.total)),
         item(t('Local evaluations','Evaluaciones locales'),count(v.calls)),item(t('Reused','Reutilizados'),count(v.reused)),
@@ -261,17 +263,17 @@ export function resultView(s,actions){
   const alerts=total-report.totals.UNCHANGED;
   const pending=s.notes.filter(n=>n.decision==='pending').length;
   const unlinked=edits.filter(r=>!r.linked).length;
-  const pages=[['answers','claims',t('Answers','Respuestas'),total],
-    ['edits','compare',t('Policy edits','Cambios'),edits.length],['trail','trace',t('Audit trail','Trazabilidad'),null]];
-  const title=alerts===0?t('No changes flagged','Sin alertas de cambios'):
+  const pages=[['answers','claims',(s.sample==='sop'?t('Checklist','Lista de control'):t('Answers','Respuestas')),total],
+    ['edits','compare',(s.sample==='sop'?t('Changes','Cambios'):t('Policy edits','Cambios')),edits.length],['trail','trace',t('Audit trail','Trazabilidad'),null]];
+  const title=s.sample==='sop'?t('Checklist alerts','Alertas de la lista')+' · '+alerts:alerts===0?t('No changes flagged','Sin alertas de cambios'):
     alerts===1?t('One answer flagged','Una respuesta con alerta'):alerts+t(' answers flagged',' respuestas con alerta');
   const coverage=[report.before,report.after].reduce((v,x)=>[v[0]+x.coverage.evaluated,v[1]+x.coverage.total],[0,0]);
   const documents=()=>sheet(t('Policy versions','Versiones de la política'),block('sheet-body',
-    ['before','after'].map(side=>block('raw-version',heading(3,sideName(side)+' · '+day(report[side].asOf)),data(report[side].name),
+    ['before','after'].map(side=>block('raw-version',heading(3,sideName(side,s)+' · '+day(report[side].asOf)),data(report[side].name),
       el('pre',{dir:'auto',tabindex:0},s.input[side].text)))));
   const warnings=[...report.before.warnings,...report.after.warnings];
   return block('results',
-    block('work-title',block('',label(s.sample?t('Fictional example · Policy review','Ejemplo ficticio · Revisión de políticas'):
+    block('work-title',block('',label(s.sample==='sop'?t('Fictional · SOP-17 A → B · Checklist CL-04','Ficticio · SOP-17 A → B · Lista CL-04'):s.sample?t('Fictional example · Policy review','Ejemplo ficticio · Revisión de políticas'):
       t('Policy review','Revisión de políticas')),heading(1,title),
       block('tally',txt(t('Pending decisions','Decisiones pendientes')+' · '+pending+' / '+total),
         txt(count(coverage[0])+' / '+count(coverage[1])+t(' pairs checked',' pares comprobados')))),

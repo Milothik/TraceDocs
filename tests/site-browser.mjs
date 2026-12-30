@@ -198,6 +198,39 @@ async function run(){
   browser=await {chromium,firefox,webkit}[engine].launch(engine==='chromium'?
     {executablePath:process.env.CHROMIUM_PATH||(existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)}:{});
   console.log('Engine',engine,browser.version());
+  for(const lang of ['en','es']){
+    const sop=await load(await tab(lang==='en'?1440:390), '?lang='+lang);
+    await sop.locator('.hero .primary').click();
+    await sop.locator('.detail').waitFor({timeout:15000});
+    assert.equal(await sop.locator('.answer-row').count(),4);
+    await inspect(sop,'sop-'+lang);
+    for(const side of ['before','after']){
+      const quote=sop.locator('.'+side+' .quote-link').first();
+      assert.match(await quote.innerText(),/2/);
+      await quote.click();
+      await sop.locator('.pdf-preview .btn').click();
+      const canvas=sop.locator('.pdf-surface canvas');
+      await canvas.waitFor();
+      assert(await canvas.evaluate(c=>{
+        const pixels=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+        for(let i=0;i<pixels.length;i+=4)if(pixels[i]>240&&pixels[i+2]<205)return true;
+        return false;
+      }));
+      await inspect(sop,'sop-'+lang+'-'+side);
+      await sop.keyboard.press('Escape');
+    }
+    const input=JSON.parse(await download(sop,4));
+    const report=JSON.parse(await download(sop,3));
+    assert.equal((await replayImpact(input,report)).status,'MATCH');
+    for(const [side,n] of [['before','12'],['after','20']]){
+      const hit=report.items[0][side].evidence[0];
+      assert.equal(hit.page,2);
+      assert(hit.quote.includes(n));
+      assert.equal(hit.quote,input[side].text.slice(hit.start,hit.end));
+    }
+    if(output)await (await import('node:fs/promises')).writeFile(join(output,'sop-'+lang+'.json'),JSON.stringify({input,report},null,2)+'\n');
+    await sop.context().close();
+  }
   for(const width of [1440,768,320])for(const lang of ['en','es'])await checkModels(width,lang);
   const page=await load(await tab());
   await page.locator('.preview-result').waitFor();
@@ -207,7 +240,7 @@ async function run(){
   assert.match(await page.locator('.preview-reason').innerText(),/Check context/);
   await page.locator('.switch').nth(2).click();
   assert.match(await page.locator('.preview-reason').innerText(),/Citation moved/);
-  await press(page,'.hero .primary','Enter');
+  await press(page,'.hero a[href="#demo"]','Enter');
   await page.locator('.detail').waitFor();
   assert.equal(await page.locator('.answer-row').count(),6);
   assert.deepEqual(await page.locator('.compare mark').allTextContents(),['90','30']);
@@ -276,7 +309,7 @@ async function run(){
   await press(mobile,'.menu','Enter');
   await mobile.locator('.links.open').waitFor();
   await mobile.keyboard.press('Escape');
-  await mobile.locator('.hero .primary').click();
+  await mobile.locator('.hero a[href="#demo"]').click();
   await mobile.locator('.detail').waitFor();
   await inspect(mobile,'demo-es-mobile');
   await checkComparison(mobile,'es');

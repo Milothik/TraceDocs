@@ -48,13 +48,14 @@ function illustration(){
 function hero(){
   return el('section',{class:'wrap hero'},
     block('hero-copy',
-      block('kicker',icon('layers',18),t('Evidence for AI agents','Evidencia para agentes de IA')),
-      el('h1',{},txt(t('Policies change.','Cambian las reglas.')),el('em',{},t('Do your answers?','¿Y tus respuestas?'))),
-      p(t('Compare two policy versions. Find outdated answers, missed exceptions and broken citations before your agent replies.',
-        'Compara dos versiones de una política. Detecta respuestas obsoletas, excepciones omitidas y citas rotas antes de que responda tu agente.')),
-      block('actions',link('#demo','btn primary',t('Try the demo','Probar la demo'),arrow()),
+      block('kicker',icon('layers',18),t('Document control · Quality','Control documental · Calidad')),
+      el('h1',{},txt(t('New revision.','Nueva revisión.')),el('em',{},t('What changes?','¿Qué cambia?'))),
+      p(t('Compare two procedures against the instructions your team follows. See the original passages and record what needs to change.',
+        'Compara dos revisiones con las instrucciones de tu equipo. Consulta los fragmentos originales y registra qué debe cambiar.')),
+      block('actions',link('#sop','btn primary',t('Review a procedure','Revisar procedimiento'),arrow()),
         link('#review','btn quiet',icon('upload',17),t('Use my documents','Usar mis documentos'))),
       localNotice(),block('hero-links',
+        link('#demo','',t('Try a policy example','Probar una política'),arrow()),
         link('#providers','',t('Explore models & plans','Explorar modelos y planes'),arrow()),
         classicLink())),illustration());
 }
