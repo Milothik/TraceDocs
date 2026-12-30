@@ -81,3 +81,15 @@ test('literal modal statements are not their own warnings and sibling claims sta
   assert.deepEqual(single,batch);
   assert.equal(single.after.context[0].method,'repeat_cue');
 });
+
+test('a distant exclusion note is retrievable without assigning polarity or crossing an unrelated chapter',async()=>{
+  for(const note of ['* Excluding night work.','Nota: Excluyendo los festivos.']){
+    const text=claim+'\nChange notice 18.\n'+note;
+    const row=await review(claim,text);
+    assert.equal(row.category,'CONTEXT');
+    assert.equal(row.after.context[0].line,3);
+    assert.equal(row.after.context[0].relation,null);
+    assert.equal(row.after.context[0].quote,note);
+    assert.equal((await review(claim,claim+'\n# Other\n'+note)).category,'UNCHANGED');
+  }
+});

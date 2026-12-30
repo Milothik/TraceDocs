@@ -3,6 +3,7 @@ import { el, block, txt, data, icon, btn, link, p, label, heading, localNotice, 
 import { readDocument } from '../next/files.js';
 import { sop } from './sop.js';
 import { example } from './example.js';
+import { currentRule } from '../next/impact.js';
 import { emptyDraft, draftFrom, inputFrom, linesOf, freshNotes, maxSessionBytes } from './session.js';
 import { resultView } from './results.js';
 
@@ -233,7 +234,7 @@ function editor(s){
   const prompt=t('Changing the input starts a new review. Your decisions and notes will stay with the previous version only. Save it before changing the text.',
     'Cambiar la entrada inicia otra revisión. Las decisiones y notas solo corresponden a la versión anterior. Guarda la sesión antes de editar.');
   const submit=()=>{
-    if(hasNotes(s)&&JSON.stringify(s.input)!==JSON.stringify(inputFrom(s.draft)))confirmAction(prompt,()=>start(s));
+    if(hasNotes(s)&&(s.result?.report.rule!==currentRule||JSON.stringify(s.input)!==JSON.stringify(inputFrom(s.draft))))confirmAction(prompt,()=>start(s));
     else start(s);
   };
   const error=s.error&&alertText(errors()[s.error]);

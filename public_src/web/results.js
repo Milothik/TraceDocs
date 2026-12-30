@@ -6,6 +6,7 @@ import { exportMenu,decisionName } from './export.js';
 import { compareQueue } from './handoff.js';
 import { sha256 } from '../next/source.js';
 import { renderPage } from '../next/files.js';
+import { currentRule } from '../next/impact.js';
 
 const earlier=()=>t('Earlier policy','Política anterior');
 const current=()=>t('Current policy','Política actual');
@@ -98,6 +99,11 @@ function excerpt(s,side,quote,other){
     btn('quote-link',open,txt('['+quote.fragmentId+']','cite'),txt(loc(quote)),icon('external',15)));
 }
 const method=id=>({
+  condition_cue:t('Possible requirement','Posible requisito'),
+  operation_cue:t('Operational restriction','Restricción operativa'),
+  repeat_cue:t('Additional check','Comprobación adicional'),
+  reference_cue:t('Referenced document changed','Cambio en documento citado'),
+  revision_cue:t('Possible replacement','Posible sustitución'),
   precedence_cue:t('Priority language','Indicio de prioridad'),footnote_cue:t('Footnote','Nota al pie'),
   adjacent_cue:t('Nearby condition','Condición cercana'),topic_cue:t('Related condition','Condición relacionada')
 })[id]??id;
@@ -273,6 +279,8 @@ export function resultView(s,actions){
       el('pre',{dir:'auto',tabindex:0},s.input[side].text)))));
   const warnings=[...report.before.warnings,...report.after.warnings];
   return block('results',
+    report.rule!==currentRule&&block('condition',p(t('Historical rules. Save any notes before rerunning with the current rules. A new review starts with no decisions.',
+      'Reglas anteriores. Guarda las notas antes de repetir la revisión con las reglas actuales. La nueva revisión empieza sin decisiones.'))),
     block('work-title',block('',label(s.sample==='sop'?t('Fictional · SOP-17 A → B · Checklist CL-04','Ficticio · SOP-17 A → B · Lista CL-04'):s.sample?t('Fictional example · Policy review','Ejemplo ficticio · Revisión de políticas'):
       t('Policy review','Revisión de políticas')),heading(1,title),
       block('tally',txt(t('Pending decisions','Decisiones pendientes')+' · '+pending+' / '+total),

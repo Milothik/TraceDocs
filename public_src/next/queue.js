@@ -2,7 +2,7 @@
 // IDs are ordinal within the exact reviewId. This is a digest, not a signature.
 import { canonical } from './receipt.js';
 import { check,sha256 } from './source.js';
-import { reviewPolicyChange,categories,impactLimits } from './impact.js';
+import { reviewForId,categories,impactLimits } from './impact.js';
 
 export const decisions=Object.freeze(['pending','revise','retain','escalate']);
 
@@ -27,7 +27,10 @@ export async function matchQueue(report,queue){
   return expected;
 }
 export async function checkQueue(input,queue){
-  const report=await reviewPolicyChange(input);
+  const report=await reviewForId(input,queue?.reviewId).catch(error=>{
+    if(error.message==='Review mismatch')throw new TypeError('Queue mismatch');
+    throw error;
+  });
   const expected=await matchQueue(report,queue);
   return {status:'MATCH',reviewId:report.reviewId,checksum:expected.checksum,automaticApproval:false,
     authenticityChecked:false,decisions:Object.fromEntries(decisions.map(d=>[d,expected.rows.filter(r=>r.decision===d).length]))};

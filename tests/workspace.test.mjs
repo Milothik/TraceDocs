@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { example } from '../public_src/web/example.js';
 import { draftFrom,inputFrom,markEdits,makeSession,parseSession,freshNotes } from '../public_src/web/session.js';
 import { compareDocuments } from '../public_src/next/compare.js';
-import { reviewPolicyChange } from '../public_src/next/impact.js';
+import { previousRule,reviewForId,reviewPolicyChange,replayImpact } from '../public_src/next/impact.js';
 import { makeQueue,checkQueue,matchQueue } from '../public_src/next/queue.js';
 import { reviewQueue } from '../server/impact.mjs';
 import { spawnSync } from 'node:child_process';
@@ -27,13 +27,32 @@ test('workspace serialization keeps file line endings, reviewed claims and human
 test('unlinked edit view preserves missed restrictions for manual review',async()=>{
   const claim='Visitors may use the dock.';
   const edit='The keys cannot be collected at present.';
-  const input={before:{text:claim},after:{text:claim+'\n'+edit},claims:[claim]};
+  const input={before:{text:claim},after:{text:claim+'\n'+edit+'\nThe gate has a new code.'},claims:[claim]};
   const report=await reviewPolicyChange(input);
-  const rows=markEdits(compareDocuments(input.before,input.after),report);
-  assert.equal(rows.length,1);
+  const edits=compareDocuments(input.before,input.after);
+  const previous=await reviewPolicyChange(input,{rule:previousRule});
+  const rows=markEdits(edits,report);
+  assert.equal(rows.length,2);
   assert.equal(rows[0].text,edit);
-  assert.equal(rows[0].linked,false);
+  assert.equal(markEdits(edits,previous)[0].linked,false);
+  assert.equal(rows[0].linked,true);
+  assert.equal(rows[1].linked,false);
   assert.equal(report.automaticApproval,false);
+});
+test('workspaces and queues replay against their shipped rules without migrating decisions',async()=>{
+  const input=example();
+  const old=await reviewPolicyChange(input,{rule:previousRule});
+  const fresh=await reviewPolicyChange(input);
+  const notes=input.claims.map(()=>({decision:'retain',note:'Historical only'}));
+  const workspace=await parseSession(JSON.stringify(await makeSession(input,old.reviewId,notes)));
+  const queue=await makeQueue(old,notes);
+  assert.notEqual(fresh.reviewId,old.reviewId);
+  assert.deepEqual(await reviewForId(workspace.input,workspace.reviewId),old);
+  assert.equal((await replayImpact(input,old)).status,'MATCH');
+  assert.equal((await checkQueue(input,queue)).decisions.retain,notes.length);
+  await assert.rejects(matchQueue(fresh,queue));
+  await assert.rejects(reviewForId(input,'0'.repeat(64)));
+  await assert.rejects(replayImpact(input,{...fresh,rule:previousRule}));
 });
 test('restoring valid JSON cannot inject behavior into an annotation',async()=>{
   const request=example();

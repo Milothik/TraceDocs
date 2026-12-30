@@ -13,6 +13,7 @@ const restriction=/\b(?:only\s+(?:after|before|upon|with|on|by|once|while)|only\
 const inability=/\b(?:cannot|can['’]t|unable to|no longer|out of service|unavailable|no (?:se )?(?:puede[n]?|podra[n]?|admite[n]?|permite[n]?)|ya no|fuera de servicio|no disponible|ha[n]? dejado de)\b/u;
 const repeat=/(?:^|[.!?;:]\s*)(?:(?:also|then|tambien)\s+)?(?:repeat|recheck|retest|inspect again|repetir|repita[n]?|volver a (?:verificar|comprobar))\b/u;
 const note=/^(?:[*†‡]+|\[\d{1,3}\]|(?:note|nota)\s*\d*[:.])/u;
+const limitingNote=/\b(?:excluding|excluded|exclusions?|except|unless|exclusiones?|excluid[oa]s?|excluy(?:e[n]?|endo)|salvo|excepto)\b/u;
 const marker=/\b(?:must|shall|required|mandatory|obligatori[oa]s?|debe[n]?|se (?:requiere[n]?|necesita[n]?))\b/u;
 const dependency=/\b(?:additional|second|another|beforehand|afterwards|this|these|either|both|also|again|tambien|segund[oa]|amb[oa]s|adicional|de nuevo|previa|para ello)\b/u;
 
@@ -39,7 +40,7 @@ export function referencesIn(text){
   return new Set((text.match(/[\p{L}\d_-]+/gu)??[]).filter(s=>s.length<=64&&/[A-Za-z]/u.test(s)&&/\d/u.test(s)));
 }
 
-function indexSide(collection,other){
+function indexSide(collection,other,refined){
   const key=f=>JSON.stringify([f.documentId,f.section,f.text]);
   const content=new Map();
   for(const f of other.fragments)if(f.active){
@@ -50,7 +51,8 @@ function indexSide(collection,other){
   const fragments=new Map();
   const candidates=[];
   for(const [index,f] of active.entries()){
-    const method=candidateCue(f.text);
+    const limiting=refined&&note.test(fold(f.text))&&limitingNote.test(fold(f.text));
+    const method=limiting?'footnote_cue':candidateCue(f.text);
     const k=key(f);
     const changed=!content.get(k);
     if(!changed)content.set(k,content.get(k)-1);
@@ -110,8 +112,8 @@ function possibleRevision(old,candidates){
 
 // Avoid quadratic scans across long documents. Indexed candidates are visited
 // at most once per audited pair. Duplicate quotes keep distinct coordinates.
-export function extendScope(collection,other,claims,otherClaims,signals){
-  const {fragments,candidates}=indexSide(collection,other);
+export function extendScope(collection,other,claims,otherClaims,signals,refined){
+  const {fragments,candidates}=indexSide(collection,other,refined);
   return claims.map((claim,i)=>{
     const anchor=anchorsFor(claim,fragments);
     const known=new Set(signals[i].map(q=>q.fragmentId));
@@ -134,7 +136,8 @@ export function extendScope(collection,other,claims,otherClaims,signals){
           if(anchor.following.has(index)&&sameRegion(previous,f)){
             cue=method;
           }else if(header&&changed&&anchor.on.has(index+1)&&sameRegion(next,f))cue=method;
-          else if(note.test(fold(f.text))&&changed&&marker.test(fold(f.text))&&dependency.test(fold(f.text)))cue='footnote_cue';
+          else if(changed&&(method==='footnote_cue'||
+            (note.test(fold(f.text))&&marker.test(fold(f.text))&&dependency.test(fold(f.text)))))cue='footnote_cue';
         }
         if(cue)extra.push(warning(f,cue));
       }

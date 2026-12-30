@@ -1,4 +1,4 @@
-import { reviewPolicyChange } from '../next/impact.js';
+import { reviewPolicyChange,reviewForId } from '../next/impact.js';
 import { compareDocuments } from '../next/compare.js';
 import { inspectCollection } from '../next/source.js';
 import { markEdits,parseSession } from './session.js';
@@ -8,14 +8,14 @@ self.onmessage=async({data})=>{
     const restored=data.session?await parseSession(data.session):null;
     const input=restored?.input??data.input;
     let last=0;
-    const report=await reviewPolicyChange(input,{onProgress:({completed,total})=>{
+    const options={onProgress:({completed,total})=>{
       const now=performance.now();
       if(now-last>80 || completed===total){
         last=now;
         self.postMessage({progress:{completed,total}});
       }
-    }});
-    if(restored && report.reviewId!==restored.reviewId)throw new Error('Review mismatch');
+    }};
+    const report=await (restored?reviewForId(input,restored.reviewId,options):reviewPolicyChange(input,options));
     const edits=markEdits(compareDocuments(input.before,input.after),report);
     const citations={before:{},after:{}};
     for(const side of ['before','after']){

@@ -731,7 +731,12 @@
             "topic_cue",
             "adjacent_cue",
             "footnote_cue",
-            "precedence_cue"
+            "precedence_cue",
+            "condition_cue",
+            "operation_cue",
+            "repeat_cue",
+            "reference_cue",
+            "revision_cue"
           ]
         },
         "relation": {

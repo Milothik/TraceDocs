@@ -3,6 +3,7 @@
 import { z } from 'zod';
 import { statuses,limits } from '../public_src/next/index.js';
 import { categories,impactLimits } from '../public_src/next/impact.js';
+import { contextMethods } from '../public_src/next/scope.js';
 import { decisions } from '../public_src/next/queue.js';
 import { id,reference,digest,count,coverage,day } from './artifacts.mjs';
 
@@ -17,7 +18,7 @@ const fields={line:positive,page:positive.nullable(),section:text.nullable(),par
   start:count,end:positive,documentId:id,fragmentId:reference,version:digest,quote:text};
 const evidence=z.strictObject({...fields,method:z.literal('rule'),
   relation:z.enum(['SUPPORTS','CONTRADICTS','PARTIALLY_SUPPORTS','QUALIFIES'])});
-const context=z.strictObject({...fields,method:z.enum(['topic_cue','adjacent_cue','footnote_cue','precedence_cue']),
+const context=z.strictObject({...fields,method:z.enum(contextMethods),
   relation:z.null()});
 const move=z.strictObject({from:reference,to:reference,start:count,end:positive,line:positive,
   method:z.literal('unique_exact_quote'),requiresReview:z.literal(true)});
