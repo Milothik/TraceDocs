@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {chain} from '../public_src/web/chain.js';
+import {chain} from '../public_src/next/registry-fixture.js';
 import {startRegister,openRegister,appendRegister,parseRegister,registerLimits} from '../public_src/next/registry.js';
 import {changeImpact,checkValidity,readDependency,summaryRow} from '../public_src/next/registry-read.js';
 

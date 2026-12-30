@@ -77,9 +77,9 @@ function documentsById(documents,first){
   for(const doc of result.values()){
     fields(doc,['id','name','text'],['extractor','spans','sha256','validFrom','validTo','warnings','derivedFrom']);
     stringField(doc.text,limits.characters,'source text');
-    for(const s of list(doc.spans??[],limits.fragments)){
+    for(const s of list(doc.spans===undefined?[]:doc.spans,limits.fragments)){
       fields(s,['start','end'],['page','paragraph','section','rects']);
-      for(const r of list(s.rects??[],256))fields(r,['x','y','width','height']);
+      for(const r of list(s.rects===undefined?[]:s.rects,256))fields(r,['x','y','width','height']);
     }
   }
   return result;
@@ -98,9 +98,9 @@ export function revision(previous,payload){
   dateCheck(payload.asOf);
   check(first||payload.asOf>=previous.asOf,'Reversed effective day');
   const documents=new Map(previous?.documents),entries=new Map(previous?.entries);
-  const patches=documentsById(payload.documents??[],first);
-  const updates=entriesById(payload.entries??[],registerLimits.entries,first);
-  const removed=distinct(payload.removeDocuments??[],limits.documents,identifier);
+  const patches=documentsById(payload.documents===undefined?[]:payload.documents,first);
+  const updates=entriesById(payload.entries===undefined?[]:payload.entries,registerLimits.entries,first);
+  const removed=distinct(payload.removeDocuments===undefined?[]:payload.removeDocuments,limits.documents,identifier);
   check(first||patches.size||updates.size||removed.length||payload.asOf!==previous.asOf,'Empty revision');
   for(const id of removed)check(!patches.has(id)&&documents.delete(id),'Invalid removal');
   for(const [id,d] of patches)documents.set(id,d);
