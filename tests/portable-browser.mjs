@@ -118,6 +118,19 @@ try {
   await policy.locator('.reg-row .ok').first().waitFor();
   assert.equal(await policy.locator('.reg-row .ok').count(),5);
   assert.equal(await policy.locator('.reg-edit').count(),0);
-  console.log('Verified offline website, both languages, policy comparison, PDF preview and register replay');
+  await policy.evaluate(()=>location.hash='sop');
+  await policy.locator('.track-review').click();
+  await policy.locator('dialog .dark').click();
+  await policy.locator('.reg-detail').waitFor();
+  assert.equal(await policy.locator('.reg-row').count(),4);
+  assert.equal(await policy.locator('.reg-last').count(),0);
+  await policy.locator('.reg-passage.after .quote-link').first().click();
+  await policy.locator('.pdf-preview .btn').click();
+  await policy.locator('.pdf-surface canvas').waitFor();
+  await policy.keyboard.press('Escape');
+  await policy.goBack();
+  await policy.locator('.detail').waitFor();
+  assert.equal(await policy.locator('.answer-row').count(),4);
+  console.log('Verified offline website, both languages, policy comparison, PDF preview and register transfer with PDF replay');
   assert.deepEqual(errors,[]);
 } finally { await browser.close(); }

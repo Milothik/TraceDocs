@@ -8,6 +8,7 @@ import {registerView} from './register-view.js';
 
 const s={root:null,state:null,dirty:false,id:null,filter:'all',error:null,files:new Map(),worker:null,mode:'demo',locale:null};
 export const hasUnsavedChanges=()=>s.dirty;
+export const isChecking=()=>Boolean(s.worker);
 const number=n=>String(n).padStart(3,'0');
 const prefix=()=> 'tracedocs-'+number(s.state.view.seq)+'-'+s.state.view.head.slice(0,12);
 
@@ -99,6 +100,10 @@ function run(message,extra={}){
         s.mode='edited';
         s.dirty=true;
       }
+      if(extra.pdf)for(const side of ['before','after']){
+        const hash=message.review.input[side].sha256;
+        if(hash&&extra.pdf[side])s.files.set(hash,extra.pdf[side]);
+      }
       if(extra.file&&extra.document?.sha256)s.files.set(extra.document.sha256,extra.file);
       const preferred=extra.select??(fresh?null:s.id);
       s.id=view.entries.has(preferred)?preferred:view.entries.keys().next().value;
@@ -175,9 +180,10 @@ const actions={
   history(at){run({action:'history',journal:s.state.journal,at});},
   filter(value,id){s.filter=value;if(id)s.id=id;draw('filter');}
 };
-export function openDesk(){
+export function openDesk(review){
   s.root=el('main',{class:'wrap work register',id:'content',tabindex:'-1'});
-  if(!s.worker&&s.mode==='demo'&&s.locale!==lang())run({action:'demo',locale:lang()},{select:s.id});
+  if(review)run({action:'workspace',name:review.name,review:{input:review.input,reviewId:review.reviewId}},{pdf:review.pdf});
+  else if(!s.worker&&s.mode==='demo'&&s.locale!==lang())run({action:'demo',locale:lang()},{select:s.id});
   else draw();
   return s.root;
 }

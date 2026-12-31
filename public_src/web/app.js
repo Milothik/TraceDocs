@@ -1,9 +1,17 @@
-import { el, block, logo, icon, txt, link, btn, arrow, outside, repo, studioURL, t, lang, focus, alertText } from './common.js';
+import { el, block, logo, icon, txt, link, btn, arrow, outside, repo, studioURL, t, lang, focus, alertText, flash } from './common.js';
 import { home } from './home.js';
 const app=document.getElementById('app');
 const requested=new URL(location.href).searchParams.get('lang');
 document.documentElement.lang=requested==='es'?'es':'en';
-let space,registry;
+let space,registry,transfer;
+function trackReview(input,reviewId,pdf,name){
+  if(registry?.isChecking()){
+    flash(t('Wait for the register to finish checking.','Espera a que termine la comprobación del registro.'));
+    return;
+  }
+  transfer={input,reviewId,pdf,name};
+  location.hash='register';
+}
 let navID=0;
 function selectLanguage(value){
   if(lang()===value)return;
@@ -46,6 +54,8 @@ function header(work){
 async function render(keep=false){
   const action=++navID;
   const page=location.hash.slice(1);
+  const review=page==='register'?transfer:null;
+  transfer=null;
   const work=['review','demo','sop','register'].includes(page);
   document.title=page==='register'?t('Dependency register · TraceDocs','Registro de dependencias · TraceDocs'):
     work?t('Document review · TraceDocs','Revisión documental · TraceDocs'):
@@ -61,7 +71,7 @@ async function render(keep=false){
       if(page==='register')registry??=await import('./register.js');
       else space??=await import('./workspace.js');
       if(navID!==action)return;
-      loading.replaceWith(page==='register'?registry.openDesk():space.workspace(page));
+      loading.replaceWith(page==='register'?registry.openDesk(review):space.workspace(page,trackReview));
     }catch(error){
       if(navID!==action)return;
       loading.replaceChildren(alertText(t('The workspace could not load. Check the connection and reload.',

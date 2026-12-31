@@ -236,6 +236,25 @@ async function run(){
       assert.equal(hit.quote,input[side].text.slice(hit.start,hit.end));
     }
     if(output)await (await import('node:fs/promises')).writeFile(join(output,'sop-'+lang+'.json'),JSON.stringify({input,report},null,2)+'\n');
+    await sop.locator('.track-review').click();
+    await sop.locator('dialog .quiet').click();
+    assert.equal(await sop.locator('.detail').count(),1);
+    await sop.locator('.track-review').click();
+    await sop.locator('dialog .dark').click();
+    await sop.locator('.reg-detail').waitFor();
+    assert.equal(await sop.locator('.reg-row').count(),4);
+    assert.equal(await sop.locator('.reg-last').count(),0);
+    assert.equal(new URL(sop.url()).hash,'#register');
+    for(const [side,n] of [['before','12'],['after','20']]){
+      await sop.locator('.reg-passage.'+side+' .quote-link').first().click();
+      assert.match(await sop.locator('.source-body mark').innerText(),new RegExp(n));
+      await sop.locator('.pdf-preview .btn').click();
+      await sop.locator('.pdf-surface canvas').waitFor();
+      await sop.keyboard.press('Escape');
+    }
+    await sop.goBack();
+    await sop.locator('.detail').waitFor();
+    assert.equal(await sop.locator('.answer-row').count(),4);
     await sop.context().close();
   }
   for(const width of [1440,768,320])for(const lang of ['en','es'])await checkModels(width,lang);
@@ -308,6 +327,18 @@ async function run(){
   await page.locator('#before').waitFor();
   assert.equal(await page.locator('#before').inputValue(),'');
   assert.deepEqual(await page.evaluate(()=>[localStorage.length,sessionStorage.length,document.cookie]),[0,0,'']);
+  await file(page,0,'previous.json',await legacySession('en'));
+  await page.locator('.results>.condition').waitFor();
+  assert.match(await page.locator('.results>.condition').innerText(),/Historical rules/);
+  assert.equal(await page.locator('.decision textarea').inputValue(),'Private earlier note');
+  await page.locator('.tools button').last().click();
+  await page.locator('dialog .dark').click();
+  await page.locator('.run-bar .primary').click();
+  await page.locator('dialog .dark').click();
+  await page.locator('.detail').waitFor();
+  assert.equal(await page.locator('.results>.condition').count(),0);
+  assert.equal(await page.locator('.decision textarea').inputValue(),'');
+  assert.equal(await page.locator('.decision select').inputValue(),'pending');
   await page.context().close();
 
   const mobile=await load(await tab(390,844),'?lang=es');

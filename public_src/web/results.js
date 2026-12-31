@@ -303,5 +303,7 @@ export function resultView(s,actions){
       'Las reglas locales pueden omitir excepciones. Revisa el original antes de reutilizar.')),
       s.tab==='answers'&&unlinked>0&&btn('text-btn',()=>{s.tab='edits';actions.rerender('[data-view="edits"]');},
         unlinked+t(' edits without a displayed passage',' cambios sin fragmento mostrado'),icon('arrow',16)),
+      s.input.beforeDate&&s.input.afterDate&&btn('text-btn track-review',actions.track,icon('graph',16),
+        t('Track these statements','Seguir estas afirmaciones'),icon('arrow',16)),
       s.sample&&btn('text-btn',actions.reset,t('Reset demo','Reiniciar demo'))));
 }

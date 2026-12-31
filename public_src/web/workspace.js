@@ -265,12 +265,17 @@ function draw(s,move=false){
       'Cambiar documentos o respuestas invalida tus decisiones. Expórtalas antes de continuar.'),()=>{s.view='edit';draw(s,true);});
     else{s.view='edit';draw(s,true);}
   };
-  const view=s.view==='result'?resultView(s,{edit,rerender,reset:()=>reset(s)}):s.view==='edit'?editor(s):busy(s);
+  const track=()=>confirmAction(t(
+    'Start a new register with both dated sources and their statements? It will replace any register in this tab, including unsaved edits. Your comparison stays here. Notes and decisions do not transfer.',
+    '¿Crear un registro con las dos fuentes fechadas y sus afirmaciones? Sustituirá el registro de esta pestaña, incluidos los cambios sin guardar. La comparación sigue aquí. No se transfieren notas ni decisiones.'
+  ),()=>s.trackReview(s.input,s.result.report.reviewId,s.pdf,s.sample==='sop'?t('Fictional · SOP-17','Ficticio · SOP-17'):
+    s.sample?t('Fictional · Service policy','Ficticio · Política de servicio'):t('Imported statements','Afirmaciones importadas')));
+  const view=s.view==='result'?resultView(s,{edit,rerender,track,reset:()=>reset(s)}):s.view==='edit'?editor(s):busy(s);
   s.root.replaceChildren(view);
   updateProgress(s);
   if(move&&s.root.isConnected){window.scrollTo(0,0);focus(s.root);}
 }
-export function workspace(page){
+export function workspace(page,trackReview){
   const sample=page==='sop'?'sop':page==='demo';
   let s=sessions.get(page);
   if(!s || (sample && s.locale!==lang() && !s.dirty && !s.incoming && !hasNotes(s))){
@@ -278,6 +283,7 @@ export function workspace(page){
     s=create(sample);
     sessions.set(page,s);
   }
+  s.trackReview=trackReview;
   s.root=el('main',{id:'content',class:'wrap work',tabindex:'-1'});
   if(sample && !s.result && !s.worker && !s.controller && !s.error && !s.dirty)runSample(s);
   else draw(s);

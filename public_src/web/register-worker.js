@@ -12,7 +12,7 @@ async function run(data){
     case 'start':return startRegister(data.payload,options);
     case 'append':return appendRegister(data.journal,data.payload,{expectedHead:data.head,...options});
     case 'workspace':{
-      const {input,reviewId}=await parseSession(data.text);
+      const {input,reviewId}=data.review??await parseSession(data.text);
       if(!input.beforeDate||!input.afterDate)throw new Error('Dated workspace required');
       await reviewForId(input,reviewId,options);
       const source=side=>({name:'Policy',...input[side],id:'policy'});

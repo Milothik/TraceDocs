@@ -20,6 +20,8 @@ Choose **Files → New register**. Enter a name, effective date, stable IDs, sou
 
 The upload control accepts text, Markdown, supported DOCX body text and text PDFs. Editing extracted text discards the original file coordinates. A PDF preview can use the bytes held in the same tab. Saved files retain extracted text and location metadata, excluding binary originals. Keep original files separately to verify their hashes and appearance.
 
+In a comparison with both dates, choose **Track these statements**. The app asks before replacing the register in this tab. The comparison stays available through Back. The two sources are checked again. Any PDF bytes already open remain available for preview in this tab.
+
 **Files → Import review workspace** replays a saved comparison with two effective dates. It starts a fresh register of named entries E1, E2 and so on. It preserves the statement and any embedded fragment references. It never imports previous decisions, notes or inferred relationships. Add dependencies explicitly after checking the import. Reopen older formats in the originating version if they cannot be replayed.
 
 ### Export a graph
