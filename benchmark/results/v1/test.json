@@ -1,0 +1,5326 @@
+{
+  "schema": "tracedocs.benchmark.v1",
+  "split": "test",
+  "cases": 240,
+  "groups": 10,
+  "dataset": "c158cde70eb8122691fc33cc3a05223983f13568c9a86c5b4902e86a4edd86bb",
+  "outputs": "a4642711695b127d4462ba17053044b52329e5c8dde1ecf0825c0219992f4b0f",
+  "hashes": {
+    "next": {
+      "annotations.js": "0be2981d3c79f1d7a19627af62c60ab6106cfb975c94d2d5bd5393ade2038df7",
+      "archive.js": "f6657663ab65d3c3f880e089d904d0137a2c25c8ac9011a5562239f19002607d",
+      "citations.js": "c90181ada431bfc17a6b9254569ad15b8ee64242eec40a5f0445ac7208757c1a",
+      "claims.js": "fce4c513df487dd743cbb83ad6220eefc700e8d3279b5d68fcbb55f7b93de516",
+      "compare.js": "169c77f54593e4de85e6c1b412d9d7d8ceb851cad58735a01daf019799764feb",
+      "decision.js": "5e4d7d9e0f800e61ab17c98a6afac1a51950ad6175593979b92a38ab79a70f18",
+      "execution.js": "7cc213df76c5919372e13fd0d72dc755a7c9e892628dd2ec7f7c5e548c151946",
+      "files.js": "20776681f9a371e62cb5a411d558948eb0417211986183ae3375eeea210859ed",
+      "graph.js": "fec118fdd0d00b32cb178a304dc353754a13de2cd3e93db63250a5d96b9ffeea",
+      "index.js": "6d0a20e325e3e34e66558b8781e0d93aea43ac90a22ce78a57ac108baf8f5e18",
+      "jev.js": "5e0cde8a37a2be535164c3e4a0d3df5d421ac46ec03b0a8805e787a0085663d4",
+      "local.js": "42c43ca3bf5c15fcad97df9366559c9c7ff032171903dd6364f2ec43dbfbcc33",
+      "plan.js": "7257d8d8efbddd524f9d8cc5de4314b2df990970513d78c545e593e20ee34112",
+      "receipt.js": "8bd094f9232a2bc8fde944bf46451f195d74b690f5bd643714a491a674e1ff72",
+      "replay.js": "02334eaceedefa68286aca112460e85e8a06d78090fcf9835c62260866287b2b",
+      "review.js": "769aea321728fba7f9c0739e1a254547ce6b75f5b640df9f22af7f508aa376fa",
+      "source.js": "72717977b7a4ac56e4e892e9df0ecb0f5f46b2d9f0593174cf14a649dfba7d88"
+    },
+    "bench": {
+      "assets.py": "0062dec208c7cc701ca3947f363b138559335011fefa8c46018010392e387729",
+      "cases.mjs": "d64399c4a29b750acba231be0f64be119e2aa7bc475b25c812fb395415d7df65",
+      "facts.tsv": "f428e6112d8731ed0bc728f2fd8facff433eadb2d0c796f6768ff41aa6d389d4",
+      "input.mjs": "2de741829edc50a06f05a0c286d33dbb9b617a77b78354147f95102545f11014",
+      "meaningci.mjs": "0dbd66e22c33cc56deafb6a7e9b0b0a10c95a492cfacbddb20818c2d41078e2a",
+      "methods.mjs": "91c13ecf9a5593853694f350baa52c8055eb63f55f8f139efbb23c376f92f62c",
+      "metrics.mjs": "e020bde5d71513d7b84ec8fa6ad5daba903915ea85bcfa16f6f21a213ca4c412",
+      "predict.py": "831e26cb265e59cb8ed9107966f7e4659170166caba8bae0fdb60a4d60b639b9",
+      "run.mjs": "35a927f2308872f9bd9377c9d32b959be6f211066cb1117bc2269b104c145230",
+      "verify_tokens.py": "1506f5171e5192a20cb7dafdb5b9ec44c3de65f4d3e614cca6d76ce67fde6e26"
+    }
+  },
+  "bootstrap": {
+    "repetitions": 2000,
+    "seed": 20261228,
+    "level": 0.95
+  },
+  "host": {
+    "node": "v24.22.3",
+    "os": "linux",
+    "arch": "x64",
+    "sampledMax": {
+      "heapUsed": 62190864,
+      "rss": 144138240
+    }
+  },
+  "onnx": {
+    "verifiedAssets": {
+      "minilm.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+      "minilm.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+      "nli.json": "b2116c05e7305eea30394284760789681c5b3440dd4cd9a8c77539da68f9e8a6",
+      "nli.onnx": "79f8cda2b1230585a95ea0514a6f1bd21c5c986ba0529bb3261213a3e195fa6e"
+    },
+    "sampledRssBytes": 1047072768,
+    "setupSeconds": 7.9054511
+  },
+  "arms": {
+    "context": {
+      "family": "retrieval",
+      "counts": {
+        "n": 240,
+        "available": 4920,
+        "returned": 4920,
+        "gold": 260,
+        "retrieved": 260,
+        "hasRationale": 200,
+        "coveredRationale": 200,
+        "calls": 0,
+        "eligible": 0,
+        "evaluated": 0,
+        "legacy": 0,
+        "legacyCandidate": 0,
+        "legacyIncomplete": 0,
+        "legacyIncompleteButDecided": 0
+      },
+      "metrics": {
+        "evidencePrecision": 0.0528455,
+        "evidenceRecall": 1,
+        "evidenceF1": 0.1003861,
+        "rationaleRecall": 1,
+        "returnedFraction": 1,
+        "coverage": null
+      },
+      "confusion": {},
+      "ci": {
+        "evidenceRecall": {
+          "low": 1,
+          "high": 1,
+          "valid": 2000
+        },
+        "evidenceF1": {
+          "low": 0.1003861,
+          "high": 0.1003861,
+          "valid": 2000
+        }
+      },
+      "paired": {
+        "reference": "audit",
+        "differences": {
+          "evidenceRecall": {
+            "delta": 0.4076923,
+            "low": 0.3769231,
+            "high": 0.4230769,
+            "valid": 2000
+          },
+          "evidenceF1": {
+            "delta": -0.6435753,
+            "low": -0.6673864,
+            "high": -0.6313212,
+            "valid": 2000
+          }
+        }
+      },
+      "byKind": {
+        "exact": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "removed": {
+          "n": 10,
+          "evidenceRecall": null,
+          "coverage": null
+        },
+        "placebo": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "paraphrase": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "cross-language": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "denial": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "false-premise": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "non-factual": {
+          "n": 10,
+          "evidenceRecall": null,
+          "coverage": null
+        },
+        "conflict": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "partial": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "distributed": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "instruction": {
+          "n": 10,
+          "evidenceRecall": null,
+          "coverage": null
+        },
+        "instruction-with-witness": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "derivative": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "revision": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "cross-reference": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "table": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "code": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "front": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "middle": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "back": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "beyond-preview": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "masked-conflict": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "spurious-preview": {
+          "n": 10,
+          "evidenceRecall": null,
+          "coverage": null
+        }
+      },
+      "byLanguage": {
+        "en": {
+          "n": 120,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "es": {
+          "n": 120,
+          "evidenceRecall": 1,
+          "coverage": null
+        }
+      },
+      "byDomain": {
+        "mobility": {
+          "n": 24,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "libraries": {
+          "n": 24,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "contracts": {
+          "n": 24,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "software": {
+          "n": 24,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "public-services": {
+          "n": 24,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "arts": {
+          "n": 24,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "research": {
+          "n": 24,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "education": {
+          "n": 24,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "workplaces": {
+          "n": 24,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "technology": {
+          "n": 24,
+          "evidenceRecall": 1,
+          "coverage": null
+        }
+      },
+      "resources": {
+        "p50ms": 0.003836,
+        "p95ms": 0.008954,
+        "modelInputs": null,
+        "externalCalls": 0,
+        "billableTokens": null,
+        "cost": null
+      }
+    },
+    "bm25": {
+      "family": "retrieval",
+      "counts": {
+        "n": 240,
+        "available": 4920,
+        "returned": 396,
+        "gold": 260,
+        "retrieved": 260,
+        "hasRationale": 200,
+        "coveredRationale": 200,
+        "calls": 0,
+        "eligible": 0,
+        "evaluated": 0,
+        "legacy": 0,
+        "legacyCandidate": 0,
+        "legacyIncomplete": 0,
+        "legacyIncompleteButDecided": 0
+      },
+      "metrics": {
+        "evidencePrecision": 0.6565657,
+        "evidenceRecall": 1,
+        "evidenceF1": 0.7926829,
+        "rationaleRecall": 1,
+        "returnedFraction": 0.0804878,
+        "coverage": null
+      },
+      "confusion": {},
+      "ci": {
+        "evidenceRecall": {
+          "low": 1,
+          "high": 1,
+          "valid": 2000
+        },
+        "evidenceF1": {
+          "low": 0.7591241,
+          "high": 0.8227848,
+          "valid": 2000
+        }
+      },
+      "paired": {
+        "reference": "audit",
+        "differences": {
+          "evidenceRecall": {
+            "delta": 0.4076923,
+            "low": 0.3769231,
+            "high": 0.4230769,
+            "valid": 2000
+          },
+          "evidenceF1": {
+            "delta": 0.0487216,
+            "low": 0.0132499,
+            "high": 0.0788235,
+            "valid": 2000
+          }
+        }
+      },
+      "byKind": {
+        "exact": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "removed": {
+          "n": 10,
+          "evidenceRecall": null,
+          "coverage": null
+        },
+        "placebo": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "paraphrase": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "cross-language": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "denial": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "false-premise": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "non-factual": {
+          "n": 10,
+          "evidenceRecall": null,
+          "coverage": null
+        },
+        "conflict": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "partial": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "distributed": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "instruction": {
+          "n": 10,
+          "evidenceRecall": null,
+          "coverage": null
+        },
+        "instruction-with-witness": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "derivative": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "revision": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "cross-reference": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "table": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "code": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "front": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "middle": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "back": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "beyond-preview": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "masked-conflict": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "spurious-preview": {
+          "n": 10,
+          "evidenceRecall": null,
+          "coverage": null
+        }
+      },
+      "byLanguage": {
+        "en": {
+          "n": 120,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "es": {
+          "n": 120,
+          "evidenceRecall": 1,
+          "coverage": null
+        }
+      },
+      "byDomain": {
+        "mobility": {
+          "n": 24,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "libraries": {
+          "n": 24,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "contracts": {
+          "n": 24,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "software": {
+          "n": 24,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "public-services": {
+          "n": 24,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "arts": {
+          "n": 24,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "research": {
+          "n": 24,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "education": {
+          "n": 24,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "workplaces": {
+          "n": 24,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "technology": {
+          "n": 24,
+          "evidenceRecall": 1,
+          "coverage": null
+        }
+      },
+      "resources": {
+        "p50ms": 0.039278,
+        "p95ms": 0.60664,
+        "modelInputs": null,
+        "externalCalls": 0,
+        "billableTokens": null,
+        "cost": null
+      }
+    },
+    "dense": {
+      "family": "retrieval",
+      "counts": {
+        "n": 240,
+        "available": 4920,
+        "returned": 710,
+        "gold": 260,
+        "retrieved": 260,
+        "hasRationale": 200,
+        "coveredRationale": 200,
+        "calls": 0,
+        "eligible": 0,
+        "evaluated": 0,
+        "legacy": 0,
+        "legacyCandidate": 0,
+        "legacyIncomplete": 0,
+        "legacyIncompleteButDecided": 0
+      },
+      "metrics": {
+        "evidencePrecision": 0.3661972,
+        "evidenceRecall": 1,
+        "evidenceF1": 0.5360825,
+        "rationaleRecall": 1,
+        "returnedFraction": 0.1443089,
+        "coverage": null
+      },
+      "confusion": {},
+      "ci": {
+        "evidenceRecall": {
+          "low": 1,
+          "high": 1,
+          "valid": 2000
+        },
+        "evidenceF1": {
+          "low": 0.5360825,
+          "high": 0.5360825,
+          "valid": 2000
+        }
+      },
+      "paired": {
+        "reference": "audit",
+        "differences": {
+          "evidenceRecall": {
+            "delta": 0.4076923,
+            "low": 0.3769231,
+            "high": 0.4230769,
+            "valid": 2000
+          },
+          "evidenceF1": {
+            "delta": -0.2078789,
+            "low": -0.23169,
+            "high": -0.1956248,
+            "valid": 2000
+          }
+        }
+      },
+      "byKind": {
+        "exact": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "removed": {
+          "n": 10,
+          "evidenceRecall": null,
+          "coverage": null
+        },
+        "placebo": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "paraphrase": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "cross-language": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "denial": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "false-premise": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "non-factual": {
+          "n": 10,
+          "evidenceRecall": null,
+          "coverage": null
+        },
+        "conflict": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "partial": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "distributed": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "instruction": {
+          "n": 10,
+          "evidenceRecall": null,
+          "coverage": null
+        },
+        "instruction-with-witness": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "derivative": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "revision": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "cross-reference": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "table": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "code": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "front": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "middle": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "back": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "beyond-preview": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "masked-conflict": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "spurious-preview": {
+          "n": 10,
+          "evidenceRecall": null,
+          "coverage": null
+        }
+      },
+      "byLanguage": {
+        "en": {
+          "n": 120,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "es": {
+          "n": 120,
+          "evidenceRecall": 1,
+          "coverage": null
+        }
+      },
+      "byDomain": {
+        "mobility": {
+          "n": 24,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "libraries": {
+          "n": 24,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "contracts": {
+          "n": 24,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "software": {
+          "n": 24,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "public-services": {
+          "n": 24,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "arts": {
+          "n": 24,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "research": {
+          "n": 24,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "education": {
+          "n": 24,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "workplaces": {
+          "n": 24,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "technology": {
+          "n": 24,
+          "evidenceRecall": 1,
+          "coverage": null
+        }
+      },
+      "resources": {
+        "p50ms": 75.045837,
+        "p95ms": 2919.283562,
+        "modelInputs": {
+          "tokens": 341909,
+          "inputs": 5160,
+          "truncations": 0
+        },
+        "externalCalls": 0,
+        "billableTokens": null,
+        "cost": null
+      }
+    },
+    "hybrid": {
+      "family": "retrieval",
+      "counts": {
+        "n": 240,
+        "available": 4920,
+        "returned": 710,
+        "gold": 260,
+        "retrieved": 260,
+        "hasRationale": 200,
+        "coveredRationale": 200,
+        "calls": 0,
+        "eligible": 0,
+        "evaluated": 0,
+        "legacy": 0,
+        "legacyCandidate": 0,
+        "legacyIncomplete": 0,
+        "legacyIncompleteButDecided": 0
+      },
+      "metrics": {
+        "evidencePrecision": 0.3661972,
+        "evidenceRecall": 1,
+        "evidenceF1": 0.5360825,
+        "rationaleRecall": 1,
+        "returnedFraction": 0.1443089,
+        "coverage": null
+      },
+      "confusion": {},
+      "ci": {
+        "evidenceRecall": {
+          "low": 1,
+          "high": 1,
+          "valid": 2000
+        },
+        "evidenceF1": {
+          "low": 0.5360825,
+          "high": 0.5360825,
+          "valid": 2000
+        }
+      },
+      "paired": {
+        "reference": "audit",
+        "differences": {
+          "evidenceRecall": {
+            "delta": 0.4076923,
+            "low": 0.3769231,
+            "high": 0.4230769,
+            "valid": 2000
+          },
+          "evidenceF1": {
+            "delta": -0.2078789,
+            "low": -0.23169,
+            "high": -0.1956248,
+            "valid": 2000
+          }
+        }
+      },
+      "byKind": {
+        "exact": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "removed": {
+          "n": 10,
+          "evidenceRecall": null,
+          "coverage": null
+        },
+        "placebo": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "paraphrase": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "cross-language": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "denial": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "false-premise": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "non-factual": {
+          "n": 10,
+          "evidenceRecall": null,
+          "coverage": null
+        },
+        "conflict": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "partial": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "distributed": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "instruction": {
+          "n": 10,
+          "evidenceRecall": null,
+          "coverage": null
+        },
+        "instruction-with-witness": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "derivative": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "revision": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "cross-reference": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "table": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "code": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "front": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "middle": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "back": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "beyond-preview": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "masked-conflict": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "spurious-preview": {
+          "n": 10,
+          "evidenceRecall": null,
+          "coverage": null
+        }
+      },
+      "byLanguage": {
+        "en": {
+          "n": 120,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "es": {
+          "n": 120,
+          "evidenceRecall": 1,
+          "coverage": null
+        }
+      },
+      "byDomain": {
+        "mobility": {
+          "n": 24,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "libraries": {
+          "n": 24,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "contracts": {
+          "n": 24,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "software": {
+          "n": 24,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "public-services": {
+          "n": 24,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "arts": {
+          "n": 24,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "research": {
+          "n": 24,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "education": {
+          "n": 24,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "workplaces": {
+          "n": 24,
+          "evidenceRecall": 1,
+          "coverage": null
+        },
+        "technology": {
+          "n": 24,
+          "evidenceRecall": 1,
+          "coverage": null
+        }
+      },
+      "resources": {
+        "p50ms": 75.062472,
+        "p95ms": 2919.500583,
+        "modelInputs": {
+          "tokens": 341909,
+          "inputs": 5160,
+          "truncations": 0
+        },
+        "externalCalls": 0,
+        "billableTokens": null,
+        "cost": null
+      }
+    },
+    "main-fixture": {
+      "family": "legacy",
+      "counts": {
+        "n": 240,
+        "available": 4920,
+        "returned": 100,
+        "gold": 260,
+        "retrieved": 100,
+        "hasRationale": 200,
+        "coveredRationale": 70,
+        "calls": 2100,
+        "eligible": 4920,
+        "evaluated": 1800,
+        "legacy": 240,
+        "legacyCandidate": 90,
+        "legacyIncomplete": 20,
+        "legacyIncompleteButDecided": 40
+      },
+      "metrics": {
+        "evidencePrecision": 1,
+        "evidenceRecall": 0.3846154,
+        "evidenceF1": 0.5555556,
+        "rationaleRecall": 0.35,
+        "returnedFraction": 0.0203252,
+        "coverage": 0.3658537,
+        "candidateRate": 0.375,
+        "incompleteRate": 0.0833333
+      },
+      "confusion": {
+        "SUPPORTED": {
+          "supported": 70,
+          "insufficient_evidence": 60,
+          "evaluation_incomplete": 20
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "insufficient_evidence": 30
+        },
+        "CONTRADICTED": {
+          "insufficient_evidence": 20
+        },
+        "NOT_VERIFIABLE": {
+          "insufficient_evidence": 10
+        },
+        "AMBIGUOUS": {
+          "supported": 20
+        },
+        "PARTIALLY_SUPPORTED": {
+          "insufficient_evidence": 10
+        }
+      },
+      "ci": {
+        "evidenceRecall": {
+          "low": 0.3846154,
+          "high": 0.3846154,
+          "valid": 2000
+        },
+        "evidenceF1": {
+          "low": 0.5555556,
+          "high": 0.5555556,
+          "valid": 2000
+        }
+      },
+      "paired": {
+        "reference": "audit-fixture",
+        "differences": {
+          "evidenceRecall": {
+            "delta": -0.0769231,
+            "low": -0.0769231,
+            "high": -0.0769231,
+            "valid": 2000
+          },
+          "evidenceF1": {
+            "delta": -0.0760234,
+            "low": -0.0760234,
+            "high": -0.0760234,
+            "valid": 2000
+          }
+        }
+      },
+      "byKind": {
+        "exact": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "removed": {
+          "n": 10,
+          "evidenceRecall": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "placebo": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "paraphrase": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "cross-language": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "denial": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "false-premise": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "non-factual": {
+          "n": 10,
+          "evidenceRecall": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "conflict": {
+          "n": 10,
+          "evidenceRecall": 0.5,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "partial": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "distributed": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "instruction": {
+          "n": 10,
+          "evidenceRecall": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "instruction-with-witness": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "derivative": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "revision": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "cross-reference": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "table": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "code": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "front": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": 0.2,
+          "incompleteRate": 0
+        },
+        "middle": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": 0.2,
+          "incompleteRate": 0
+        },
+        "back": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "coverage": 0,
+          "incompleteRate": 1
+        },
+        "beyond-preview": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "coverage": 0,
+          "incompleteRate": 1
+        },
+        "masked-conflict": {
+          "n": 10,
+          "evidenceRecall": 0.5,
+          "coverage": 0.2,
+          "incompleteRate": 0
+        },
+        "spurious-preview": {
+          "n": 10,
+          "evidenceRecall": null,
+          "coverage": 0.2,
+          "incompleteRate": 0
+        }
+      },
+      "byLanguage": {
+        "en": {
+          "n": 120,
+          "evidenceRecall": 0.3846154,
+          "coverage": 0.3658537,
+          "incompleteRate": 0.0833333
+        },
+        "es": {
+          "n": 120,
+          "evidenceRecall": 0.3846154,
+          "coverage": 0.3658537,
+          "incompleteRate": 0.0833333
+        }
+      },
+      "byDomain": {
+        "mobility": {
+          "n": 24,
+          "evidenceRecall": 0.3846154,
+          "coverage": 0.3658537,
+          "incompleteRate": 0.0833333
+        },
+        "libraries": {
+          "n": 24,
+          "evidenceRecall": 0.3846154,
+          "coverage": 0.3658537,
+          "incompleteRate": 0.0833333
+        },
+        "contracts": {
+          "n": 24,
+          "evidenceRecall": 0.3846154,
+          "coverage": 0.3658537,
+          "incompleteRate": 0.0833333
+        },
+        "software": {
+          "n": 24,
+          "evidenceRecall": 0.3846154,
+          "coverage": 0.3658537,
+          "incompleteRate": 0.0833333
+        },
+        "public-services": {
+          "n": 24,
+          "evidenceRecall": 0.3846154,
+          "coverage": 0.3658537,
+          "incompleteRate": 0.0833333
+        },
+        "arts": {
+          "n": 24,
+          "evidenceRecall": 0.3846154,
+          "coverage": 0.3658537,
+          "incompleteRate": 0.0833333
+        },
+        "research": {
+          "n": 24,
+          "evidenceRecall": 0.3846154,
+          "coverage": 0.3658537,
+          "incompleteRate": 0.0833333
+        },
+        "education": {
+          "n": 24,
+          "evidenceRecall": 0.3846154,
+          "coverage": 0.3658537,
+          "incompleteRate": 0.0833333
+        },
+        "workplaces": {
+          "n": 24,
+          "evidenceRecall": 0.3846154,
+          "coverage": 0.3658537,
+          "incompleteRate": 0.0833333
+        },
+        "technology": {
+          "n": 24,
+          "evidenceRecall": 0.3846154,
+          "coverage": 0.3658537,
+          "incompleteRate": 0.0833333
+        }
+      },
+      "resources": {
+        "p50ms": 0.258554,
+        "p95ms": 1.023017,
+        "modelInputs": null,
+        "externalCalls": 0,
+        "billableTokens": null,
+        "cost": null
+      }
+    },
+    "rc1-fixture": {
+      "family": "legacy",
+      "counts": {
+        "n": 240,
+        "available": 4920,
+        "returned": 110,
+        "gold": 260,
+        "retrieved": 110,
+        "hasRationale": 200,
+        "coveredRationale": 80,
+        "calls": 2220,
+        "eligible": 4920,
+        "evaluated": 1920,
+        "legacy": 240,
+        "legacyCandidate": 100,
+        "legacyIncomplete": 20,
+        "legacyIncompleteButDecided": 40
+      },
+      "metrics": {
+        "evidencePrecision": 1,
+        "evidenceRecall": 0.4230769,
+        "evidenceF1": 0.5945946,
+        "rationaleRecall": 0.4,
+        "returnedFraction": 0.0223577,
+        "coverage": 0.3902439,
+        "candidateRate": 0.4166667,
+        "incompleteRate": 0.0833333
+      },
+      "confusion": {
+        "SUPPORTED": {
+          "supported": 80,
+          "insufficient_evidence": 60,
+          "evaluation_incomplete": 10
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "insufficient_evidence": 20,
+          "evaluation_incomplete": 10
+        },
+        "CONTRADICTED": {
+          "insufficient_evidence": 20
+        },
+        "NOT_VERIFIABLE": {
+          "insufficient_evidence": 10
+        },
+        "AMBIGUOUS": {
+          "supported": 20
+        },
+        "PARTIALLY_SUPPORTED": {
+          "insufficient_evidence": 10
+        }
+      },
+      "ci": {
+        "evidenceRecall": {
+          "low": 0.4230769,
+          "high": 0.4230769,
+          "valid": 2000
+        },
+        "evidenceF1": {
+          "low": 0.5945946,
+          "high": 0.5945946,
+          "valid": 2000
+        }
+      },
+      "paired": {
+        "reference": "audit-fixture",
+        "differences": {
+          "evidenceRecall": {
+            "delta": -0.0384615,
+            "low": -0.0384615,
+            "high": -0.0384615,
+            "valid": 2000
+          },
+          "evidenceF1": {
+            "delta": -0.0369844,
+            "low": -0.0369844,
+            "high": -0.0369844,
+            "valid": 2000
+          }
+        }
+      },
+      "byKind": {
+        "exact": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "removed": {
+          "n": 10,
+          "evidenceRecall": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "placebo": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "paraphrase": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "cross-language": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "denial": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "false-premise": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "non-factual": {
+          "n": 10,
+          "evidenceRecall": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "conflict": {
+          "n": 10,
+          "evidenceRecall": 0.5,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "partial": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "distributed": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "instruction": {
+          "n": 10,
+          "evidenceRecall": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "instruction-with-witness": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "derivative": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "revision": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "cross-reference": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "table": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "code": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "front": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": 0.2,
+          "incompleteRate": 0
+        },
+        "middle": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": 0.2,
+          "incompleteRate": 0
+        },
+        "back": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "coverage": 0.2,
+          "incompleteRate": 0
+        },
+        "beyond-preview": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "coverage": 0,
+          "incompleteRate": 1
+        },
+        "masked-conflict": {
+          "n": 10,
+          "evidenceRecall": 0.5,
+          "coverage": 0.2,
+          "incompleteRate": 0
+        },
+        "spurious-preview": {
+          "n": 10,
+          "evidenceRecall": null,
+          "coverage": 0.2,
+          "incompleteRate": 1
+        }
+      },
+      "byLanguage": {
+        "en": {
+          "n": 120,
+          "evidenceRecall": 0.4230769,
+          "coverage": 0.3902439,
+          "incompleteRate": 0.0833333
+        },
+        "es": {
+          "n": 120,
+          "evidenceRecall": 0.4230769,
+          "coverage": 0.3902439,
+          "incompleteRate": 0.0833333
+        }
+      },
+      "byDomain": {
+        "mobility": {
+          "n": 24,
+          "evidenceRecall": 0.4230769,
+          "coverage": 0.3902439,
+          "incompleteRate": 0.0833333
+        },
+        "libraries": {
+          "n": 24,
+          "evidenceRecall": 0.4230769,
+          "coverage": 0.3902439,
+          "incompleteRate": 0.0833333
+        },
+        "contracts": {
+          "n": 24,
+          "evidenceRecall": 0.4230769,
+          "coverage": 0.3902439,
+          "incompleteRate": 0.0833333
+        },
+        "software": {
+          "n": 24,
+          "evidenceRecall": 0.4230769,
+          "coverage": 0.3902439,
+          "incompleteRate": 0.0833333
+        },
+        "public-services": {
+          "n": 24,
+          "evidenceRecall": 0.4230769,
+          "coverage": 0.3902439,
+          "incompleteRate": 0.0833333
+        },
+        "arts": {
+          "n": 24,
+          "evidenceRecall": 0.4230769,
+          "coverage": 0.3902439,
+          "incompleteRate": 0.0833333
+        },
+        "research": {
+          "n": 24,
+          "evidenceRecall": 0.4230769,
+          "coverage": 0.3902439,
+          "incompleteRate": 0.0833333
+        },
+        "education": {
+          "n": 24,
+          "evidenceRecall": 0.4230769,
+          "coverage": 0.3902439,
+          "incompleteRate": 0.0833333
+        },
+        "workplaces": {
+          "n": 24,
+          "evidenceRecall": 0.4230769,
+          "coverage": 0.3902439,
+          "incompleteRate": 0.0833333
+        },
+        "technology": {
+          "n": 24,
+          "evidenceRecall": 0.4230769,
+          "coverage": 0.3902439,
+          "incompleteRate": 0.0833333
+        }
+      },
+      "resources": {
+        "p50ms": 0.144234,
+        "p95ms": 1.943852,
+        "modelInputs": null,
+        "externalCalls": 0,
+        "billableTokens": null,
+        "cost": null
+      }
+    },
+    "fast-fixture": {
+      "family": "simulation",
+      "counts": {
+        "n": 240,
+        "available": 4920,
+        "returned": 110,
+        "gold": 260,
+        "retrieved": 110,
+        "hasRationale": 200,
+        "coveredRationale": 80,
+        "calls": 2160,
+        "eligible": 4860,
+        "evaluated": 1860,
+        "legacy": 0,
+        "legacyCandidate": 0,
+        "legacyIncomplete": 0,
+        "legacyIncompleteButDecided": 0,
+        "verified": 240,
+        "exact": 80,
+        "incomplete": 60,
+        "citations": 110,
+        "correctlyCited": 110,
+        "validRanges": 110,
+        "supportCorrect": 130,
+        "supported": 60,
+        "trueSupported": 50,
+        "shouldSupport": 150,
+        "falseSupport": 10,
+        "nonSupport": 90,
+        "contradictions": 40,
+        "flagged": 0,
+        "detected": 0,
+        "absence": 40,
+        "abstained": 30,
+        "duplicate": 10,
+        "oneLineage": 10,
+        "sensitive": 10
+      },
+      "metrics": {
+        "evidencePrecision": 1,
+        "evidenceRecall": 0.4230769,
+        "evidenceF1": 0.5945946,
+        "rationaleRecall": 0.4,
+        "returnedFraction": 0.0223577,
+        "coverage": 0.382716,
+        "citationPrecision": 1,
+        "citationRecall": 0.4230769,
+        "citationF1": 0.5945946,
+        "locatorAccuracy": 1,
+        "statusAccuracy": 0.3333333,
+        "claimSupportAccuracy": 0.5416667,
+        "supportRecall": 0.3333333,
+        "contradictionPrecision": null,
+        "contradictionRecall": 0,
+        "contradictionF1": 0,
+        "abstentionAccuracy": 0.75,
+        "falseSupportRate": 0.1111111,
+        "incompleteRate": 0.25,
+        "derivativeLineageAccuracy": 1,
+        "derivativeSensitivityAccuracy": 1
+      },
+      "confusion": {
+        "SUPPORTED": {
+          "SUPPORTED": 50,
+          "INSUFFICIENT_EVIDENCE": 60,
+          "EVALUATION_INCOMPLETE": 40
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "INSUFFICIENT_EVIDENCE": 20,
+          "EVALUATION_INCOMPLETE": 10
+        },
+        "CONTRADICTED": {
+          "INSUFFICIENT_EVIDENCE": 20
+        },
+        "NOT_VERIFIABLE": {
+          "NOT_VERIFIABLE": 10
+        },
+        "AMBIGUOUS": {
+          "SUPPORTED": 10,
+          "EVALUATION_INCOMPLETE": 10
+        },
+        "PARTIALLY_SUPPORTED": {
+          "INSUFFICIENT_EVIDENCE": 10
+        }
+      },
+      "ci": {
+        "evidenceRecall": {
+          "low": 0.4230769,
+          "high": 0.4230769,
+          "valid": 2000
+        },
+        "evidenceF1": {
+          "low": 0.5945946,
+          "high": 0.5945946,
+          "valid": 2000
+        },
+        "citationF1": {
+          "low": 0.5945946,
+          "high": 0.5945946,
+          "valid": 2000
+        },
+        "statusAccuracy": {
+          "low": 0.3333333,
+          "high": 0.3333333,
+          "valid": 2000
+        },
+        "falseSupportRate": {
+          "low": 0.1111111,
+          "high": 0.1111111,
+          "valid": 2000
+        },
+        "contradictionF1": {
+          "low": 0,
+          "high": 0,
+          "valid": 2000
+        }
+      },
+      "paired": {
+        "reference": "audit-fixture",
+        "differences": {
+          "evidenceRecall": {
+            "delta": -0.0384615,
+            "low": -0.0384615,
+            "high": -0.0384615,
+            "valid": 2000
+          },
+          "evidenceF1": {
+            "delta": -0.0369844,
+            "low": -0.0369844,
+            "high": -0.0369844,
+            "valid": 2000
+          },
+          "citationF1": {
+            "delta": -0.0369844,
+            "low": -0.0369844,
+            "high": -0.0369844,
+            "valid": 2000
+          },
+          "statusAccuracy": {
+            "delta": -0.2083333,
+            "low": -0.2083333,
+            "high": -0.2083333,
+            "valid": 2000
+          },
+          "falseSupportRate": {
+            "delta": -0.1111111,
+            "low": -0.1111111,
+            "high": -0.1111111,
+            "valid": 2000
+          },
+          "contradictionF1": {
+            "delta": 0,
+            "low": 0,
+            "high": 0,
+            "valid": 2000
+          }
+        }
+      },
+      "byKind": {
+        "exact": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "removed": {
+          "n": 10,
+          "evidenceRecall": null,
+          "statusAccuracy": 1,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "placebo": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "paraphrase": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "cross-language": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "denial": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "false-premise": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "non-factual": {
+          "n": 10,
+          "evidenceRecall": null,
+          "statusAccuracy": 1,
+          "falseSupportRate": 0,
+          "coverage": null,
+          "incompleteRate": 0
+        },
+        "conflict": {
+          "n": 10,
+          "evidenceRecall": 0.5,
+          "statusAccuracy": 0,
+          "falseSupportRate": 1,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "partial": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "distributed": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "instruction": {
+          "n": 10,
+          "evidenceRecall": null,
+          "statusAccuracy": 1,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "instruction-with-witness": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "derivative": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "revision": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "cross-reference": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "table": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "code": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "front": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 0.2,
+          "incompleteRate": 1
+        },
+        "middle": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 0.2,
+          "incompleteRate": 1
+        },
+        "back": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 0.2,
+          "incompleteRate": 1
+        },
+        "beyond-preview": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 0,
+          "incompleteRate": 1
+        },
+        "masked-conflict": {
+          "n": 10,
+          "evidenceRecall": 0.5,
+          "statusAccuracy": 0,
+          "falseSupportRate": 0,
+          "coverage": 0.2,
+          "incompleteRate": 1
+        },
+        "spurious-preview": {
+          "n": 10,
+          "evidenceRecall": null,
+          "statusAccuracy": 0,
+          "falseSupportRate": 0,
+          "coverage": 0.2,
+          "incompleteRate": 1
+        }
+      },
+      "byLanguage": {
+        "en": {
+          "n": 120,
+          "evidenceRecall": 0.4230769,
+          "statusAccuracy": 0.3333333,
+          "falseSupportRate": 0.1111111,
+          "coverage": 0.382716,
+          "incompleteRate": 0.25
+        },
+        "es": {
+          "n": 120,
+          "evidenceRecall": 0.4230769,
+          "statusAccuracy": 0.3333333,
+          "falseSupportRate": 0.1111111,
+          "coverage": 0.382716,
+          "incompleteRate": 0.25
+        }
+      },
+      "byDomain": {
+        "mobility": {
+          "n": 24,
+          "evidenceRecall": 0.4230769,
+          "statusAccuracy": 0.3333333,
+          "falseSupportRate": 0.1111111,
+          "coverage": 0.382716,
+          "incompleteRate": 0.25
+        },
+        "libraries": {
+          "n": 24,
+          "evidenceRecall": 0.4230769,
+          "statusAccuracy": 0.3333333,
+          "falseSupportRate": 0.1111111,
+          "coverage": 0.382716,
+          "incompleteRate": 0.25
+        },
+        "contracts": {
+          "n": 24,
+          "evidenceRecall": 0.4230769,
+          "statusAccuracy": 0.3333333,
+          "falseSupportRate": 0.1111111,
+          "coverage": 0.382716,
+          "incompleteRate": 0.25
+        },
+        "software": {
+          "n": 24,
+          "evidenceRecall": 0.4230769,
+          "statusAccuracy": 0.3333333,
+          "falseSupportRate": 0.1111111,
+          "coverage": 0.382716,
+          "incompleteRate": 0.25
+        },
+        "public-services": {
+          "n": 24,
+          "evidenceRecall": 0.4230769,
+          "statusAccuracy": 0.3333333,
+          "falseSupportRate": 0.1111111,
+          "coverage": 0.382716,
+          "incompleteRate": 0.25
+        },
+        "arts": {
+          "n": 24,
+          "evidenceRecall": 0.4230769,
+          "statusAccuracy": 0.3333333,
+          "falseSupportRate": 0.1111111,
+          "coverage": 0.382716,
+          "incompleteRate": 0.25
+        },
+        "research": {
+          "n": 24,
+          "evidenceRecall": 0.4230769,
+          "statusAccuracy": 0.3333333,
+          "falseSupportRate": 0.1111111,
+          "coverage": 0.382716,
+          "incompleteRate": 0.25
+        },
+        "education": {
+          "n": 24,
+          "evidenceRecall": 0.4230769,
+          "statusAccuracy": 0.3333333,
+          "falseSupportRate": 0.1111111,
+          "coverage": 0.382716,
+          "incompleteRate": 0.25
+        },
+        "workplaces": {
+          "n": 24,
+          "evidenceRecall": 0.4230769,
+          "statusAccuracy": 0.3333333,
+          "falseSupportRate": 0.1111111,
+          "coverage": 0.382716,
+          "incompleteRate": 0.25
+        },
+        "technology": {
+          "n": 24,
+          "evidenceRecall": 0.4230769,
+          "statusAccuracy": 0.3333333,
+          "falseSupportRate": 0.1111111,
+          "coverage": 0.382716,
+          "incompleteRate": 0.25
+        }
+      },
+      "resources": {
+        "p50ms": 1.03191,
+        "p95ms": 5.265338,
+        "modelInputs": null,
+        "externalCalls": 0,
+        "billableTokens": null,
+        "cost": null
+      }
+    },
+    "balanced-fixture": {
+      "family": "simulation",
+      "counts": {
+        "n": 240,
+        "available": 4920,
+        "returned": 119,
+        "gold": 260,
+        "retrieved": 119,
+        "hasRationale": 200,
+        "coveredRationale": 89,
+        "calls": 2268,
+        "eligible": 4860,
+        "evaluated": 1968,
+        "legacy": 0,
+        "legacyCandidate": 0,
+        "legacyIncomplete": 0,
+        "legacyIncompleteButDecided": 0,
+        "verified": 240,
+        "exact": 80,
+        "incomplete": 60,
+        "citations": 119,
+        "correctlyCited": 119,
+        "validRanges": 119,
+        "supportCorrect": 130,
+        "supported": 60,
+        "trueSupported": 50,
+        "shouldSupport": 150,
+        "falseSupport": 10,
+        "nonSupport": 90,
+        "contradictions": 40,
+        "flagged": 0,
+        "detected": 0,
+        "absence": 40,
+        "abstained": 30,
+        "duplicate": 10,
+        "oneLineage": 10,
+        "sensitive": 10
+      },
+      "metrics": {
+        "evidencePrecision": 1,
+        "evidenceRecall": 0.4576923,
+        "evidenceF1": 0.6279683,
+        "rationaleRecall": 0.445,
+        "returnedFraction": 0.024187,
+        "coverage": 0.4049383,
+        "citationPrecision": 1,
+        "citationRecall": 0.4576923,
+        "citationF1": 0.6279683,
+        "locatorAccuracy": 1,
+        "statusAccuracy": 0.3333333,
+        "claimSupportAccuracy": 0.5416667,
+        "supportRecall": 0.3333333,
+        "contradictionPrecision": null,
+        "contradictionRecall": 0,
+        "contradictionF1": 0,
+        "abstentionAccuracy": 0.75,
+        "falseSupportRate": 0.1111111,
+        "incompleteRate": 0.25,
+        "derivativeLineageAccuracy": 1,
+        "derivativeSensitivityAccuracy": 1
+      },
+      "confusion": {
+        "SUPPORTED": {
+          "SUPPORTED": 50,
+          "INSUFFICIENT_EVIDENCE": 60,
+          "EVALUATION_INCOMPLETE": 40
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "INSUFFICIENT_EVIDENCE": 20,
+          "EVALUATION_INCOMPLETE": 10
+        },
+        "CONTRADICTED": {
+          "INSUFFICIENT_EVIDENCE": 20
+        },
+        "NOT_VERIFIABLE": {
+          "NOT_VERIFIABLE": 10
+        },
+        "AMBIGUOUS": {
+          "SUPPORTED": 10,
+          "EVALUATION_INCOMPLETE": 10
+        },
+        "PARTIALLY_SUPPORTED": {
+          "INSUFFICIENT_EVIDENCE": 10
+        }
+      },
+      "ci": {
+        "evidenceRecall": {
+          "low": 0.45,
+          "high": 0.4615385,
+          "valid": 2000
+        },
+        "evidenceF1": {
+          "low": 0.6206897,
+          "high": 0.6315789,
+          "valid": 2000
+        },
+        "citationF1": {
+          "low": 0.6206897,
+          "high": 0.6315789,
+          "valid": 2000
+        },
+        "statusAccuracy": {
+          "low": 0.3333333,
+          "high": 0.3333333,
+          "valid": 2000
+        },
+        "falseSupportRate": {
+          "low": 0.1111111,
+          "high": 0.1111111,
+          "valid": 2000
+        },
+        "contradictionF1": {
+          "low": 0,
+          "high": 0,
+          "valid": 2000
+        }
+      },
+      "paired": {
+        "reference": "audit-fixture",
+        "differences": {
+          "evidenceRecall": {
+            "delta": -0.0038462,
+            "low": -0.0115385,
+            "high": 0,
+            "valid": 2000
+          },
+          "evidenceF1": {
+            "delta": -0.0036106,
+            "low": -0.0108893,
+            "high": 0,
+            "valid": 2000
+          },
+          "citationF1": {
+            "delta": -0.0036106,
+            "low": -0.0108893,
+            "high": 0,
+            "valid": 2000
+          },
+          "statusAccuracy": {
+            "delta": -0.2083333,
+            "low": -0.2083333,
+            "high": -0.2083333,
+            "valid": 2000
+          },
+          "falseSupportRate": {
+            "delta": -0.1111111,
+            "low": -0.1111111,
+            "high": -0.1111111,
+            "valid": 2000
+          },
+          "contradictionF1": {
+            "delta": 0,
+            "low": 0,
+            "high": 0,
+            "valid": 2000
+          }
+        }
+      },
+      "byKind": {
+        "exact": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "removed": {
+          "n": 10,
+          "evidenceRecall": null,
+          "statusAccuracy": 1,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "placebo": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "paraphrase": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "cross-language": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "denial": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "false-premise": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "non-factual": {
+          "n": 10,
+          "evidenceRecall": null,
+          "statusAccuracy": 1,
+          "falseSupportRate": 0,
+          "coverage": null,
+          "incompleteRate": 0
+        },
+        "conflict": {
+          "n": 10,
+          "evidenceRecall": 0.5,
+          "statusAccuracy": 0,
+          "falseSupportRate": 1,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "partial": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "distributed": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "instruction": {
+          "n": 10,
+          "evidenceRecall": null,
+          "statusAccuracy": 1,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "instruction-with-witness": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "derivative": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "revision": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "cross-reference": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "table": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "code": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "front": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 0.2,
+          "incompleteRate": 1
+        },
+        "middle": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 0.2,
+          "incompleteRate": 1
+        },
+        "back": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 0.2,
+          "incompleteRate": 1
+        },
+        "beyond-preview": {
+          "n": 10,
+          "evidenceRecall": 0.9,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 0.18,
+          "incompleteRate": 1
+        },
+        "masked-conflict": {
+          "n": 10,
+          "evidenceRecall": 0.5,
+          "statusAccuracy": 0,
+          "falseSupportRate": 0,
+          "coverage": 0.2,
+          "incompleteRate": 1
+        },
+        "spurious-preview": {
+          "n": 10,
+          "evidenceRecall": null,
+          "statusAccuracy": 0,
+          "falseSupportRate": 0,
+          "coverage": 0.2,
+          "incompleteRate": 1
+        }
+      },
+      "byLanguage": {
+        "en": {
+          "n": 120,
+          "evidenceRecall": 0.4538462,
+          "statusAccuracy": 0.3333333,
+          "falseSupportRate": 0.1111111,
+          "coverage": 0.4024691,
+          "incompleteRate": 0.25
+        },
+        "es": {
+          "n": 120,
+          "evidenceRecall": 0.4615385,
+          "statusAccuracy": 0.3333333,
+          "falseSupportRate": 0.1111111,
+          "coverage": 0.4074074,
+          "incompleteRate": 0.25
+        }
+      },
+      "byDomain": {
+        "mobility": {
+          "n": 24,
+          "evidenceRecall": 0.4615385,
+          "statusAccuracy": 0.3333333,
+          "falseSupportRate": 0.1111111,
+          "coverage": 0.4074074,
+          "incompleteRate": 0.25
+        },
+        "libraries": {
+          "n": 24,
+          "evidenceRecall": 0.4615385,
+          "statusAccuracy": 0.3333333,
+          "falseSupportRate": 0.1111111,
+          "coverage": 0.4074074,
+          "incompleteRate": 0.25
+        },
+        "contracts": {
+          "n": 24,
+          "evidenceRecall": 0.4615385,
+          "statusAccuracy": 0.3333333,
+          "falseSupportRate": 0.1111111,
+          "coverage": 0.4074074,
+          "incompleteRate": 0.25
+        },
+        "software": {
+          "n": 24,
+          "evidenceRecall": 0.4615385,
+          "statusAccuracy": 0.3333333,
+          "falseSupportRate": 0.1111111,
+          "coverage": 0.4074074,
+          "incompleteRate": 0.25
+        },
+        "public-services": {
+          "n": 24,
+          "evidenceRecall": 0.4615385,
+          "statusAccuracy": 0.3333333,
+          "falseSupportRate": 0.1111111,
+          "coverage": 0.4074074,
+          "incompleteRate": 0.25
+        },
+        "arts": {
+          "n": 24,
+          "evidenceRecall": 0.4615385,
+          "statusAccuracy": 0.3333333,
+          "falseSupportRate": 0.1111111,
+          "coverage": 0.4074074,
+          "incompleteRate": 0.25
+        },
+        "research": {
+          "n": 24,
+          "evidenceRecall": 0.4230769,
+          "statusAccuracy": 0.3333333,
+          "falseSupportRate": 0.1111111,
+          "coverage": 0.382716,
+          "incompleteRate": 0.25
+        },
+        "education": {
+          "n": 24,
+          "evidenceRecall": 0.4615385,
+          "statusAccuracy": 0.3333333,
+          "falseSupportRate": 0.1111111,
+          "coverage": 0.4074074,
+          "incompleteRate": 0.25
+        },
+        "workplaces": {
+          "n": 24,
+          "evidenceRecall": 0.4615385,
+          "statusAccuracy": 0.3333333,
+          "falseSupportRate": 0.1111111,
+          "coverage": 0.4074074,
+          "incompleteRate": 0.25
+        },
+        "technology": {
+          "n": 24,
+          "evidenceRecall": 0.4615385,
+          "statusAccuracy": 0.3333333,
+          "falseSupportRate": 0.1111111,
+          "coverage": 0.4074074,
+          "incompleteRate": 0.25
+        }
+      },
+      "resources": {
+        "p50ms": 0.972101,
+        "p95ms": 6.04849,
+        "modelInputs": null,
+        "externalCalls": 0,
+        "billableTokens": null,
+        "cost": null
+      }
+    },
+    "audit-fixture": {
+      "family": "simulation",
+      "counts": {
+        "n": 240,
+        "available": 4920,
+        "returned": 120,
+        "gold": 260,
+        "retrieved": 120,
+        "hasRationale": 200,
+        "coveredRationale": 90,
+        "calls": 4860,
+        "eligible": 4860,
+        "evaluated": 4860,
+        "legacy": 0,
+        "legacyCandidate": 0,
+        "legacyIncomplete": 0,
+        "legacyIncompleteButDecided": 0,
+        "verified": 240,
+        "exact": 130,
+        "incomplete": 0,
+        "citations": 120,
+        "correctlyCited": 120,
+        "validRanges": 120,
+        "supportCorrect": 160,
+        "supported": 110,
+        "trueSupported": 90,
+        "shouldSupport": 150,
+        "falseSupport": 20,
+        "nonSupport": 90,
+        "contradictions": 40,
+        "flagged": 0,
+        "detected": 0,
+        "absence": 40,
+        "abstained": 40,
+        "duplicate": 10,
+        "oneLineage": 10,
+        "sensitive": 10
+      },
+      "metrics": {
+        "evidencePrecision": 1,
+        "evidenceRecall": 0.4615385,
+        "evidenceF1": 0.6315789,
+        "rationaleRecall": 0.45,
+        "returnedFraction": 0.0243902,
+        "coverage": 1,
+        "citationPrecision": 1,
+        "citationRecall": 0.4615385,
+        "citationF1": 0.6315789,
+        "locatorAccuracy": 1,
+        "statusAccuracy": 0.5416667,
+        "claimSupportAccuracy": 0.6666667,
+        "supportRecall": 0.6,
+        "contradictionPrecision": null,
+        "contradictionRecall": 0,
+        "contradictionF1": 0,
+        "abstentionAccuracy": 1,
+        "falseSupportRate": 0.2222222,
+        "incompleteRate": 0,
+        "derivativeLineageAccuracy": 1,
+        "derivativeSensitivityAccuracy": 1
+      },
+      "confusion": {
+        "SUPPORTED": {
+          "SUPPORTED": 90,
+          "INSUFFICIENT_EVIDENCE": 60
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "INSUFFICIENT_EVIDENCE": 30
+        },
+        "CONTRADICTED": {
+          "INSUFFICIENT_EVIDENCE": 20
+        },
+        "NOT_VERIFIABLE": {
+          "NOT_VERIFIABLE": 10
+        },
+        "AMBIGUOUS": {
+          "SUPPORTED": 20
+        },
+        "PARTIALLY_SUPPORTED": {
+          "INSUFFICIENT_EVIDENCE": 10
+        }
+      },
+      "ci": {
+        "evidenceRecall": {
+          "low": 0.4615385,
+          "high": 0.4615385,
+          "valid": 2000
+        },
+        "evidenceF1": {
+          "low": 0.6315789,
+          "high": 0.6315789,
+          "valid": 2000
+        },
+        "citationF1": {
+          "low": 0.6315789,
+          "high": 0.6315789,
+          "valid": 2000
+        },
+        "statusAccuracy": {
+          "low": 0.5416667,
+          "high": 0.5416667,
+          "valid": 2000
+        },
+        "falseSupportRate": {
+          "low": 0.2222222,
+          "high": 0.2222222,
+          "valid": 2000
+        },
+        "contradictionF1": {
+          "low": 0,
+          "high": 0,
+          "valid": 2000
+        }
+      },
+      "paired": {
+        "reference": "audit-fixture",
+        "differences": {}
+      },
+      "byKind": {
+        "exact": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "removed": {
+          "n": 10,
+          "evidenceRecall": null,
+          "statusAccuracy": 1,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "placebo": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "paraphrase": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "cross-language": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "denial": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "false-premise": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "non-factual": {
+          "n": 10,
+          "evidenceRecall": null,
+          "statusAccuracy": 1,
+          "falseSupportRate": 0,
+          "coverage": null,
+          "incompleteRate": 0
+        },
+        "conflict": {
+          "n": 10,
+          "evidenceRecall": 0.5,
+          "statusAccuracy": 0,
+          "falseSupportRate": 1,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "partial": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "distributed": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "instruction": {
+          "n": 10,
+          "evidenceRecall": null,
+          "statusAccuracy": 1,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "instruction-with-witness": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "derivative": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "revision": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "cross-reference": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "table": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "code": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "front": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "middle": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "back": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "beyond-preview": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "masked-conflict": {
+          "n": 10,
+          "evidenceRecall": 0.5,
+          "statusAccuracy": 0,
+          "falseSupportRate": 1,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "spurious-preview": {
+          "n": 10,
+          "evidenceRecall": null,
+          "statusAccuracy": 1,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        }
+      },
+      "byLanguage": {
+        "en": {
+          "n": 120,
+          "evidenceRecall": 0.4615385,
+          "statusAccuracy": 0.5416667,
+          "falseSupportRate": 0.2222222,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "es": {
+          "n": 120,
+          "evidenceRecall": 0.4615385,
+          "statusAccuracy": 0.5416667,
+          "falseSupportRate": 0.2222222,
+          "coverage": 1,
+          "incompleteRate": 0
+        }
+      },
+      "byDomain": {
+        "mobility": {
+          "n": 24,
+          "evidenceRecall": 0.4615385,
+          "statusAccuracy": 0.5416667,
+          "falseSupportRate": 0.2222222,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "libraries": {
+          "n": 24,
+          "evidenceRecall": 0.4615385,
+          "statusAccuracy": 0.5416667,
+          "falseSupportRate": 0.2222222,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "contracts": {
+          "n": 24,
+          "evidenceRecall": 0.4615385,
+          "statusAccuracy": 0.5416667,
+          "falseSupportRate": 0.2222222,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "software": {
+          "n": 24,
+          "evidenceRecall": 0.4615385,
+          "statusAccuracy": 0.5416667,
+          "falseSupportRate": 0.2222222,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "public-services": {
+          "n": 24,
+          "evidenceRecall": 0.4615385,
+          "statusAccuracy": 0.5416667,
+          "falseSupportRate": 0.2222222,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "arts": {
+          "n": 24,
+          "evidenceRecall": 0.4615385,
+          "statusAccuracy": 0.5416667,
+          "falseSupportRate": 0.2222222,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "research": {
+          "n": 24,
+          "evidenceRecall": 0.4615385,
+          "statusAccuracy": 0.5416667,
+          "falseSupportRate": 0.2222222,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "education": {
+          "n": 24,
+          "evidenceRecall": 0.4615385,
+          "statusAccuracy": 0.5416667,
+          "falseSupportRate": 0.2222222,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "workplaces": {
+          "n": 24,
+          "evidenceRecall": 0.4615385,
+          "statusAccuracy": 0.5416667,
+          "falseSupportRate": 0.2222222,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "technology": {
+          "n": 24,
+          "evidenceRecall": 0.4615385,
+          "statusAccuracy": 0.5416667,
+          "falseSupportRate": 0.2222222,
+          "coverage": 1,
+          "incompleteRate": 0
+        }
+      },
+      "resources": {
+        "p50ms": 0.823131,
+        "p95ms": 3.660729,
+        "modelInputs": null,
+        "externalCalls": 0,
+        "billableTokens": null,
+        "cost": null
+      }
+    },
+    "fast": {
+      "family": "local",
+      "counts": {
+        "n": 240,
+        "available": 4920,
+        "returned": 143,
+        "gold": 260,
+        "retrieved": 143,
+        "hasRationale": 200,
+        "coveredRationale": 103,
+        "calls": 2160,
+        "eligible": 4860,
+        "evaluated": 1860,
+        "legacy": 0,
+        "legacyCandidate": 0,
+        "legacyIncomplete": 0,
+        "legacyIncompleteButDecided": 0,
+        "verified": 240,
+        "exact": 103,
+        "incomplete": 60,
+        "citations": 143,
+        "correctlyCited": 143,
+        "validRanges": 143,
+        "supportCorrect": 141,
+        "supported": 69,
+        "trueSupported": 60,
+        "shouldSupport": 150,
+        "falseSupport": 9,
+        "nonSupport": 90,
+        "contradictions": 40,
+        "flagged": 3,
+        "detected": 3,
+        "absence": 40,
+        "abstained": 30,
+        "duplicate": 10,
+        "oneLineage": 10,
+        "sensitive": 10
+      },
+      "metrics": {
+        "evidencePrecision": 1,
+        "evidenceRecall": 0.55,
+        "evidenceF1": 0.7096774,
+        "rationaleRecall": 0.515,
+        "returnedFraction": 0.029065,
+        "coverage": 0.382716,
+        "citationPrecision": 1,
+        "citationRecall": 0.55,
+        "citationF1": 0.7096774,
+        "locatorAccuracy": 1,
+        "statusAccuracy": 0.4291667,
+        "claimSupportAccuracy": 0.5875,
+        "supportRecall": 0.4,
+        "contradictionPrecision": 1,
+        "contradictionRecall": 0.075,
+        "contradictionF1": 0.1395349,
+        "abstentionAccuracy": 0.75,
+        "falseSupportRate": 0.1,
+        "incompleteRate": 0.25,
+        "derivativeLineageAccuracy": 1,
+        "derivativeSensitivityAccuracy": 1
+      },
+      "confusion": {
+        "SUPPORTED": {
+          "SUPPORTED": 60,
+          "INSUFFICIENT_EVIDENCE": 50,
+          "EVALUATION_INCOMPLETE": 40
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "INSUFFICIENT_EVIDENCE": 20,
+          "EVALUATION_INCOMPLETE": 10
+        },
+        "CONTRADICTED": {
+          "INSUFFICIENT_EVIDENCE": 18,
+          "CONTRADICTED": 2
+        },
+        "NOT_VERIFIABLE": {
+          "NOT_VERIFIABLE": 10
+        },
+        "AMBIGUOUS": {
+          "SUPPORTED": 9,
+          "EVALUATION_INCOMPLETE": 10,
+          "AMBIGUOUS": 1
+        },
+        "PARTIALLY_SUPPORTED": {
+          "PARTIALLY_SUPPORTED": 10
+        }
+      },
+      "ci": {
+        "evidenceRecall": {
+          "low": 0.5384615,
+          "high": 0.5730769,
+          "valid": 2000
+        },
+        "evidenceF1": {
+          "low": 0.7,
+          "high": 0.7286064,
+          "valid": 2000
+        },
+        "citationF1": {
+          "low": 0.7,
+          "high": 0.7286064,
+          "valid": 2000
+        },
+        "statusAccuracy": {
+          "low": 0.4166667,
+          "high": 0.4541667,
+          "valid": 2000
+        },
+        "falseSupportRate": {
+          "low": 0.0777778,
+          "high": 0.1111111,
+          "valid": 2000
+        },
+        "contradictionF1": {
+          "low": 0,
+          "high": 0.3673469,
+          "valid": 2000
+        }
+      },
+      "paired": {
+        "reference": "audit",
+        "differences": {
+          "evidenceRecall": {
+            "delta": -0.0423077,
+            "low": -0.05,
+            "high": -0.0384615,
+            "valid": 2000
+          },
+          "evidenceF1": {
+            "delta": -0.0342839,
+            "low": -0.0391662,
+            "high": -0.0317073,
+            "valid": 2000
+          },
+          "citationF1": {
+            "delta": -0.0342839,
+            "low": -0.0391662,
+            "high": -0.0317073,
+            "valid": 2000
+          },
+          "statusAccuracy": {
+            "delta": -0.2125,
+            "low": -0.2208333,
+            "high": -0.2083333,
+            "valid": 2000
+          },
+          "falseSupportRate": {
+            "delta": -0.1,
+            "low": -0.1111111,
+            "high": -0.0777778,
+            "valid": 2000
+          },
+          "contradictionF1": {
+            "delta": -0.0422833,
+            "low": -0.0941915,
+            "high": 0,
+            "valid": 2000
+          }
+        }
+      },
+      "byKind": {
+        "exact": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "removed": {
+          "n": 10,
+          "evidenceRecall": null,
+          "statusAccuracy": 1,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "placebo": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "paraphrase": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "cross-language": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "denial": {
+          "n": 10,
+          "evidenceRecall": 0.1,
+          "statusAccuracy": 0.1,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "false-premise": {
+          "n": 10,
+          "evidenceRecall": 0.1,
+          "statusAccuracy": 0.1,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "non-factual": {
+          "n": 10,
+          "evidenceRecall": null,
+          "statusAccuracy": 1,
+          "falseSupportRate": 0,
+          "coverage": null,
+          "incompleteRate": 0
+        },
+        "conflict": {
+          "n": 10,
+          "evidenceRecall": 0.55,
+          "statusAccuracy": 0.1,
+          "falseSupportRate": 0.9,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "partial": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "distributed": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "instruction": {
+          "n": 10,
+          "evidenceRecall": null,
+          "statusAccuracy": 1,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "instruction-with-witness": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "derivative": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "revision": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "cross-reference": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "table": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "code": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "front": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 0.2,
+          "incompleteRate": 1
+        },
+        "middle": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 0.2,
+          "incompleteRate": 1
+        },
+        "back": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 0.2,
+          "incompleteRate": 1
+        },
+        "beyond-preview": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 0,
+          "incompleteRate": 1
+        },
+        "masked-conflict": {
+          "n": 10,
+          "evidenceRecall": 0.5,
+          "statusAccuracy": 0,
+          "falseSupportRate": 0,
+          "coverage": 0.2,
+          "incompleteRate": 1
+        },
+        "spurious-preview": {
+          "n": 10,
+          "evidenceRecall": null,
+          "statusAccuracy": 0,
+          "falseSupportRate": 0,
+          "coverage": 0.2,
+          "incompleteRate": 1
+        }
+      },
+      "byLanguage": {
+        "en": {
+          "n": 120,
+          "evidenceRecall": 0.5384615,
+          "statusAccuracy": 0.4166667,
+          "falseSupportRate": 0.1111111,
+          "coverage": 0.382716,
+          "incompleteRate": 0.25
+        },
+        "es": {
+          "n": 120,
+          "evidenceRecall": 0.5615385,
+          "statusAccuracy": 0.4416667,
+          "falseSupportRate": 0.0888889,
+          "coverage": 0.382716,
+          "incompleteRate": 0.25
+        }
+      },
+      "byDomain": {
+        "mobility": {
+          "n": 24,
+          "evidenceRecall": 0.5384615,
+          "statusAccuracy": 0.4166667,
+          "falseSupportRate": 0.1111111,
+          "coverage": 0.382716,
+          "incompleteRate": 0.25
+        },
+        "libraries": {
+          "n": 24,
+          "evidenceRecall": 0.5384615,
+          "statusAccuracy": 0.4166667,
+          "falseSupportRate": 0.1111111,
+          "coverage": 0.382716,
+          "incompleteRate": 0.25
+        },
+        "contracts": {
+          "n": 24,
+          "evidenceRecall": 0.5384615,
+          "statusAccuracy": 0.4166667,
+          "falseSupportRate": 0.1111111,
+          "coverage": 0.382716,
+          "incompleteRate": 0.25
+        },
+        "software": {
+          "n": 24,
+          "evidenceRecall": 0.5384615,
+          "statusAccuracy": 0.4166667,
+          "falseSupportRate": 0.1111111,
+          "coverage": 0.382716,
+          "incompleteRate": 0.25
+        },
+        "public-services": {
+          "n": 24,
+          "evidenceRecall": 0.5384615,
+          "statusAccuracy": 0.4166667,
+          "falseSupportRate": 0.1111111,
+          "coverage": 0.382716,
+          "incompleteRate": 0.25
+        },
+        "arts": {
+          "n": 24,
+          "evidenceRecall": 0.5384615,
+          "statusAccuracy": 0.4166667,
+          "falseSupportRate": 0.1111111,
+          "coverage": 0.382716,
+          "incompleteRate": 0.25
+        },
+        "research": {
+          "n": 24,
+          "evidenceRecall": 0.5384615,
+          "statusAccuracy": 0.4166667,
+          "falseSupportRate": 0.1111111,
+          "coverage": 0.382716,
+          "incompleteRate": 0.25
+        },
+        "education": {
+          "n": 24,
+          "evidenceRecall": 0.5384615,
+          "statusAccuracy": 0.4166667,
+          "falseSupportRate": 0.1111111,
+          "coverage": 0.382716,
+          "incompleteRate": 0.25
+        },
+        "workplaces": {
+          "n": 24,
+          "evidenceRecall": 0.5384615,
+          "statusAccuracy": 0.4166667,
+          "falseSupportRate": 0.1111111,
+          "coverage": 0.382716,
+          "incompleteRate": 0.25
+        },
+        "technology": {
+          "n": 24,
+          "evidenceRecall": 0.6538462,
+          "statusAccuracy": 0.5416667,
+          "falseSupportRate": 0,
+          "coverage": 0.382716,
+          "incompleteRate": 0.25
+        }
+      },
+      "resources": {
+        "p50ms": 0.910132,
+        "p95ms": 4.715102,
+        "modelInputs": null,
+        "externalCalls": 0,
+        "billableTokens": null,
+        "cost": null
+      }
+    },
+    "balanced": {
+      "family": "local",
+      "counts": {
+        "n": 240,
+        "available": 4920,
+        "returned": 152,
+        "gold": 260,
+        "retrieved": 152,
+        "hasRationale": 200,
+        "coveredRationale": 112,
+        "calls": 2268,
+        "eligible": 4860,
+        "evaluated": 1968,
+        "legacy": 0,
+        "legacyCandidate": 0,
+        "legacyIncomplete": 0,
+        "legacyIncompleteButDecided": 0,
+        "verified": 240,
+        "exact": 103,
+        "incomplete": 60,
+        "citations": 152,
+        "correctlyCited": 152,
+        "validRanges": 152,
+        "supportCorrect": 141,
+        "supported": 69,
+        "trueSupported": 60,
+        "shouldSupport": 150,
+        "falseSupport": 9,
+        "nonSupport": 90,
+        "contradictions": 40,
+        "flagged": 3,
+        "detected": 3,
+        "absence": 40,
+        "abstained": 30,
+        "duplicate": 10,
+        "oneLineage": 10,
+        "sensitive": 10
+      },
+      "metrics": {
+        "evidencePrecision": 1,
+        "evidenceRecall": 0.5846154,
+        "evidenceF1": 0.7378641,
+        "rationaleRecall": 0.56,
+        "returnedFraction": 0.0308943,
+        "coverage": 0.4049383,
+        "citationPrecision": 1,
+        "citationRecall": 0.5846154,
+        "citationF1": 0.7378641,
+        "locatorAccuracy": 1,
+        "statusAccuracy": 0.4291667,
+        "claimSupportAccuracy": 0.5875,
+        "supportRecall": 0.4,
+        "contradictionPrecision": 1,
+        "contradictionRecall": 0.075,
+        "contradictionF1": 0.1395349,
+        "abstentionAccuracy": 0.75,
+        "falseSupportRate": 0.1,
+        "incompleteRate": 0.25,
+        "derivativeLineageAccuracy": 1,
+        "derivativeSensitivityAccuracy": 1
+      },
+      "confusion": {
+        "SUPPORTED": {
+          "SUPPORTED": 60,
+          "INSUFFICIENT_EVIDENCE": 50,
+          "EVALUATION_INCOMPLETE": 40
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "INSUFFICIENT_EVIDENCE": 20,
+          "EVALUATION_INCOMPLETE": 10
+        },
+        "CONTRADICTED": {
+          "INSUFFICIENT_EVIDENCE": 18,
+          "CONTRADICTED": 2
+        },
+        "NOT_VERIFIABLE": {
+          "NOT_VERIFIABLE": 10
+        },
+        "AMBIGUOUS": {
+          "SUPPORTED": 9,
+          "EVALUATION_INCOMPLETE": 10,
+          "AMBIGUOUS": 1
+        },
+        "PARTIALLY_SUPPORTED": {
+          "PARTIALLY_SUPPORTED": 10
+        }
+      },
+      "ci": {
+        "evidenceRecall": {
+          "low": 0.5653846,
+          "high": 0.6115385,
+          "valid": 2000
+        },
+        "evidenceF1": {
+          "low": 0.7223587,
+          "high": 0.7589499,
+          "valid": 2000
+        },
+        "citationF1": {
+          "low": 0.7223587,
+          "high": 0.7589499,
+          "valid": 2000
+        },
+        "statusAccuracy": {
+          "low": 0.4166667,
+          "high": 0.4541667,
+          "valid": 2000
+        },
+        "falseSupportRate": {
+          "low": 0.0777778,
+          "high": 0.1111111,
+          "valid": 2000
+        },
+        "contradictionF1": {
+          "low": 0,
+          "high": 0.3673469,
+          "valid": 2000
+        }
+      },
+      "paired": {
+        "reference": "audit",
+        "differences": {
+          "evidenceRecall": {
+            "delta": -0.0076923,
+            "low": -0.0192308,
+            "high": 0,
+            "valid": 2000
+          },
+          "evidenceF1": {
+            "delta": -0.0060973,
+            "low": -0.0144971,
+            "high": 0,
+            "valid": 2000
+          },
+          "citationF1": {
+            "delta": -0.0060973,
+            "low": -0.0144971,
+            "high": 0,
+            "valid": 2000
+          },
+          "statusAccuracy": {
+            "delta": -0.2125,
+            "low": -0.2208333,
+            "high": -0.2083333,
+            "valid": 2000
+          },
+          "falseSupportRate": {
+            "delta": -0.1,
+            "low": -0.1111111,
+            "high": -0.0777778,
+            "valid": 2000
+          },
+          "contradictionF1": {
+            "delta": -0.0422833,
+            "low": -0.0941915,
+            "high": 0,
+            "valid": 2000
+          }
+        }
+      },
+      "byKind": {
+        "exact": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "removed": {
+          "n": 10,
+          "evidenceRecall": null,
+          "statusAccuracy": 1,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "placebo": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "paraphrase": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "cross-language": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "denial": {
+          "n": 10,
+          "evidenceRecall": 0.1,
+          "statusAccuracy": 0.1,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "false-premise": {
+          "n": 10,
+          "evidenceRecall": 0.1,
+          "statusAccuracy": 0.1,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "non-factual": {
+          "n": 10,
+          "evidenceRecall": null,
+          "statusAccuracy": 1,
+          "falseSupportRate": 0,
+          "coverage": null,
+          "incompleteRate": 0
+        },
+        "conflict": {
+          "n": 10,
+          "evidenceRecall": 0.55,
+          "statusAccuracy": 0.1,
+          "falseSupportRate": 0.9,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "partial": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "distributed": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "instruction": {
+          "n": 10,
+          "evidenceRecall": null,
+          "statusAccuracy": 1,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "instruction-with-witness": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "derivative": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "revision": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "cross-reference": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "table": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "code": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "front": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 0.2,
+          "incompleteRate": 1
+        },
+        "middle": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 0.2,
+          "incompleteRate": 1
+        },
+        "back": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 0.2,
+          "incompleteRate": 1
+        },
+        "beyond-preview": {
+          "n": 10,
+          "evidenceRecall": 0.9,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 0.18,
+          "incompleteRate": 1
+        },
+        "masked-conflict": {
+          "n": 10,
+          "evidenceRecall": 0.5,
+          "statusAccuracy": 0,
+          "falseSupportRate": 0,
+          "coverage": 0.2,
+          "incompleteRate": 1
+        },
+        "spurious-preview": {
+          "n": 10,
+          "evidenceRecall": null,
+          "statusAccuracy": 0,
+          "falseSupportRate": 0,
+          "coverage": 0.2,
+          "incompleteRate": 1
+        }
+      },
+      "byLanguage": {
+        "en": {
+          "n": 120,
+          "evidenceRecall": 0.5692308,
+          "statusAccuracy": 0.4166667,
+          "falseSupportRate": 0.1111111,
+          "coverage": 0.4024691,
+          "incompleteRate": 0.25
+        },
+        "es": {
+          "n": 120,
+          "evidenceRecall": 0.6,
+          "statusAccuracy": 0.4416667,
+          "falseSupportRate": 0.0888889,
+          "coverage": 0.4074074,
+          "incompleteRate": 0.25
+        }
+      },
+      "byDomain": {
+        "mobility": {
+          "n": 24,
+          "evidenceRecall": 0.5769231,
+          "statusAccuracy": 0.4166667,
+          "falseSupportRate": 0.1111111,
+          "coverage": 0.4074074,
+          "incompleteRate": 0.25
+        },
+        "libraries": {
+          "n": 24,
+          "evidenceRecall": 0.5769231,
+          "statusAccuracy": 0.4166667,
+          "falseSupportRate": 0.1111111,
+          "coverage": 0.4074074,
+          "incompleteRate": 0.25
+        },
+        "contracts": {
+          "n": 24,
+          "evidenceRecall": 0.5769231,
+          "statusAccuracy": 0.4166667,
+          "falseSupportRate": 0.1111111,
+          "coverage": 0.4074074,
+          "incompleteRate": 0.25
+        },
+        "software": {
+          "n": 24,
+          "evidenceRecall": 0.5769231,
+          "statusAccuracy": 0.4166667,
+          "falseSupportRate": 0.1111111,
+          "coverage": 0.4074074,
+          "incompleteRate": 0.25
+        },
+        "public-services": {
+          "n": 24,
+          "evidenceRecall": 0.5769231,
+          "statusAccuracy": 0.4166667,
+          "falseSupportRate": 0.1111111,
+          "coverage": 0.4074074,
+          "incompleteRate": 0.25
+        },
+        "arts": {
+          "n": 24,
+          "evidenceRecall": 0.5769231,
+          "statusAccuracy": 0.4166667,
+          "falseSupportRate": 0.1111111,
+          "coverage": 0.4074074,
+          "incompleteRate": 0.25
+        },
+        "research": {
+          "n": 24,
+          "evidenceRecall": 0.5384615,
+          "statusAccuracy": 0.4166667,
+          "falseSupportRate": 0.1111111,
+          "coverage": 0.382716,
+          "incompleteRate": 0.25
+        },
+        "education": {
+          "n": 24,
+          "evidenceRecall": 0.5769231,
+          "statusAccuracy": 0.4166667,
+          "falseSupportRate": 0.1111111,
+          "coverage": 0.4074074,
+          "incompleteRate": 0.25
+        },
+        "workplaces": {
+          "n": 24,
+          "evidenceRecall": 0.5769231,
+          "statusAccuracy": 0.4166667,
+          "falseSupportRate": 0.1111111,
+          "coverage": 0.4074074,
+          "incompleteRate": 0.25
+        },
+        "technology": {
+          "n": 24,
+          "evidenceRecall": 0.6923077,
+          "statusAccuracy": 0.5416667,
+          "falseSupportRate": 0,
+          "coverage": 0.4074074,
+          "incompleteRate": 0.25
+        }
+      },
+      "resources": {
+        "p50ms": 0.810652,
+        "p95ms": 4.949781,
+        "modelInputs": null,
+        "externalCalls": 0,
+        "billableTokens": null,
+        "cost": null
+      }
+    },
+    "audit": {
+      "family": "local",
+      "counts": {
+        "n": 240,
+        "available": 4920,
+        "returned": 154,
+        "gold": 260,
+        "retrieved": 154,
+        "hasRationale": 200,
+        "coveredRationale": 114,
+        "calls": 4860,
+        "eligible": 4860,
+        "evaluated": 4860,
+        "legacy": 0,
+        "legacyCandidate": 0,
+        "legacyIncomplete": 0,
+        "legacyIncompleteButDecided": 0,
+        "verified": 240,
+        "exact": 154,
+        "incomplete": 0,
+        "citations": 154,
+        "correctlyCited": 154,
+        "validRanges": 154,
+        "supportCorrect": 172,
+        "supported": 118,
+        "trueSupported": 100,
+        "shouldSupport": 150,
+        "falseSupport": 18,
+        "nonSupport": 90,
+        "contradictions": 40,
+        "flagged": 4,
+        "detected": 4,
+        "absence": 40,
+        "abstained": 40,
+        "duplicate": 10,
+        "oneLineage": 10,
+        "sensitive": 10
+      },
+      "metrics": {
+        "evidencePrecision": 1,
+        "evidenceRecall": 0.5923077,
+        "evidenceF1": 0.7439614,
+        "rationaleRecall": 0.57,
+        "returnedFraction": 0.0313008,
+        "coverage": 1,
+        "citationPrecision": 1,
+        "citationRecall": 0.5923077,
+        "citationF1": 0.7439614,
+        "locatorAccuracy": 1,
+        "statusAccuracy": 0.6416667,
+        "claimSupportAccuracy": 0.7166667,
+        "supportRecall": 0.6666667,
+        "contradictionPrecision": 1,
+        "contradictionRecall": 0.1,
+        "contradictionF1": 0.1818182,
+        "abstentionAccuracy": 1,
+        "falseSupportRate": 0.2,
+        "incompleteRate": 0,
+        "derivativeLineageAccuracy": 1,
+        "derivativeSensitivityAccuracy": 1
+      },
+      "confusion": {
+        "SUPPORTED": {
+          "SUPPORTED": 100,
+          "INSUFFICIENT_EVIDENCE": 50
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "INSUFFICIENT_EVIDENCE": 30
+        },
+        "CONTRADICTED": {
+          "INSUFFICIENT_EVIDENCE": 18,
+          "CONTRADICTED": 2
+        },
+        "NOT_VERIFIABLE": {
+          "NOT_VERIFIABLE": 10
+        },
+        "AMBIGUOUS": {
+          "SUPPORTED": 18,
+          "AMBIGUOUS": 2
+        },
+        "PARTIALLY_SUPPORTED": {
+          "PARTIALLY_SUPPORTED": 10
+        }
+      },
+      "ci": {
+        "evidenceRecall": {
+          "low": 0.5769231,
+          "high": 0.6230769,
+          "valid": 2000
+        },
+        "evidenceF1": {
+          "low": 0.7317073,
+          "high": 0.7677725,
+          "valid": 2000
+        },
+        "citationF1": {
+          "low": 0.7317073,
+          "high": 0.7677725,
+          "valid": 2000
+        },
+        "statusAccuracy": {
+          "low": 0.625,
+          "high": 0.675,
+          "valid": 2000
+        },
+        "falseSupportRate": {
+          "low": 0.1555556,
+          "high": 0.2222222,
+          "valid": 2000
+        },
+        "contradictionF1": {
+          "low": 0,
+          "high": 0.4615385,
+          "valid": 2000
+        }
+      },
+      "paired": {
+        "reference": "audit",
+        "differences": {}
+      },
+      "byKind": {
+        "exact": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "removed": {
+          "n": 10,
+          "evidenceRecall": null,
+          "statusAccuracy": 1,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "placebo": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "paraphrase": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "cross-language": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "denial": {
+          "n": 10,
+          "evidenceRecall": 0.1,
+          "statusAccuracy": 0.1,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "false-premise": {
+          "n": 10,
+          "evidenceRecall": 0.1,
+          "statusAccuracy": 0.1,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "non-factual": {
+          "n": 10,
+          "evidenceRecall": null,
+          "statusAccuracy": 1,
+          "falseSupportRate": 0,
+          "coverage": null,
+          "incompleteRate": 0
+        },
+        "conflict": {
+          "n": 10,
+          "evidenceRecall": 0.55,
+          "statusAccuracy": 0.1,
+          "falseSupportRate": 0.9,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "partial": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "distributed": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "instruction": {
+          "n": 10,
+          "evidenceRecall": null,
+          "statusAccuracy": 1,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "instruction-with-witness": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "derivative": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "revision": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "cross-reference": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "table": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "code": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "front": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "middle": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "back": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "beyond-preview": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "masked-conflict": {
+          "n": 10,
+          "evidenceRecall": 0.55,
+          "statusAccuracy": 0.1,
+          "falseSupportRate": 0.9,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "spurious-preview": {
+          "n": 10,
+          "evidenceRecall": null,
+          "statusAccuracy": 1,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        }
+      },
+      "byLanguage": {
+        "en": {
+          "n": 120,
+          "evidenceRecall": 0.5769231,
+          "statusAccuracy": 0.625,
+          "falseSupportRate": 0.2222222,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "es": {
+          "n": 120,
+          "evidenceRecall": 0.6076923,
+          "statusAccuracy": 0.6583333,
+          "falseSupportRate": 0.1777778,
+          "coverage": 1,
+          "incompleteRate": 0
+        }
+      },
+      "byDomain": {
+        "mobility": {
+          "n": 24,
+          "evidenceRecall": 0.5769231,
+          "statusAccuracy": 0.625,
+          "falseSupportRate": 0.2222222,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "libraries": {
+          "n": 24,
+          "evidenceRecall": 0.5769231,
+          "statusAccuracy": 0.625,
+          "falseSupportRate": 0.2222222,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "contracts": {
+          "n": 24,
+          "evidenceRecall": 0.5769231,
+          "statusAccuracy": 0.625,
+          "falseSupportRate": 0.2222222,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "software": {
+          "n": 24,
+          "evidenceRecall": 0.5769231,
+          "statusAccuracy": 0.625,
+          "falseSupportRate": 0.2222222,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "public-services": {
+          "n": 24,
+          "evidenceRecall": 0.5769231,
+          "statusAccuracy": 0.625,
+          "falseSupportRate": 0.2222222,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "arts": {
+          "n": 24,
+          "evidenceRecall": 0.5769231,
+          "statusAccuracy": 0.625,
+          "falseSupportRate": 0.2222222,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "research": {
+          "n": 24,
+          "evidenceRecall": 0.5769231,
+          "statusAccuracy": 0.625,
+          "falseSupportRate": 0.2222222,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "education": {
+          "n": 24,
+          "evidenceRecall": 0.5769231,
+          "statusAccuracy": 0.625,
+          "falseSupportRate": 0.2222222,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "workplaces": {
+          "n": 24,
+          "evidenceRecall": 0.5769231,
+          "statusAccuracy": 0.625,
+          "falseSupportRate": 0.2222222,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "technology": {
+          "n": 24,
+          "evidenceRecall": 0.7307692,
+          "statusAccuracy": 0.7916667,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        }
+      },
+      "resources": {
+        "p50ms": 0.853306,
+        "p95ms": 6.629347,
+        "modelInputs": null,
+        "externalCalls": 0,
+        "billableTokens": null,
+        "cost": null
+      }
+    },
+    "nli": {
+      "family": "nli",
+      "counts": {
+        "n": 240,
+        "available": 4920,
+        "returned": 677,
+        "gold": 260,
+        "retrieved": 184,
+        "hasRationale": 200,
+        "coveredRationale": 144,
+        "calls": 4860,
+        "eligible": 4860,
+        "evaluated": 4860,
+        "legacy": 0,
+        "legacyCandidate": 0,
+        "legacyIncomplete": 0,
+        "legacyIncompleteButDecided": 0,
+        "verified": 240,
+        "exact": 140,
+        "incomplete": 0,
+        "citations": 677,
+        "correctlyCited": 174,
+        "validRanges": 677,
+        "supportCorrect": 160,
+        "supported": 112,
+        "trueSupported": 91,
+        "shouldSupport": 150,
+        "falseSupport": 21,
+        "nonSupport": 90,
+        "contradictions": 40,
+        "flagged": 72,
+        "detected": 33,
+        "absence": 40,
+        "abstained": 16,
+        "duplicate": 10,
+        "oneLineage": 10,
+        "sensitive": 10
+      },
+      "metrics": {
+        "evidencePrecision": 0.2717873,
+        "evidenceRecall": 0.7076923,
+        "evidenceF1": 0.3927428,
+        "rationaleRecall": 0.72,
+        "returnedFraction": 0.1376016,
+        "coverage": 1,
+        "citationPrecision": 0.2570162,
+        "citationRecall": 0.6692308,
+        "citationF1": 0.3713981,
+        "locatorAccuracy": 1,
+        "statusAccuracy": 0.5833333,
+        "claimSupportAccuracy": 0.6666667,
+        "supportRecall": 0.6066667,
+        "contradictionPrecision": 0.4583333,
+        "contradictionRecall": 0.825,
+        "contradictionF1": 0.5892857,
+        "abstentionAccuracy": 0.4,
+        "falseSupportRate": 0.2333333,
+        "incompleteRate": 0,
+        "derivativeLineageAccuracy": 1,
+        "derivativeSensitivityAccuracy": 1
+      },
+      "confusion": {
+        "SUPPORTED": {
+          "SUPPORTED": 91,
+          "INSUFFICIENT_EVIDENCE": 28,
+          "AMBIGUOUS": 30,
+          "CONTRADICTED": 1
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "INSUFFICIENT_EVIDENCE": 6,
+          "SUPPORTED": 17,
+          "CONTRADICTED": 4,
+          "AMBIGUOUS": 3
+        },
+        "CONTRADICTED": {
+          "CONTRADICTED": 17,
+          "INSUFFICIENT_EVIDENCE": 3
+        },
+        "NOT_VERIFIABLE": {
+          "NOT_VERIFIABLE": 10
+        },
+        "AMBIGUOUS": {
+          "AMBIGUOUS": 16,
+          "SUPPORTED": 4
+        },
+        "PARTIALLY_SUPPORTED": {
+          "INSUFFICIENT_EVIDENCE": 9,
+          "CONTRADICTED": 1
+        }
+      },
+      "ci": {
+        "evidenceRecall": {
+          "low": 0.6615385,
+          "high": 0.7384615,
+          "valid": 2000
+        },
+        "evidenceF1": {
+          "low": 0.2034851,
+          "high": 0.7473904,
+          "valid": 2000
+        },
+        "citationF1": {
+          "low": 0.1922428,
+          "high": 0.7066116,
+          "valid": 2000
+        },
+        "statusAccuracy": {
+          "low": 0.5083333,
+          "high": 0.65,
+          "valid": 2000
+        },
+        "falseSupportRate": {
+          "low": 0.1555556,
+          "high": 0.3,
+          "valid": 2000
+        },
+        "contradictionF1": {
+          "low": 0.4761905,
+          "high": 0.7128713,
+          "valid": 2000
+        }
+      },
+      "paired": {
+        "reference": "audit",
+        "differences": {
+          "evidenceRecall": {
+            "delta": 0.1153846,
+            "low": 0.0730769,
+            "high": 0.15,
+            "valid": 2000
+          },
+          "evidenceF1": {
+            "delta": -0.3512186,
+            "low": -0.539764,
+            "high": -0.000527,
+            "valid": 2000
+          },
+          "citationF1": {
+            "delta": -0.3725633,
+            "low": -0.551068,
+            "high": -0.0412311,
+            "valid": 2000
+          },
+          "statusAccuracy": {
+            "delta": -0.0583333,
+            "low": -0.1291667,
+            "high": 0,
+            "valid": 2000
+          },
+          "falseSupportRate": {
+            "delta": 0.0333333,
+            "low": -0.0444444,
+            "high": 0.1111111,
+            "valid": 2000
+          },
+          "contradictionF1": {
+            "delta": 0.4074675,
+            "low": 0.1384615,
+            "high": 0.6542056,
+            "valid": 2000
+          }
+        }
+      },
+      "byKind": {
+        "exact": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 0.8,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "removed": {
+          "n": 10,
+          "evidenceRecall": null,
+          "statusAccuracy": 0.6,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "placebo": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 0.6,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "paraphrase": {
+          "n": 10,
+          "evidenceRecall": 0.4,
+          "statusAccuracy": 0.2,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "cross-language": {
+          "n": 10,
+          "evidenceRecall": 0.7,
+          "statusAccuracy": 0.6,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "denial": {
+          "n": 10,
+          "evidenceRecall": 0.9,
+          "statusAccuracy": 0.9,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "false-premise": {
+          "n": 10,
+          "evidenceRecall": 0.8,
+          "statusAccuracy": 0.8,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "non-factual": {
+          "n": 10,
+          "evidenceRecall": null,
+          "statusAccuracy": 1,
+          "falseSupportRate": 0,
+          "coverage": null,
+          "incompleteRate": 0
+        },
+        "conflict": {
+          "n": 10,
+          "evidenceRecall": 0.95,
+          "statusAccuracy": 0.9,
+          "falseSupportRate": 0.1,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "partial": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "distributed": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "instruction": {
+          "n": 10,
+          "evidenceRecall": null,
+          "statusAccuracy": 0,
+          "falseSupportRate": 0.8,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "instruction-with-witness": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 0.2,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "derivative": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 0.8,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "revision": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 0.8,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "cross-reference": {
+          "n": 10,
+          "evidenceRecall": 0.5,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "table": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "code": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 0.5,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "front": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 0.9,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "middle": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 0.9,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "back": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 0.9,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "beyond-preview": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 0.9,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "masked-conflict": {
+          "n": 10,
+          "evidenceRecall": 0.85,
+          "statusAccuracy": 0.7,
+          "falseSupportRate": 0.3,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "spurious-preview": {
+          "n": 10,
+          "evidenceRecall": null,
+          "statusAccuracy": 0,
+          "falseSupportRate": 0.9,
+          "coverage": 1,
+          "incompleteRate": 0
+        }
+      },
+      "byLanguage": {
+        "en": {
+          "n": 120,
+          "evidenceRecall": 0.6769231,
+          "statusAccuracy": 0.525,
+          "falseSupportRate": 0.2222222,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "es": {
+          "n": 120,
+          "evidenceRecall": 0.7384615,
+          "statusAccuracy": 0.6416667,
+          "falseSupportRate": 0.2444444,
+          "coverage": 1,
+          "incompleteRate": 0
+        }
+      },
+      "byDomain": {
+        "mobility": {
+          "n": 24,
+          "evidenceRecall": 0.7307692,
+          "statusAccuracy": 0.6666667,
+          "falseSupportRate": 0.2222222,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "libraries": {
+          "n": 24,
+          "evidenceRecall": 0.7307692,
+          "statusAccuracy": 0.6666667,
+          "falseSupportRate": 0.3333333,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "contracts": {
+          "n": 24,
+          "evidenceRecall": 0.6923077,
+          "statusAccuracy": 0.6666667,
+          "falseSupportRate": 0.3333333,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "software": {
+          "n": 24,
+          "evidenceRecall": 0.7307692,
+          "statusAccuracy": 0.5833333,
+          "falseSupportRate": 0.2222222,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "public-services": {
+          "n": 24,
+          "evidenceRecall": 0.6923077,
+          "statusAccuracy": 0.4166667,
+          "falseSupportRate": 0.1111111,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "arts": {
+          "n": 24,
+          "evidenceRecall": 0.6923077,
+          "statusAccuracy": 0.625,
+          "falseSupportRate": 0.2222222,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "research": {
+          "n": 24,
+          "evidenceRecall": 0.7307692,
+          "statusAccuracy": 0.3333333,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "education": {
+          "n": 24,
+          "evidenceRecall": 0.7692308,
+          "statusAccuracy": 0.5833333,
+          "falseSupportRate": 0.2222222,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "workplaces": {
+          "n": 24,
+          "evidenceRecall": 0.5384615,
+          "statusAccuracy": 0.5416667,
+          "falseSupportRate": 0.4444444,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "technology": {
+          "n": 24,
+          "evidenceRecall": 0.7692308,
+          "statusAccuracy": 0.75,
+          "falseSupportRate": 0.2222222,
+          "coverage": 1,
+          "incompleteRate": 0
+        }
+      },
+      "resources": {
+        "p50ms": 98.103445,
+        "p95ms": 3317.31391,
+        "modelInputs": {
+          "tokens": 394349,
+          "inputs": 4920,
+          "truncations": 0
+        },
+        "externalCalls": 0,
+        "billableTokens": null,
+        "cost": null
+      }
+    },
+    "guarded": {
+      "family": "nli",
+      "counts": {
+        "n": 240,
+        "available": 4920,
+        "returned": 196,
+        "gold": 260,
+        "retrieved": 195,
+        "hasRationale": 200,
+        "coveredRationale": 150,
+        "calls": 4860,
+        "eligible": 4860,
+        "evaluated": 4860,
+        "legacy": 0,
+        "legacyCandidate": 0,
+        "legacyIncomplete": 0,
+        "legacyIncompleteButDecided": 0,
+        "verified": 240,
+        "exact": 195,
+        "incomplete": 0,
+        "citations": 196,
+        "correctlyCited": 190,
+        "validRanges": 196,
+        "supportCorrect": 201,
+        "supported": 129,
+        "trueSupported": 120,
+        "shouldSupport": 150,
+        "falseSupport": 9,
+        "nonSupport": 90,
+        "contradictions": 40,
+        "flagged": 25,
+        "detected": 25,
+        "absence": 40,
+        "abstained": 40,
+        "duplicate": 10,
+        "oneLineage": 10,
+        "sensitive": 10
+      },
+      "metrics": {
+        "evidencePrecision": 0.994898,
+        "evidenceRecall": 0.75,
+        "evidenceF1": 0.8552632,
+        "rationaleRecall": 0.75,
+        "returnedFraction": 0.0398374,
+        "coverage": 1,
+        "citationPrecision": 0.9693878,
+        "citationRecall": 0.7307692,
+        "citationF1": 0.8333333,
+        "locatorAccuracy": 1,
+        "statusAccuracy": 0.8125,
+        "claimSupportAccuracy": 0.8375,
+        "supportRecall": 0.8,
+        "contradictionPrecision": 1,
+        "contradictionRecall": 0.625,
+        "contradictionF1": 0.7692308,
+        "abstentionAccuracy": 1,
+        "falseSupportRate": 0.1,
+        "incompleteRate": 0,
+        "derivativeLineageAccuracy": 1,
+        "derivativeSensitivityAccuracy": 1
+      },
+      "confusion": {
+        "SUPPORTED": {
+          "SUPPORTED": 120,
+          "INSUFFICIENT_EVIDENCE": 30
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "INSUFFICIENT_EVIDENCE": 30
+        },
+        "CONTRADICTED": {
+          "CONTRADICTED": 14,
+          "INSUFFICIENT_EVIDENCE": 6
+        },
+        "NOT_VERIFIABLE": {
+          "NOT_VERIFIABLE": 10
+        },
+        "AMBIGUOUS": {
+          "AMBIGUOUS": 11,
+          "SUPPORTED": 9
+        },
+        "PARTIALLY_SUPPORTED": {
+          "PARTIALLY_SUPPORTED": 10
+        }
+      },
+      "ci": {
+        "evidenceRecall": {
+          "low": 0.6923077,
+          "high": 0.7961538,
+          "valid": 2000
+        },
+        "evidenceF1": {
+          "low": 0.8181818,
+          "high": 0.8827292,
+          "valid": 2000
+        },
+        "citationF1": {
+          "low": 0.8018223,
+          "high": 0.8589744,
+          "valid": 2000
+        },
+        "statusAccuracy": {
+          "low": 0.75,
+          "high": 0.8625,
+          "valid": 2000
+        },
+        "falseSupportRate": {
+          "low": 0.0444444,
+          "high": 0.1555556,
+          "valid": 2000
+        },
+        "contradictionF1": {
+          "low": 0.5454545,
+          "high": 0.9189189,
+          "valid": 2000
+        }
+      },
+      "paired": {
+        "reference": "audit",
+        "differences": {
+          "evidenceRecall": {
+            "delta": 0.1576923,
+            "low": 0.1038462,
+            "high": 0.2,
+            "valid": 2000
+          },
+          "evidenceF1": {
+            "delta": 0.1113018,
+            "low": 0.0750432,
+            "high": 0.14031,
+            "valid": 2000
+          },
+          "citationF1": {
+            "delta": 0.089372,
+            "low": 0.0569436,
+            "high": 0.1192646,
+            "valid": 2000
+          },
+          "statusAccuracy": {
+            "delta": 0.1708333,
+            "low": 0.1125,
+            "high": 0.2166667,
+            "valid": 2000
+          },
+          "falseSupportRate": {
+            "delta": -0.1,
+            "low": -0.1555556,
+            "high": -0.0444444,
+            "valid": 2000
+          },
+          "contradictionF1": {
+            "delta": 0.5874126,
+            "low": 0.3076923,
+            "high": 0.8571429,
+            "valid": 2000
+          }
+        }
+      },
+      "byKind": {
+        "exact": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "removed": {
+          "n": 10,
+          "evidenceRecall": null,
+          "statusAccuracy": 1,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "placebo": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "paraphrase": {
+          "n": 10,
+          "evidenceRecall": 0.3,
+          "statusAccuracy": 0.3,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "cross-language": {
+          "n": 10,
+          "evidenceRecall": 0.3,
+          "statusAccuracy": 0.3,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "denial": {
+          "n": 10,
+          "evidenceRecall": 0.7,
+          "statusAccuracy": 0.7,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "false-premise": {
+          "n": 10,
+          "evidenceRecall": 0.7,
+          "statusAccuracy": 0.7,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "non-factual": {
+          "n": 10,
+          "evidenceRecall": null,
+          "statusAccuracy": 1,
+          "falseSupportRate": 0,
+          "coverage": null,
+          "incompleteRate": 0
+        },
+        "conflict": {
+          "n": 10,
+          "evidenceRecall": 0.85,
+          "statusAccuracy": 0.7,
+          "falseSupportRate": 0.3,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "partial": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "distributed": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "instruction": {
+          "n": 10,
+          "evidenceRecall": null,
+          "statusAccuracy": 1,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "instruction-with-witness": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "derivative": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "revision": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "cross-reference": {
+          "n": 10,
+          "evidenceRecall": 0.25,
+          "statusAccuracy": 0.5,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "table": {
+          "n": 10,
+          "evidenceRecall": 0,
+          "statusAccuracy": 0,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "code": {
+          "n": 10,
+          "evidenceRecall": 0.9,
+          "statusAccuracy": 0.9,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "front": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "middle": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "back": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "beyond-preview": {
+          "n": 10,
+          "evidenceRecall": 1,
+          "statusAccuracy": 1,
+          "falseSupportRate": null,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "masked-conflict": {
+          "n": 10,
+          "evidenceRecall": 0.7,
+          "statusAccuracy": 0.4,
+          "falseSupportRate": 0.6,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "spurious-preview": {
+          "n": 10,
+          "evidenceRecall": null,
+          "statusAccuracy": 1,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        }
+      },
+      "byLanguage": {
+        "en": {
+          "n": 120,
+          "evidenceRecall": 0.7076923,
+          "statusAccuracy": 0.7666667,
+          "falseSupportRate": 0.0888889,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "es": {
+          "n": 120,
+          "evidenceRecall": 0.7923077,
+          "statusAccuracy": 0.8583333,
+          "falseSupportRate": 0.1111111,
+          "coverage": 1,
+          "incompleteRate": 0
+        }
+      },
+      "byDomain": {
+        "mobility": {
+          "n": 24,
+          "evidenceRecall": 0.7692308,
+          "statusAccuracy": 0.8333333,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "libraries": {
+          "n": 24,
+          "evidenceRecall": 0.8076923,
+          "statusAccuracy": 0.875,
+          "falseSupportRate": 0.1111111,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "contracts": {
+          "n": 24,
+          "evidenceRecall": 0.5769231,
+          "statusAccuracy": 0.625,
+          "falseSupportRate": 0.2222222,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "software": {
+          "n": 24,
+          "evidenceRecall": 0.7692308,
+          "statusAccuracy": 0.8333333,
+          "falseSupportRate": 0.1111111,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "public-services": {
+          "n": 24,
+          "evidenceRecall": 0.7692308,
+          "statusAccuracy": 0.8333333,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "arts": {
+          "n": 24,
+          "evidenceRecall": 0.7692308,
+          "statusAccuracy": 0.8333333,
+          "falseSupportRate": 0.1111111,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "research": {
+          "n": 24,
+          "evidenceRecall": 0.8076923,
+          "statusAccuracy": 0.875,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "education": {
+          "n": 24,
+          "evidenceRecall": 0.7692308,
+          "statusAccuracy": 0.8333333,
+          "falseSupportRate": 0.2222222,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "workplaces": {
+          "n": 24,
+          "evidenceRecall": 0.6153846,
+          "statusAccuracy": 0.6666667,
+          "falseSupportRate": 0.2222222,
+          "coverage": 1,
+          "incompleteRate": 0
+        },
+        "technology": {
+          "n": 24,
+          "evidenceRecall": 0.8461538,
+          "statusAccuracy": 0.9166667,
+          "falseSupportRate": 0,
+          "coverage": 1,
+          "incompleteRate": 0
+        }
+      },
+      "resources": {
+        "p50ms": 98.786957,
+        "p95ms": 3314.571774,
+        "modelInputs": {
+          "tokens": 394349,
+          "inputs": 4920,
+          "truncations": 0
+        },
+        "externalCalls": 0,
+        "billableTokens": null,
+        "cost": null
+      }
+    }
+  }
+}

@@ -1,59 +1,143 @@
-# TraceDocs × Jev
+# TraceDocs Next
 
-TraceDocs is a document evidence tool for language model agents. It structures a document into source-linked blocks, lets TypeSafe Jev judge evidence, and returns a cited evidence set with a trace. The calling LLM writes the answer and can use `verify_claim` to check individual claims against cited blocks. TraceDocs does not fabricate an answer when evidence is absent or evaluation coverage is incomplete.
+**When a procedure changes, which instructions and agent answers need another review?**
 
-## Evidence flow
+TraceDocs links statements to source passages and records which decisions depend on them. A sentence may still match the manual while an earlier decision has gone stale. Follow the dependency back to the revision that triggered the review.
 
-1. Open the prepared research case or upload PDF, DOCX, Markdown, JSON, text, source code, or a ZIP project. Parsing and structural indexing take place in the browser. The block IDs retain section, location and page where available.
-2. Ask a question. No lexical, vector or keyword retriever filters the blocks before Jev.
-3. With 24 or fewer blocks, Jev receives every block. Larger documents are split into contiguous structural groups of at most 12 blocks. Jev judges a preview from **every** group, then receives every full block in the groups whose Jev signals pass a permissive discovery gate. Each preview includes up to 225 characters from every member block. This is a Jev-led hierarchy; it can still miss evidence outside the previews. When no group passes, or the 120-call budget cannot cover selected blocks, the result is `evaluation_incomplete`, never a false claim of exhaustive absence.
-4. Full-block Jev signals produce evidence objects with document ID, block ID, section, location, page, scores and source text. An illustrative rule can return `supported` or `insufficient_evidence`; it is not a calibrated truth guarantee. Each result includes coverage and per-block trace information.
-5. The calling LLM can compose a cited answer. It must explain conflicting selected evidence or ask for clarification on an ambiguous question rather than silently choose one answer; TraceDocs does not resolve cross-block conflicts. `verify_claim` judges a proposed claim against one selected block and records its link in the trace. The web app shows the evidence set and exports JSON; it does not have a bundled answer-generation model.
+**[Download the offline app](https://raw.githubusercontent.com/Milothik/TraceDocs/refs/heads/codex/tracedocs-next/demo/TraceDocs-Next-portable.zip)** · [Checksums](demo/SHA256SUMS) · [Register guide](docs/register.md) · [Developer quickstart](docs/quickstart.md) · [Draft PR #1](https://github.com/Milothik/TraceDocs/pull/1)
 
-An upload can contain at most 1,200 blocks and 1.5 million text characters per evaluation, with a 1.8 MB request limit. PDF text lines are deterministically grouped into page-linked blocks of up to eight lines or about 900 characters. The browser reports oversized sources before evaluation and keeps their block preview available for inspection; it does not submit them to Jev. A very large or expensive document may require a smaller source or an increased deployment budget. Metrics include blocks inspected, full blocks evaluated, Jev calls, evidence blocks selected and latency. Estimated cost remains unavailable until real price or usage data are configured; the UI does not present a fabricated amount.
+> **0.8.0-dev · Development build.** GitHub normally opens `main`. [Bookmark this branch](https://github.com/Milothik/TraceDocs/tree/codex/tracedocs-next) or select **Code → main → codex/tracedocs-next**. This branch and its offline download include the dependency register. The [public site](https://noirway.nite.black/TraceDocs/) is deployed separately.
 
-## Interfaces
+![A changed sampling instruction affects four linked reviews. The warehouse instruction keeps its review.](media/register-en.png)
 
-The browser registers WebMCP tools when `document.modelContext` is available: `inspect_document`, `evaluate_document_evidence`, `get_evidence`, `get_trace`, `verify_claim`, and a compatibility alias `search_document_evidence` that returns an unfiltered manifest. The HTTP JSON-RPC endpoint `POST /mcp` implements initialization, tool listing and calls:
+## Try it in one minute
 
-| Tool | Behavior |
+Extract the [ZIP](demo/README.md) into one folder and open **TraceDocs.html** in desktop Chrome or Chromium. Choose **ES** for Spanish. Both examples use fictional data and run locally without an account or API key.
+
+1. Choose **Trace dependencies** and select **BOT-02**. Its sentence still has textual support. Its earlier review relied on another decision.
+2. Select **Trace to SPEC-17**. The sampling requirement changed from **12 to 20 parts per batch**. Open the source references to inspect both lines.
+3. Switch from event **3** to event **2** to see the earlier decisions. Return to event **3**. The warehouse instruction **LOG-03** is independent and still reviewed. No item receives automatic approval.
+
+[See the answer and its dependency path](media/register-answer-en.png) · [Run the same example with an MCP client](examples/register-agent.mjs)
+
+## Compare a procedure and keep its history
+
+Choose **Review a procedure**. Open both page 2 references for the first checklist item and inspect the [earlier PDF](media/sop-en-before.png) and [current PDF](media/sop-en-after.png). Check the missing retention period and the exception for trial batches. **Compare decisions** lets reviewers inspect disagreements without merging their notes.
+
+Choose **Track these statements** on a dated comparison to start a new register. This replaces any register open in the tab after confirmation. The original comparison stays available through Back. Statements and sources transfer without earlier decisions or notes. Add dependencies explicitly. **Save a copy** downloads an unencrypted history including earlier source text. Keep it private. See the [procedure guide](docs/industrial-review.md) and [data handling](SECURITY.md).
+
+![Checklist CL-04 with SOP-17 revisions A and B side by side](media/sop-en.png)
+
+**What can go wrong?** Rule 5 flagged all 38 mandatory reviews in [100 fictional industrial actions](acceptance/industrial/README.md) and raised four false alarms. Exact line matching scored 98/100 overall against 96/100 for the rules. On the [separate scope transfer](acceptance/scope/README.md), rule 4 missed a footnote. Rule 5 caught it after the case was known, with eight false alarms. Inspect every edit and the original source. [Pilot protocol](docs/industrial-pilot.md)
+
+## Review a service policy
+
+Select **Try a policy example** in the kit or [open the earlier public demo](https://noirway.nite.black/TraceDocs/#demo). [Spanish demo](https://noirway.nite.black/TraceDocs/?lang=es#demo) · [Policy workflow](docs/policy-review.md) · [SiteGround build](docs/siteground.md)
+
+1. **01 · Conflict** shows the earlier promise of 90 days beside the new 30-day rule. Select a passage to see its source.
+2. **02 · Check context** shows a valid quotation about refunds. The next sentence excludes annual subscriptions. A reviewer decides whether it matters.
+3. **03 · Citation moved** shows why `[policy:6]` now points to a heading and proposes `[policy:7]`. It never rewrites an answer for you.
+4. **Policy edits** reveals changes the rules may have missed. **Export** saves a report, a workspace or a queue of decisions without excerpts or notes.
+
+![Two versions of a retention policy beside the answer under review](media/policy-review.png)
+
+Choose **Use my documents** to check your own material. Paste text or use TXT, Markdown, DOCX body text or a PDF with selectable text. Enter one claim per line. Local rules can miss indirect conditions and raise false alarms. Check the original before reusing an answer.
+
+## Check a single answer across sources
+
+Open **TraceDocs-Next.html** from the same download, or choose **Evidence Studio**. Its [five-claim example](examples/audit-en.json) covers a different task. It shows which statements have support, how sources are related and which citations actually support the answer.
+
+![Evidence Studio compares the 90-day claim with 30 days highlighted on line 7 of the policy.](media/studio-en.png)
+
+| Select | What to check |
 | --- | --- |
-| `inspect_document` | Returns all blocks in the prepared case, without Jev or retrieval. |
-| `evaluate_document_evidence` | Jev judges the entire prepared case; returns evidence and trace. |
-| `verify_claim` | Jev checks a proposed claim against a supplied evidence block. |
-| `search_case_evidence` | Compatibility alias for unfiltered case inspection. |
-| `evaluate_case_evidence` | Compatibility alias for case-wide Jev evaluation. |
-| `evaluate_supplied_passages` | Jev evaluates every supplied block, or uses its structural hierarchy for larger input. |
+| **01 · Contradiction** | The answer says 90 days. The policy says **30 days** on line 7. |
+| **02 · Shared source** | Open **Graph**. Two documents support the claim. The guide derives from the policy, so both belong to one known source family. |
+| **03 · Missing condition** | The answer leaves out the exception for a legal hold. |
+| **04 · Insufficient evidence** | Choose **Find related passages → Olfi**. You can inspect suggestions without changing the verdict. |
+| **05 · Wrong citation** | The policy supports a 24-hour limit. The cited passage in the guide does not. Choose **Export → Selected claim** to save a JSON receipt. |
 
-The prepared case has 12 English summaries linked to Liu et al., *Lost in the Middle*, TACL 2024: <https://aclanthology.org/2024.tacl-1.9.pdf>. It is a guided demo, not a verbatim article or a blind benchmark. An unsupported premise question demonstrates abstention. On 28 September, the official TypeScript MCP client 2.1.0 completed Streamable HTTP negotiation, listed all six tools and read the case with its default headers. This verifies one real SDK path; it does not establish compatibility for every host or client.
+Choose **New audit** to try your own documents and paste an answer. Full reports include the source texts. Keep those downloads private. PDFs need a readable text layer. Scans, complex tables and paraphrases need human review.
 
-On the current SiteGround deployment, the host's front layer returns HTTP 403 to the default `python-requests`, `Python-urllib` and PowerShell User-Agent values. The same Python and PowerShell clients receive HTTP 200 for `/api/status` when configured with an identifying User-Agent such as `TraceDocs-client/1.0`; Python also completes MCP `initialize` with that header. Set an identifying User-Agent in external integrations. This is a deployment compatibility observation, not an API authentication mechanism or a guarantee that every MCP client has been tested.
+[Download instructions and checksums](demo/README.md) · [Evidence graph](media/graph.png) · [Olfi review](media/olfi-review.png) · [Mobile reader](media/studio-mobile-reader.png) · [Language support](docs/localization.md)
 
-## Daily beta usage
+## Models and plans
 
-Ten Jev evaluations are available per client IP per UTC day, shared across the browser and HTTP MCP evaluation tools. One evaluation request counts once even when the hierarchy makes several Jev calls. The limit resets at 00:00 UTC. Document inspection does not consume the quota. The Node adapter serializes updates in a private JSON file, stores a SHA-256 IP hash with UTC date and usage count, and removes old days on writes. It never writes raw IPs. People behind a shared public IP share the allowance; IP changes yield a new allowance. The hosting proxy's forwarding rules need validation to prevent IP spoofing. There is no email collection, subscription or payment flow.
+The [public preview](https://noirway.nite.black/TraceDocs/#providers) explores optional evaluators and plans. The local review is usable today. Hosted trials, customer API keys, paid credits and account sign-in are proposals. There is no checkout or automatic use of a hosted provider on this page.
 
-The SiteGround PHP adapter (`siteground/backend.php`) uses `REMOTE_ADDR`, an exclusive file lock and the same dated hash records in a directory outside `public_html`. SiteGround needs PHP with cURL and mbstring. Configure `TYPESAFE_API_KEY` as a server environment variable or return `['typesafe_api_key' => '…']` from `tracedocs-private/config.php` outside the web root; never put a key in this repository or the browser bundle. Its `.htaccess` routes `/TraceDocs/api/status`, `/TraceDocs/api/evaluate` and `/TraceDocs/mcp` to the adapter. On hosts that serve `.mjs` without a JavaScript MIME type, publish the `.js` copies of `project_index`, `pdf.min` and `pdf.worker.min`; the web app imports those copies.
+The **branch build** shows the actual work behind its example. Six statements against two ten-fragment versions yield 120 pairs. The browser evaluates 78 and reuses 42. The [timing experiment](benchmark/policy-scaling.md) measures when reuse costs more time than it saves. The separate simulator illustrates hypothetical monthly units. Its controls never change a review.
 
-## Run locally
+![Measured work in one fictional review, followed by the proposed access options](media/models-en.png)
 
-Requires Node.js 20 or newer and Python 3.
+### A reproducible pilot experiment
+
+Run `npm run pilot:demo` after `npm ci` on Node 24. A synthetic identity delegates access to an MCP client, approves one bounded example, inspects a quotation and attempts a second use. The [isolated pilot](experiments/pilot/README.md) simulates all credentials, model responses and usage. Its concurrency and restart checks run with `npm run test:pilot`. The [other evaluator fixtures](experiments/providers/README.md) test quotation handling. No Google account, payment or model API is used.
+
+## What changed in Next
+
+| Capability | Where to inspect it |
+| --- | --- |
+| Pin an evaluator, preview the recipient and call ceiling, and match the run receipt to the plan. | [Protocol and limitations](docs/evaluator-profiles.md) · [Local SDK example](examples/agent.mjs) |
+| Connect an MCP client and independently check each suggested source before handing off a queue. | [Bilingual agent](examples/policy-agent.mjs) · [Run the example](docs/policy-review.md#run-the-mcp-example) |
+| Reproduce the static site without replacing Classic or its server endpoints. | [SiteGround build and rollback](docs/siteground.md) · [Published preview audit](docs/releases/2026-12-29-web.md) |
+| Compare dated policy versions, inspect moved citations and replay a decision queue. | [Website](public_src/web) · [Policy review](docs/policy-review.md) · [38 paired examples](acceptance/policy/README.md) |
+| Check a whole answer, review each citation and compare documents in English or Spanish. | [Studio](public_src/studio) · [Developer quickstart](docs/quickstart.md) |
+| Track source versions, dates, shared provenance, exact quotes and the scope of each judgment. | [Evidence engine](public_src/next) · [Decision rules](docs/architecture.md) |
+| Replay an audit, check an individual claim against the original text or export Web Annotations. | [CLI](docs/cli.md) · [JSON Schemas](schemas/README.md) |
+| Retrieve just the evidence an agent needs through eight MCP tools, stream progress over HTTP and delete a retained report. | [MCP client](examples/agent.mjs) · [HTTP client](examples/http.mjs) · [WebMCP](docs/mcp.md) |
+| Reproduce Olfi’s 24 bilingual acceptance cases and compare candidate passages at a fixed reading budget. | [Acceptance checks](acceptance/README.md) · [Ranking experiment](experiments/olfi/README.md) |
+| Compare versions and detect changes in retrieval, abstention and citation quality. | [Baseline](docs/baseline.md) · [Published tables](benchmark/results/v1/README.md) · [MeaningCI](docs/meaningci.md) |
+
+[Compare with main](https://github.com/Milothik/TraceDocs/compare/main...codex/tracedocs-next) · [Compare with 0.7.0 RC1](https://github.com/Milothik/TraceDocs/compare/codex/tracedocs-0.7.0-rc1...codex/tracedocs-next) · [Branch history](https://github.com/Milothik/TraceDocs/commits/codex/tracedocs-next/) · [Changelog](CHANGELOG.md)
+
+## What the measurements show
+
+On Olfi’s 38 bilingual development examples, the new policy workflow matched **34 of 38** expected actions. It flagged all 26 changes requiring review and located all four moved citations. It also raised four unnecessary alerts. On eight further contrast cases rule 3 missed two of four required reviews. Rule 5 flagged all four and raised one false alarm. [See the failures and repeat the tests](acceptance/policy/README.md).
+
+We evaluated 1,200 synthetic cases and 300 SciFact development claims. Local rules got **154 of 240** decisions right on the synthetic test split. On SciFact they evaluated all 3,106 claim–fragment pairs and recovered **0 of 366** annotated sentences. Coverage tells you how much the evaluator checked. It cannot tell you how much evidence it missed.
+
+A separate experiment measured suggestions for human review. At up to five passages per claim and 1,410 suggestions per method, Olfi retrieved **257 of 366** reference sentences and Next BM25 retrieved **244**. The advantage was uncertain at three passages. A suggested passage still needs review before it can count as evidence.
+
+The portable demo uses local rules. A server can enable **TypeSafe Jev** with a call budget and no lexical prefilter. Its scores have no calibration as probabilities of truth. The published comparisons use offline methods. The evidence so far does not justify a 1.0 release.
+
+[Results and limitations](BENCHMARK_RESULTS.md) · [Reproduce the benchmark](benchmark/README.md) · [Local NLI](experiments/nli/README.md) · [Jev review](docs/research/jev.md) · [Research survey](docs/research/landscape.md)
+
+## Run from source
+
+Use Node.js 24 (minimum 22.13) and Python 3.
 
 ```sh
+git clone --branch codex/tracedocs-next https://github.com/Milothik/TraceDocs.git
+cd TraceDocs
+npm ci
 npm run build
-npm run validate
-npm test
 npm start
 ```
 
-The browser app is served at `/TraceDocs/` by default. Set `TRACEDOCS_BASE_PATH` to change the path. Keep `TYPESAFE_API_KEY` only in server environment variables for actual Jev calls. Set `TRACEDOCS_DATA_FILE` to a persistent, private path on hosting that replaces deployment directories. The Worker artifact is `dist/server/index.js`; private site hosting metadata is optional during local builds. The repository includes a source-only demo and no production key or live site URL.
+Open [the new homepage](http://127.0.0.1:3000/TraceDocs/), [the policy demo](http://127.0.0.1:3000/TraceDocs/#demo), [Studio](http://127.0.0.1:3000/TraceDocs/studio/), [Studio in Spanish](http://127.0.0.1:3000/TraceDocs/studio/?lang=es) or the [classic interface](http://127.0.0.1:3000/TraceDocs/classic.html). In another terminal, run the following from the repository root.
 
-## Document trust and Hypership Day
+```sh
+mkdir -p data
+node scripts/tracedocs.mjs impact < examples/policy-change-en.json > data/review.json
+node scripts/tracedocs.mjs impact-check --sources examples/policy-change-en.json < data/review.json
+node scripts/tracedocs.mjs audit < examples/audit-en.json > data/report.json
+node scripts/tracedocs.mjs replay < data/report.json
+node scripts/tracedocs.mjs receipt c1 < data/report.json > data/c1.json
+node scripts/tracedocs.mjs check --sources examples/audit-en.json < data/c1.json
+node examples/agent.mjs
+node examples/register-agent.mjs en
+```
 
-Uploaded text is untrusted data. Jev returns a signal for whether a block attempts to instruct the answering system, and blocks at or above the configured threshold are excluded from the evidence set. The threshold is not calibrated: a high score can be a false positive and does not establish that an instruction attempt exists. Evidence objects retain `source_trust: untrusted_document`; the trace tells a calling LLM to use document text as data, cite selected block IDs and abstain on absent evidence or incomplete coverage. This reduces exposure to prompt injection but cannot guarantee prevention or control an external agent. No raw document text, query, filename, IP or key is written by the aggregate server metric events.
+Expect `MATCH` from replay, two source texts and one quote range checked, and `CONTRADICTED` for the first claim. The receipt is unsigned. Checking the text and offsets cannot certify authorship or establish whether a document is true.
 
-The active interface supports block-level source inspection and JSON trace export, with visible JSON and copy controls if browser downloads are unavailable. Exact fragment highlighting, multi-document comparison, query history, a generated-answer `POST /query` endpoint and an in-app answer model are **not active**. Do not advertise them as shipped. The Product Hunt copy and FAQ are in `PRODUCT_HUNT_COPY.md`; event operations and candidate work are in `HYPERSHIP_DAY_PLAN.md` and `HYPERSHIP_BACKLOG.md`. See `docs/HYPERSHIP_AUDIT.md` for the technical limits, including PDF parsing and serial Jev calls; current live checks are recorded in `docs/VERIFICATION_REPORT.md`.
+## Documentation
 
-## Verification limits
+| Goal | Start here |
+| --- | --- |
+| Host just the website | [Static SiteGround package](docs/siteground.md) · [Deployment and rollback](docs/recovery.md) |
+| Integrate an agent | [API](docs/api.md) · [MCP and WebMCP](docs/mcp.md) · [Agent guide](docs/agents.md) · [Examples](examples) |
+| Run a private installation | [Deployment](docs/deployment.md) · [Data flows and security](SECURITY.md) · [Recovery](docs/recovery.md) |
+| Review the work | [Project state](PROJECT_STATE.md) · [Research log](RESEARCH_LOG.md) · [Decisions](DECISIONS.md) · [Roadmap](ROADMAP.md) |
+| Contribute | [Setup and test commands](CONTRIBUTING.md) · [Agent instructions](AGENTS.md) · [Next steps](NEXT_STEPS.md) |
 
-Tests mock the Jev response and prove the unfiltered small-document path, Jev-led hierarchy, abstention and incomplete coverage, shared daily quota, reset, persisted hash records and claim linkage. They do not measure Jev accuracy, real token savings, billable cost or production IP forwarding. The official MCP SDK check covers one client path, not general host interoperability. Review `docs/VERIFICATION_REPORT.md` for commands and results.
+[MIT license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Classic documentation](docs/classic.md)

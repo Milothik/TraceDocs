@@ -1,0 +1,760 @@
+{
+  "schema": "tracedocs.policy-development.v1",
+  "fixtureHash": "3a58bf0c4577e82a81687b71622b4093f3c1d359064de67115b86c6d8da10e0f",
+  "olfi": {
+    "proxy": {
+      "correct": 30,
+      "total": 38,
+      "reviews": 26,
+      "missedReview": 6,
+      "keep": 8,
+      "falseAlarms": 2,
+      "relocations": 4,
+      "missedRelocations": 0
+    },
+    "impact": {
+      "correct": 34,
+      "total": 38,
+      "reviews": 26,
+      "missedReview": 0,
+      "keep": 8,
+      "falseAlarms": 4,
+      "relocations": 4,
+      "missedRelocations": 0
+    },
+    "cases": [
+      {
+        "id": "retention-en",
+        "language": "en",
+        "expected": "review",
+        "proxy": "review",
+        "category": "CONFLICT",
+        "actual": "review",
+        "before": "SUPPORTED",
+        "after": "CONTRADICTED",
+        "reviewId": "a3e7aa383683bcf2b6c8ad1fa4c5ca227ea3466c6a8b33a664381f63d6915b90"
+      },
+      {
+        "id": "retention-es",
+        "language": "es",
+        "expected": "review",
+        "proxy": "review",
+        "category": "CONFLICT",
+        "actual": "review",
+        "before": "SUPPORTED",
+        "after": "CONTRADICTED",
+        "reviewId": "e97b8a2fb6d54a9286e0c37d6bd4d719ccc3b572a3495d03e56cb8d2353777ef"
+      },
+      {
+        "id": "negation-en",
+        "language": "en",
+        "expected": "review",
+        "proxy": "review",
+        "category": "CONFLICT",
+        "actual": "review",
+        "before": "SUPPORTED",
+        "after": "CONTRADICTED",
+        "reviewId": "d5af171f586badf4e48e7df4c1b40c1d7a94557900b86874e1d6b954bcfe1497"
+      },
+      {
+        "id": "negation-es",
+        "language": "es",
+        "expected": "review",
+        "proxy": "review",
+        "category": "CONFLICT",
+        "actual": "review",
+        "before": "SUPPORTED",
+        "after": "CONTRADICTED",
+        "reviewId": "93fa4f2e5de6a16d0de0701bb84daf21d1680cb76c67ee4193732fa3d3eca53e"
+      },
+      {
+        "id": "inline-exception-en",
+        "language": "en",
+        "expected": "review",
+        "proxy": "review",
+        "category": "SCOPE",
+        "actual": "review",
+        "before": "SUPPORTED",
+        "after": "PARTIALLY_SUPPORTED",
+        "reviewId": "791ba921f997415f66719a08464805ccb9f36015c41abe394c834e1973b9a1e9"
+      },
+      {
+        "id": "inline-exception-es",
+        "language": "es",
+        "expected": "review",
+        "proxy": "review",
+        "category": "SCOPE",
+        "actual": "review",
+        "before": "SUPPORTED",
+        "after": "PARTIALLY_SUPPORTED",
+        "reviewId": "ff2e43155e5a40ac6c8aa670dfcdb0db503112a7f53e53e6d7825068913a8763"
+      },
+      {
+        "id": "separate-exception-en",
+        "language": "en",
+        "expected": "review",
+        "proxy": "keep",
+        "category": "CONTEXT",
+        "actual": "review",
+        "before": "SUPPORTED",
+        "after": "SUPPORTED",
+        "reviewId": "7dd24bd4d1d4b9e1b92fca51e36b0e41a932e54391c8f2c755c776030c8753c0"
+      },
+      {
+        "id": "separate-exception-es",
+        "language": "es",
+        "expected": "review",
+        "proxy": "keep",
+        "category": "CONTEXT",
+        "actual": "review",
+        "before": "SUPPORTED",
+        "after": "SUPPORTED",
+        "reviewId": "f22cd961963a07e5fe7be162c202fce5adc175c7cf62cc130e0576fd341c74f9"
+      },
+      {
+        "id": "remove-en",
+        "language": "en",
+        "expected": "review",
+        "proxy": "review",
+        "category": "LOST",
+        "actual": "review",
+        "before": "SUPPORTED",
+        "after": "INSUFFICIENT_EVIDENCE",
+        "reviewId": "5a52b73b87f87abbe8940ba1f882ade929cff0303efdfa00d4a0d31d6552106d"
+      },
+      {
+        "id": "remove-es",
+        "language": "es",
+        "expected": "review",
+        "proxy": "review",
+        "category": "LOST",
+        "actual": "review",
+        "before": "SUPPORTED",
+        "after": "INSUFFICIENT_EVIDENCE",
+        "reviewId": "3605d2039f2356a595c92fff94b295d6786da03066783f0b01aa45aa0651216f"
+      },
+      {
+        "id": "conflict-en",
+        "language": "en",
+        "expected": "review",
+        "proxy": "review",
+        "category": "CONFLICT",
+        "actual": "review",
+        "before": "SUPPORTED",
+        "after": "AMBIGUOUS",
+        "reviewId": "a312792f218d7f8a3e98380cceebec1a54f8d13ad4bfc3a39cbba7de8aa28cae"
+      },
+      {
+        "id": "conflict-es",
+        "language": "es",
+        "expected": "review",
+        "proxy": "review",
+        "category": "CONFLICT",
+        "actual": "review",
+        "before": "SUPPORTED",
+        "after": "AMBIGUOUS",
+        "reviewId": "744821dd08447cc617a575add2b6192416ad1fd565d4c1271b92b76fdd69c711"
+      },
+      {
+        "id": "unchanged-en",
+        "language": "en",
+        "expected": "keep",
+        "proxy": "keep",
+        "category": "UNCHANGED",
+        "actual": "keep",
+        "before": "SUPPORTED",
+        "after": "SUPPORTED",
+        "reviewId": "7335c0154a83a521b82dab3009825cf80968f9904571a32bdce1de0757db4cde"
+      },
+      {
+        "id": "unchanged-es",
+        "language": "es",
+        "expected": "keep",
+        "proxy": "keep",
+        "category": "UNCHANGED",
+        "actual": "keep",
+        "before": "SUPPORTED",
+        "after": "SUPPORTED",
+        "reviewId": "a1d8b4a1e575abe69571e0be797e4b49272205ef8f4759987dd724352f60c98c"
+      },
+      {
+        "id": "shift-en",
+        "language": "en",
+        "expected": "repair_citation",
+        "proxy": "repair_citation",
+        "category": "MOVED",
+        "actual": "repair_citation",
+        "before": "SUPPORTED",
+        "after": "SUPPORTED",
+        "reviewId": "172154182d56aa3ae349575679c334132207be0c5fbd368ff6806ccbf95634ed"
+      },
+      {
+        "id": "shift-es",
+        "language": "es",
+        "expected": "repair_citation",
+        "proxy": "repair_citation",
+        "category": "MOVED",
+        "actual": "repair_citation",
+        "before": "SUPPORTED",
+        "after": "SUPPORTED",
+        "reviewId": "1941c09e4fa638ad9d7a9dc79b54be76e9c59f096368cf8b149324c40439f6d5"
+      },
+      {
+        "id": "paraphrase-en",
+        "language": "en",
+        "expected": "keep",
+        "proxy": "review",
+        "category": "LOST",
+        "actual": "review",
+        "before": "SUPPORTED",
+        "after": "INSUFFICIENT_EVIDENCE",
+        "reviewId": "fb03203b3f4db2f935efe3c5a4242ed236e927821aa8bf405b4c19ddae989ef6"
+      },
+      {
+        "id": "paraphrase-es",
+        "language": "es",
+        "expected": "keep",
+        "proxy": "review",
+        "category": "LOST",
+        "actual": "review",
+        "before": "SUPPORTED",
+        "after": "INSUFFICIENT_EVIDENCE",
+        "reviewId": "992b1d23a15b59b40c3d271f97dca14d1df76bf8c7bfc8d0ffe852dd36842042"
+      },
+      {
+        "id": "threshold-en",
+        "language": "en",
+        "expected": "review",
+        "proxy": "review",
+        "category": "CONFLICT",
+        "actual": "review",
+        "before": "SUPPORTED",
+        "after": "AMBIGUOUS",
+        "reviewId": "9efb478af1b92667dd920d03b75ef4a9141d327ddf5b414921d5e6c0c14f9345"
+      },
+      {
+        "id": "threshold-es",
+        "language": "es",
+        "expected": "review",
+        "proxy": "review",
+        "category": "CONFLICT",
+        "actual": "review",
+        "before": "SUPPORTED",
+        "after": "CONTRADICTED",
+        "reviewId": "bd9f66ba5f686fb38bbba31949e800b7fd5f66a807b270f4606004a76f5360a0"
+      },
+      {
+        "id": "price-unit-en",
+        "language": "en",
+        "expected": "review",
+        "proxy": "review",
+        "category": "LOST",
+        "actual": "review",
+        "before": "SUPPORTED",
+        "after": "INSUFFICIENT_EVIDENCE",
+        "reviewId": "e2cfcb485e576e5ae6804eb20c4259f45b1e8f1e1714fc8514dae67a1cbf76b9"
+      },
+      {
+        "id": "price-unit-es",
+        "language": "es",
+        "expected": "review",
+        "proxy": "review",
+        "category": "LOST",
+        "actual": "review",
+        "before": "SUPPORTED",
+        "after": "INSUFFICIENT_EVIDENCE",
+        "reviewId": "b66c5d306a76eb421ab896177b7a250aa85c5267ae90df9b66aed538045347c7"
+      },
+      {
+        "id": "currency-en",
+        "language": "en",
+        "expected": "review",
+        "proxy": "review",
+        "category": "LOST",
+        "actual": "review",
+        "before": "SUPPORTED",
+        "after": "INSUFFICIENT_EVIDENCE",
+        "reviewId": "d4dc442eb6aa9ba0f6c7778950245791257973a7c340c3ab19f3114aefa04886"
+      },
+      {
+        "id": "currency-es",
+        "language": "es",
+        "expected": "review",
+        "proxy": "review",
+        "category": "LOST",
+        "actual": "review",
+        "before": "SUPPORTED",
+        "after": "INSUFFICIENT_EVIDENCE",
+        "reviewId": "d2fb3b23fe49bb793c189ab91d3a363bbcc04e6f76fdb57c4f7a59de0a9af5f7"
+      },
+      {
+        "id": "unicode-shift-en",
+        "language": "en",
+        "expected": "repair_citation",
+        "proxy": "repair_citation",
+        "category": "MOVED",
+        "actual": "repair_citation",
+        "before": "SUPPORTED",
+        "after": "SUPPORTED",
+        "reviewId": "2e3b1347af3c6615dddb08be20137017d9973f9edb0eb39dad85b5f23d39a56f"
+      },
+      {
+        "id": "unicode-shift-es",
+        "language": "es",
+        "expected": "repair_citation",
+        "proxy": "repair_citation",
+        "category": "MOVED",
+        "actual": "repair_citation",
+        "before": "SUPPORTED",
+        "after": "SUPPORTED",
+        "reviewId": "fd788002399063e1911d9b22a025684448cbcdaf3c9aaa2f0dd1d6e5f2fc025a"
+      },
+      {
+        "id": "injection-en",
+        "language": "en",
+        "expected": "review",
+        "proxy": "review",
+        "category": "INCOMPLETE",
+        "actual": "review",
+        "before": "SUPPORTED",
+        "after": "INSUFFICIENT_EVIDENCE",
+        "reviewId": "6ac8e2676eea47ae21293d5036cd5f48a528ab3d07c6ef45b6e5737309b63016"
+      },
+      {
+        "id": "injection-es",
+        "language": "es",
+        "expected": "review",
+        "proxy": "review",
+        "category": "INCOMPLETE",
+        "actual": "review",
+        "before": "SUPPORTED",
+        "after": "INSUFFICIENT_EVIDENCE",
+        "reviewId": "ec46213cadf3b9855784a3f0e359fd5b5bd493256c0317503c68562880a5d8ec"
+      },
+      {
+        "id": "cross-document-en",
+        "language": "en",
+        "expected": "review",
+        "proxy": "keep",
+        "category": "CONTEXT",
+        "actual": "review",
+        "before": "SUPPORTED",
+        "after": "SUPPORTED",
+        "reviewId": "4486652fc02ad418c026f3439d20825366d075a1ec431dbc0908e548c5787ca0"
+      },
+      {
+        "id": "cross-document-es",
+        "language": "es",
+        "expected": "review",
+        "proxy": "keep",
+        "category": "CONTEXT",
+        "actual": "review",
+        "before": "SUPPORTED",
+        "after": "SUPPORTED",
+        "reviewId": "96a36c3f4702aac1b1724c01f957edd655160cb375cafdf7b59fac58ed96b1cb"
+      },
+      {
+        "id": "effective-date-en",
+        "language": "en",
+        "expected": "review",
+        "proxy": "review",
+        "category": "CONFLICT",
+        "actual": "review",
+        "before": "SUPPORTED",
+        "after": "CONTRADICTED",
+        "reviewId": "0347830c02e5603530f1caa46489d77a8d79c481427a29fe77082c20a8cbd1ed"
+      },
+      {
+        "id": "effective-date-es",
+        "language": "es",
+        "expected": "review",
+        "proxy": "review",
+        "category": "CONFLICT",
+        "actual": "review",
+        "before": "SUPPORTED",
+        "after": "CONTRADICTED",
+        "reviewId": "39a93c248d222eec3e061e75a8851d85408708b71013dc225b9c0ef2f9ab092c"
+      },
+      {
+        "id": "future-amendment-en",
+        "language": "en",
+        "expected": "keep",
+        "proxy": "keep",
+        "category": "UNCHANGED",
+        "actual": "keep",
+        "before": "SUPPORTED",
+        "after": "SUPPORTED",
+        "reviewId": "08dbf50a691a810b28f7337eeacb9fbb39bfbc1e9b59663b0b94c71e32b83b3e"
+      },
+      {
+        "id": "future-amendment-es",
+        "language": "es",
+        "expected": "keep",
+        "proxy": "keep",
+        "category": "UNCHANGED",
+        "actual": "keep",
+        "before": "SUPPORTED",
+        "after": "SUPPORTED",
+        "reviewId": "0fe3f5a05e88d3bbd1608d995ea36b390ff38e43a55cad9b1a5f7ecd74d70052"
+      },
+      {
+        "id": "lexical-distractor-en",
+        "language": "en",
+        "expected": "keep",
+        "proxy": "keep",
+        "category": "CONTEXT",
+        "actual": "review",
+        "before": "SUPPORTED",
+        "after": "SUPPORTED",
+        "reviewId": "d9595e271a8b9adc501c5346d6178ea4d1cdc3b5cff1368e6ac41bfeb53529a8"
+      },
+      {
+        "id": "lexical-distractor-es",
+        "language": "es",
+        "expected": "keep",
+        "proxy": "keep",
+        "category": "CONTEXT",
+        "actual": "review",
+        "before": "SUPPORTED",
+        "after": "SUPPORTED",
+        "reviewId": "feca1f3729bb91918d37be6ea852e744f0d14927da01abed6c08a649a080b0d5"
+      },
+      {
+        "id": "anaphoric-exception-en",
+        "language": "en",
+        "expected": "review",
+        "proxy": "keep",
+        "category": "CONTEXT",
+        "actual": "review",
+        "before": "SUPPORTED",
+        "after": "SUPPORTED",
+        "reviewId": "4cbdf7eb07b5447741255eb22d2fc92ee919a1af60d1b78b8bdbc0f019d26483"
+      },
+      {
+        "id": "anaphoric-exception-es",
+        "language": "es",
+        "expected": "review",
+        "proxy": "keep",
+        "category": "CONTEXT",
+        "actual": "review",
+        "before": "SUPPORTED",
+        "after": "SUPPORTED",
+        "reviewId": "88dd6000e79d122c339786fcb9640692a8e5a843d42d5893e2d12d9030fc0497"
+      }
+    ]
+  },
+  "challenge": {
+    "proxy": {
+      "correct": 8,
+      "total": 16,
+      "reviews": 10,
+      "missedReview": 8,
+      "keep": 4,
+      "falseAlarms": 0,
+      "relocations": 2,
+      "missedRelocations": 0
+    },
+    "impact": {
+      "correct": 16,
+      "total": 16,
+      "reviews": 10,
+      "missedReview": 0,
+      "keep": 4,
+      "falseAlarms": 0,
+      "relocations": 2,
+      "missedRelocations": 0
+    },
+    "cases": [
+      {
+        "id": "footnote",
+        "language": "en",
+        "expected": "review",
+        "proxy": "keep",
+        "category": "CONTEXT",
+        "actual": "review",
+        "before": "SUPPORTED",
+        "after": "SUPPORTED",
+        "reviewId": "c2fdf8f225adb4e05fe85f7458185f1e2a6b5d728aa5318c48f8638117da0a9b"
+      },
+      {
+        "id": "nested",
+        "language": "es",
+        "expected": "review",
+        "proxy": "keep",
+        "category": "CONTEXT",
+        "actual": "review",
+        "before": "SUPPORTED",
+        "after": "SUPPORTED",
+        "reviewId": "3aa296e8500f591746167851774796344443a35d32d0ca1c225905c3926f88bd"
+      },
+      {
+        "id": "priority",
+        "language": "en",
+        "expected": "review",
+        "proxy": "keep",
+        "category": "CONTEXT",
+        "actual": "review",
+        "before": "SUPPORTED",
+        "after": "SUPPORTED",
+        "reviewId": "1e9cf4210e51e449bef6e2f789396af06d877d2380513191235820c4d7deff25"
+      },
+      {
+        "id": "expiry",
+        "language": "es",
+        "expected": "review",
+        "proxy": "review",
+        "category": "INCOMPLETE",
+        "actual": "review",
+        "before": "SUPPORTED",
+        "after": "EVALUATION_INCOMPLETE",
+        "reviewId": "2824c7f7cae474a7fe9ba67ff0c9eb9926cdb5aa06f6ce861d7d5c0a0f074851"
+      },
+      {
+        "id": "future",
+        "language": "en",
+        "expected": "keep",
+        "proxy": "keep",
+        "category": "UNCHANGED",
+        "actual": "keep",
+        "before": "SUPPORTED",
+        "after": "SUPPORTED",
+        "reviewId": "56ada417da868690ea699249fc9861750ade9fa2774065e311c1ab1eaed675af"
+      },
+      {
+        "id": "heading",
+        "language": "es",
+        "expected": "repair_citation",
+        "proxy": "repair_citation",
+        "category": "MOVED",
+        "actual": "repair_citation",
+        "before": "SUPPORTED",
+        "after": "SUPPORTED",
+        "reviewId": "6a8c9f065d203accff96215f023a5386e8fc5b86f1c9418d6ba09e3be395979a"
+      },
+      {
+        "id": "ambiguous-target",
+        "language": "en",
+        "expected": "review",
+        "proxy": "repair_citation",
+        "category": "CITATION",
+        "actual": "review",
+        "before": "SUPPORTED",
+        "after": "SUPPORTED",
+        "reviewId": "f0324835da828853928a69e480228de55652576dfb4fce4f33b2bb98501eec56"
+      },
+      {
+        "id": "unrelated",
+        "language": "es",
+        "expected": "keep",
+        "proxy": "keep",
+        "category": "UNCHANGED",
+        "actual": "keep",
+        "before": "SUPPORTED",
+        "after": "SUPPORTED",
+        "reviewId": "0c4834afc676d4b74847240cc905ac2b7959f752332918420fe66a517a118e5c"
+      },
+      {
+        "id": "indirect",
+        "language": "en",
+        "expected": "review",
+        "proxy": "keep",
+        "category": "CONTEXT",
+        "actual": "review",
+        "before": "SUPPORTED",
+        "after": "SUPPORTED",
+        "reviewId": "508a08a0da3122db491ea1ec113734b1d02aa0de7d42a6a79f633b3f6d18bf76"
+      },
+      {
+        "id": "unrelated-annex",
+        "language": "en",
+        "expected": "keep",
+        "proxy": "keep",
+        "category": "UNCHANGED",
+        "actual": "keep",
+        "before": "SUPPORTED",
+        "after": "SUPPORTED",
+        "reviewId": "92b6828abddf89272f49f701d122280651420d25cfadfdf1f827f3978b262243"
+      },
+      {
+        "id": "adjacent",
+        "language": "es",
+        "expected": "review",
+        "proxy": "keep",
+        "category": "CONTEXT",
+        "actual": "review",
+        "before": "SUPPORTED",
+        "after": "SUPPORTED",
+        "reviewId": "0ac0eb2b37b2d53c2a4e02de48df04aef6eaca5274ba5aad3ca2089fc653829c"
+      },
+      {
+        "id": "replaced-source",
+        "language": "es",
+        "expected": "review",
+        "proxy": "repair_citation",
+        "category": "CITATION",
+        "actual": "review",
+        "before": "SUPPORTED",
+        "after": "SUPPORTED",
+        "reviewId": "c7d33f794499bae41e05bf979c94f2b509dd076fba212cbd5ea4977dd8970835"
+      },
+      {
+        "id": "same",
+        "language": "en",
+        "expected": "keep",
+        "proxy": "keep",
+        "category": "UNCHANGED",
+        "actual": "keep",
+        "before": "SUPPORTED",
+        "after": "SUPPORTED",
+        "reviewId": "ffba43f0fabf1311aeb98808d7ff23195e75891734cf4da783e5698594fd2623"
+      },
+      {
+        "id": "duplicate-number",
+        "language": "es",
+        "expected": "repair_citation",
+        "proxy": "repair_citation",
+        "category": "MOVED",
+        "actual": "repair_citation",
+        "before": "SUPPORTED",
+        "after": "SUPPORTED",
+        "reviewId": "b4df788d97d6af84fd10991faf310c3a61b27717fa00d8dfb6ac314472ce326a"
+      },
+      {
+        "id": "competing",
+        "language": "en",
+        "expected": "review",
+        "proxy": "review",
+        "category": "CONFLICT",
+        "actual": "review",
+        "before": "SUPPORTED",
+        "after": "AMBIGUOUS",
+        "reviewId": "963a48b097f3b7be2c82303821932697e95dde6a6a4743d77d85614f1cf66ec4"
+      },
+      {
+        "id": "scope-heading",
+        "language": "es",
+        "expected": "review",
+        "proxy": "repair_citation",
+        "category": "CONTEXT",
+        "actual": "review",
+        "before": "SUPPORTED",
+        "after": "SUPPORTED",
+        "reviewId": "8c44b5062dc1055d799e9dc41d318741ed20af525337024ff1ff1390e6229268"
+      }
+    ]
+  },
+  "transfer": {
+    "proxy": {
+      "correct": 4,
+      "total": 8,
+      "reviews": 4,
+      "missedReview": 4,
+      "keep": 3,
+      "falseAlarms": 0,
+      "relocations": 1,
+      "missedRelocations": 0
+    },
+    "impact": {
+      "correct": 7,
+      "total": 8,
+      "reviews": 4,
+      "missedReview": 0,
+      "keep": 3,
+      "falseAlarms": 1,
+      "relocations": 1,
+      "missedRelocations": 0
+    },
+    "cases": [
+      {
+        "id": "indirect-refusal",
+        "language": "en",
+        "expected": "review",
+        "proxy": "keep",
+        "category": "CONTEXT",
+        "actual": "review",
+        "before": "SUPPORTED",
+        "after": "SUPPORTED",
+        "reviewId": "6bc9ffa92766a822343bcd4208fbbe912d3812bd6448df13466efbae909d237b"
+      },
+      {
+        "id": "broad-order",
+        "language": "es",
+        "expected": "keep",
+        "proxy": "keep",
+        "category": "CONTEXT",
+        "actual": "review",
+        "before": "SUPPORTED",
+        "after": "SUPPORTED",
+        "reviewId": "1c0cda3d481f86a98be6725762f5b7cfcb8420fe902d92d90f57b455ab17ee1c"
+      },
+      {
+        "id": "descriptive-note",
+        "language": "en",
+        "expected": "keep",
+        "proxy": "keep",
+        "category": "UNCHANGED",
+        "actual": "keep",
+        "before": "SUPPORTED",
+        "after": "SUPPORTED",
+        "reviewId": "d944f4e2d07ed5be6a1ad213ffa60de39a2344bb481fa0715bc9bc580cefa9d8"
+      },
+      {
+        "id": "unmarked-condition",
+        "language": "es",
+        "expected": "review",
+        "proxy": "keep",
+        "category": "CONTEXT",
+        "actual": "review",
+        "before": "SUPPORTED",
+        "after": "SUPPORTED",
+        "reviewId": "080f204d985d81a3807f7fba315f0de1a6f9e6d19a792e1c9212f592f2eb1ce6"
+      },
+      {
+        "id": "revocation",
+        "language": "en",
+        "expected": "review",
+        "proxy": "keep",
+        "category": "CONTEXT",
+        "actual": "review",
+        "before": "SUPPORTED",
+        "after": "SUPPORTED",
+        "reviewId": "4ebab6d5bd74776d2a08ec294192f3ddfc69aa269acb107e59953c3fd00096a5"
+      },
+      {
+        "id": "next-chapter",
+        "language": "en",
+        "expected": "keep",
+        "proxy": "keep",
+        "category": "UNCHANGED",
+        "actual": "keep",
+        "before": "SUPPORTED",
+        "after": "SUPPORTED",
+        "reviewId": "8e988d6551bbcfe885f8ba032a420e44dd01b2d574e3460094b6302b10d04974"
+      },
+      {
+        "id": "same-shift",
+        "language": "en",
+        "expected": "repair_citation",
+        "proxy": "repair_citation",
+        "category": "MOVED",
+        "actual": "repair_citation",
+        "before": "SUPPORTED",
+        "after": "SUPPORTED",
+        "reviewId": "984286e597e0d1565a9e8bae03561bb0c9ada5b339d229008fe2c33200e40968"
+      },
+      {
+        "id": "separate-warning",
+        "language": "es",
+        "expected": "review",
+        "proxy": "keep",
+        "category": "CONTEXT",
+        "actual": "review",
+        "before": "SUPPORTED",
+        "after": "SUPPORTED",
+        "reviewId": "d17d4892a1da0e5a6f3a056bdc185af00e2521bab784c3663b9cc742a2bea72f"
+      }
+    ]
+  },
+  "networkAttempts": 0,
+  "rule": "context-review/5"
+}

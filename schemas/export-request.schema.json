@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "type": "object",
+      "properties": {
+        "handle": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "annotations"
+          ]
+        }
+      },
+      "required": [
+        "handle"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "handle": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "format": {
+          "type": "string",
+          "const": "receipt"
+        },
+        "claimId": {
+          "type": "string",
+          "pattern": "^c[1-9]\\d*$"
+        }
+      },
+      "required": [
+        "handle",
+        "format",
+        "claimId"
+      ],
+      "additionalProperties": false
+    }
+  ],
+  "$defs": {
+    "__schema0": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{48}$"
+    }
+  }
+}

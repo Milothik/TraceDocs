@@ -1,0 +1,391 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "@context": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "const": "http://www.w3.org/ns/anno.jsonld"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "prov": {
+                "type": "string",
+                "const": "http://www.w3.org/ns/prov#"
+              },
+              "td": {
+                "type": "string",
+                "const": "https://github.com/Milothik/TraceDocs#"
+              }
+            },
+            "required": [
+              "prov",
+              "td"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "id": {
+        "type": "string",
+        "pattern": "^urn:uuid:[a-f0-9-]{36}$"
+      },
+      "type": {
+        "type": "string",
+        "const": "Annotation"
+      },
+      "motivation": {
+        "type": "string",
+        "const": "assessing"
+      },
+      "body": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "TextualBody"
+          },
+          "format": {
+            "type": "string",
+            "const": "text/plain"
+          },
+          "value": {
+            "$ref": "#/$defs/__schema0"
+          },
+          "td:claimId": {
+            "type": "string",
+            "pattern": "^c[1-9]\\d*$"
+          },
+          "td:kind": {
+            "type": "string",
+            "enum": [
+              "paraphrase",
+              "quote",
+              "summary"
+            ]
+          },
+          "td:status": {
+            "type": "string",
+            "enum": [
+              "SUPPORTED",
+              "PARTIALLY_SUPPORTED",
+              "CONTRADICTED",
+              "INSUFFICIENT_EVIDENCE",
+              "AMBIGUOUS",
+              "NOT_VERIFIABLE",
+              "EVALUATION_INCOMPLETE"
+            ]
+          }
+        },
+        "required": [
+          "type",
+          "format",
+          "value",
+          "td:claimId",
+          "td:kind",
+          "td:status"
+        ],
+        "additionalProperties": false
+      },
+      "target": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "SpecificResource"
+          },
+          "source": {
+            "$ref": "#/$defs/__schema1"
+          },
+          "selector": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "TextQuoteSelector"
+                  },
+                  "exact": {
+                    "$ref": "#/$defs/__schema0"
+                  },
+                  "prefix": {
+                    "$ref": "#/$defs/__schema0"
+                  },
+                  "suffix": {
+                    "$ref": "#/$defs/__schema0"
+                  }
+                },
+                "required": [
+                  "type",
+                  "exact"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "TextPositionSelector"
+                  },
+                  "start": {
+                    "$ref": "#/$defs/__schema2"
+                  },
+                  "end": {
+                    "$ref": "#/$defs/__schema3"
+                  }
+                },
+                "required": [
+                  "type",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            ],
+            "items": false,
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "td:documentId": {
+            "$ref": "#/$defs/__schema4"
+          },
+          "td:version": {
+            "$ref": "#/$defs/__schema5"
+          },
+          "td:fragmentId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}:[1-9]\\d{0,5}$"
+          },
+          "td:utf16Start": {
+            "$ref": "#/$defs/__schema2"
+          },
+          "td:utf16End": {
+            "$ref": "#/$defs/__schema3"
+          },
+          "td:extractor": {
+            "$ref": "#/$defs/__schema0"
+          },
+          "td:sha256": {
+            "$ref": "#/$defs/__schema5"
+          },
+          "td:hashScope": {
+            "type": "string",
+            "enum": [
+              "utf8_text",
+              "declared_file_bytes"
+            ]
+          },
+          "td:lineage": {
+            "$ref": "#/$defs/__schema4"
+          },
+          "td:page": {
+            "$ref": "#/$defs/__schema3"
+          },
+          "td:line": {
+            "$ref": "#/$defs/__schema3"
+          }
+        },
+        "required": [
+          "type",
+          "source",
+          "selector",
+          "td:documentId",
+          "td:version",
+          "td:fragmentId",
+          "td:utf16Start",
+          "td:utf16End",
+          "td:extractor",
+          "td:sha256",
+          "td:hashScope",
+          "td:lineage"
+        ],
+        "additionalProperties": false
+      },
+      "td:relation": {
+        "type": "string",
+        "enum": [
+          "SUPPORTS",
+          "CONTRADICTS",
+          "PARTIALLY_SUPPORTS",
+          "QUALIFIES"
+        ]
+      },
+      "td:sourceTrust": {
+        "type": "string",
+        "const": "untrusted_document"
+      },
+      "td:evidenceId": {
+        "type": "string",
+        "pattern": "^c[1-9]\\d*\\.[1-9]\\d*$"
+      },
+      "prov:wasDerivedFrom": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "prov:Entity"
+          },
+          "td:auditId": {
+            "$ref": "#/$defs/__schema5"
+          },
+          "td:createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          },
+          "td:policy": {
+            "type": "string",
+            "const": "tracedocs.claim-policy/1"
+          },
+          "td:mode": {
+            "type": "string",
+            "enum": [
+              "fast",
+              "balanced",
+              "exhaustive",
+              "audit"
+            ]
+          },
+          "td:asOf": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "td:complete": {
+            "type": "boolean"
+          },
+          "td:evaluated": {
+            "$ref": "#/$defs/__schema2"
+          },
+          "td:total": {
+            "$ref": "#/$defs/__schema2"
+          },
+          "prov:wasGeneratedBy": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "prov:Activity"
+              },
+              "td:method": {
+                "type": "string",
+                "enum": [
+                  "rule",
+                  "model"
+                ]
+              },
+              "prov:used": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "$ref": "#/$defs/__schema1"
+                  },
+                  "type": {
+                    "type": "string",
+                    "const": "prov:Entity"
+                  }
+                },
+                "required": [
+                  "id",
+                  "type"
+                ],
+                "additionalProperties": false
+              },
+              "prov:wasAssociatedWith": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "prov:SoftwareAgent"
+                  },
+                  "td:provider": {
+                    "$ref": "#/$defs/__schema0"
+                  },
+                  "td:version": {
+                    "$ref": "#/$defs/__schema0"
+                  }
+                },
+                "required": [
+                  "type",
+                  "td:provider",
+                  "td:version"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "type",
+              "td:method",
+              "prov:used",
+              "prov:wasAssociatedWith"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "type",
+          "td:auditId",
+          "td:createdAt",
+          "td:policy",
+          "td:mode",
+          "td:complete",
+          "td:evaluated",
+          "td:total",
+          "prov:wasGeneratedBy"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "@context",
+      "id",
+      "type",
+      "motivation",
+      "body",
+      "target",
+      "td:relation",
+      "td:sourceTrust",
+      "td:evidenceId",
+      "prov:wasDerivedFrom"
+    ],
+    "additionalProperties": false
+  },
+  "$defs": {
+    "__schema0": {
+      "type": "string"
+    },
+    "__schema1": {
+      "type": "string",
+      "pattern": "^ni:\\/\\/\\/sha-256;[a-zA-Z0-9_-]{43}$"
+    },
+    "__schema2": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "__schema3": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+    },
+    "__schema4": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,64}$"
+    },
+    "__schema5": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  }
+}

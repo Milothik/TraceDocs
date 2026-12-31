@@ -11,3 +11,7 @@ worker/index.js
 *.pyc
 /data/
 *.tmp
+
+# Local registers retain complete source history and human notes
+*.tracedocs.json
+*.tracedocs.json.lock

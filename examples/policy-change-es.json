@@ -1,0 +1,20 @@
+{
+  "before": {
+    "name": "Política de servicio v1.md",
+    "text": "# Datos del cliente\nConservamos los registros de auditoría durante 90 días.\n# Reembolsos\nLos clientes pueden solicitar un reembolso en un plazo de 14 días.\n# Exportaciones\nLos enlaces de descarga caducan en 24 horas.\nLas exportaciones se cifran en reposo.\n# Copias de seguridad\nGuardamos las copias de seguridad en Irlanda.\nEliminamos las copias de seguridad después de 60 días."
+  },
+  "after": {
+    "name": "Política de servicio v2.md",
+    "text": "# Datos del cliente\nConservamos los registros de auditoría durante 30 días.\n# Reembolsos\nLos clientes pueden solicitar un reembolso en un plazo de 14 días.\nLas suscripciones anuales están excluidas de la política de reembolsos.\n# Exportaciones\nLos enlaces de descarga caducan en 24 horas.\nLas exportaciones se cifran en reposo.\n# Copias de seguridad\nEliminamos las copias de seguridad después de 60 días salvo si hay una retención legal."
+  },
+  "beforeDate": "2026-09-01",
+  "afterDate": "2026-12-01",
+  "claims": [
+    "Conservamos los registros de auditoría durante 90 días. [policy:2]",
+    "Los clientes pueden solicitar un reembolso en un plazo de 14 días. [policy:4]",
+    "Los enlaces de descarga caducan en 24 horas. [policy:6]",
+    "Guardamos las copias de seguridad en Irlanda.",
+    "Eliminamos las copias de seguridad después de 60 días.",
+    "Las exportaciones se cifran en reposo."
+  ]
+}

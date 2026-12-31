@@ -1,0 +1,230 @@
+{
+  "schema": "tracedocs.review-comparison.v1",
+  "dataset": "2cdfd958adcb2285dd8984c231a1400011d46983f993a0cfbe25a028398c5832",
+  "scope": "SciFact dev cited abstracts, normalized lines and original review source boundaries",
+  "cases": 300,
+  "groups": 247,
+  "bootstrap": {
+    "repetitions": 2000,
+    "seed": 20261228,
+    "level": 0.95
+  },
+  "outputs": [
+    {
+      "baseline": "bm25",
+      "k": 3,
+      "matched": false,
+      "olfi": {
+        "gold": 366,
+        "returned": 900,
+        "retrieved": 203,
+        "coveredRationale": 152,
+        "hasRationale": 188,
+        "unannotated": 336
+      },
+      "reference": {
+        "gold": 366,
+        "returned": 880,
+        "retrieved": 198,
+        "coveredRationale": 150,
+        "hasRationale": 188,
+        "unannotated": 318
+      },
+      "delta": 0.013661202185792254,
+      "interval": {
+        "low": -0.010958904109588996,
+        "high": 0.038929440389294356,
+        "valid": 2000
+      }
+    },
+    {
+      "baseline": "bm25",
+      "k": 3,
+      "matched": true,
+      "olfi": {
+        "gold": 366,
+        "returned": 880,
+        "retrieved": 202,
+        "coveredRationale": 151,
+        "hasRationale": 188,
+        "unannotated": 318
+      },
+      "reference": {
+        "gold": 366,
+        "returned": 880,
+        "retrieved": 198,
+        "coveredRationale": 150,
+        "hasRationale": 188,
+        "unannotated": 318
+      },
+      "delta": 0.010928961748633781,
+      "interval": {
+        "low": -0.012698412698412653,
+        "high": 0.035502958579881616,
+        "valid": 2000
+      }
+    },
+    {
+      "baseline": "olfiBM25",
+      "k": 3,
+      "matched": false,
+      "olfi": {
+        "gold": 366,
+        "returned": 900,
+        "retrieved": 203,
+        "coveredRationale": 152,
+        "hasRationale": 188,
+        "unannotated": 336
+      },
+      "reference": {
+        "gold": 366,
+        "returned": 804,
+        "retrieved": 202,
+        "coveredRationale": 151,
+        "hasRationale": 188,
+        "unannotated": 258
+      },
+      "delta": 0.002732240437158473,
+      "interval": {
+        "low": -0.009375000000000022,
+        "high": 0.015151515151515138,
+        "valid": 2000
+      }
+    },
+    {
+      "baseline": "olfiBM25",
+      "k": 3,
+      "matched": true,
+      "olfi": {
+        "gold": 366,
+        "returned": 804,
+        "retrieved": 201,
+        "coveredRationale": 150,
+        "hasRationale": 188,
+        "unannotated": 258
+      },
+      "reference": {
+        "gold": 366,
+        "returned": 804,
+        "retrieved": 202,
+        "coveredRationale": 151,
+        "hasRationale": 188,
+        "unannotated": 258
+      },
+      "delta": -0.002732240437158362,
+      "interval": {
+        "low": -0.01273885350318471,
+        "high": 0.005698005698005604,
+        "valid": 2000
+      }
+    },
+    {
+      "baseline": "bm25",
+      "k": 5,
+      "matched": false,
+      "olfi": {
+        "gold": 366,
+        "returned": 1478,
+        "retrieved": 259,
+        "coveredRationale": 171,
+        "hasRationale": 188,
+        "unannotated": 543
+      },
+      "reference": {
+        "gold": 366,
+        "returned": 1410,
+        "retrieved": 244,
+        "coveredRationale": 164,
+        "hasRationale": 188,
+        "unannotated": 492
+      },
+      "delta": 0.040983606557377095,
+      "interval": {
+        "low": 0.012345679012345623,
+        "high": 0.07210031347962376,
+        "valid": 2000
+      }
+    },
+    {
+      "baseline": "bm25",
+      "k": 5,
+      "matched": true,
+      "olfi": {
+        "gold": 366,
+        "returned": 1410,
+        "retrieved": 257,
+        "coveredRationale": 170,
+        "hasRationale": 188,
+        "unannotated": 492
+      },
+      "reference": {
+        "gold": 366,
+        "returned": 1410,
+        "retrieved": 244,
+        "coveredRationale": 164,
+        "hasRationale": 188,
+        "unannotated": 492
+      },
+      "delta": 0.03551912568306015,
+      "interval": {
+        "low": 0.0071428571428572285,
+        "high": 0.0633608815426997,
+        "valid": 2000
+      }
+    },
+    {
+      "baseline": "olfiBM25",
+      "k": 5,
+      "matched": false,
+      "olfi": {
+        "gold": 366,
+        "returned": 1478,
+        "retrieved": 259,
+        "coveredRationale": 171,
+        "hasRationale": 188,
+        "unannotated": 543
+      },
+      "reference": {
+        "gold": 366,
+        "returned": 1203,
+        "retrieved": 243,
+        "coveredRationale": 162,
+        "hasRationale": 188,
+        "unannotated": 357
+      },
+      "delta": 0.04371584699453557,
+      "interval": {
+        "low": 0.013404825737265424,
+        "high": 0.0778097982708934,
+        "valid": 2000
+      }
+    },
+    {
+      "baseline": "olfiBM25",
+      "k": 5,
+      "matched": true,
+      "olfi": {
+        "gold": 366,
+        "returned": 1203,
+        "retrieved": 246,
+        "coveredRationale": 164,
+        "hasRationale": 188,
+        "unannotated": 357
+      },
+      "reference": {
+        "gold": 366,
+        "returned": 1203,
+        "retrieved": 243,
+        "coveredRationale": 162,
+        "hasRationale": 188,
+        "unannotated": 357
+      },
+      "delta": 0.008196721311475419,
+      "interval": {
+        "low": -0.01388888888888884,
+        "high": 0.02864583333333326,
+        "valid": 2000
+      }
+    }
+  ]
+}

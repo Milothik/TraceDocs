@@ -11,7 +11,7 @@ test('JSON arrays of project records become individually addressable passages', 
   const blocks = jsonBlocks(JSON.stringify({
     records: [{ id: 'REC-001', title: 'Sample finding', category: 'research', keywords: ['retrieval', 'evidence'] }],
     relationships: [{ id: 'LINK-1', source: 'REC-001', predicate: 'supports', target: 'claim-1', confidence: 0.9 }],
-    indices: { ignored: ['large derived lookup'] },
+    indices: { lookup: ['source reference'] },
   }));
   assert.equal(blocks.length, 3);
   assert.equal(blocks[0].heading, 'records / REC-001');
@@ -19,7 +19,7 @@ test('JSON arrays of project records become individually addressable passages', 
   assert.match(blocks[0].text, /title: Sample finding/);
   assert.equal(blocks[1].heading, 'relationships / LINK-1');
   assert.equal(blocks[1].location, 'JSON pointer /relationships/0');
-  assert.match(blocks[2].text, /^\{\}$/);
+  assert.match(blocks[2].text, /source reference/);
 });
 
 test('source text is chunked with line references and code symbols as headings', () => {
@@ -41,4 +41,25 @@ test('ZIP indexing reads safe project files and excludes credential files', asyn
   assert.ok(blocks.some(block => /Sample project/.test(block.text)));
   assert.ok(blocks.some(block => /function answer/.test(block.text)));
   assert.ok(blocks.every(block => !/PRIVATE_KEY|do-not-index|password=/.test(block.text)));
+});
+
+test('JSON preserves nested arrays, escaped pointers, long records and large metadata arrays', () => {
+  const data = { 'a/b~': [{ id: 0, items: [{ text: 'x'.repeat(6000) + 'END' }] }],
+    values: Array.from({ length: 1001 }, (_, i) => i) };
+  const blocks = jsonBlocks(JSON.stringify(data));
+  assert.equal(blocks[0].location, 'JSON pointer /a~1b~0/0 · part 1');
+  assert.ok(blocks.every(b => b.text.length <= 2600));
+  assert.match(blocks.map(b => b.text).join(''), /END.*1000/);
+  assert.equal(jsonBlocks('[{"id":42}]')[0].location, 'JSON pointer /0');
+});
+
+test('source and paragraph continuations preserve Unicode at the boundary', async () => {
+  const { splitBlock } = await import('../public_src/project_index.js');
+  for (const limit of [2600, 3500]) {
+    const text = 'a'.repeat(limit - 1) + '🌱final';
+    const blocks = limit === 2600 ? textBlocks(text, 'txt') : splitBlock({ text, location: 'paragraph 1' });
+    assert.equal(blocks.length, 2);
+    assert.equal(blocks[1].text, '🌱final');
+    assert.equal(blocks.map(b => b.text).join(''), text);
+  }
 });

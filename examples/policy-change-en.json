@@ -1,0 +1,20 @@
+{
+  "before": {
+    "name": "Service policy v1.md",
+    "text": "# Customer data\nWe keep audit logs for 90 days.\n# Refunds\nCustomers can request a refund within 14 days.\n# Data exports\nDownload links expire in 24 hours.\nExports are encrypted at rest.\n# Backups\nWe store backups in Ireland.\nWe delete backups after 60 days."
+  },
+  "after": {
+    "name": "Service policy v2.md",
+    "text": "# Customer data\nWe keep audit logs for 30 days.\n# Refunds\nCustomers can request a refund within 14 days.\nAnnual subscriptions are excluded from the refund policy.\n# Data exports\nDownload links expire in 24 hours.\nExports are encrypted at rest.\n# Backups\nWe delete backups after 60 days unless a legal hold applies."
+  },
+  "beforeDate": "2026-09-01",
+  "afterDate": "2026-12-01",
+  "claims": [
+    "We keep audit logs for 90 days. [policy:2]",
+    "Customers can request a refund within 14 days. [policy:4]",
+    "Download links expire in 24 hours. [policy:6]",
+    "We store backups in Ireland.",
+    "We delete backups after 60 days.",
+    "Exports are encrypted at rest."
+  ]
+}

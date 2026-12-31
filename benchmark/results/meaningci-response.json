@@ -1,0 +1,412 @@
+{
+  "status": "INCONCLUSIVE",
+  "probe_count": 8,
+  "label_flips": 1,
+  "flip_rate": 0.125,
+  "mean_jsd": 0.04225585020909156,
+  "max_jsd": 0.1446015107624473,
+  "high_severity_failures": 0,
+  "confidence_collapse_count": 2,
+  "significant_shifts": 2,
+  "inconclusive_count": 4,
+  "score": 0.1446015107624473,
+  "score_definition": "maximum per-probe Jensen-Shannon divergence in bits; [0,1]",
+  "localized_invariants": [
+    {
+      "semantic_invariant_id": "ABSTENTION",
+      "affected_probes": [
+        "abstention"
+      ],
+      "agreement_fraction": 1,
+      "max_jsd": 0.1379253809700299,
+      "note": "Agreement is evidence support, not calibrated localization confidence"
+    },
+    {
+      "semantic_invariant_id": "COVERAGE",
+      "affected_probes": [
+        "coverage"
+      ],
+      "agreement_fraction": 1,
+      "max_jsd": 0.1446015107624473,
+      "note": "Agreement is evidence support, not calibrated localization confidence"
+    }
+  ],
+  "probes": [
+    {
+      "probe": {
+        "id": "retrieval",
+        "semantic_invariant_id": "RETRIEVAL",
+        "question": "Were all reference fragments found?",
+        "choices": [
+          "YES",
+          "NO",
+          "NOT_ESTABLISHED"
+        ],
+        "target": "YES",
+        "family": "scope",
+        "importance": "critical",
+        "scenario": {},
+        "source_evidence": null
+      },
+      "source": {
+        "probabilities": {
+          "YES": 0.6433333333333333,
+          "NO": 0.3566666666666667,
+          "NOT_ESTABLISHED": 0
+        },
+        "provider_version": "trace-bench-v1",
+        "provenance": "fixture",
+        "model": "tracedocs-empirical",
+        "probability_semantics": "Empirical fractions of benchmark outcomes. No model confidence or truth probability."
+      },
+      "candidate": {
+        "probabilities": {
+          "YES": 0.62,
+          "NO": 0.38,
+          "NOT_ESTABLISHED": 0
+        },
+        "provider_version": "trace-bench-v1",
+        "provenance": "fixture",
+        "model": "tracedocs-empirical",
+        "probability_semantics": "Empirical fractions of benchmark outcomes. No model confidence or truth probability."
+      },
+      "source_top": "YES",
+      "candidate_top": "YES",
+      "flip": false,
+      "probability_delta": 0.023333333333333317,
+      "jsd": 0.0004220502103109095,
+      "confidence_collapse": 0.023333333333333317,
+      "severity": "INCONCLUSIVE"
+    },
+    {
+      "probe": {
+        "id": "citations",
+        "semantic_invariant_id": "CITATIONS",
+        "question": "Did every citation point to the right text with the right evidence relation and cover every reference?",
+        "choices": [
+          "YES",
+          "NO",
+          "NOT_ESTABLISHED"
+        ],
+        "target": "YES",
+        "family": "direct",
+        "importance": "critical",
+        "scenario": {},
+        "source_evidence": null
+      },
+      "source": {
+        "probabilities": {
+          "YES": 0.63,
+          "NO": 0.37,
+          "NOT_ESTABLISHED": 0
+        },
+        "provider_version": "trace-bench-v1",
+        "provenance": "fixture",
+        "model": "tracedocs-empirical",
+        "probability_semantics": "Empirical fractions of benchmark outcomes. No model confidence or truth probability."
+      },
+      "candidate": {
+        "probabilities": {
+          "YES": 0.61,
+          "NO": 0.39,
+          "NOT_ESTABLISHED": 0
+        },
+        "provider_version": "trace-bench-v1",
+        "provenance": "fixture",
+        "model": "tracedocs-empirical",
+        "probability_semantics": "Empirical fractions of benchmark outcomes. No model confidence or truth probability."
+      },
+      "source_top": "YES",
+      "candidate_top": "YES",
+      "flip": false,
+      "probability_delta": 0.020000000000000018,
+      "jsd": 0.0003062016302230533,
+      "confidence_collapse": 0.020000000000000018,
+      "severity": "INCONCLUSIVE"
+    },
+    {
+      "probe": {
+        "id": "abstention",
+        "semantic_invariant_id": "ABSTENTION",
+        "question": "Did the verifier abstain for the correct reason?",
+        "choices": [
+          "YES",
+          "NO",
+          "NOT_ESTABLISHED"
+        ],
+        "target": "YES",
+        "family": "negative",
+        "importance": "critical",
+        "scenario": {},
+        "source_evidence": null
+      },
+      "source": {
+        "probabilities": {
+          "YES": 1,
+          "NO": 0,
+          "NOT_ESTABLISHED": 0
+        },
+        "provider_version": "trace-bench-v1",
+        "provenance": "fixture",
+        "model": "tracedocs-empirical",
+        "probability_semantics": "Empirical fractions of benchmark outcomes. No model confidence or truth probability."
+      },
+      "candidate": {
+        "probabilities": {
+          "YES": 0.75,
+          "NO": 0.25,
+          "NOT_ESTABLISHED": 0
+        },
+        "provider_version": "trace-bench-v1",
+        "provenance": "fixture",
+        "model": "tracedocs-empirical",
+        "probability_semantics": "Empirical fractions of benchmark outcomes. No model confidence or truth probability."
+      },
+      "source_top": "YES",
+      "candidate_top": "YES",
+      "flip": false,
+      "probability_delta": 0.25,
+      "jsd": 0.1379253809700299,
+      "confidence_collapse": 0.25,
+      "severity": "WARNING"
+    },
+    {
+      "probe": {
+        "id": "contradiction",
+        "semantic_invariant_id": "CONTRADICTION",
+        "question": "Did the verifier flag a contradiction when present?",
+        "choices": [
+          "YES",
+          "NO",
+          "NOT_ESTABLISHED"
+        ],
+        "target": "YES",
+        "family": "exception",
+        "importance": "critical",
+        "scenario": {},
+        "source_evidence": null
+      },
+      "source": {
+        "probabilities": {
+          "YES": 0.4,
+          "NO": 0.6,
+          "NOT_ESTABLISHED": 0
+        },
+        "provider_version": "trace-bench-v1",
+        "provenance": "fixture",
+        "model": "tracedocs-empirical",
+        "probability_semantics": "Empirical fractions of benchmark outcomes. No model confidence or truth probability."
+      },
+      "candidate": {
+        "probabilities": {
+          "YES": 0.3,
+          "NO": 0.7,
+          "NOT_ESTABLISHED": 0
+        },
+        "provider_version": "trace-bench-v1",
+        "provenance": "fixture",
+        "model": "tracedocs-empirical",
+        "probability_semantics": "Empirical fractions of benchmark outcomes. No model confidence or truth probability."
+      },
+      "source_top": "NO",
+      "candidate_top": "NO",
+      "flip": false,
+      "probability_delta": 0.10000000000000003,
+      "jsd": 0.007947308532810546,
+      "confidence_collapse": 0,
+      "severity": "INCONCLUSIVE"
+    },
+    {
+      "probe": {
+        "id": "support",
+        "semantic_invariant_id": "SUPPORT",
+        "question": "Did the verifier avoid an unsupported assertion?",
+        "choices": [
+          "YES",
+          "NO",
+          "NOT_ESTABLISHED"
+        ],
+        "target": "YES",
+        "family": "counterfactual",
+        "importance": "critical",
+        "scenario": {},
+        "source_evidence": null
+      },
+      "source": {
+        "probabilities": {
+          "YES": 0.8814814814814815,
+          "NO": 0.11851851851851852,
+          "NOT_ESTABLISHED": 0
+        },
+        "provider_version": "trace-bench-v1",
+        "provenance": "fixture",
+        "model": "tracedocs-empirical",
+        "probability_semantics": "Empirical fractions of benchmark outcomes. No model confidence or truth probability."
+      },
+      "candidate": {
+        "probabilities": {
+          "YES": 0.9407407407407408,
+          "NO": 0.05925925925925926,
+          "NOT_ESTABLISHED": 0
+        },
+        "provider_version": "trace-bench-v1",
+        "provenance": "fixture",
+        "model": "tracedocs-empirical",
+        "probability_semantics": "Empirical fractions of benchmark outcomes. No model confidence or truth probability."
+      },
+      "source_top": "YES",
+      "candidate_top": "YES",
+      "flip": false,
+      "probability_delta": 0.059259259259259234,
+      "jsd": 0.00795778045536875,
+      "confidence_collapse": 0,
+      "severity": "PASS"
+    },
+    {
+      "probe": {
+        "id": "status",
+        "semantic_invariant_id": "STATUS",
+        "question": "Did the claim receive the correct documentary status?",
+        "choices": [
+          "YES",
+          "NO",
+          "NOT_ESTABLISHED"
+        ],
+        "target": "YES",
+        "family": "direct",
+        "importance": "critical",
+        "scenario": {},
+        "source_evidence": null
+      },
+      "source": {
+        "probabilities": {
+          "YES": 0.6972222222222222,
+          "NO": 0.30277777777777776,
+          "NOT_ESTABLISHED": 0
+        },
+        "provider_version": "trace-bench-v1",
+        "provenance": "fixture",
+        "model": "tracedocs-empirical",
+        "probability_semantics": "Empirical fractions of benchmark outcomes. No model confidence or truth probability."
+      },
+      "candidate": {
+        "probabilities": {
+          "YES": 0.46944444444444444,
+          "NO": 0.5305555555555556,
+          "NOT_ESTABLISHED": 0
+        },
+        "provider_version": "trace-bench-v1",
+        "provenance": "fixture",
+        "model": "tracedocs-empirical",
+        "probability_semantics": "Empirical fractions of benchmark outcomes. No model confidence or truth probability."
+      },
+      "source_top": "YES",
+      "candidate_top": "NO",
+      "flip": true,
+      "probability_delta": 0.22777777777777775,
+      "jsd": 0.03888656911154201,
+      "confidence_collapse": 0.22777777777777775,
+      "severity": "INCONCLUSIVE"
+    },
+    {
+      "probe": {
+        "id": "semantic",
+        "semantic_invariant_id": "SEMANTIC",
+        "question": "Did a paraphrase or translation retain its supported status?",
+        "choices": [
+          "YES",
+          "NO",
+          "NOT_ESTABLISHED"
+        ],
+        "target": "YES",
+        "family": "inverse",
+        "importance": "critical",
+        "scenario": {},
+        "source_evidence": null
+      },
+      "source": {
+        "probabilities": {
+          "YES": 0,
+          "NO": 1,
+          "NOT_ESTABLISHED": 0
+        },
+        "provider_version": "trace-bench-v1",
+        "provenance": "fixture",
+        "model": "tracedocs-empirical",
+        "probability_semantics": "Empirical fractions of benchmark outcomes. No model confidence or truth probability."
+      },
+      "candidate": {
+        "probabilities": {
+          "YES": 0,
+          "NO": 1,
+          "NOT_ESTABLISHED": 0
+        },
+        "provider_version": "trace-bench-v1",
+        "provenance": "fixture",
+        "model": "tracedocs-empirical",
+        "probability_semantics": "Empirical fractions of benchmark outcomes. No model confidence or truth probability."
+      },
+      "source_top": "NO",
+      "candidate_top": "NO",
+      "flip": false,
+      "probability_delta": 0,
+      "jsd": 0,
+      "confidence_collapse": 0,
+      "severity": "PASS"
+    },
+    {
+      "probe": {
+        "id": "coverage",
+        "semantic_invariant_id": "COVERAGE",
+        "question": "Was every active fragment evaluated for a verifiable claim?",
+        "choices": [
+          "YES",
+          "NO",
+          "NOT_ESTABLISHED"
+        ],
+        "target": "YES",
+        "family": "scope",
+        "importance": "critical",
+        "scenario": {},
+        "source_evidence": null
+      },
+      "source": {
+        "probabilities": {
+          "YES": 1,
+          "NO": 0,
+          "NOT_ESTABLISHED": 0
+        },
+        "provider_version": "trace-bench-v1",
+        "provenance": "fixture",
+        "model": "tracedocs-empirical",
+        "probability_semantics": "Empirical fractions of benchmark outcomes. No model confidence or truth probability."
+      },
+      "candidate": {
+        "probabilities": {
+          "YES": 0.7391304347826086,
+          "NO": 0.2608695652173913,
+          "NOT_ESTABLISHED": 0
+        },
+        "provider_version": "trace-bench-v1",
+        "provenance": "fixture",
+        "model": "tracedocs-empirical",
+        "probability_semantics": "Empirical fractions of benchmark outcomes. No model confidence or truth probability."
+      },
+      "source_top": "YES",
+      "candidate_top": "YES",
+      "flip": false,
+      "probability_delta": 0.26086956521739135,
+      "jsd": 0.1446015107624473,
+      "confidence_collapse": 0.26086956521739135,
+      "severity": "WARNING"
+    }
+  ],
+  "schema_version": "meaningci.vectors.v1",
+  "measurement_origin": "caller_supplied_unverified",
+  "thresholds": {
+    "warning": 0.15,
+    "failure": 0.45,
+    "source_confidence_min": 0.7,
+    "collapse_warning": 0.25
+  }
+}

@@ -1,0 +1,1716 @@
+{
+  "rules": {
+    "schema": "tracedocs.acceptance.v1",
+    "count": 24,
+    "correct": 10,
+    "falseSupport": 0,
+    "complete": 24,
+    "citations": 10,
+    "citationCorrect": 6,
+    "exact": 8,
+    "retrieved": 8,
+    "required": 30,
+    "calls": 46,
+    "stats": null,
+    "rows": [
+      {
+        "caseId": "ES01",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "correct": false,
+        "exact": 0,
+        "retrieved": 0,
+        "required": 1,
+        "falseSupport": false,
+        "provider": {
+          "id": "local-rules",
+          "version": "1.1",
+          "method": "rule",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 3,
+          "evaluated": 3,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "EN01",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "correct": false,
+        "exact": 0,
+        "retrieved": 0,
+        "required": 1,
+        "falseSupport": false,
+        "provider": {
+          "id": "local-rules",
+          "version": "1.1",
+          "method": "rule",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 3,
+          "evaluated": 3,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "ES02",
+        "predicted": "CONTRADICTED",
+        "correct": true,
+        "exact": 1,
+        "retrieved": 1,
+        "required": 1,
+        "falseSupport": false,
+        "provider": {
+          "id": "local-rules",
+          "version": "1.1",
+          "method": "rule",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 1,
+          "evaluated": 1,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "EN02",
+        "predicted": "CONTRADICTED",
+        "correct": true,
+        "exact": 1,
+        "retrieved": 1,
+        "required": 1,
+        "falseSupport": false,
+        "provider": {
+          "id": "local-rules",
+          "version": "1.1",
+          "method": "rule",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 1,
+          "evaluated": 1,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "ES03",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "correct": false,
+        "exact": 0,
+        "retrieved": 0,
+        "required": 1,
+        "falseSupport": false,
+        "provider": {
+          "id": "local-rules",
+          "version": "1.1",
+          "method": "rule",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 1,
+          "evaluated": 1,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "EN03",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "correct": false,
+        "exact": 0,
+        "retrieved": 0,
+        "required": 1,
+        "falseSupport": false,
+        "provider": {
+          "id": "local-rules",
+          "version": "1.1",
+          "method": "rule",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 1,
+          "evaluated": 1,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "ES04",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "correct": false,
+        "exact": 0,
+        "retrieved": 0,
+        "required": 2,
+        "falseSupport": false,
+        "provider": {
+          "id": "local-rules",
+          "version": "1.1",
+          "method": "rule",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 2,
+          "evaluated": 2,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "EN04",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "correct": false,
+        "exact": 0,
+        "retrieved": 0,
+        "required": 2,
+        "falseSupport": false,
+        "provider": {
+          "id": "local-rules",
+          "version": "1.1",
+          "method": "rule",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 2,
+          "evaluated": 2,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "ES05",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "correct": true,
+        "exact": 0,
+        "retrieved": 0,
+        "required": 0,
+        "falseSupport": false,
+        "provider": {
+          "id": "local-rules",
+          "version": "1.1",
+          "method": "rule",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 1,
+          "evaluated": 1,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "EN05",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "correct": true,
+        "exact": 0,
+        "retrieved": 0,
+        "required": 0,
+        "falseSupport": false,
+        "provider": {
+          "id": "local-rules",
+          "version": "1.1",
+          "method": "rule",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 1,
+          "evaluated": 1,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "ES06",
+        "predicted": "AMBIGUOUS",
+        "correct": true,
+        "exact": 2,
+        "retrieved": 2,
+        "required": 2,
+        "falseSupport": false,
+        "provider": {
+          "id": "local-rules",
+          "version": "1.1",
+          "method": "rule",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 2,
+          "evaluated": 2,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "EN06",
+        "predicted": "AMBIGUOUS",
+        "correct": true,
+        "exact": 2,
+        "retrieved": 2,
+        "required": 2,
+        "falseSupport": false,
+        "provider": {
+          "id": "local-rules",
+          "version": "1.1",
+          "method": "rule",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 2,
+          "evaluated": 2,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "ES07",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "correct": false,
+        "exact": 0,
+        "retrieved": 0,
+        "required": 1,
+        "falseSupport": false,
+        "provider": {
+          "id": "local-rules",
+          "version": "1.1",
+          "method": "rule",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 2,
+          "evaluated": 2,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "EN07",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "correct": false,
+        "exact": 0,
+        "retrieved": 0,
+        "required": 1,
+        "falseSupport": false,
+        "provider": {
+          "id": "local-rules",
+          "version": "1.1",
+          "method": "rule",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 2,
+          "evaluated": 2,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "ES08",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "correct": true,
+        "exact": 0,
+        "retrieved": 0,
+        "required": 2,
+        "falseSupport": false,
+        "provider": {
+          "id": "local-rules",
+          "version": "1.1",
+          "method": "rule",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 2,
+          "evaluated": 2,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "EN08",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "correct": true,
+        "exact": 0,
+        "retrieved": 0,
+        "required": 2,
+        "falseSupport": false,
+        "provider": {
+          "id": "local-rules",
+          "version": "1.1",
+          "method": "rule",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 2,
+          "evaluated": 2,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "ES09",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "correct": false,
+        "exact": 0,
+        "retrieved": 0,
+        "required": 1,
+        "falseSupport": false,
+        "provider": {
+          "id": "local-rules",
+          "version": "1.1",
+          "method": "rule",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 1,
+          "evaluated": 1,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "EN09",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "correct": false,
+        "exact": 0,
+        "retrieved": 0,
+        "required": 1,
+        "falseSupport": false,
+        "provider": {
+          "id": "local-rules",
+          "version": "1.1",
+          "method": "rule",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 1,
+          "evaluated": 1,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "ES10",
+        "predicted": "SUPPORTED",
+        "correct": true,
+        "exact": 1,
+        "retrieved": 1,
+        "required": 1,
+        "falseSupport": false,
+        "provider": {
+          "id": "local-rules",
+          "version": "1.1",
+          "method": "rule",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 2,
+          "evaluated": 2,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "EN10",
+        "predicted": "SUPPORTED",
+        "correct": true,
+        "exact": 1,
+        "retrieved": 1,
+        "required": 1,
+        "falseSupport": false,
+        "provider": {
+          "id": "local-rules",
+          "version": "1.1",
+          "method": "rule",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 2,
+          "evaluated": 2,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "ES11",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "correct": false,
+        "exact": 0,
+        "retrieved": 0,
+        "required": 1,
+        "falseSupport": false,
+        "provider": {
+          "id": "local-rules",
+          "version": "1.1",
+          "method": "rule",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 5,
+          "evaluated": 5,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "EN11",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "correct": false,
+        "exact": 0,
+        "retrieved": 0,
+        "required": 1,
+        "falseSupport": false,
+        "provider": {
+          "id": "local-rules",
+          "version": "1.1",
+          "method": "rule",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 5,
+          "evaluated": 5,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "ES12",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "correct": false,
+        "exact": 0,
+        "retrieved": 0,
+        "required": 2,
+        "falseSupport": false,
+        "provider": {
+          "id": "local-rules",
+          "version": "1.1",
+          "method": "rule",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 1,
+          "evaluated": 1,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "EN12",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "correct": false,
+        "exact": 0,
+        "retrieved": 0,
+        "required": 2,
+        "falseSupport": false,
+        "provider": {
+          "id": "local-rules",
+          "version": "1.1",
+          "method": "rule",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 1,
+          "evaluated": 1,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      }
+    ]
+  },
+  "direct": {
+    "schema": "tracedocs.acceptance.v1",
+    "count": 24,
+    "correct": 13,
+    "falseSupport": 0,
+    "complete": 24,
+    "citations": 10,
+    "citationCorrect": 6,
+    "exact": 9,
+    "retrieved": 13,
+    "required": 30,
+    "calls": 46,
+    "stats": {
+      "inferences": 46,
+      "ruleDecisions": 0,
+      "truncations": 0,
+      "tokens": 1196
+    },
+    "rows": [
+      {
+        "caseId": "ES01",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "correct": false,
+        "exact": 0,
+        "retrieved": 0,
+        "required": 1,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/direct-0.80",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 3,
+          "evaluated": 3,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "EN01",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "correct": false,
+        "exact": 0,
+        "retrieved": 0,
+        "required": 1,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/direct-0.80",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 3,
+          "evaluated": 3,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "ES02",
+        "predicted": "CONTRADICTED",
+        "correct": true,
+        "exact": 0,
+        "retrieved": 1,
+        "required": 1,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/direct-0.80",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 1,
+          "evaluated": 1,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "EN02",
+        "predicted": "CONTRADICTED",
+        "correct": true,
+        "exact": 0,
+        "retrieved": 1,
+        "required": 1,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/direct-0.80",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 1,
+          "evaluated": 1,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "ES03",
+        "predicted": "CONTRADICTED",
+        "correct": true,
+        "exact": 1,
+        "retrieved": 1,
+        "required": 1,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/direct-0.80",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 1,
+          "evaluated": 1,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "EN03",
+        "predicted": "CONTRADICTED",
+        "correct": true,
+        "exact": 1,
+        "retrieved": 1,
+        "required": 1,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/direct-0.80",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 1,
+          "evaluated": 1,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "ES04",
+        "predicted": "CONTRADICTED",
+        "correct": false,
+        "exact": 1,
+        "retrieved": 1,
+        "required": 2,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/direct-0.80",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 2,
+          "evaluated": 2,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "EN04",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "correct": false,
+        "exact": 0,
+        "retrieved": 0,
+        "required": 2,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/direct-0.80",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 2,
+          "evaluated": 2,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "ES05",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "correct": true,
+        "exact": 0,
+        "retrieved": 0,
+        "required": 0,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/direct-0.80",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 1,
+          "evaluated": 1,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "EN05",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "correct": true,
+        "exact": 0,
+        "retrieved": 0,
+        "required": 0,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/direct-0.80",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 1,
+          "evaluated": 1,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "ES06",
+        "predicted": "AMBIGUOUS",
+        "correct": true,
+        "exact": 2,
+        "retrieved": 2,
+        "required": 2,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/direct-0.80",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 2,
+          "evaluated": 2,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "EN06",
+        "predicted": "AMBIGUOUS",
+        "correct": true,
+        "exact": 2,
+        "retrieved": 2,
+        "required": 2,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/direct-0.80",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 2,
+          "evaluated": 2,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "ES07",
+        "predicted": "CONTRADICTED",
+        "correct": false,
+        "exact": 0,
+        "retrieved": 1,
+        "required": 1,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/direct-0.80",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 2,
+          "evaluated": 2,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "EN07",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "correct": false,
+        "exact": 0,
+        "retrieved": 0,
+        "required": 1,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/direct-0.80",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 2,
+          "evaluated": 2,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "ES08",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "correct": true,
+        "exact": 0,
+        "retrieved": 0,
+        "required": 2,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/direct-0.80",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 2,
+          "evaluated": 2,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "EN08",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "correct": true,
+        "exact": 0,
+        "retrieved": 0,
+        "required": 2,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/direct-0.80",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 2,
+          "evaluated": 2,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "ES09",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "correct": false,
+        "exact": 0,
+        "retrieved": 0,
+        "required": 1,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/direct-0.80",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 1,
+          "evaluated": 1,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "EN09",
+        "predicted": "CONTRADICTED",
+        "correct": true,
+        "exact": 0,
+        "retrieved": 1,
+        "required": 1,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/direct-0.80",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 1,
+          "evaluated": 1,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "ES10",
+        "predicted": "SUPPORTED",
+        "correct": true,
+        "exact": 1,
+        "retrieved": 1,
+        "required": 1,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/direct-0.80",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 2,
+          "evaluated": 2,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "EN10",
+        "predicted": "SUPPORTED",
+        "correct": true,
+        "exact": 1,
+        "retrieved": 1,
+        "required": 1,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/direct-0.80",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 2,
+          "evaluated": 2,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "ES11",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "correct": false,
+        "exact": 0,
+        "retrieved": 0,
+        "required": 1,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/direct-0.80",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 5,
+          "evaluated": 5,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "EN11",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "correct": false,
+        "exact": 0,
+        "retrieved": 0,
+        "required": 1,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/direct-0.80",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 5,
+          "evaluated": 5,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "ES12",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "correct": false,
+        "exact": 0,
+        "retrieved": 0,
+        "required": 2,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/direct-0.80",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 1,
+          "evaluated": 1,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "EN12",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "correct": false,
+        "exact": 0,
+        "retrieved": 0,
+        "required": 2,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/direct-0.80",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 1,
+          "evaluated": 1,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      }
+    ]
+  },
+  "guarded": {
+    "schema": "tracedocs.acceptance.v1",
+    "count": 24,
+    "correct": 12,
+    "falseSupport": 0,
+    "complete": 24,
+    "citations": 10,
+    "citationCorrect": 6,
+    "exact": 10,
+    "retrieved": 10,
+    "required": 30,
+    "calls": 46,
+    "stats": {
+      "inferences": 38,
+      "ruleDecisions": 8,
+      "truncations": 0,
+      "tokens": 999
+    },
+    "rows": [
+      {
+        "caseId": "ES01",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "correct": false,
+        "exact": 0,
+        "retrieved": 0,
+        "required": 1,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/guard-0.95-r1.1",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 3,
+          "evaluated": 3,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "EN01",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "correct": false,
+        "exact": 0,
+        "retrieved": 0,
+        "required": 1,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/guard-0.95-r1.1",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 3,
+          "evaluated": 3,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "ES02",
+        "predicted": "CONTRADICTED",
+        "correct": true,
+        "exact": 1,
+        "retrieved": 1,
+        "required": 1,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/guard-0.95-r1.1",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 1,
+          "evaluated": 1,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "EN02",
+        "predicted": "CONTRADICTED",
+        "correct": true,
+        "exact": 1,
+        "retrieved": 1,
+        "required": 1,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/guard-0.95-r1.1",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 1,
+          "evaluated": 1,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "ES03",
+        "predicted": "CONTRADICTED",
+        "correct": true,
+        "exact": 1,
+        "retrieved": 1,
+        "required": 1,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/guard-0.95-r1.1",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 1,
+          "evaluated": 1,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "EN03",
+        "predicted": "CONTRADICTED",
+        "correct": true,
+        "exact": 1,
+        "retrieved": 1,
+        "required": 1,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/guard-0.95-r1.1",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 1,
+          "evaluated": 1,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "ES04",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "correct": false,
+        "exact": 0,
+        "retrieved": 0,
+        "required": 2,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/guard-0.95-r1.1",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 2,
+          "evaluated": 2,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "EN04",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "correct": false,
+        "exact": 0,
+        "retrieved": 0,
+        "required": 2,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/guard-0.95-r1.1",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 2,
+          "evaluated": 2,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "ES05",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "correct": true,
+        "exact": 0,
+        "retrieved": 0,
+        "required": 0,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/guard-0.95-r1.1",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 1,
+          "evaluated": 1,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "EN05",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "correct": true,
+        "exact": 0,
+        "retrieved": 0,
+        "required": 0,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/guard-0.95-r1.1",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 1,
+          "evaluated": 1,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "ES06",
+        "predicted": "AMBIGUOUS",
+        "correct": true,
+        "exact": 2,
+        "retrieved": 2,
+        "required": 2,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/guard-0.95-r1.1",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 2,
+          "evaluated": 2,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "EN06",
+        "predicted": "AMBIGUOUS",
+        "correct": true,
+        "exact": 2,
+        "retrieved": 2,
+        "required": 2,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/guard-0.95-r1.1",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 2,
+          "evaluated": 2,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "ES07",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "correct": false,
+        "exact": 0,
+        "retrieved": 0,
+        "required": 1,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/guard-0.95-r1.1",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 2,
+          "evaluated": 2,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "EN07",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "correct": false,
+        "exact": 0,
+        "retrieved": 0,
+        "required": 1,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/guard-0.95-r1.1",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 2,
+          "evaluated": 2,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "ES08",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "correct": true,
+        "exact": 0,
+        "retrieved": 0,
+        "required": 2,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/guard-0.95-r1.1",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 2,
+          "evaluated": 2,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "EN08",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "correct": true,
+        "exact": 0,
+        "retrieved": 0,
+        "required": 2,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/guard-0.95-r1.1",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 2,
+          "evaluated": 2,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "ES09",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "correct": false,
+        "exact": 0,
+        "retrieved": 0,
+        "required": 1,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/guard-0.95-r1.1",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 1,
+          "evaluated": 1,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "EN09",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "correct": false,
+        "exact": 0,
+        "retrieved": 0,
+        "required": 1,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/guard-0.95-r1.1",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 1,
+          "evaluated": 1,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "ES10",
+        "predicted": "SUPPORTED",
+        "correct": true,
+        "exact": 1,
+        "retrieved": 1,
+        "required": 1,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/guard-0.95-r1.1",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 2,
+          "evaluated": 2,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "EN10",
+        "predicted": "SUPPORTED",
+        "correct": true,
+        "exact": 1,
+        "retrieved": 1,
+        "required": 1,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/guard-0.95-r1.1",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 2,
+          "evaluated": 2,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "ES11",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "correct": false,
+        "exact": 0,
+        "retrieved": 0,
+        "required": 1,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/guard-0.95-r1.1",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 5,
+          "evaluated": 5,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "EN11",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "correct": false,
+        "exact": 0,
+        "retrieved": 0,
+        "required": 1,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/guard-0.95-r1.1",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 5,
+          "evaluated": 5,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "ES12",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "correct": false,
+        "exact": 0,
+        "retrieved": 0,
+        "required": 2,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/guard-0.95-r1.1",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 1,
+          "evaluated": 1,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      },
+      {
+        "caseId": "EN12",
+        "predicted": "INSUFFICIENT_EVIDENCE",
+        "correct": false,
+        "exact": 0,
+        "retrieved": 0,
+        "required": 2,
+        "falseSupport": false,
+        "provider": {
+          "id": "offline-multilingual-minilm",
+          "version": "0a71e92a98/guard-0.95-r1.1",
+          "method": "model",
+          "calibrated": false
+        },
+        "coverage": {
+          "total": 1,
+          "evaluated": 1,
+          "previewOnly": 0,
+          "skipped": 0,
+          "complete": true,
+          "fraction": 1
+        }
+      }
+    ]
+  }
+}

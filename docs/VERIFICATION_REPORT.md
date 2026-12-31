@@ -1,3 +1,5 @@
+> Historical RC1 record. The current development package requires Node.js 22.13 or later. See [the current installation guide](../README.md).
+
 # TraceDocs v0.6 Verification Report
 
 **Review date:** 26–28 September 2026

@@ -1,0 +1,30 @@
+{
+  "cases": 24,
+  "languages": {
+    "es": 12,
+    "en": 12
+  },
+  "categories": [
+    "conflicting_sources",
+    "duplicated_provenance",
+    "exact_occurrence",
+    "false_citation",
+    "injected_instruction",
+    "insufficient_evidence",
+    "multidocument",
+    "negation",
+    "partial_support",
+    "qualified_claim",
+    "unicode_and_newlines",
+    "version_time"
+  ],
+  "status_counts": {
+    "AMBIGUOUS": 2,
+    "CONTRADICTED": 6,
+    "INSUFFICIENT_EVIDENCE": 4,
+    "PARTIALLY_SUPPORTED": 2,
+    "SUPPORTED": 10
+  },
+  "semantic_evaluations_run": 0,
+  "fixture_sha256": "9b585f66847e711aa5dfb4dedcbb2c8ab5b4412c44938d91a1f0ba0b00c4cbeb"
+}

@@ -1,0 +1,18 @@
+{
+  "documents": [
+    {
+      "id": "policy",
+      "name": "Política de retención.md",
+      "text": "# Política de retención de datos\n\nEsta política define cuánto tiempo pueden consultar los registros quienes administran el espacio de trabajo.\n\n## 1. Historial de auditoría\n\nEl servicio conserva los registros de auditoría durante 30 días.\nSolo los administradores pueden consultar el historial de actividad.\n\n## 2. Exportación de datos\n\nLas exportaciones se cifran en reposo.\nEl enlace de descarga caduca a las 24 horas.\n\n## 3. Cierre de la cuenta\n\nLas copias de seguridad se eliminan a los 60 días si no hay una orden de conservación."
+    },
+    {
+      "id": "guide",
+      "name": "Guía de exportación.md",
+      "text": "# Guía de exportación\n\nLos administradores pueden solicitar una copia de los registros desde el menú de configuración.\n\n## 1. Solicitar una exportación\n\nSelecciona el intervalo de fechas antes de solicitar un archivo.\nLa exportación incluye un índice de todos los registros archivados.\n\n## 2. Exportación de datos\n\nLas exportaciones se cifran en reposo.\nEl solicitante recibe un enlace por correo electrónico.\n\n## 3. Solución de problemas\n\nSi la descarga falla, contacta con el administrador.",
+      "derivedFrom": [
+        "policy"
+      ]
+    }
+  ],
+  "answer": "El servicio conserva los registros de auditoría durante 90 días. [policy:4]\nLas exportaciones se cifran en reposo. [guide:7]\nLas copias de seguridad se eliminan a los 60 días.\nTodos los datos se almacenan en Canadá.\nEl enlace de descarga caduca a las 24 horas. [guide:4]"
+}

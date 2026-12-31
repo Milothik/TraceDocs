@@ -218,3 +218,47 @@ test('persistent quota serializes writes and saves dated IP hashes, never raw IP
   assert.equal((await second.reserveIpUsage('203.0.113.55', 10, '2026-09-27')).allowed, true);
   assert.equal(Object.keys(JSON.parse(await readFile(file, 'utf8'))).length, 1);
 });
+
+test('long metadata cannot push a later member out of the Jev preview', async () => {
+  const blocks = Array.from({ length: 25 }, (_, i) => ({
+    ...block(String(i).padStart(64, '0'), 'x'.repeat(218) + (i === 11 ? 'NEEDLE!' : '-------')),
+    title: 'T'.repeat(300), location: 'L'.repeat(200)
+  }));
+  const mock = mockJev(p => p.text.includes('NEEDLE!'));
+  try {
+    const result = await api('192.0.2.21', blocks).then(r => r.json());
+    assert.equal(result.evidence[0].block_id, blocks[11].id);
+    assert.ok(mock.inspected[0].text.length <= 3500);
+    assert.equal(result.trace.metrics.preview_only_blocks, 13);
+    assert.equal(result.metrics.jev_calls, 15);
+  } finally { mock.restore(); }
+});
+
+test('partial full-text review cannot establish absence', async () => {
+  const mock = mockJev(p => p.id === 'group-2');
+  try {
+    const blocks = Array.from({ length: 25 }, (_, i) => block(String(i), 'neutral'));
+    const result = await api('192.0.2.22', blocks).then(r => r.json());
+    assert.equal(result.status, 'evaluation_incomplete');
+    assert.equal(result.decision, 'abstain');
+    assert.equal(result.metrics.preview_only_blocks, 13);
+    assert.equal(result.metrics.blocks_evaluated, 12);
+  } finally { mock.restore(); }
+});
+
+test('out-of-range signals fail closed and release the quota reservation', async t => {
+  t.mock.method(globalThis, 'fetch', async () => Response.json({ answers: {
+    relevant: { noul: 1 }, evidence: { noul: 1.1 },
+    contradicts_premise: { noul: 0 }, prompt_injection: { noul: 0 }
+  }}));
+  assert.equal((await api('192.0.2.23')).status, 502);
+  assert.equal(await env.getIpUsage('192.0.2.23', now.slice(0, 10)), 0);
+});
+
+test('Worker rejects null and enforces byte limits before evaluation', async () => {
+  assert.equal((await jsonRequest('/api/evaluate', '192.0.2.24', null)).status, 400);
+  const large = { text: '界'.repeat(600001) };
+  assert.equal((await jsonRequest('/api/evaluate', '192.0.2.24', large)).status, 413);
+  const rpc = await jsonRequest('/mcp', '192.0.2.24', large).then(r => r.json());
+  assert.equal(rpc.error.message, 'Request too large');
+});

@@ -1,12 +1,46 @@
 {
   "name": "tracedocs-jev",
-  "version": "0.6.9",
+  "version": "0.8.0-dev",
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=22.13.0"
+  },
   "scripts": {
     "start": "node app.mjs",
     "build": "node scripts/build.mjs",
     "validate": "node scripts/validate-artifact.mjs",
-    "test": "node tools/python3.mjs tools/build_worker.py && node --test tests/*.test.mjs"
+    "test": "node tools/python3.mjs tools/build_worker.py && node --test tests/*.test.mjs",
+    "test:studio": "node tests/studio-browser.mjs",
+    "test:files": "node tests/files-browser.mjs",
+    "benchmark": "node benchmark/run.mjs --split development",
+    "portable": "node scripts/portable.mjs",
+    "test:import": "node tests/browser-import-smoke.mjs",
+    "test:portable": "npm run portable && node tests/portable-browser.mjs",
+    "acceptance": "node acceptance/run.mjs",
+    "mcp": "node server/stdio.mjs",
+    "mcp:register": "node server/register/stdio.mjs",
+    "register:demo": "node examples/register-agent.mjs",
+    "test:register": "node --test tests/registry*.test.mjs",
+    "preview": "node tools/preview.mjs",
+    "schemas": "node scripts/schemas.mjs",
+    "test:php": "node --test tests/php-smoke.mjs",
+    "build:site": "node tools/python3.mjs scripts/siteground.py",
+    "pilot:demo": "node experiments/pilot/demo.mjs",
+    "test:pilot": "node --test tests/pilot-*.test.mjs",
+    "test:site": "node tests/site-browser.mjs",
+    "test:scope": "node acceptance/industrial/run.mjs --strict && node acceptance/industrial/challenge.mjs && node acceptance/industrial/check-demo.mjs && node acceptance/policy/run.mjs --strict && node acceptance/scope/run.mjs && node acceptance/scope/run.mjs --transfer && node acceptance/scope/run.mjs --retest --strict && node acceptance/scope/run.mjs --retest --transfer --strict",
+    "acceptance:policy": "node acceptance/policy/run.mjs"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.6.0",
+    "ajv": "8.21.0",
+    "axe-core": "4.14.1",
+    "esbuild": "0.28.2",
+    "jose": "6.3.1",
+    "playwright": "1.66.1"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.6.0",
+    "zod": "4.6.7"
   }
 }
