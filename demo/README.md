@@ -2,6 +2,8 @@
 
 **[Download the desktop ZIP](https://raw.githubusercontent.com/Milothik/TraceDocs/refs/heads/codex/tracedocs-next/demo/TraceDocs-Next-portable.zip)** · [SHA-256 checksums](SHA256SUMS) · [One-minute tour](../README.md#try-it-in-one-minute)
 
+**New in the download** · Choose **Trace dependencies** in TraceDocs.html. Select **BOT-02** and trace its stale review back to **SPEC-17**. [Walk through the register](../docs/register.md). To transfer your own comparison, supply both dates and choose **Track these statements**. Save any existing register before replacing it. The full history contains private source text.
+
 1. Extract the ZIP. If GitHub opens a file preview, choose **Download raw file** first.
 2. Open **TraceDocs.html** in a recent desktop version of Chrome or Chromium. Choose **Review a procedure** for the [industrial walkthrough](../docs/industrial-review.md) or **Try a policy example** for the steps below. Select **ES** to switch to Spanish.
 3. Choose answer **01** to see a changed duration, **02** to inspect a separate exception and **03** for a moved citation. Select **Use my documents** for a private review.

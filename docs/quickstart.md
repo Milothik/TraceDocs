@@ -4,6 +4,8 @@
 
 These examples run with local rules. Leave provider credentials unset. Use Node.js 24 (minimum 22.13) and Python 3.
 
+For the [dependency register](register.md), run `node examples/register-agent.mjs en` after installing dependencies. Expect a stale review on BOT-02 despite textual support. Use `npm run test:register` to exercise file handling, replay and MCP.
+
 ## 1. Build the branch
 
 ```sh

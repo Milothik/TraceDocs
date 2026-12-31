@@ -2,15 +2,21 @@
 
 [Download the offline demo](https://raw.githubusercontent.com/Milothik/TraceDocs/refs/heads/codex/tracedocs-next/demo/TraceDocs-Next-portable.zip) · [Project overview](../README.md) · [Results and limitations](../BENCHMARK_RESULTS.md)
 
-Development build 0.8.0-dev · 29 December 2026
+Development build 0.8.0-dev · 31 December 2026
+
+## Show why a supported answer needs a new review
+
+Open **TraceDocs.html**, choose **Trace dependencies** and select BOT-02. Follow **Trace to SPEC-17**. Move back one event, then return to the revision. Four reviews require attention while the warehouse record stays current. These links were declared explicitly in the fictional exercise. [Inspect the scenario](register.md).
+
+![The answer still has support but its review is stale](../media/register-answer-en.png)
 
 ## Start with the changed policy
 
-Open **TraceDocs.html** in the [desktop package](../demo/README.md). Select **Try the demo**, then answer **02**. The rule about refunds still appears verbatim and the citation is valid. Annual subscriptions are now excluded in the next sentence. The review desk separates this possible exception from the evidence that supports the original statement.
+Open **TraceDocs.html** in the [desktop package](../demo/README.md). Select **Try a policy example**, then answer **02**. The rule about refunds still appears verbatim and the citation is valid. Annual subscriptions are now excluded in the next sentence. The review desk separates this possible exception from the evidence that supports the original statement.
 
 ![Reviewing a separate exception](../media/policy-context.png)
 
-Select **Policy edits** to find unlinked changes. Reviewers can send a text-free decision queue to an agent and keep both documents private. Two indirect restrictions were missed on eight additional contrast examples. [Read the evidence and limits](policy-review.md).
+Select **Policy edits** to find unlinked changes. Reviewers can send a text-free decision queue to an agent and keep both documents private. The earlier rule missed two indirect restrictions in eight contrast examples. Rule 5 found both on retest and flagged one unrelated change. [Read the evidence and limits](policy-review.md).
 
 The ten questions below use the separate Evidence Studio example. Open **TraceDocs-Next.html** to follow along.
 

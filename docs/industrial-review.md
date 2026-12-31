@@ -11,6 +11,8 @@ Open [the offline kit](../demo/README.md) and choose **Review a procedure**. The
 3. Choose a decision and add a reason. **Export** offers a readable review, a private workspace, a minimal queue and machine-readable audit and input files. Keep private text and notes inside the approved environment. Closing the tab discards unsaved work. The workspace holds extracted text. Reopen the original files for binary previews.
 4. For a second review, export a queue, change one decision locally and open **Compare decisions**. Choose the first queue, filter differences and jump back to its source. Imports require the same review, matching IDs, categories and checksum. Only UTF-8 JSON queues up to 64 KiB are accepted. No imported notes or decisions become local decisions. Checksums do not authenticate reviewers.
 
+5. Select **Track these statements**. Save any existing register first. The [dependency register](register.md) checks both dated editions again. Add links between entries explicitly. No comparison decisions or notes become register decisions. Use Back to return to the comparison.
+
 [Before](../media/sop-en-before.png) · [After](../media/sop-en-after.png) · [Spanish mobile view](../media/sop-es.png) · [Replay bundle](../acceptance/industrial/demo/sop-en.json) · [Measurement and failures](../acceptance/industrial/README.md)
 
 ## Boundaries for controlled work

@@ -4,6 +4,10 @@ The [local register](docs/register.md) retains complete document history and rev
 
 This development branch has no production approval. For sensitive material use a trusted checkout on an isolated device and the local Studio or CLI. Do not send unapproved documents to hosted inference, shared agents, issue trackers, public sites or third-party PDF viewers.
 
+## Local dependency register
+
+Tracking a comparison reuses its dated sources and statements within the tab. Notes and decisions stay in the comparison. PDF bytes may remain in both views until cleared or closed. Clear each view separately. A register export contains earlier and current extracted texts, user labels and decision notes in plain JSON. Delete downloaded copies and backups separately. Graph exports omit quotes and notes but may reveal identifiers and relationships. A hash chain is not a signature. Keep the optional local stdio register outside web roots and version control. [Storage and permissions](docs/register.md)
+
 ## Planned agent requests
 
 [Bound plans](docs/evaluator-profiles.md) retain a digest of principal and request ID in process memory until shutdown to reject duplicates. A proposal does not authorize spending. For a remote server even the estimate shares the supplied input with that server. A server-side Jev request uses the fixed global endpoint and rejects redirects. Do not use the single-operator service to pool customer credentials or to sell access.

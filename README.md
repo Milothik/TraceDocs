@@ -1,30 +1,34 @@
 # TraceDocs Next
 
-**New in source · [Follow a changed requirement through an agent's answer](docs/register.md)**
+**When a procedure changes, which instructions and agent answers need another review?**
 
-The updated procedure changes a sample size from 12 to 20. The agent's answer still matches its source. Its previous review is stale because a required step changed. Open **Trace dependencies** in the [local web build](docs/register.md) or run `node examples/register-agent.mjs en` after `npm ci`. The example is fictional. [Inspect the scope errors and retest](acceptance/scope/README.md).
+TraceDocs links statements to source passages and records which decisions depend on them. A sentence may still match the manual while an earlier decision has gone stale. Follow the dependency back to the revision that triggered the review.
 
-![A revision invalidates four linked reviews while an independent instruction stays current](media/register-en.png)
+**[Download the offline app](https://raw.githubusercontent.com/Milothik/TraceDocs/refs/heads/codex/tracedocs-next/demo/TraceDocs-Next-portable.zip)** · [Checksums](demo/SHA256SUMS) · [Register guide](docs/register.md) · [Developer quickstart](docs/quickstart.md) · [Draft PR #1](https://github.com/Milothik/TraceDocs/pull/1)
 
-**A procedure changed. Which checklist items need review?** Compare revisions, inspect the original PDF passages and reconcile two reviewers’ decisions. TraceDocs helps a quality team trace a change before updating its work instructions.
+> **0.8.0-dev · Development build.** GitHub normally opens `main`. [Bookmark this branch](https://github.com/Milothik/TraceDocs/tree/codex/tracedocs-next) or select **Code → main → codex/tracedocs-next**. This branch and its offline download include the dependency register. The [public site](https://noirway.nite.black/TraceDocs/) is deployed separately.
 
-**[Download the new offline desk](https://raw.githubusercontent.com/Milothik/TraceDocs/refs/heads/codex/tracedocs-next/demo/TraceDocs-Next-portable.zip)** · [See the SOP workflow](docs/industrial-review.md) · [100 industrial checks](acceptance/industrial/README.md) · [Pilot guide](docs/industrial-pilot.md) · [Draft PR #1](https://github.com/Milothik/TraceDocs/pull/1)
-
-> **0.8.0-dev · Development build**
->
-> This page belongs to **codex/tracedocs-next**. GitHub opens `main` by default. [Bookmark the new version](https://github.com/Milothik/TraceDocs/tree/codex/tracedocs-next) or select **Code → main → codex/tracedocs-next**. The public website runs [Olfi's static preview](docs/releases/2026-12-29-web.md). The offline download below still contains the earlier SOP preview while the dependency register is being packaged. [Classic Jev](https://noirway.nite.black/TraceDocs/classic.html) remains a separate service.
-
-![Checklist CL-04 with SOP-17 revisions A and B side by side](media/sop-en.png)
+![A changed sampling instruction affects four linked reviews. The warehouse instruction keeps its review.](media/register-en.png)
 
 ## Try it in one minute
 
-Extract the [desktop ZIP](https://raw.githubusercontent.com/Milothik/TraceDocs/refs/heads/codex/tracedocs-next/demo/TraceDocs-Next-portable.zip) into one folder. Open **TraceDocs.html** in a recent desktop Chrome or Chromium browser. Choose **Review a procedure** or switch to **ES** for Spanish. The browser reads two fictional PDF revisions without an account or API key.
+Extract the [ZIP](demo/README.md) into one folder and open **TraceDocs.html** in desktop Chrome or Chromium. Choose **ES** for Spanish. Both examples use fictional data and run locally without an account or API key.
 
-1. Open item 01. Inspectors used to check 12 parts per batch. The new instruction says 20. Open each page 2 reference and select the PDF preview. [See the original](media/sop-en-before.png) · [See the revision](media/sop-en-after.png)
-2. Decide what to do with the missing retention period and the new exception for trial batches. A human must review the original documents.
-3. Export a decision queue. **Compare decisions** highlights differences with another queue from the same review. It leaves local notes and decisions intact.
+1. Choose **Trace dependencies** and select **BOT-02**. Its sentence still has textual support. Its earlier review relied on another decision.
+2. Select **Trace to SPEC-17**. The sampling requirement changed from **12 to 20 parts per batch**. Open the source references to inspect both lines.
+3. Switch from event **3** to event **2** to see the earlier decisions. Return to event **3**. The warehouse instruction **LOG-03** is independent and still reviewed. No item receives automatic approval.
 
-**Known limit** · In 100 fictional actions, the browser caught 33 of 38 mandatory reviews. An exact whole-line comparison caught all 38 on this templated set. [See the five misses and the failed counterexample](acceptance/industrial/README.md). Treat the current release as a development tool.
+[See the answer and its dependency path](media/register-answer-en.png) · [Run the same example with an MCP client](examples/register-agent.mjs)
+
+## Compare a procedure and keep its history
+
+Choose **Review a procedure**. Open both page 2 references for the first checklist item and inspect the [earlier PDF](media/sop-en-before.png) and [current PDF](media/sop-en-after.png). Check the missing retention period and the exception for trial batches. **Compare decisions** lets reviewers inspect disagreements without merging their notes.
+
+Choose **Track these statements** on a dated comparison to start a new register. This replaces any register open in the tab after confirmation. The original comparison stays available through Back. Statements and sources transfer without earlier decisions or notes. Add dependencies explicitly. **Save a copy** downloads an unencrypted history including earlier source text. Keep it private. See the [procedure guide](docs/industrial-review.md) and [data handling](SECURITY.md).
+
+![Checklist CL-04 with SOP-17 revisions A and B side by side](media/sop-en.png)
+
+**What can go wrong?** Rule 5 flagged all 38 mandatory reviews in [100 fictional industrial actions](acceptance/industrial/README.md) and raised four false alarms. Exact line matching scored 98/100 overall against 96/100 for the rules. On the [separate scope transfer](acceptance/scope/README.md), rule 4 missed a footnote. Rule 5 caught it after the case was known, with eight false alarms. Inspect every edit and the original source. [Pilot protocol](docs/industrial-pilot.md)
 
 ## Review a service policy
 
@@ -88,7 +92,7 @@ Run `npm run pilot:demo` after `npm ci` on Node 24. A synthetic identity delegat
 
 ## What the measurements show
 
-On Olfi’s 38 bilingual development examples, the new policy workflow matched **34 of 38** expected actions. It flagged all 26 changes requiring review and located all four moved citations. It also raised four unnecessary alerts. On eight further contrast cases it missed **two of four** required reviews. [See the failures and repeat the tests](acceptance/policy/README.md).
+On Olfi’s 38 bilingual development examples, the new policy workflow matched **34 of 38** expected actions. It flagged all 26 changes requiring review and located all four moved citations. It also raised four unnecessary alerts. On eight further contrast cases rule 3 missed two of four required reviews. Rule 5 flagged all four and raised one false alarm. [See the failures and repeat the tests](acceptance/policy/README.md).
 
 We evaluated 1,200 synthetic cases and 300 SciFact development claims. Local rules got **154 of 240** decisions right on the synthetic test split. On SciFact they evaluated all 3,106 claim–fragment pairs and recovered **0 of 366** annotated sentences. Coverage tells you how much the evaluator checked. It cannot tell you how much evidence it missed.
 
@@ -121,6 +125,7 @@ node scripts/tracedocs.mjs replay < data/report.json
 node scripts/tracedocs.mjs receipt c1 < data/report.json > data/c1.json
 node scripts/tracedocs.mjs check --sources examples/audit-en.json < data/c1.json
 node examples/agent.mjs
+node examples/register-agent.mjs en
 ```
 
 Expect `MATCH` from replay, two source texts and one quote range checked, and `CONTRADICTED` for the first claim. The receipt is unsigned. Checking the text and offsets cannot certify authorship or establish whether a document is true.

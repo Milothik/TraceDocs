@@ -9,6 +9,18 @@ Models & plans shows measured local work and a separate illustrative
 simulator. It does not configure a model or sell credits. Classic Jev
 online opens a separate website with its own data handling and quota.
 
+Follow a dependency
+
+Choose Trace dependencies and select BOT-02. Follow Trace to SPEC-17.
+Compare 12 with 20, then switch to event 2 to inspect the prior review.
+Event 3 shows why four records need attention. LOG-03 is independent.
+
+Track these statements starts a new register from a dated review.
+Save any previous register before replacing it. The comparison remains
+available through Back. Decisions and notes stay in the comparison.
+Save a copy downloads an unencrypted history including source texts.
+Keep the file private. Use Files then Open register to replay it.
+
 Procedure review in one minute
 
 Select Review a procedure. Inspect the fictional checklist against
