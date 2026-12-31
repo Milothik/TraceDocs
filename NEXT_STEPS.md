@@ -1,5 +1,7 @@
 # Resume from the last published commit
 
+**31 December 2026 · Register download.** Start at the [register guide](docs/register.md). Reproduce with npm ci, npm run build, npm run validate, npm run schemas -- --check, TRACEDOCS_LEGACY_BENCH=1 npm test, npm run test:scope, npm run build:site and npm run test:site. Run npm run portable, node tests/portable-browser.mjs, node tests/portable-browser.mjs --file and python3 scripts/package-demo.py --check. Preserve 7ad009a for recovery. No production release authorized.
+
 **07:51 UTC.** Link a dated review to a clean register without transferring decisions. Verify previous rule replay and explicit rechecks. Exercise the impact of missing dependencies and prepare a private, independently scored practitioner exercise. Rebuild the offline and operator artifacts after completing the gates.
 
 **07:33 UTC.** Expose the local journal in the bilingual web and portable builds with a navigable source path, explicit save/reopen, real revisions, dates and guarded human review. Exercise old sessions, tampering, mobile, keyboard and SDK interop. Then run the release gates and hand off a new, separate operator archive.

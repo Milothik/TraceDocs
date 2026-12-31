@@ -1,5 +1,7 @@
 # Research log
 
+**31 December 2026 · Register download.** A dated comparison can open directly in the dependency register while preserving source navigation. Earlier rule sessions reopen with their original notes. An explicit rerun under current rules starts fresh. Chromium, Firefox and WebKit exercised this handoff. The portable bundler still warns about the vendored JSZip CommonJS wrapper. Both offline modes passed DOCX and PDF tests.
+
 **07:51 UTC · Register UI.** The first browser run exposed a boolean text artifact. A mobile screenshot placed the source below the initial viewport, so a compact selector now replaces the long list there. A simultaneous keyboard fill test sent two values to one input and was corrected to serialize those interactions. Both Chromium and WebKit completed the focused scenario after the fixes.
 
 ## 30 December · Dependency propagation

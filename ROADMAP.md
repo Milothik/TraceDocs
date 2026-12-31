@@ -1,5 +1,7 @@
 # Roadmap
 
+**31 December 2026 · Register download.** The comparison handoff and offline register are available in the branch download. Next validate change impact with independent reviewers, tracking missed restrictions, false alarms and time spent verifying sources. Keep irreversible decisions human-controlled.
+
 **Browser register available in source.** Next test whether the dependency view reduces unnecessary rechecks under known and missing links. Keep external validation separate from regression checks.
 
 **Local register.** [CLI and stdio](docs/register.md) now support explicit dependent records and history. Next are browser interoperability and measurement of review burden. Keep the system local until authorized human validation.

@@ -1,4 +1,6 @@
-# Measurement ledger · 2026-12-30 UTC
+# Measurement ledger · 2026-12-31 UTC
+
+**31 December 2026 · Register download.** The integrated build passed 188 Node tests with legacy fixtures, the scope suite, benchmark table check, schema check and artifact validation. The packaged site passed 47 inspected states per engine in Chromium 156, Firefox 162 and WebKit 27.2, including automated accessibility and overflow checks. Both offline modes passed the transfer, PDF preview and Back tests. These are engineering checks on synthetic inputs. They do not measure field accuracy.
 
 **07:51 UTC · Interface checks.** 13 focused register views in each of Chromium 156 and WebKit 27.2 passed the configured automated axe checks and page width assertions. Includes English and Spanish, 320, 390 and 1440 px, keyboard, replay, historical edit protection, both source PDFs, interrupted trust via a changed head and importing a previous workspace without its decisions. Three graph tests passed. These checks measure UI behavior only.
 

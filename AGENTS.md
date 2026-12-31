@@ -1,5 +1,7 @@
 # Working on TraceDocs Next
 
+**31 December 2026 · Register download.** For the comparison-to-register handoff, run the packaged site suite and both portable modes. Test both PDF references, cancellation, Back, old workspace replay and decision reset. Keep commercial materials out of the public branch.
+
 For the browser register, exercise the extracted package in English and Spanish. The focused run is `TRACEDOCS_CHECK_REGISTER_ONLY=1 npm run test:site`. Repeat without the filter before handoff. Inspect the active edition, upstream cause and historic read-only state.
 
 Run `npm run test:register` and `node examples/register-agent.mjs es` for register work. Never accept a tool-supplied path, expose the register over HTTP or transfer a retain decision to a different evidence binding.

@@ -1,4 +1,6 @@
-# TraceDocs Next · state at 2026-12-30
+# TraceDocs Next · state at 2026-12-31
+
+**31 December 2026 · Register download.** Confirmed GitHub branch and draft PR #1 at 7ad009a after the handoff change in 3946c70. The [download](demo/README.md) includes the bilingual register and PDF previews. The downloaded ZIP and README matched the local bytes. A detached build at 7ad009a reproduced both manifests. No production deployment or change to main.
 
 **07:51 UTC · Browser register.** [Screenshots and instructions](docs/register.md) cover the web desk, graph and CLI. Commits 2408ed4 and 37f4099 passed three graph tests and focused browser checks in Chromium and WebKit. Last verified remote 44a39b9. Rebuild the offline application after further integration. No change to production.
 
